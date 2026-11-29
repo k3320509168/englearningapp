@@ -45,6 +45,11 @@ export const GRAMMAR_TAGS: GrammarTagDef[][] = [
 ];
 
 const ADVANCED_REVIEW_GRAMMAR = [
+  t('a2_comparatives_context', 'A2 異情境比較級', false),
+  t('a2p_modals_obligation_context', 'A2+ 異情境義務／禁止情態動詞', false),
+  t('b1_first_conditional_context', 'B1 異情境第一條件句', false),
+  t('b1p_relative_who_context', 'B1+ 異情境人物關係代名詞 who', false),
+  t('b2_third_conditional_context', 'B2 異情境過去事實相反假設', false),
   t('ongoing_present_perfect_progressive', '持續至今的現在完成進行式', false),
   t('restricted_inversion', '限制副詞短語前置倒裝', false),
   t('preposition_relative_which', '介系詞後的關係代名詞 which', false),

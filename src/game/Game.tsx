@@ -63,6 +63,10 @@ export default function Game() {
   const inBattle = useBattleStore(s => s.active);
   const battleRegion = useBattleStore(s => s.mode === 'normal' ? s.levelIdx : 8);
   const mapRegion = useSaveStore(s => s.unlockedIndex);
+  const modal = useUiStore(s => s.modal);
+  const studyWord = useUiStore(s => s.studyWord);
+  const [engineState, setEngineState] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [engineRetry, setEngineRetry] = useState(0);
   useEffect(() => {
     const parent = gameRef.current;
     if (!parent) return;
@@ -70,18 +74,23 @@ export default function Game() {
     void import('./art/backgrounds').then(({ backgroundBackdrop }) => {
       if (cancelled) return;
       parent.style.backgroundImage = `url("${backgroundBackdrop(inBattle ? battleRegion : mapRegion, parent.clientWidth / Math.max(1, parent.clientHeight))}")`;
-    });
+    }, () => { /* 引擎或背景分塊載入失敗時保留底色，不抛出未捕獲例外 */ });
     return () => { cancelled = true; };
-  }, [inBattle, battleRegion, mapRegion]);
-  const modal = useUiStore(s => s.modal);
-  const studyWord = useUiStore(s => s.studyWord);
-  const [engineState, setEngineState] = useState<'loading' | 'ready' | 'error'>('loading');
-  const [engineRetry, setEngineRetry] = useState(0);
+  }, [inBattle, battleRegion, mapRegion, engineRetry]);
 
   // 地圖與戰鬥切換時回到頁面頂端，避免畫面上方（關卡名稱）被捲出畫面
   useEffect(() => { window.scrollTo(0, 0); }, [inBattle]);
   // 地圖只預載目前前線題庫與當區詞庫；全域詞庫延後至圖鑑、複習、快答等跨區查詞場景再載入。
   useEffect(() => { void loadBank(useSaveStore.getState().unlockedIndex); }, []);
+  // 開啟戰鬥類視窗或區域選單時在背景預載戰鬥介面與劇情視窗，避免進入首題拼寫或頭目戰開場劇情時仍等待分塊載入。
+  useEffect(() => {
+    if (modal && ['gateTrial', 'skillBoss', 'rush', 'tower', 'worldBoss', 'golden', 'review', 'placement', 'shardQuiz', 'region'].includes(modal)) {
+      void import('../components/BattleHUD').catch(() => {});
+    }
+    if (modal === 'region' || inBattle) {
+      void import('../components/StoryModal').catch(() => {});
+    }
+  }, [modal, inBattle]);
 
   // 切到別的 App 或分頁時停止英文發音（音樂與音效在各自的模組裡暫停）
   useEffect(() => {
@@ -229,7 +238,7 @@ export default function Game() {
       });
       game = g;
       // 開發模式下開放給瀏覽器 console 偵錯用
-      if (import.meta.env.DEV) Object.assign(window, { __game: g, __battle: useBattleStore, __save: useSaveStore });
+      if (import.meta.env.DEV) Object.assign(window, { __game: g, __battle: useBattleStore, __save: useSaveStore, __ui: useUiStore });
       // 地圖與戰鬥的容器大小不同（CSS 決定），容器尺寸變化時通知 Phaser 重新計算縮放
       // 注意：Phaser 的 refresh() 只用快取的父層尺寸，必須先 getParentBounds() 重新量測
       observer = new ResizeObserver(() => {

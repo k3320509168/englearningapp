@@ -21,7 +21,7 @@ listening:[
 [1,'a false alarm','以為出事而其實未出現該事的警報|已確認且持續發生的事件|故意不設置的提醒工具|永遠不會發聲的每種鬧鐘','false alarm 可非故意，核心誤報。'],
 [1,'I found the bag, but not where you said it would be; it was under the seat, not beside it.','包找到了，在座下而非你說的座旁。|包在座旁找到，所以你給的位置完全正確。|包沒找到，只有座位下的一張便條。|我把包從座旁移到座下後才開始找。','結果找到不等於預告位置正確。'],
 [1,'The window was open when I arrived; I cannot tell you who opened it.','我到時窗已開，不知誰開的。|我親眼看見開窗者，但不願說姓名。|我到時窗關著，後來才自己打開。|窗一直沒有人開，所以不可能開著。','觀察狀態與行動者知識分開。'],
-[2,'I heard the door, not the footsteps, so I am sure someone came in but not sure it was Alex.','聽到門而非腳步，所以知道有人進，不能確定是艾力克斯。|腳步已清楚證明艾力克斯進門。|我沒聽到任何聲音，只憑便條猜有人。|我確定沒人進來，因為未聽見腳步。','轉述說話者的確定範圍，非替聽者驗證誰進門。'],
+[2,'I heard the door, not the footsteps, so I am sure someone came in but not sure it was Alex.','聽到門而非腳步，所以知道有人進，不能確定是艾力克斯。|從走廊尾端傳來的熟悉腳步聲，早已清楚顯示是艾力克斯推門進來。|當時房裡相當安靜、沒聽見動靜，只是看見門邊便條才猜有人來過。|因為完全沒聽見玄關傳來任何腳步聲響，可以確定屋內並未進來外人。','轉述說話者的確定範圍，非替聽者驗證誰進門。'],
 [2,'The label tells us whose box it used to be, not necessarily who is using it now.','標籤說明舊主人，不一定是現使用者。|標籤已確認現在使用者與舊主人相同。|盒子無人使用，因標籤已被取下。|現在使用者已把姓名直接寫在新標籤上。','曾持有與現使用兩種資訊不同。'],
 [2,'It could have fallen behind the drawer, though we should look before saying that is what happened.','可能掉抽屜後，但要查看才說就是如此。|已親眼看見掉落，所以不需再查。|因尚未查就已證明不可能在後面。|說話者要求把抽屜後所有物件都丟棄。','couldhave可能過去，後句要求查證而非定論。'],
 [2,'She knew the room had been changed, but that does not mean she knew where each object had been moved.','她知房間改過，不代表知每件移去哪。|知道房間改過已足以推知所有新位置。|她因不知物件位置而完全不知房間有改。|每件物已回原位，所以問題不存在。','整體知情與具體細節知情不同。'],

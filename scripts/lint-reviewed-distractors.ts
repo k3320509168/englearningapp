@@ -114,6 +114,21 @@ const reviewed: [number, string, ('reading' | 'listening')?][] = [
   [7, "What is being mistaken for intellectual independence may si"],
   [7, "The adaptation is faithful in a more demanding sense than li"],
   [7, "The request is framed as an exception, but granting it would"],
+  [6, "I would not rule it out, but I would not count on it either."],
+  [8, "The argument trades on an ambiguity that disappears as soon"],
+  [8, "The choice is presented as voluntary, though refusal exacts "],
+  [6, "I support improving the road, but I am not convinced widening"],
+  [7, "We have made the instructions clearer; whether that has made "],
+  [7, "What passes for harmony may depend on one person continuousl"],
+  [8, "The undertaking is impressive chiefly in the ingenuity with w"],
+  [8, "The disclaimer preserves the provider’s freedom at the expen"],
+  [6, "The messenger carried an order, not an explanation, and we s"],
+  [6, "Her allegiance is to the people of the valley, not necessari"],
+  [6, "The portions are smaller than they used to be, but the price"],
+  [8, "The dish courts nostalgia without quite surrendering to it, "],
+  [8, "The account is not implausible; it is simply more determinat"],
+  [8, "His equanimity is admirable, though the commentators seem de"],
+  [6, "I heard the door, not the footsteps, so I am sure someone ca"],
 ];
 for (const [region, prefix, skill = 'listening'] of reviewed) {
   const pool = QUESTION_POOL[LEVELS[region]];

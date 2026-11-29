@@ -25,7 +25,7 @@ listening: [
 [2,'You need not have printed the report. We already had a digital copy.','你其實不必印報告，但已經印了。|你還沒印報告，而且必須立即印。|數位版本已遺失，必須補印。|印報告是唯一可行的方法。','need not have done 表示事情已做，但原本不必要。'],
 [2,'Unless we hear otherwise, we will proceed as planned.','若未收到不同指示，我們會照原計畫進行。|只有收到不同指示才會照原計畫進行。|我們已決定無條件取消計畫。|我們不會理會任何後續指示。','unless 是「除非」，otherwise 指不同消息或指示。'],
 [2,'The consultant was supposed to have sent the revised estimate by now.','顧問照理現在應已寄出修正估價。|顧問被禁止寄出修正估價。|說話者確認估價已經收到。|修正估價預定明年才開始製作。','was supposed to have sent 表達截至現在應完成的期待，並未確認收到。'],
-[3,'I would not rule it out, but I would not count on it either.','這件事有可能，但不值得當成可靠指望。|這件事已經確定會發生。|這件事完全不可能發生。|說話者要求立刻停止計數。','not rule out 是不排除，not count on 是不要寄望；兩者共同保留不確定性。'],
+[3,'I would not rule it out, but I would not count on it either.','這件事有可能，但不值得當成可靠指望。|說話者依據目前進度判斷，這項結果幾乎已成定局。|根據現有線索來看，這件事發生機率微乎其微。|說話者提醒聽者先暫停盤點現場剩下的物資數量。','not rule out 是不排除，not count on 是不要寄望；兩者共同保留不確定性。'],
 [3,'The cheaper option would save us money initially, though repairs could wipe out those savings.','初期省下的錢可能被後續維修費抵銷。|便宜方案保證終身沒有維修費。|較貴方案已被證明不需要維修。|說話者只比較兩個方案的顏色。','initially 限定初期，wipe out those savings 表示抵銷節省金額。'],
 [3,'We have been assured that no jobs will be lost, although the details of the restructuring have yet to be announced.','已獲不裁員的保證，但重組細節仍未公布。|重組細節已公布，並確定裁掉所有員工。|說話者保證重組永遠不會發生。|公司已公布每個職位的調動細節。','have been assured 是收到保證，have yet to be announced 是尚未公布。']
 ],
@@ -95,7 +95,7 @@ listening: [
 [1,'The account is revealing, albeit not in the way its author intended.','這份敘述透露了重要訊息，但不是作者原本想呈現的那種。|敘述完全符合作者預期，沒有其他訊息。|作者刻意刪掉所有可供理解的內容。|這份敘述沒有透露任何事情。','albeit not in the way... 限定揭露方式偏離作者意圖，仍保留 revealing 的肯定。'],
 [2,'There is something almost heroic about defending a deadline that everyone knows has already slipped.','說話者帶諷刺地描述捍衛一個已經延誤的期限。|說話者確認期限尚未到而且人人準時。|說話者頒發正式英雄獎章。|說話者主張所有期限都毫無價值。','almost heroic 與 everyone knows has already slipped 的矛盾支撐諷刺，沒有否定一切期限。'],
 [2,'For all its professed neutrality, the report gives remarkably little space to the opposing evidence.','報告自稱中立，卻很少呈現反面證據。|報告完全不宣稱中立。|報告把全部篇幅用在反面證據。|反面證據已被證明全部造假。','For all 表讓步；professed 與 little space 形成宣稱與做法的落差。'],
-[2,'The argument trades on an ambiguity that disappears as soon as the terms are defined.','論點利用了歧義，而用語一旦定義清楚，歧義就消失。|論點因精確定義而獲得更強證據。|用語定義會讓歧義永遠無法解決。|論點只涉及商品買賣，與語言無關。','trade on 是利用某事獲利或取得優勢；此處被利用的是未定義用語造成的歧義。'],
+[2,'The argument trades on an ambiguity that disappears as soon as the terms are defined.','論點利用了歧義，而用語一旦定義清楚，歧義就消失。|這套論述因為事先把定義寫清楚，反而獲得更堅實的事實基礎。|即使把關鍵用語逐一界定明白，原本的語意落差依然難以釐清。|說話者主要批評商業交易流程不透明，並未觸及用詞定義問題。','trade on 是利用某事獲利或取得優勢；此處被利用的是未定義用語造成的歧義。'],
 [2,'I grant the point, though it scarcely disposes of the larger objection.','我接受這一點，但它幾乎沒有解決較大的質疑。|我拒絕這一點，也承認所有質疑已解決。|我接受這一點，因此撤回所有反對。|我要求丟棄比較大的物品。','grant 是承認，scarcely disposes of 是否定已充分解決；有限承認不等於撤回主要質疑。'],
 [3,'One could admire the ingenuity of the justification without being remotely persuaded by it.','即使欣賞辯解的巧思，也可能完全不被說服。|欣賞巧思就必然接受辯解。|辯解已獲所有人一致認同。|說話者否認辯解有任何巧思可言。','without being remotely persuaded 把技巧評價與論證說服力分開；could 表示可有這種立場。'],
 [3,'The policy has acquired an air of inevitability that owes more to repetition than to any demonstration of necessity.','政策看似無可避免，主要因反覆宣傳，而非必要性已獲證明。|政策的必要性已透過充分證據確立。|政策從未被任何人重複提及。|說話者已證明政策在所有情況都不可能實施。','owes more to A than B 比較來源；質疑必然感的依據，不是證明政策不能實施。'],

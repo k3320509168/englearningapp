@@ -81,7 +81,7 @@ listening:[
 [2,'I am less troubled by the disagreement than by the pretence that there is no disagreement to discuss.','比起分歧本身，我更在意假裝沒有分歧可談。|我認為只要有分歧就應停止一切討論。|我已證明大家其實沒有不同意見。|我只是在反對使用討論這個字。','比較關切焦點，不是否認分歧存在。'],
 [2,'The remark may have been meant kindly, but its effect was to make the concern sound unreasonable before it had been heard.','那句話可能出於好意，效果卻是在聽清顧慮前先讓它顯得不合理。|那句話出於好意，真正的問題是說話者聽完顧慮後仍未提出解法。|那句話的語氣或許欠妥，卻讓原本受到忽略的顧慮得到認真看待。|說話者意在淡化顧慮，但對方有機會先把問題完整說明。','意圖保留可能性，但效果可另作批評。'],
 [2,'There is a difference between making allowances for a difficult situation and allowing the same explanation to end every discussion.','體諒困境與讓同一理由終止每次討論不同。|只要體諒就必須停止提出任何問題。|困境永遠不能影響對行為的評價。|每次討論都已改用不同的解釋。','體諒不等於無限豁免檢視。'],
-[3,'What passes for harmony may depend on one person continuously absorbing inconvenience that the others do not have to notice.','看似和諧，可能仰賴一人不斷承擔其他人不必注意的不便。|所有人已平均分攤每種不便。|只要表面和諧就能確定沒有任何代價。|說話者否認任何共同生活可以和諧。','對和諧來源提出分配層次的可能解釋。'],
+[3,'What passes for harmony may depend on one person continuously absorbing inconvenience that the others do not have to notice.','看似和諧，可能仰賴一人不斷承擔其他人不必注意的不便。|這份平靜的相處模式，來自成員彼此輪流主動分擔日常瑣碎負擔。|從團體呈現出來的融洽氣氛來看，背後應當沒有成員感到委屈吃虧。|說話者主張集體相處久了難免產生摩擦，協調並不是長久之計。','對和諧來源提出分配層次的可能解釋。'],
 [3,'The boundary is being presented as a withdrawal of affection, which makes discussing a practical limit unnecessarily difficult.','實際界線被說成收回感情，讓討論具體限制變得不必要地困難。|一方明確畫出行為上的界線，本身便相當於選擇淡化或結束這段親近關係。|說話者覺得釐清相處界線純屬行政安排，雙方的情感狀態不會左右這場溝通。|經過幾次坦率交流後，雙方已經對各自在意的界線達成共識而不再感到為難。','將行為範圍與感情忠誠混同，抬高溝通代價。'],
 [3,'It would be more honest to say that we disagree than to preserve agreement by quietly changing what each of us is agreeing to.','坦承分歧，比各自悄悄改變同意內容來維持表面一致更誠實。|只要大家說同意，就已確保理解相同。|說話者主張不同意的人不應再交談。|大家已公開澄清所有承諾並取得相同解讀。','表面同意若靠不同內容維持，不是真正共同理解。']
 ],

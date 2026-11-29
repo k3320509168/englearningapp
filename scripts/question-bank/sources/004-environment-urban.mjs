@@ -22,7 +22,7 @@ listening:[
 [1,'The plan is ambitious, but we need to be realistic about the resources available.','計畫有企圖心，但必須務實看待可用資源。|只要計畫夠大，就不需要考慮資源。|資源已確定足以完成任何目標。|說話者主張立即取消所有計畫。','ambitious 與 realistic 的對照保留目標，也提出資源限制。'],
 [1,'The disruption should be temporary, provided the work stays on schedule.','只要工程如期，影響應是暫時的。|工程是否如期都保證完全不影響生活。|工程已確定無限期延誤。|所有工程必須等影響消失後才開始。','provided 設定條件，should 是合理預期而非無條件保證。'],
 [2,'The figures include the energy used in production, not just the electricity consumed while the device is running.','數字納入製造耗能，不只計算運作時用電。|數字只計算插電後的耗能。|製造過程已被證明完全不耗能。|裝置停止運轉時仍會自動生產電力。','not just 擴大計算邊界，production 和 running 是不同階段。'],
-[2,'I support improving the road, but I am not convinced widening it is the only way to do that.','我支持改善道路，但不認為拓寬已被證明是唯一辦法。|我反對任何形式的道路改善。|我確定拓寬是唯一可行辦法。|我認為拓寬道路永遠不可能有幫助。','支持目的不等於接受某手段是唯一選項；也未否定其可能效用。'],
+[2,'I support improving the road, but I am not convinced widening it is the only way to do that.','我支持改善道路，但不認為拓寬已被證明是唯一辦法。|考量沿線施工對居民的影響，我主張維持路面現狀不做改善。|經過這幾個月的評估，我確信唯有拓寬路面才真正能改善交通。|擴寬車道只會吸引更多車潮湧入，對這條路線根本毫無正面幫助。','支持目的不等於接受某手段是唯一選項；也未否定其可能效用。'],
 [2,'The trees were planted to provide shade, although it will be years before they make a noticeable difference.','種樹是為了遮蔭，但要多年後才有明顯效果。|樹木種下當天就已提供完整遮蔭。|因為無法立即遮蔭，所有樹木已被移除。|種樹的唯一目的是測量時間。','目的與見效時程分開表達，沒有說計畫已取消。'],
 [2,'We have reduced the amount of packaging, but the material itself is still difficult to recycle.','包材用量減少了，但材質仍難回收。|材質變得易回收，但用量完全沒變。|包材已全部取消，不再使用任何材料。|減少用量已自動解決所有回收問題。','用量和材質可回收性是兩個不同面向。'],
 [3,'What looks like a saving on the construction budget may turn into higher maintenance costs over the building’s lifetime.','建造時看似省錢，卻可能帶來較高的長期維護費。|初期省錢保證終身維護費也較低。|維護費已被包含在所有工程報價中。|建築使用壽命與成本評估完全無關。','may 表可能性，重點是短期預算與全生命週期成本不同。'],

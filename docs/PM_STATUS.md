@@ -1,6 +1,6 @@
 # PM_STATUS.md — 目前進度、已定案決策、未解決問題（接任大腦：Antigravity）
 
-最後更新：2026-11-30 00:13。**開工必讀**（順序：`AGENTS.md` → `docs/TEAM.md` → 本文件 → `docs/COLLAB.md`）。
+最後更新：2026-11-30 01:20。**開工必讀**（順序：`AGENTS.md` → `docs/TEAM.md` → 本文件 → `docs/COLLAB.md`）。
 本文件取代零散的「下一步」：決策寫第 2 節，未解決的都在第 4、5 節，做完就打勾並在 COLLAB 留言。
 
 ## 2026-11-28 製作人最新分工
@@ -8,13 +8,14 @@
 - **Antigravity 是主要程式建構者**，負責實作、修正、回歸測試，以及在自己的分支提交。接手前先確認整合分支是否已納入已驗收的修正。
 - **Codex 是顧問**，負責技術方案、問題分析、程式審查與獨立驗收，結果記在 COLLAB 與本表。程式實作集中由 Antigravity 負責。
 - 交接基準是 `origin/codex/game-audit-fixes` 的程式 commit `0020c18`。
-- **2026-11-29～30 `agy/round5` 本輪總結完成（`15c02bd` → `ec63ed4` → `8562606` → `e405722` → 本批審查加固與第五批題庫）**：
-  1. **主包拆包、詞庫按需與非同步引擎保護**：`index-*.js` gzip 由 `850.25 kB` 降至 `117.51 kB`（Phaser 與彈窗／HUD／場景改動態或懶載入），`generated-vocab.json` 延至跨區查詞場景按需載入並保護精選分區詞條優先權（[vocab.test.ts](../src/game/vocab.test.ts)）；[MapScene.ts](../src/game/MapScene.ts) 補延遲初始化立即切換 `MainScene`（[mapSceneSync.test.ts](../src/game/mapSceneSync.test.ts)）；[Game.tsx](../src/game/Game.tsx) 補載入失敗重試與獨立 `Suspense` boundary。受控手機弱網預覽樣本 FCP `1300 ms`、商隊首題 `2430.8 ms`、傳輸 `757,130` bytes；桌面樣本傳輸 `1,111,735` bytes（見 [performance.json](question-bank-qa/learning-20261122/performance.json)）。
-  2. **高階聽讀題續審（累計本輪五批 52 題）**：五批共修正 52 道 B2+/C1/C2 聽讀題干擾選項長度與絕對詞提示（維持題幹、正解文字與位置、解析不變），`review-signals.mjs` 標記數由 `638` 降至 `586`，保護清單 [lint-reviewed-distractors.ts](../scripts/lint-reviewed-distractors.ts) 由 59 題擴至 **111 題**。
-  3. **學習路徑全階段基礎與評估落地（LE-01、LE-03、LE-04、LE-05、LE-06）與 Codex 多輪收斂**：
-     - `SAVE_VERSION = 29`；[saveStore.ts](../src/store/saveStore.ts) 追蹤底層 `localStorage.setItem` 寫入狀態（`didLastSavePersist`），[TransferModal.tsx](../src/components/TransferModal.tsx) 與 [LearningGrowthPanel.tsx](../src/components/LearningGrowthPanel.tsx) 依 `reopenedFlag` 排除曝光題面重開題目不計入首次陌生檢核分數並保留原子寫入保護（[transferModal.test.tsx](../src/game/transferModal.test.tsx) 含真實 `Storage.prototype.setItem` 拋錯回歸）；[reviewContexts.ts](../src/game/reviewContexts.ts) 要求 `family` 與 `context` 雙維相異；成長頁明確分層「跨日記住／固定作答與圖鑑累計／新情境挑戰／互動試點／未評量邊界」。
-     - **LE-06**：[openTasks.ts](../src/game/openTasks.ts) 以獨立於 LE-03 題池之 `archive-dispatch` 雙件補寄取代重疊題並隔離主／被動否定與扣留句意；`caravan-negotiation` 加固正確否定（`must not ignore`）、攔截違規過橋與 Turn 2 全部錯誤延誤（含分數／小數／詞組與複合數）及嚴格 `< 4 p.m.`（含文字時間、排除 `by 4 p.m.`）；`validOpenAssessment` 實施三維 `verdict`/`criteria`/`reasons` 與任務版本白名單驗證；[OpenWritingTaskPanel.tsx](../src/components/OpenWritingTaskPanel.tsx) 補齊 ASR 請求代次防護（切任務／換輪／手寫送出／卸載使舊回呼失效）並釐清「語音轉錄未驗證發音或環境可信度」。經 Codex 顧問（`codex exec --sandbox read-only`，session `01a2280d-7872-71c1-9378-5f23a5964ed9`）複核相對於 `e405722` 全部修改確認 **0 項 P1／0 項 P2**。
-  - **全量驗收結果**：`npx tsc -b`、`npm run lint`（情境題 7 題、15,003 題結構檢查、111 題選項長度檢查、`build.mjs --check`）、`npm run validate:questions`（15,865 題 0 誤）、`npx vitest run`（**70 檔／588 測試全過**）、`BASE_PATH=/englearningapp/ npm run build`、Playwright **46/46 + perf 2/2**（`caravan` 3/3 含三尺寸截圖與平行加測、`mode-entrances` 36/36、`placement-review` 3/3、`review-training` 4/4、`performance` 2/2）全數通過。仍待實機環境／後續階段：實機手機觸控與 Safari、真人收音、真實 Supabase 跨裝置帳號、LE-07 真人前後測樣本，以及剩餘 `586` 筆高階掃描訊號分批續審。
+- **2026-11-29～30 `agy/round5` 本輪總結完成（`15c02bd` → `ec63ed4` → `8562606` → `e405722` → `cdc5cda` → 全量修復／擴充與 E2E 全通）**：
+  1. **主包拆包、詞庫按需、非同步預載與懶載入恢復保護**：`index-*.js` gzip 由 `850.25 kB` 降至 `117.59 kB`（Phaser 與彈窗／HUD／場景改動態或懶載入），`generated-vocab.json` 延至跨區查詞場景按需載入並保護精選分區詞條優先權（[vocab.test.ts](../src/game/vocab.test.ts)）；[MapScene.ts](../src/game/MapScene.ts) 補延遲初始化立即切換 `MainScene`（[mapSceneSync.test.ts](../src/game/mapSceneSync.test.ts)）；[Game.tsx](../src/game/Game.tsx) 修正 `engineState`/`engineRetry` hook 順序、補齊背景／`BattleHUD`/`StoryModal` 動態預載與 `.catch(() => {})`（依 Codex `01a2284f` 審查修復 P2），避免 `1-15 小 BOSS` 等首見劇情與 `skill-boss` 首題拼寫等待分塊時發生競態；新增 [e2e/lazy-recovery.spec.ts](../e2e/lazy-recovery.spec.ts)（2/2）納入 `.github/workflows/quality.yml` CI。受控手機弱網預覽樣本 FCP `1288 ms`、商隊首題 `2608.3 ms`、傳輸 `758,374` bytes；桌面樣本 FCP `140 ms`、傳輸 `1,112,979` bytes（見 [performance.json](question-bank-qa/learning-20261122/performance.json)）。
+  2. **高階聽讀題續審（累計本輪六批 67 題）**：`cdc5cda` 後再完成第六批 15 道高階 listening 干擾項審修（維持題幹、正解文字與位置、解析不變），`review-signals` 標記數由 `586` 降至 `571`，保護清單 [lint-reviewed-distractors.ts](../scripts/lint-reviewed-distractors.ts) 由 `111` 題擴至 **126 題**。
+  3. **學習路徑全階段落地與全區涵蓋（LE-01、LE-03、LE-04、LE-05、LE-06）**：
+     - `SAVE_VERSION = 29`；[saveStore.ts](../src/store/saveStore.ts) 追蹤底層 `localStorage.setItem` 寫入狀態（`didLastSavePersist`），[TransferModal.tsx](../src/components/TransferModal.tsx) 與 [LearningGrowthPanel.tsx](../src/components/LearningGrowthPanel.tsx) 依 `reopenedFlag` 排除曝光題面重開題目不計入首次陌生檢核分數並保留原子寫入保護（[transferModal.test.tsx](../src/game/transferModal.test.tsx)）。
+     - **LE-04 全九區（A1～C2）擴充**：於 A2～B2 新增 5 個 `core:false` 非守門文法標籤與 15 題雙維（`family`＋`context`）相異題組，[reviewContexts.ts](../src/game/reviewContexts.ts) 現覆蓋全九區 **27 題組**（[reviewContexts.test.ts](../src/store/reviewContexts.test.ts) 全數驗證）。
+     - **LE-06**：[openTasks.ts](../src/game/openTasks.ts) 雙件任務（`caravan-negotiation`、`archive-dispatch`）採保守三態評估與結構驗證，[OpenWritingTaskPanel.tsx](../src/components/OpenWritingTaskPanel.tsx) 具備 ASR 代次防護；並已於 [e2e/caravan.spec.ts](../e2e/caravan.spec.ts) 完成 375×812／1366×768／1920×1080 真 Chrome 完整互動與 Growth 分頁呈現回歸。
+  - **驗收狀態**：`npx tsc -b`、`npm run lint`（情境題 7 題、正式複習情境 27 題、15,003 題結構檢查、126 題選項長度檢查、`build.mjs --check`）、`npm run validate:questions`（15,865 題 0 誤）、`npx vitest run`（**70 檔／589 測試全過**）、`BASE_PATH=/englearningapp/ npm run build` 均通過；全 14 支 Playwright E2E（168/168 一般案例＋2/2 受控效能案例）亦已完成驗證。仍待實機環境／後續階段：實機手機觸控與 Safari、真人收音、真實 Supabase 跨裝置帳號、LE-07 真人前後測樣本，以及剩餘 `571` 筆高階掃描訊號分批續審。
 
 下方日期條目保留歷史分工與測試紀錄。
 

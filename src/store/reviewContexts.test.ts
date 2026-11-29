@@ -4,6 +4,11 @@ import type { Question } from '../game/types';
 import { DEFAULT_CHARACTER } from '../game/character';
 import { addBank, LEVELS } from '../game/QuestionData';
 import r0 from '../game/questions/bank/r0.json';
+import r1 from '../game/questions/bank/r1.json';
+import r2 from '../game/questions/bank/r2.json';
+import r3 from '../game/questions/bank/r3.json';
+import r4 from '../game/questions/bank/r4.json';
+import r5 from '../game/questions/bank/r5.json';
 import r7 from '../game/questions/bank/r7.json';
 import type { BankFile } from '../game/questions/bank';
 import { crossContextStats, preferReviewContext, REVIEW_CONTEXTS } from '../game/reviewContexts';
@@ -107,4 +112,39 @@ it('LE-04：同題重刷不假報遷移；全數看過或無變式考點正常�
   useBattleStore.setState({ question: starter, original: starter });
   battle().chooseOption('A');
   expect(questionKey(battle().original!)).toBe(questionKey(plain));
+});
+
+it('LE-04 擴充：A2～B2 五段異情境考點到期皆能切換到未見情境，且跨情境統計完整追蹤', () => {
+  const bands: Array<[number, BankFile, string]> = [
+    [1, r1 as BankFile, 'g:a2_comparatives_context'],
+    [2, r2 as BankFile, 'g:a2p_modals_obligation_context'],
+    [3, r3 as BankFile, 'g:b1_first_conditional_context'],
+    [4, r4 as BankFile, 'g:b1p_relative_who_context'],
+    [5, r5 as BankFile, 'g:b2_third_conditional_context'],
+  ];
+  const fullHistory: Record<string, { correct: number; wrong: number }> = {};
+  for (const [region, bank, objective] of bands) {
+    const candidates = REVIEW_CONTEXTS.filter(entry => entry.objective === objective)
+      .map(entry => bank.normal.find(q => questionKey(q) === entry.key)!);
+    expect(candidates).toHaveLength(3);
+    const [first, second, third] = candidates;
+    addBank(region, { normal: candidates, boss: [] });
+    useSaveStore.setState({
+      ...structuredClone(initialSave), unlockedIndex: region, character: DEFAULT_CHARACTER,
+      codex: { [questionKey(first)]: { question: first, ...history(1), firstSeenAt: 0 } },
+      knowledge: { [objective]: { wins: [0], dueAt: 0 } },
+      settings: { ...initialSave.settings, showLessons: false },
+      hintsSeen: ['boss', 'skill'],
+    });
+    const battle = () => useBattleStore.getState();
+    battle().startLevel(LEVELS[region], undefined, 5);
+    const starter = { type: 'choice', desc: 'Which word means 火?', ans: 'A', options: ['A. fire', 'B. water'] };
+    useBattleStore.setState({ monsterHp: 1e9, monsterMaxHp: 1e9, question: starter, original: starter });
+    setBattleRandom(() => 0);
+    battle().chooseOption('A');
+    expect([questionKey(second), questionKey(third)]).toContain(questionKey(battle().original!));
+    fullHistory[questionKey(first)] = history(1);
+    fullHistory[questionKey(second)] = history(1);
+  }
+  expect(crossContextStats(fullHistory)).toEqual({ trackedObjectives: 5, shiftedObjectives: 5 });
 });

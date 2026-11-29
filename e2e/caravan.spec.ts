@@ -97,7 +97,29 @@ for (const [width, height] of [[1366, 768], [1920, 1080], [375, 812]]) {
     expect(JSON.stringify(await save())).not.toContain('before taking the forest road');
     await page.getByText('口頭回應隊長（選練）', { exact: true }).click();
     await expect(page.getByLabel('瀏覽器辨識文字')).toHaveCount(0);
+
+    // LE-06 真實瀏覽器三尺寸互動：兩輪商隊協調 + 館藏雙份補件，不外洩自由原文
+    await page.getByText('進階互動說寫評估（LE-06 三態試點）', { exact: true }).click();
+    const openInput = page.getByRole('textbox', { name: '你的英文回應' });
+    await openInput.fill('We should divert via the forest road because our 2.8 tonnes cargo exceeds the 2.5 bridge limit.');
+    await page.getByRole('button', { name: '送出評估', exact: true }).click();
+    await expect(page.getByRole('region', { name: '三態評估結果' })).toContainText('達標（保守規準）');
+    await page.getByRole('button', { name: /進入第二輪/ }).click();
+    await openInput.fill('We still need the forest road since 2.8 tonnes exceeds the bridge limit, and we will call the client at 3 p.m. about the 25-minute delay.');
+    await page.getByRole('button', { name: '送出評估', exact: true }).click();
+    await expect(page.getByRole('region', { name: '三態評估結果' })).toContainText('達標（保守規準）');
+    await page.getByRole('button', { name: '館藏檔案雙份補件', exact: true }).click();
+    await openInput.fill('Please upload the catalog index and the scanned microfiche and keep the index available online so off-site researchers can finish reviewing the ledger.');
+    await page.getByRole('button', { name: '送出評估', exact: true }).click();
+    await expect(page.getByRole('region', { name: '三態評估結果' })).toContainText('達標（保守規準）');
+    await noOverflow();
+    await page.screenshot({ path: `${screenshotDir}/open-writing-${width}x${height}.png`, animations: 'disabled' });
+    await page.getByText('進階互動說寫評估（LE-06 三態試點）', { exact: true }).click();
+
     const completed = await save();
+    expect(completed.openAssessments).toHaveLength(3);
+    expect(JSON.stringify(completed)).not.toContain('divert');
+    expect(JSON.stringify(completed)).not.toContain('microfiche');
     expect(completed).toMatchObject({ gold: 1234, tickets: 7, weaponTickets: 3, unlockedIndex: 3 });
     expect(completed.storySeen).toContain('scenario:caravan:v1:done:respond');
     await page.getByRole('button', { name: '重玩三節（無額外獎勵）', exact: true }).click();
@@ -126,6 +148,7 @@ for (const [width, height] of [[1366, 768], [1920, 1080], [375, 812]]) {
     await page.getByRole('button', { name: /成長/ }).click();
     await page.getByRole('tab', { name: '英文練習' }).click();
     await expect(page.getByRole('tabpanel', { name: '英文練習' })).toContainText('固定答案練習 1 次');
+    await expect(page.getByRole('tabpanel', { name: '英文練習' })).toContainText('互動說寫試點：達標 3 次、未達 0 次、未評 0 次');
     await expect(page.getByRole('tabpanel', { name: '英文練習' })).toContainText('自由說寫程度尚未評量');
     await noOverflow();
     await page.screenshot({ path: `${screenshotDir}/growth-${width}x${height}.png`, animations: 'disabled' });

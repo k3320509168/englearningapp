@@ -139,7 +139,7 @@ listening:[
 [1,'an anomalous sighting','與預期模式不符的目擊|已被定義為典型的目擊|完全沒有發生的目擊|所有觀察者同時撤回的紀錄','anomalous 指異於常態，不自動代表虛假。'],
 [1,'a scrupulous account','嚴謹細心的敘述|故意捏造的敘述|只求簡短而省略查核的敘述|完全無法辨讀的字跡','scrupulous 表細心嚴守準確等標準。'],
 [1,'an epistemic limitation','可知或可證成程度的限制|只能攜帶一件行李的限制|通往觀察地點的路障|儀器的外觀尺寸','epistemic 是關於知識，不是物流或物理尺寸。'],
-[2,'The account is not implausible; it is simply more determinate than the observations warrant.','說明並非不合理，只是比觀察足以支持的更為確定。|說明已被判定不可能且完全荒謬。|觀察已唯一確定每個細節。|說話者只嫌描述字數不足。','接受可能性，同時批評定論程度過高。'],
+[2,'The account is not implausible; it is simply more determinate than the observations warrant.','說明並非不合理，只是比觀察足以支持的更為確定。|這份陳述在邏輯前提上漏洞百出，經不起任何野外實測推敲檢驗。|現有的田野觀察資料相當完整，恰好能一一印證說明中的每個推斷。|說話者對論點本身沒有太大意見，只是提醒報告摘要字數略嫌簡略。','接受可能性，同時批評定論程度過高。'],
 [2,'The observer’s candour about uncertainty makes the record more trustworthy, without making the identification any less provisional.','坦承不確定讓紀錄較可信，但辨識仍是暫定。|誠實已使辨識成為不可修正的事實。|暫定辨識表示紀錄必定不誠實。|紀錄可信就不需要任何佐證。','來源誠實度與分類確定度可分開評價。'],
 [2,'The anomaly may expose a weakness in the category, or merely a limitation in the observation; the report prematurely settles on the latter.','異常也可能是分類問題，報告太早認定是觀察受限。|報告太早否定觀察缺陷，直接認定分類方式有問題。|觀察確有侷限，因此報告有充足理由排除分類問題。|兩種解釋仍可成立，而報告有意暫不擇一。','the latter 指觀察限制；批評過早排除另一可能。'],
 [2,'To describe the boundary as natural is already to interpret the pattern, not merely to reproduce it.','稱界線為自然形成，已在解釋模式，而非只是重現。|自然一詞不可能包含任何解釋。|說話者確認所有界線都是人為製造。|重現圖案與理解圖案被定義為相同。','指出描述語言含解釋，不據此斷言界線必然人造。'],

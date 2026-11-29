@@ -132,14 +132,14 @@ listening:[
 [1,'a proviso','附在同意或承諾上的限制條件|證明所有條件都不存在的文件|無關主題的補充笑話|已兌現完畢的最終款項','proviso 指附帶條件，不是全面保證。'],
 [1,'a holding response','在尚未作實質答覆前先回覆的訊息|已完整解決所有事項的最終決定|只能以電話而不能書面提供的說明|明確宣布永久不予回覆的通知','holding response 通常先確認處理中，不等同實質結論。'],
 [1,'to run the gauntlet','經歷一連串嚴厲質疑或困難|順利通過完全沒有障礙的流程|主動取消原本所有權利|在不知情下接受一份禮物','run the gauntlet 比喻經受連串挑戰，不需字面賽跑背景。'],
-[1,'The undertaking is impressive chiefly in the ingenuity with which it avoids undertaking anything definite.','這項承諾最醒目的地方，是巧妙避開任何明確承諾。|承諾已具體列出每項責任與期限。|說話者只是在稱讚工作規模很大。|承諾因不使用正式詞彙而失效。','undertaking 重複形成反諷，焦點在空洞承諾而非規模。'],
+[1,'The undertaking is impressive chiefly in the ingenuity with which it avoids undertaking anything definite.','這項承諾最醒目的地方，是巧妙避開任何明確承諾。|這份方案對外清楚交代了分期時程、權責歸屬與違約補償辦法。|說話者稱許團隊在如此龐大的規模下，依然維持高度實務效率。|該份聲明因措辭偏於口語隨興，在程序上不具備正式約束效力。','undertaking 重複形成反諷，焦點在空洞承諾而非規模。'],
 [1,'The response mistakes the existence of a channel for the availability of a usable remedy.','回覆把有管道誤當成實際有可使用的補救。|回覆已證明每個管道都能有效補救。|說話者否認任何聯絡方式存在。|問題只涉及通訊頻道名稱的拼寫。','形式可聯繫與實質可補救不同。'],
 [2,'The explanation is dilatory without quite being a refusal, which may be precisely its advantage from the provider’s point of view.','解釋拖延卻不明拒，從提供者角度看，這可能正是好處。|提供者雖在文字上語氣委婉，實際上已正式宣告拒絕且無意再議。|這份解釋加快了整體審查速度，讓原本延宕的程序得以立刻結案。|說話者肯定地指出任何延宕純屬無心之失，背後並無任何策略考量。','保留may推測策略價值，不把動機當確證。'],
 [2,'The qualification is easy to overlook because it appears to be clarifying the promise when it is actually withdrawing most of it.','限定容易被忽略，因它看似澄清承諾，實際撤掉大部分內容。|限定已把承諾明顯擴張到更多情況。|承諾本來完全沒有任何實質內容可撤回。|說話者只是在比較字體大小。','澄清姿態與實質縮減的功能不同。'],
 [2,'It is a peculiar form of responsiveness that requires the customer to translate the problem into a category that omits what made it a problem.','要求顧客把問題改寫成會漏掉核心的分類，這種回應方式值得質疑。|提出問題時使用共同分類有其限制，但這些分類仍忠實保留了顧客最在意的部分。|回應過程的主要障礙在於客服無法理解顧客已按要求填妥的類別。|顧客的問題已獲得實質處理，說話者在意的是改填類別耗費的時間。','分類適配可能迫使關鍵內容消失，非一概反分類。'],
 [2,'The insistence on consistency becomes less persuasive when it means repeating a response whose inadequacy has already been acknowledged.','若一致性只是重複已承認不足的回覆，堅持一致就較難說服人。|只要前後幾份對外說法維持同樣口徑，先前的疏漏通常就自然算數過關。|這組回覆之所以遭質疑，主要是目前還沒有人點出其中哪個地方出了問題。|說話者主張團隊每次面對質疑都該提出完全相反的說法，以展現彈性思考。','一致性不應成為不修正已知問題的理由。'],
 [3,'What is described as an unfortunate oversight has recurred often enough to make the language of accident an inadequate account of the pattern.','所謂不幸疏漏反覆到一定程度後，偶發事故的說法已不足以解釋模式。|每次被稱作疏漏的單一事件，在事後調查中都證實出於蓄意違反程序。|只要同類問題反覆出現兩次以上，團隊便再也無法追查背後的結構原因。|說話者認為從第一次出現疏漏起，整套內部流程就已經失去了審查價值。','模式使偶發解釋不足，但不自動證成蓄意。'],
-[3,'The disclaimer preserves the provider’s freedom at the expense of the certainty that the headline assurance invites the customer to rely on.','免責條款保留提供者彈性，卻犧牲標題保證讓顧客依賴的確定性。|提供者與顧客的所有權利都同時擴大。|顧客已被明確告知不得依賴任何標題內容。|條款已消除提供者每種選擇空間。','雙方確定性和彈性的分配是批評焦點。'],
+[3,'The disclaimer preserves the provider’s freedom at the expense of the certainty that the headline assurance invites the customer to rely on.','免責條款保留提供者彈性，卻犧牲標題保證讓顧客依賴的確定性。|新修訂的附加說明在保留商譽的同時，也拓寬了消費者的保障範圍。|條款首段已直白提醒消費者不要採信大字標語，因此並無誤導之嫌。|該項免責條款對提供者設下更嚴苛限制，壓縮了臨時應變的空間。','雙方確定性和彈性的分配是批評焦點。'],
 [3,'To call the procedure accessible because anyone may begin it is to overlook the attrition built into what is required to finish it.','只因人人可開始就稱程序可及，忽略了完成要求內含的流失阻力。|只要這套程序向多數申請人開放起點，他們通常便能在相近的時間順利走完全程。|目前連申請進入第一階段程序的管道都已經暫停受理，外人幾乎無從遞件參與。|偏低的整體完成率正足以顯示原本設立的多數步驟過於瑣碎，大可先行大幅刪減。','起點可進入不等於全程可使用，attrition 指途中流失。']
 ],
 voices:[

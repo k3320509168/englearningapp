@@ -7,8 +7,9 @@ import { regionStageCount } from '../src/game/stageLayout';
 import { wheelKey } from '../src/game/wheel';
 import type { Question } from '../src/game/types';
 import type { useBattleStore } from '../src/store/battleStore';
+import type { useUiStore } from '../src/store/uiStore';
 
-type GameWindow = Window & { __battle: typeof useBattleStore };
+type GameWindow = Window & { __battle: typeof useBattleStore; __ui?: typeof useUiStore };
 const levels = ['Pre-A1', 'A1', 'A2', 'A2+', 'B1', 'B1+', 'B2', 'B2+', 'C1', 'C2'];
 const viewports = [[375, 812], [1366, 768], [1920, 1080]];
 const readSave = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('english-rpg-save')!).state);
@@ -32,6 +33,7 @@ async function answerCurrentQuestion(page: Page, wrong = false) {
     const letter = wrong ? (question.ans === 'A' ? 'B' : 'A') : question.ans;
     await page.locator('.answer-panel .option-btn').filter({ hasText: new RegExp(`^${letter}`) }).click();
   } else {
+    await expect(page.getByRole('button', { name: '送出 ⏎', exact: true })).toBeVisible();
     await page.keyboard.type(wrong ? `Z${question.ans}` : question.ans);
     await page.getByRole('button', { name: '送出 ⏎', exact: true }).click();
   }
@@ -41,8 +43,10 @@ async function fightUntilResult(page: Page, result: 'levelClear' | 'summary' | '
   for (let i = 0; i < 180; i++) {
     const ready = await page.waitForFunction(({ target, leaveResultStoryOpen }) => {
       const state = (window as GameWindow).__battle?.getState();
+      const ui = (window as GameWindow).__ui?.getState();
       if (leaveResultStoryOpen && state?.phase === target) return target;
       if (document.querySelector('[role="dialog"][aria-label="故事"]')) return 'story';
+      if (ui?.modal === 'story') return null;
       if (document.querySelector('.celebrate')) return 'celebrate';
       if (!state?.active || !['answering', 'feedback', 'gameOver', target].includes(state.phase)) return null;
       return state.modChoice ? 'reflect' : state.phase;

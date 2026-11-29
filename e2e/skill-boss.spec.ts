@@ -57,6 +57,7 @@ async function defeatBoss(page: Page, name: string, type: 'choice' | 'spell' | '
       await expect(page.locator('.answer-panel .option-btn')).toHaveCount(4);
       await page.locator('.answer-panel .option-btn').filter({ hasText: new RegExp(`^${question!.ans}`) }).click();
     } else if (type === 'spell') {
+      await expect(page.getByRole('button', { name: '送出 ⏎', exact: true })).toBeVisible();
       await page.keyboard.type(question!.ans);
       await page.getByRole('button', { name: '送出 ⏎', exact: true }).click();
     } else {

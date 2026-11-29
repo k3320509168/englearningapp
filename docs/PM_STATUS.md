@@ -1,6 +1,6 @@
 # PM_STATUS.md — 目前進度、已定案決策、未解決問題（接任大腦：Antigravity）
 
-最後更新：2026-11-29 12:51。**開工必讀**（順序：`AGENTS.md` → `docs/TEAM.md` → 本文件 → `docs/COLLAB.md`）。
+最後更新：2026-11-29 15:38。**開工必讀**（順序：`AGENTS.md` → `docs/TEAM.md` → 本文件 → `docs/COLLAB.md`）。
 本文件取代零散的「下一步」：決策寫第 2 節，未解決的都在第 4、5 節，做完就打勾並在 COLLAB 留言。
 
 ## 2026-11-28 製作人最新分工
@@ -8,11 +8,11 @@
 - **Antigravity 是主要程式建構者**，負責實作、修正、回歸測試，以及在自己的分支提交。接手前先確認整合分支是否已納入已驗收的修正。
 - **Codex 是顧問**，負責技術方案、問題分析、程式審查與獨立驗收，結果記在 COLLAB 與本表。程式實作集中由 Antigravity 負責。
 - 交接基準是 `origin/codex/game-audit-fixes` 的程式 commit `0020c18`。
-- **2026-11-29 `agy/round5` 本輪完成（三項全過）**：
-  1. **主包拆包與詞庫延後載入**：`index-*.js` gzip 由 `850.25 kB` 降至 `117.33 kB`（Phaser 與彈窗／HUD／場景改動態或懶載入），`generated-vocab.json` 延至查詞／複習／快答／擴充魔王／復仇關卡時按需載入並保護精選分區詞條優先權（[vocab.test.ts](../src/game/vocab.test.ts)）。受控手機弱網預覽樣本 FCP 由 `2472 ms` 降至 `1276 ms`、商隊首題由 `3190 ms` 降至 `2622.4 ms`、完成資源總傳輸量為 `750,214` bytes；桌面樣本總傳輸量由 `2.54 MB` 降至 `1,104,820` bytes（見 [performance.json](question-bank-qa/learning-20261122/performance.json)）。
-  2. **高階聽讀題審修**：修正 12 道 B2+/C1/C2 聽讀題干擾選項長度與絕對詞提示（維持題幹、正解文字與位置、解析不變），`review-signals.mjs` 標記數由 `638` 降至 `626`，保護清單 [lint-reviewed-distractors.ts](../scripts/lint-reviewed-distractors.ts) 由 59 題擴至 71 題。
-  3. **可攜學習證據與情境 Metadata（LE-01）**：`SAVE_VERSION` 升至 `28`，[learningEvidence.ts](../src/game/learningEvidence.ts) 與 [QuizRunner.tsx](../src/components/QuizRunner.tsx) 對照 [reviewContexts.ts](../src/game/reviewContexts.ts) 紀錄 `objective`/`family`/`context`（未審查題維持 `'unknown'`），經由 [saveStore.ts](../src/store/saveStore.ts) 隨本地備份／雲端同步持久化並去個資／上限 300 筆（舊版不從戰績補造），[LearningGrowthPanel.tsx](../src/components/LearningGrowthPanel.tsx) 同步顯示經審查情境涵蓋數且維持不推估自由說寫能力。
-  - **驗收結果**：`npx tsc -b`、`npm run lint`（15,003 題結構檢查 + 71 題選項長度檢查 + `build.mjs --check`）、`npm run validate:questions`（15,865 題 0 誤）、`npx vitest run`（66 檔／575 測試全過）、`BASE_PATH=/englearningapp/ npm run build`、`e2e/caravan.spec.ts`（含 375×812／1366×768／1920×1080 成長頁截圖）、`e2e/mode-entrances.spec.ts`（36 案例）與 `e2e/performance.spec.ts`（2 案例）全數通過。實機手機、真人收音、真實 Supabase 跨裝置同步及剩餘 `626` 筆高階掃描訊號仍待後續分批處理。
+- **2026-11-29 `agy/round5` 本輪完成（第一批 `15c02bd` ＋ 顧問複核修正／LE-03／續審批）**：
+  1. **主包拆包、詞庫按需與非同步引擎保護**：`index-*.js` gzip 由 `850.25 kB` 降至 `117.52 kB`（Phaser 與彈窗／HUD／場景改動態或懶載入），`generated-vocab.json` 延至跨區查詞場景按需載入並保護精選分區詞條優先權（[vocab.test.ts](../src/game/vocab.test.ts)）。依 Codex 顧問審查於 [MapScene.ts](../src/game/MapScene.ts) 補延遲初始化即時切換 `MainScene`（[mapSceneSync.test.ts](../src/game/mapSceneSync.test.ts)），於 [Game.tsx](../src/game/Game.tsx) 補載入失敗重試與獨立 `Suspense` boundary。受控手機弱網預覽樣本 FCP `1300 ms`、商隊首題 `2454.1 ms`、傳輸 `750,425` bytes；桌面樣本傳輸 `1,105,031` bytes（見 [performance.json](question-bank-qa/learning-20261122/performance.json)）。
+  2. **高階聽讀題續審（累計本輪 20 題）**：兩批共修正 20 道 B2+/C1/C2 聽讀題干擾選項長度與絕對詞提示（維持題幹、正解文字與位置、解析不變），`review-signals.mjs` 標記數由 `638` 降至 `618`，保護清單 [lint-reviewed-distractors.ts](../scripts/lint-reviewed-distractors.ts) 由 59 題擴至 79 題。
+  3. **可攜學習證據（LE-01）與完整平行檢核（LE-03）**：`SAVE_VERSION = 28`，[QuizRunner.tsx](../src/components/QuizRunner.tsx) 隔離儲存額滿拋錯避免阻塞作答；[LearningGrowthPanel.tsx](../src/components/LearningGrowthPanel.tsx) 區分經審查情境、情境家族（`objective::family`）與最近 300 筆固定作答口徑；[transferPractice.ts](../src/game/transferPractice.ts)、[transferCheckItems.ts](../src/game/transferCheckItems.ts) 與 [TransferModal.tsx](../src/components/TransferModal.tsx) 補齊 `objective`/`contentVersion`、第二組不重疊 `family` 平行檢核題、曝光與去重證據寫入及耗盡新題提示（[transferModal.test.tsx](../src/game/transferModal.test.tsx)）。
+  - **驗收結果**：`npx tsc -b`、`npm run lint`（情境題 7 題、15,003 題結構檢查、79 題選項長度檢查、`build.mjs --check`）、`npm run validate:questions`（15,865 題 0 誤）、`npx vitest run`（68 檔／578 測試全過）、`BASE_PATH=/englearningapp/ npm run build`、`e2e/caravan.spec.ts`（含三尺寸成長頁實拍）與 `e2e/performance.spec.ts`（2 案例）全數通過；實機手機、真人收音、真實 Supabase 跨裝置同步及剩餘 `618` 筆高階掃描訊號待後續分批處理。
 
 下方日期條目保留歷史分工與測試紀錄。
 

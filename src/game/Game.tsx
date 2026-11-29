@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import type Phaser from 'phaser';
 import { useBattleStore } from '../store/battleStore';
 import MapToolbar from '../components/MapToolbar';
@@ -75,6 +75,8 @@ export default function Game() {
   }, [inBattle, battleRegion, mapRegion]);
   const modal = useUiStore(s => s.modal);
   const studyWord = useUiStore(s => s.studyWord);
+  const [engineState, setEngineState] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [engineRetry, setEngineRetry] = useState(0);
 
   // 地圖與戰鬥切換時回到頁面頂端，避免畫面上方（關卡名稱）被捲出畫面
   useEffect(() => { window.scrollTo(0, 0); }, [inBattle]);
@@ -238,21 +240,36 @@ export default function Game() {
         parent.style.backgroundImage = `url("${backgroundBackdrop(r, parent.clientWidth / Math.max(1, parent.clientHeight))}")`;
       });
       observer.observe(parent);
-    }).catch(() => undefined);
+      if (!cancelled) setEngineState('ready');
+    }).catch(() => {
+      if (!cancelled) setEngineState('error');
+    });
 
     return () => {
       cancelled = true;
       observer?.disconnect();
       game?.destroy(true);
     };
-  }, []);
+  }, [engineRetry]);
 
   return (
     <div className={`game-shell ${inBattle ? 'is-battle' : 'is-map'}`}>
       {!inBattle && <MapToolbar />}
       <div ref={gameRef} className="game-canvas" />
+      {engineState === 'error' && (
+        <div className="panel muted" role="alert">
+          場景畫面載入失敗（下方功能與題目仍可操作）。{' '}
+          <button type="button" className="btn btn-small" onClick={() => { setEngineState('loading'); setEngineRetry(r => r + 1); }}>重新載入畫面</button>
+        </div>
+      )}
+      {inBattle ? (
+        <Suspense fallback={<div className="panel muted" role="status">載入戰鬥介面中…</div>}>
+          <BattleHUD />
+        </Suspense>
+      ) : (
+        <MapLevelBar />
+      )}
       <Suspense fallback={null}>
-        {inBattle ? <BattleHUD /> : <MapLevelBar />}
         {modal === 'settings' && <SettingsModal />}
         {modal === 'storyLog' && <StoryLogModal />}
         {modal === 'adventure' && <AdventureModal />}

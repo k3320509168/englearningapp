@@ -69,8 +69,12 @@ export default function QuizRunner({ questions, label, onAnswer, lastLabel = '�
       modelAudioRequested: audio?.model ?? false, listeningPlaysRequested: audio?.plays ?? 0,
       slowAudioRequested: audio?.slow ?? false, ...meta,
     };
-    recordLearningEvidence(entry);
-    useSaveStore.getState().appendLearningEvidence(entry);
+    try {
+      recordLearningEvidence(entry);
+      useSaveStore.getState().appendLearningEvidence(entry);
+    } catch {
+      // 儲存額滿或停用時不能阻塞作答流程
+    }
     return true;
   };
   // 不顯示對錯：答完直接換下一題

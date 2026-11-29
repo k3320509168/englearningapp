@@ -131,7 +131,7 @@ listening:[
 [1,'a backhanded compliment','表面稱讚卻暗含貶抑的話|明確而沒有任何保留的讚美|因聽錯而偶然產生的中立問題|私下說出而不願公開的事實','backhanded compliment 的貶抑可藏在比較或預設之中。'],
 [1,'to stand on ceremony','過度拘泥禮節或正式規矩|堅持參加每一場典禮|主動放棄所有社交界線|以站立姿勢閱讀正式文件','stand on ceremony 是拘泥禮節，不是字面站在典禮上。'],
 [1,'The compliment is gracious only if we overlook the low expectation against which it measures the achievement.','若忽略它以偏低期待衡量成就，這句稱讚才顯得得體。|稱讚已以相同而公平的高標準評價每個人。|成就因未被提及而無法成為稱讚對象。|說話者主要質疑成就是否真的發生。','貶低的預期基準可使稱讚帶居高臨下意味。'],
-[1,'Her composure is not the absence of feeling, but a way of keeping the feeling from becoming everyone else’s obligation.','她的沉著不是沒有感受，而是避免把感受變成別人的義務。|她的沉著證明她對事情毫不在意。|她已要求所有人替自己的感受負責。|情緒被控制就表示它不曾存在。','明確區分內在感受與向他人施加的要求。'],
+[1,'Her composure is not the absence of feeling, but a way of keeping the feeling from becoming everyone else’s obligation.','她的沉著不是沒有感受，而是避免把感受變成別人的義務。|她在現場絲毫不動聲色的表現，正足以說明這件事在她心中並沒有掀起波瀾。|她期待身邊的人主動體察並分擔她當下的情緒起伏，只是沒有明白開口要求。|當一個人選擇克制外顯的情緒波動時，這份感受本身通常也隨之淡去不留痕跡。','明確區分內在感受與向他人施加的要求。'],
 [2,'He is punctilious about courtesy in a way that makes declining his offer seem like the only discourteous act left in the room.','他對禮貌極其周到，反讓拒絕提議看似成為現場唯一失禮行為。|他細心顧及現場每個人的感受，讓賓客無論選擇接受或婉拒都感到自在。|他在對話中直截了當要求大家配合，不允許旁人在場合裡提出婉拒或異議。|說話者純粹肯定他嚴守社交分寸的教養，認為這樣的舉動不帶給人壓力。','形式禮貌可能構成間接壓力，未必有明文禁止。'],
 [2,'The grievance is not that she failed to read his mind, but that an unspoken expectation is being retrospectively treated as a shared agreement.','不滿不是她沒有讀心，而是未明說期待事後被當成共同協議。|她已明確承諾卻在事後否認。|雙方從一開始就公開協議所有細節。|說話者主張每個人本來都應能猜到他人想法。','批評期待被事後轉為義務，非要求讀心。'],
 [2,'I can admire her forbearance while wondering how long the relationship can depend on it without becoming lopsided.','我能欣賞她的容忍，也會問關係長期仰賴它是否會失衡。|我認為容忍已使關係永久公平。|我否認她有任何自我克制。|我主張任何關係都不應有一次讓步。','肯定個人特質，同時檢視依賴該特質的關係結構。'],

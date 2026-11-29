@@ -12,6 +12,8 @@ export function lintTransferContent(items: readonly TransferItem[]): string[] {
   const seen = new Map([CARAVAN_MANIFEST, CARAVAN_NOTICE, CARAVAN_UPDATE].map(source => ['source:' + normalize(source), 'caravan']));
   for (const item of items) {
     if (!/^[a-z0-9-]+$/.test(item.id)) issues.push(`${item.id}: invalid save ID`);
+    if (!item.objective?.trim()) issues.push(`${item.id}: missing objective`);
+    if (!item.contentVersion?.trim()) issues.push(`${item.id}: missing contentVersion`);
     for (const field of ['id', 'family', 'context', 'source'] as const) {
       const value = normalize(item[field]);
       const key = `${field}:${value}`;

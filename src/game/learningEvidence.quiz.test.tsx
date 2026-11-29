@@ -103,6 +103,22 @@ it('QuizRunner 將已審查情境 metadata 寫入主存檔，LearningGrowthPanel
 
   await act(async () => root.render(<LearningGrowthPanel />));
   expect(document.body.textContent).toContain('固定答案練習 1 次');
-  expect(document.body.textContent).toContain('已涵蓋 1 種經審查的情境家族（1 項學習目標，共 1 次）');
+  expect(document.body.textContent).toContain('已涵蓋 1 個經審查情境、1 組情境家族（1 項學習目標，共 1 次）');
   expect(document.body.textContent).toContain('自由說寫程度尚未評量');
+});
+
+it('主存檔寫入證據拋錯時不阻塞QuizRunner顯示結果與繼續下一題，也不重複結算', async () => {
+  const onAnswer = vi.fn();
+  const appendSpy = vi.spyOn(useSaveStore.getState(), 'appendLearningEvidence').mockImplementation(() => {
+    throw new Error('quota exceeded');
+  });
+  await render([voice], { onAnswer });
+  await submit('apple');
+  expect(appendSpy).toHaveBeenCalledTimes(1);
+  expect(document.body.textContent).toContain('✔ 正確');
+  await submit('apple');
+  expect(appendSpy).toHaveBeenCalledTimes(1);
+  await click('看結果');
+  expect(onAnswer).toHaveBeenCalledTimes(1);
+  appendSpy.mockRestore();
 });

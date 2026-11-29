@@ -23,6 +23,11 @@ export default class MapScene extends Phaser.Scene {
   constructor() { super('MapScene'); }
 
   create() {
+    // 主包改為動態載入 Phaser 後，若使用者在場景建好前已按下「踏上征途」，立即切換至戰鬥場景
+    if (useBattleStore.getState().active) {
+      this.scene.start('MainScene');
+      return;
+    }
     const { width } = this.scale;
     const unlockedIndex = useSaveStore.getState().unlockedIndex;
     const { character } = useSaveStore.getState();

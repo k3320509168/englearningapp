@@ -74,6 +74,14 @@ const reviewed: [number, string, ('reading' | 'listening')?][] = [
   [8, "He is punctilious about courtesy in a way that makes declining "],
   [8, "The invitation to choose is oddly weighted when one answer is d"],
   [6, "I am not saying the schedule is impossible; I am saying it leav"],
+  [8, "The insistence on consistency becomes less persuasive when it "],
+  [6, "The warning may be intended to protect us, but we should still "],
+  [7, "The claim of authenticity seems less a description of a stable"],
+  [8, "The residents are visible in the account as obstacles to be man"],
+  [8, "The joke is at the narrator’s expense, although he appears to i"],
+  [8, "Her composure is not the absence of feeling, but a way of keepi"],
+  [8, "I am not persuaded that giving a burden a monetary equivalent m"],
+  [6, "The quotation is accurate, but removing the next sentence makes"],
 ];
 for (const [region, prefix, skill = 'listening'] of reviewed) {
   const pool = QUESTION_POOL[LEVELS[region]];

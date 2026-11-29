@@ -84,7 +84,7 @@ listening:[
 [2,'What disappointed me was not the simplicity of the dish, but the lack of care with which it had been prepared.','令我失望的是製作欠用心，不是料理簡單。|說話者要求每道菜都必須複雜。|簡單料理已被明確評為做得用心。|失望只因菜名不夠長。','not ... but ... 確定批評對象為用心程度。'],
 [2,'The surroundings are informal without making the service feel casual about the details.','環境輕鬆，但服務沒有因此對細節隨便。|員工因環境輕鬆而忽略所有細節。|服務細心已迫使餐廳採正式服裝。|說話者把輕鬆與粗心視為相同。','informal 與 casual about details 在此分別是輕鬆、草率。'],
 [2,'I can see why the dish attracts attention, though I suspect its novelty contributes more to its appeal than its flavour does.','我理解它為何引人注意，但懷疑吸引力更多來自新奇而非滋味。|說話者完全無法理解料理受到注意的原因。|說話者認為吸引力完全來自熟悉的味道。|說話者只在抱怨上菜時間。','承認料理引人注意，同時比較新奇與滋味對吸引力的貢獻。'],
-[3,'The claim of authenticity seems less a description of a stable tradition than an invitation to accept the chef’s preferred version of it.','正宗的主張較像邀請接受主廚偏好的版本，而非描述固定傳統。|主廚已證明只有一個從未改變的版本。|說話者否定這道菜與任何傳統有關。|正宗一詞被解釋成食材重量。','less ... than ... 重新界定話語功能，不證明全無傳統。'],
+[3,'The claim of authenticity seems less a description of a stable tradition than an invitation to accept the chef’s preferred version of it.','正宗的主張較像邀請接受主廚偏好的版本，而非描述固定傳統。|主廚已經整理出歷史文獻，證明這道料理多年來只留下這一種正統做法。|說話者直言這道新菜根本與地方飲食傳統脫鉤，純粹是主廚隨興拼湊的產物。|所謂正宗的標準在這裡主要是用來衡量食材比例與火候是否達到固定重量。','less ... than ... 重新界定話語功能，不證明全無傳統。'],
 [3,'For all the talk of innovation, the most convincing dish was the one that seemed least anxious to announce its originality.','最動人的菜反而沒有刻意展現原創性。|最動人的菜最清楚表現了廚師刻意追求的原創性。|菜單強調新意，但最動人的菜其實是別處移植的。|最動人的菜證明必須大力呈現概念，客人才看得出新意。','For all 表儘管；批評刻意宣示，不一概反對原創。'],
 [3,'The hospitality never felt calculated, which is not to say that the staff had left anything to chance.','接待沒有刻意算計感，但不表示員工毫無準備、任憑偶然。|員工有周全準備，接待也因此讓人明顯感到每一步都在照本宣科。|接待感覺自然，說話者便推測員工把多數細節留待現場決定。|周全準備有助於避免出錯，但說話者仍覺得接待有刻意迎合的成分。','自然感與周密準備可共存；not to say 排除錯誤推論。']
 ],

@@ -27,7 +27,7 @@ listening:[
 [2,'The spell can reveal a hidden door, but it cannot tell us what lies beyond it.','法術能顯示隱藏門，卻不能告訴我們門後有什麼。|看見門就已知道門後完全安全。|法術完全無法發現任何入口。|法術已提供所有地下路線的完整地圖。','資訊能力有範圍限制，發現入口不等於了解後方。'],
 [3,'The promise sounds generous until we notice that the ruler is offering to restore a freedom he had no right to remove.','承諾初聽大方，但其實只是恢復統治者本無權剝奪的自由。|統治者原本擁有永久剝奪自由的無限權力。|承諾已增加每個人原本沒有的全部特權。|說話者只是在稱讚演說聲音很大。','恢復既有權利與額外施惠不同，善意姿態受正當性質疑。'],
 [3,'I do not doubt that the captain wants peace; I doubt that demanding unconditional obedience is the only way to secure it.','我不質疑隊長想要和平，只質疑無條件服從是唯一達成方法。|我同意目前只能靠無條件服從維持和平，但仍不確定隊長是否真心想達成和平。|我相信隊長想要和平，因此也認定大家必須無條件服從才有可能達成。|我質疑隊長是否真心想要和平，但認同在特定條件下，指揮命令可能有用。','區分目標動機與手段唯一性，非全盤否定秩序需求。'],
-[3,'The warning may be intended to protect us, but we should still ask whether it describes a danger or merely discourages a question.','警告可能出於保護，但仍須問它在描述危險，還是在阻止提問。|保護意圖已保證每項警告事實正確。|所有警告都只能是欺騙。|只要有人問問題就能證明危險不存在。','善意可能性不免除內容與話語功能的檢驗。']
+[3,'The warning may be intended to protect us, but we should still ask whether it describes a danger or merely discourages a question.','警告可能出於保護，但仍須問它在描述危險，還是在阻止提問。|既然說話者抱持善意想提醒夥伴，那這項警告本身的內容大致上便值得採信。|出於提醒動機而發出的各種警告，到頭來往往只是為了刻意掩蓋錯誤的判斷。|只要底下有人舉手追問細節，就代表原來說好的風險本身其實並不存在。','善意可能性不免除內容與話語功能的檢驗。']
 ],
 voices:[
 ['allegiance','對人群組織或原則的忠誠',1,'n.','Her allegiance remained with the villagers.','她仍忠於村民。'],

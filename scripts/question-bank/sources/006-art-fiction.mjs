@@ -27,7 +27,7 @@ listening:[
 [2,'The reviewer took the line literally, whereas the context suggests it was meant as a joke.','評論者按字面解讀，但前後文顯示那句話原是玩笑。|評論者和上下文都確定那是嚴肅承諾。|說話者主張所有句子都只能當玩笑。|評論者已承認自己沒有讀過那句話。','literally 與 joke 的語用差異會改變評價。'],
 [3,'The film leaves room for more than one interpretation, but not every interpretation is equally supported by what we see.','電影容許多種解讀，但各種解讀不一定同樣有畫面根據。|多重解讀就表示任何說法都同樣正確。|只要有畫面，就不可能存在不同解讀。|說話者認為觀眾只能重述劇情而不能解釋。','多義性不等於沒有證據界線。'],
 [3,'What disappointed me was not the lack of a happy ending, but the way the final decision contradicted everything we had learned about the character.','我失望的不是沒有圓滿結局，而是最後決定違背此前的角色塑造。|我只因結局不快樂就否定整部作品。|我認為最後決定充分延續角色一貫行為。|我不知道故事最後是否有任何決定。','not...but... 精確定位批評在人物一致性。'],
-[3,'The quotation is accurate, but removing the next sentence makes it sound like the author supports a view she immediately goes on to question.','引文文字正確，但刪掉下一句後，作者被誤呈現為支持隨即遭她質疑的觀點。|引文本身每個字都已被改寫。|作者在下一句更強烈支持同一觀點。|只要引文字面正確，前後文就永遠不影響意思。','準確摘字不保證立場呈現準確，後句改變論述功能。']
+[3,'The quotation is accurate, but removing the next sentence makes it sound like the author supports a view she immediately goes on to question.','引文文字正確，但刪掉下一句後，作者被誤呈現為支持隨即遭她質疑的觀點。|這段引言雖然大致符合原意，但編輯在轉錄時替換了幾個影響語氣的關鍵字詞。|作者在緊接著的下一句中補充了更多實證例子，進一步替同一個看法背書支持。|只要引文段落逐字照原書抄錄無誤，後面緊接的句子本身通常不會改變文章立場。','準確摘字不保證立場呈現準確，後句改變論述功能。']
 ],
 voices:[
 ['evocative','能喚起鮮明感受或記憶的',1,'adj.','The photographs are evocative of a vanished way of life.','照片喚起對已消逝生活方式的鮮明感受。'],
@@ -136,7 +136,7 @@ listening:[
 [1,'The narration is arch, but not quite as knowing as it would have us believe.','敘述帶俏皮會意姿態，卻未必如它暗示的那麼通透。|敘述全然天真，從未暗示自己懂得更多。|敘述的通透已由所有事件無條件證實。|說話者只在描述拱門的外形。','arch 在此是帶會意或調侃；not quite...保留其自我呈現。'],
 [1,'The apparent throwaway line becomes less incidental with every recurrence.','看似隨口一句的話，愈反覆出現就愈不像無關緊要。|那句話每次出現都證明與主題更加無關。|那句話在作品中只出現一次。|說話者認為重複必定是作者疏失。','throwaway 與 less incidental 的變化顯示反覆賦予意義。'],
 [2,'The poignancy lies not in what is said, but in how little the speakers can bring themselves to say.','動人之處在於角色難以說出口而只說了很少，而非字面內容本身。|對話雖短，真正動人的仍是角色終於用幾句話把感受全都說清楚。|動人之處在於角色精心挑選字句，讓一句簡短的解釋承載他們想表達的全部意思。|角色其實能自在談論情感，只是作者把大量對話留在故事沒呈現的部分。','bring themselves to say 表心理上難以開口，少言不等於無情。'],
-[2,'The joke is at the narrator’s expense, although he appears to imagine that he is sharing it with us.','敘事者以為和讀者一起開玩笑，實際上自己才是被取笑者。|敘事者已清楚承認自己是笑柄。|讀者被取笑而敘事者始終置身事外。|這個玩笑只是在談實際支付的金額。','at someone’s expense 是以某人為笑柄；與自我理解形成落差。'],
+[2,'The joke is at the narrator’s expense, although he appears to imagine that he is sharing it with us.','敘事者以為和讀者一起開玩笑，實際上自己才是被取笑者。|敘事者十分清楚自己正是大家調侃的焦點，甚至在字裡行間主動承認這點。|故事真正的笑點是針對天真的讀者而設，敘事者本人則始終冷靜地旁觀全局。|段落裡提到的玩笑其實是在影射那筆開銷過高的費用，而非人物彼此的互動。','at someone’s expense 是以某人為笑柄；與自我理解形成落差。'],
 [2,'The scene is sentimental only if we mistake its exposure of a desire for reassurance for an attempt to satisfy that desire.','只有把揭露求安慰的欲望誤當成滿足它，才會把場景讀成感傷煽情。|場景顯露出角色對安慰的需求，說話者因此認為作品一開始就在迎合那種需求。|場景雖試圖給人安慰，說話者卻認為只要沒有直接說出這個目的，就不會煽情。|說話者認為場景煽情與否取決於觀眾有沒有得到安慰，與作品如何呈現無關。','區分呈現某種欲求與提供它所求的慰藉。'],
 [2,'The allusion rewards recognition, but the scene does not collapse for a reader who misses it.','認出典故會有額外收穫，但沒認出的讀者仍能理解場景。|沒有認出典故就必定無法理解任何情節。|典故與場景的意義完全無關。|每位讀者都已被直接告知典故來源。','reward recognition 與 not collapse 保留可分層理解。'],
 [3,'What first appears to be a knowing parody gradually reveals an unease that the parodic pose cannot quite contain.','最初看似通透的戲仿，逐漸露出那種姿態無法完全包住的不安。|戲仿從頭到尾已充分消除所有不安。|作品的不安只是因觀眾未辨識戲仿而產生。|作品最後完全否定先前存在任何戲仿。','gradually reveals 描述表層姿態與更深情緒的張力，非簡單取代。'],

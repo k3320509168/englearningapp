@@ -698,6 +698,8 @@ export function dueMistakes(mistakes: Record<string, MistakeRecord>, now: number
 // 讀檔時存檔不是合法的 JSON（資料損毀）：先把原始內容備份到另一個 key 並記下來，
 // 而不是默默開新檔把舊資料覆蓋掉；遊戲會提示玩家（見 SaveRecoveryNotice）
 export const SAVE_RECOVERY_KEY = 'english-rpg-save-recovery';
+let lastSaveWriteOk = true;
+export const didLastSavePersist = (): boolean => lastSaveWriteOk;
 const safeStorage: StateStorage = {
   getItem: (name) => {
     try {
@@ -711,7 +713,14 @@ const safeStorage: StateStorage = {
       }
     } catch { return null; } // 無痕模式等無法使用 localStorage
   },
-  setItem: (name, value) => { try { localStorage.setItem(name, value); } catch { /* 空間不足等 */ } },
+  setItem: (name, value) => {
+    try {
+      localStorage.setItem(name, value);
+      lastSaveWriteOk = true;
+    } catch {
+      lastSaveWriteOk = false; /* 空間不足等 */
+    }
+  },
   removeItem: (name) => { try { localStorage.removeItem(name); } catch { /* 略過 */ } },
 };
 

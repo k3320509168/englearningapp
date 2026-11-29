@@ -37,6 +37,7 @@ export const practiceFlag = (id: string, version = 'v1') => `${scopeFor(version)
 export const startFlag = (at: number, version = 'v1') => `${scopeFor(version)}start:${at}`;
 export const checkFlag = (id: string, index: number, version = 'v1') => `${scopeFor(version)}check:${id}:${index}`;
 export const exposureFlag = (id: string, version = 'v1') => `${scopeFor(version)}exposed:${id}`;
+export const reopenedFlag = (id: string, version = 'v1') => `${scopeFor(version)}reopened:${id}`;
 
 export function transferEvidenceEntry(item: TransferItem, correct: boolean, at = Date.now()): LearningEvidence {
   return {

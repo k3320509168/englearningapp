@@ -82,7 +82,7 @@ listening:[
 [2,'The task rewards caution, but not the kind of caution that avoids taking any position at all.','任務肯定審慎，但不肯定因此完全不表態。|任務只獎勵拒絕作任何判斷。|任務把所有保留語氣都視為錯誤。|任務要求無視證據而作最強斷言。','區分有根據的審慎與逃避立場。'],
 [2,'We have made the instructions clearer; whether that has made the underlying concept easier is a separate question.','指示變清楚了，但背後概念是否更易懂是另一個問題。|指示清楚已證明概念本身毫無難度。|概念變難是指示變清楚的必然後果。|說話者否認任何指示曾被修改。','表述清楚與概念負荷不同，不能直接等同。'],
 [2,'The example is deliberately atypical because a routine case would allow the misconception to remain unnoticed.','例子刻意不典型，以免常規案例讓誤解繼續被忽略。|例子不典型是教師無意間選錯。|只要用常規案例就能自動揭露所有誤解。|說話者認為例子完全不需要和概念相關。','非典型案例的目的在揭露原有理解中的問題。'],
-[3,'What is being mistaken for intellectual independence may simply be familiarity with the particular forms of disagreement that the course already rewards.','被當成獨立思考的表現，可能只是熟悉課程原本獎勵的異議形式。|熟悉異議形式必定代表完全無法獨立思考。|課程已明確禁止任何異議。|說話者確認所有學生都只在照抄答案。','may simply 質疑證據是否足夠，但沒有斷言所有表現都毫無自主性。'],
+[3,'What is being mistaken for intellectual independence may simply be familiarity with the particular forms of disagreement that the course already rewards.','被當成獨立思考的表現，可能只是熟悉課程原本獎勵的異議形式。|只要學生熟悉這套課程鼓勵的發問風格，就代表他們失去了批判思考能力。|為了維持討論秩序，這門課從開學起就禁止學生針對教材提出不同意見。|說話者明確指稱班上學生的書面報告只是彼此抄襲，完全沒有原創內容。','may simply 質疑證據是否足夠，但沒有斷言所有表現都毫無自主性。'],
 [3,'The feedback is useful to the extent that it changes what the learner can notice, not merely what appears in the next submitted draft.','回饋的價值在於改變學習者能察覺的問題，而不只修好下一份交件。|只要交件看起來較好，就足以證明所有察覺能力已改變。|回饋完全不應影響下一份草稿。|察覺問題與任何寫作表現永遠無關。','重點是可自主察覺的改變，並非否定作品修正的價值。'],
 [3,'The comparison would be more persuasive if the students had faced tasks that were comparable in cognitive demand rather than merely similar in format.','若任務的認知要求可比，而不只格式相似，這項比較會更有說服力。|若兩組題目的呈現格式完全相同，即使所需的思考深度不同，比較也會更有說服力。|只要學生接受相同時數的準備，任務的格式和思考要求便可各自安排。|說話者建議比較兩組學生面對不同難度時的表現，以觀察試題格式的影響。','surface format 與 cognitive demand 是不同可比性條件。']
 ],
@@ -130,7 +130,7 @@ reading:[
 [3,'【語意】The disagreement survives the clarification, which suggests it was never merely verbal. What follows?','Making the terms clearer has not removed a substantive difference.|Clarifying the terms has proved that the participants use identical reasoning.|The disagreement was caused only by pronunciation.|No further clarification could ever have any value.','澄清後分歧仍在，支持不只字面用語之爭；不排除澄清的其他價值。']
 ],
 listening:[
-[1,'casuistry','為開脫或特定結論而作的牽強細密辯解|以簡潔措辭承認論點不足|為研究案例建立中立清單|公開說明無法判斷的原因','casuistry 常帶貶義，指看似細密卻牽強的辯解。'],
+[1,'casuistry','為開脫或特定結論而作的牽強細密辯解|以嚴謹且不偏頗的標準對案例分類整理|在公開答辯中坦率承認論證存在明顯缺口|為研究個案建立中立且可檢驗的比較清單','casuistry 常帶貶義，指看似細密卻牽強的辯解。'],
 [1,'a counsel of perfection','理想上無可挑剔卻難以實行的建議|已通過實務驗證的最低可行標準|只允許專家提出意見的會議|要求不再改善任何細節的命令','counsel of perfection 批評建議理想但實行困難。'],
 [1,'to split hairs','對細微而不重要的差別過度爭辯|把關鍵原則清楚區分|為減少爭議而暫時不表態|把同一論點簡化成兩句','split hairs 指過度計較不重要的細節；與必要精確不同。'],
 [1,'Her exposition is lucid, though its lucidity owes something to leaving the hardest case outside the frame.','她說明清楚，但部分是因最棘手案例被排除。|她說明含糊，卻完整處理所有棘手案例。|最棘手案例經她說明後已不再有任何爭議。|說明清楚與案例選取在此被明確區分為完全無關。','肯定清楚並指出清晰外觀的部分來源是範圍選擇。'],

@@ -6,7 +6,7 @@ import TransferModal from '../components/TransferModal';
 import { initialSave, useSaveStore } from '../store/saveStore';
 import { DEFAULT_CHARACTER } from './character';
 import {
-  TRANSFER_DELAY, TRANSFER_PRACTICE_ITEMS, checkFlag, exposureFlag, practiceFlag, startFlag,
+  TRANSFER_DELAY, TRANSFER_PRACTICE_ITEMS, checkFlag, exposureFlag, practiceFlag, reopenedFlag, startFlag,
 } from './transferPractice';
 
 let root: Root;
@@ -109,6 +109,7 @@ it('LE-03 審查邊界：曝光後重開不計首次陌生證據、練習錯答�
   expect(document.body.textContent).toContain('此題先前已曝光過題面，本次作答僅供練習');
   await click('Remove the workplace before sending the layout to print.');
   expect(useSaveStore.getState().storySeen).toContain(checkFlag('exhibit', 1));
+  expect(useSaveStore.getState().storySeen).toContain(reopenedFlag('exhibit'));
   expect(useSaveStore.getState().learningEvidence).toEqual([]);
 
   // 3) 若原子寫入拋錯，記憶體不殘留無證據的檢核旗標
@@ -120,4 +121,13 @@ it('LE-03 審查邊界：曝光後重開不計首次陌生證據、練習錯答�
   expect(document.body.textContent).toContain('儲存空間不足');
   expect(useSaveStore.getState().storySeen).not.toContain(checkFlag('workshop', 2));
   spy.mockRestore();
+
+  // 4) 若真實底層 localStorage.setItem 空間不足拋錯，commitTransfer 也必須偵測失敗並顯示警告，且不計入重開題分數
+  const storageSpy = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+    throw new Error('quota');
+  });
+  await click('Share the exercise sheet alongside the recording');
+  expect(document.body.textContent).toContain('儲存空間不足');
+  expect(document.body.textContent).toContain('首次陌生檢核答對 1 / 1 題（另 1 題曾曝光題面重開');
+  storageSpy.mockRestore();
 });

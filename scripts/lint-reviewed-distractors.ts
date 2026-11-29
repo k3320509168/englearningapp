@@ -102,6 +102,18 @@ const reviewed: [number, string, ('reading' | 'listening')?][] = [
   [8, "The phrase does rhetorical work that the supporting evidence ha"],
   [8, "The disclaimer is doing much of the work that an explicit refus"],
   [8, "I can admire her forbearance while wondering how long the relat"],
+  [8, "The explanation is dilatory without quite being a refusal,"],
+  [6, "The service was slow rather than unfriendly; the staff apolog"],
+  [7, "The problem with the metric is not that it measures nothing,"],
+  [8, "casuistry"],
+  [8, "What is described as an unfortunate oversight has recurred o"],
+  [7, "a discerning palate"],
+  [7, "The curator is not asking us to distrust memory, but to noti"],
+  [8, "Such overt discriminatory conduct during judicial proceedings"],
+  [7, "I do not dispute the need for investment; I question the ass"],
+  [7, "What is being mistaken for intellectual independence may si"],
+  [7, "The adaptation is faithful in a more demanding sense than li"],
+  [7, "The request is framed as an exception, but granting it would"],
 ];
 for (const [region, prefix, skill = 'listening'] of reviewed) {
   const pool = QUESTION_POOL[LEVELS[region]];

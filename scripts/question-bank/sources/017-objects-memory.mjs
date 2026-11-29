@@ -83,7 +83,7 @@ listening:[
 [2,'A facsimile can show us details the original is too fragile to expose, without replacing the original’s historical status.','複本可讓人看原件太脆弱而不便展示的細節，卻不取代原件歷史地位。|複本能展示細節，所以歷史地位必與原件相同。|原件因脆弱而不再具有任何可研究價值。|複本只能顯示原件沒有的新加細節。','展示功能與歷史原件身分不同。'],
 [2,'The display invites nostalgia, but the letters beside it make that nostalgia rather less comfortable.','展覽引人懷舊，但旁邊信件讓懷舊不那麼舒適。|信件消除所有懷舊，讓人只感到厭惡。|展覽完全避開過往，信件則只描述未來。|旁邊信件因與展品無關而被要求移走。','情感被複雜化而非完全取消，less comfortable 指不安。'],
 [3,'The object’s ordinariness is precisely why it matters: it records a kind of life that more ceremonial objects can leave out.','物件正因普通而重要，記錄了典禮物件可能漏掉的生活。|物件因普通而缺乏價值，只能作典禮物件的替代品。|普通與典禮物件已被確定記錄完全相同的生活。|物件的重要性只在於它比典禮物件數量更少。','ordinary 可提供不同生活史視角，非以華麗稀有判價值。'],
-[3,'The curator is not asking us to distrust memory, but to notice how a memory can be sincere and still change its emphasis over a lifetime.','策展人非要求不信任記憶，而是注意真誠記憶仍可能隨人生改變重點。|策展人認為記憶只要真誠就不會有任何變化。|記憶重點改變已證明敘述者故意騙人。|策展人只願使用從未經本人敘述的紀錄。','真誠與重點變化可共存，非全盤抹除記憶。'],
+[3,'The curator is not asking us to distrust memory, but to notice how a memory can be sincere and still change its emphasis over a lifetime.','策展人非要求不信任記憶，而是注意真誠記憶仍可能隨人生改變重點。|策展人認為只要當事人態度真誠，這段回憶的內容和重心就不會隨時間改變。|策展人指出一旦回憶的敘述重點發生轉移，就代表說者當初刻意捏造了事實。|策展人主張展覽應優先剔除個人回憶，改採從未經當事人轉述的官方紀錄。','真誠與重點變化可共存，非全盤抹除記憶。'],
 [3,'Calling the sequence progress tells us how the exhibition wants the objects compared, not simply the order in which they were placed.','把順序稱進步，已引導比較判準，不只是說明擺放次序。|進步一詞只交代展品從左到右擺放，沒有評價。|展品次序已被確定反映每位作者實際年齡。|展覽既用進步一詞，就不准遊客作任何比較。','命名為 progress 加入價值/方向框架。']
 ],
 voices:[

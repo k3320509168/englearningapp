@@ -163,7 +163,11 @@ for (const [width, height] of [[1366, 768], [1920, 1080], [375, 812]]) {
     await expect(page.getByRole('heading', { name: '工作坊教材' })).toBeVisible();
     await page.getByRole('button', { name: /Share the exercise sheet alongside/ }).click();
     await expect(page.getByRole('heading', { name: '延後檢核完成' })).toBeVisible();
-    await expect(page.getByText('首次作答答對 1 / 2 題。')).toBeVisible();
+    await expect(page.getByText(/首次陌生檢核答對 0 \/ 1 題.*另 1 題曾曝光題面重開/)).toBeVisible();
+    await page.getByRole('button', { name: /加測平行情境/ }).click();
+    await page.getByRole('button', { name: /Seat the two wheelchair users/ }).click();
+    await page.getByRole('button', { name: /Schedule pickup right after the cooling log/ }).click();
+    await expect(page.getByText('平行加測首次答對 2 / 2 題。')).toBeVisible();
     await noOverflow();
     await page.screenshot({ path: `${screenshotDir}/transfer-${width}x${height}-complete.png`, animations: 'disabled' });
     expect(errors).toEqual([]);

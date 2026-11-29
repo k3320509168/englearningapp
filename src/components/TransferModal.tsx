@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import Modal from './Modal';
-import { useSaveStore } from '../store/saveStore';
+import { useSaveStore, didLastSavePersist } from '../store/saveStore';
 import { useUiStore } from '../store/uiStore';
 import { recordLearningEvidence } from '../game/learningEvidence';
 import {
-  checkFlag, exposureFlag, firstCheckAnswer, practiceFlag, startFlag,
+  checkFlag, exposureFlag, firstCheckAnswer, practiceFlag, reopenedFlag, startFlag,
   TRANSFER_PRACTICE_ITEMS, transferDueAt, transferEvidenceEntry,
 } from '../game/transferPractice';
 import type { TransferItem } from '../game/transferPractice';
@@ -18,6 +18,7 @@ function commitTransfer(flags: readonly string[], evidence?: LearningEvidence): 
   } catch {
     return false;
   }
+  if (!didLastSavePersist()) return false;
   if (evidence) {
     try { recordLearningEvidence(evidence); } catch { /* sidecar 失敗不影響主存檔 */ }
   }
@@ -70,13 +71,21 @@ export default function TransferModal() {
   // 獨立檢核題一經顯示即記下曝光標記，防止重覆重整或同家族重複算遷移證據
   useEffect(() => {
     if (item?.role !== 'check') return;
+    let active = true;
     const key = exposureFlag(item.id, item.contentVersion);
-    if (!useSaveStore.getState().storySeen.includes(key)) {
-      commitTransfer([key]);
+    if (!useSaveStore.getState().storySeen.includes(key) && !commitTransfer([key])) {
+      queueMicrotask(() => {
+        if (active) setFeedback('儲存空間不足，曝光紀錄只暫存於目前畫面，重整後可能遺失。');
+      });
     }
+    return () => { active = false; };
   }, [item]);
 
   const parallelDone = parallelChecks.length > 0 && parallelChecks.every(entry => firstCheckAnswer(seen, entry) !== undefined);
+  const freshChecks = checks.filter(entry => !seen.includes(reopenedFlag(entry.id, entry.contentVersion)));
+  const reopenedCheckCount = checks.length - freshChecks.length;
+  const freshParallelChecks = parallelChecks.filter(entry => !seen.includes(reopenedFlag(entry.id, entry.contentVersion)));
+  const reopenedParallelCount = parallelChecks.length - freshParallelChecks.length;
 
   return <Modal title="📜 新情境挑戰" onClose={() => open('caravan')}>
     <div className="caravan-scenario">
@@ -95,9 +104,10 @@ export default function TransferModal() {
               const availableAt = transferDueAt(current.storySeen);
               if (availableAt === null || Date.now() < availableAt || firstCheckAnswer(current.storySeen, item) !== undefined) return;
               const flag = checkFlag(item.id, index, item.contentVersion);
+              const flags = reopenedAfterExposure ? [flag, reopenedFlag(item.id, item.contentVersion)] : [flag];
               const evidence = reopenedAfterExposure ? undefined : transferEvidenceEntry(item, index === item.answer);
-              if (!commitTransfer([flag], evidence)) {
-                setFeedback('儲存空間不足，未能寫入此次檢核結果。');
+              if (!commitTransfer(flags, evidence)) {
+                setFeedback('儲存空間不足，未能永久寫入此次檢核結果（重整後可能遺失）。');
               }
               return;
             }
@@ -121,8 +131,16 @@ export default function TransferModal() {
         <p>屆時會以陌生情境確認你是否還能根據限制調整安排。</p>
       </> : checks.length === 0 || !unlocked ? <p role="status">{loadError ? <button className="btn" onClick={() => { setLoadError(false); setRetry(retry + 1); }}>題目載入失敗，重試</button> : '正在準備檢核題…'}</p> : <>
         <h3>延後檢核完成</h3>
-        <p>首次作答答對 {checks.filter(entry => firstCheckAnswer(seen, entry) === entry.answer).length} / {checks.length} 題。</p>
-        <p>這份結果反映你在兩道陌生閱讀題的表現。</p>
+        {reopenedCheckCount === 0 ? (
+          <>
+            <p>首次作答答對 {checks.filter(entry => firstCheckAnswer(seen, entry) === entry.answer).length} / {checks.length} 題。</p>
+            <p>這份結果反映你在兩道陌生閱讀題的表現。</p>
+          </>
+        ) : freshChecks.length > 0 ? (
+          <p>首次陌生檢核答對 {freshChecks.filter(entry => firstCheckAnswer(seen, entry) === entry.answer).length} / {freshChecks.length} 題（另 {reopenedCheckCount} 題曾曝光題面重開，不計入陌生檢核成績）。</p>
+        ) : (
+          <p>此組 {checks.length} 題皆為曝光題面後重開練習，不計入首次陌生檢核計分。</p>
+        )}
         {checks.map(entry => <p key={entry.id}>{entry.context}：{entry.explanation}</p>)}
         {!parallelDone && parallelChecks.length > 0 && (
           <button type="button" className="btn" onClick={() => setParallelOpen(true)}>
@@ -130,7 +148,13 @@ export default function TransferModal() {
           </button>
         )}
         {parallelDone && <>
-          <p>平行加測首次答對 {parallelChecks.filter(entry => firstCheckAnswer(seen, entry) === entry.answer).length} / {parallelChecks.length} 題。</p>
+          {reopenedParallelCount === 0 ? (
+            <p>平行加測首次答對 {parallelChecks.filter(entry => firstCheckAnswer(seen, entry) === entry.answer).length} / {parallelChecks.length} 題。</p>
+          ) : freshParallelChecks.length > 0 ? (
+            <p>平行加測首次陌生檢核答對 {freshParallelChecks.filter(entry => firstCheckAnswer(seen, entry) === entry.answer).length} / {freshParallelChecks.length} 題（另 {reopenedParallelCount} 題曾曝光重開，不計入陌生檢核計分）。</p>
+          ) : (
+            <p>平行加測 {parallelChecks.length} 題皆為曝光後重開練習，不計入首次陌生檢核計分。</p>
+          )}
           {parallelChecks.map(entry => <p key={entry.id}>{entry.context}：{entry.explanation}</p>)}
           <p className="muted">目前所有未曝光的平行檢核題皆已完成，沒有更多新題可測；重做同一題組不會增加異情境證據。</p>
         </>}

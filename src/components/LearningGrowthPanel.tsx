@@ -4,7 +4,7 @@ import { MAX_LEARNING_EVIDENCE } from '../game/learningEvidence';
 import { isLearned, isStable } from '../game/knowledge';
 import { isPlacementReviewDue } from '../game/placementTest';
 import { crossContextStats } from '../game/reviewContexts';
-import { firstCheckAnswer, practiceFlag, TRANSFER_PRACTICE_ITEMS } from '../game/transferPractice';
+import { firstCheckAnswer, practiceFlag, reopenedFlag, TRANSFER_PRACTICE_ITEMS } from '../game/transferPractice';
 
 export default function LearningGrowthPanel() {
   const seen = useSaveStore(s => s.storySeen);
@@ -62,7 +62,7 @@ export default function LearningGrowthPanel() {
     <h3>新情境挑戰與互動評估</h3>
     <p>練習完成 {practiced} / {TRANSFER_PRACTICE_ITEMS.length} 個情境。</p>
     {openAssessments.length > 0 && (
-      <p>互動說寫試點：達標 {openMet} 次、未達 {openNotMet} 次、未評 {openUnassessed} 次（可信語音達標 {openSpeech} 次，鍵盤備援改計文字 {openFallback} 次）。</p>
+      <p>互動說寫試點：達標 {openMet} 次、未達 {openNotMet} 次、未評 {openUnassessed} 次（語音轉錄達標 {openSpeech} 次，尚未驗證發音／環境可信度；鍵盤備援改計文字 {openFallback} 次）。</p>
     )}
     {answered > 0 && checks.length === 0 && <button type="button" className="btn"
       onClick={() => void import('../game/transferCheckItems').then(module => {
@@ -71,12 +71,32 @@ export default function LearningGrowthPanel() {
       }).catch(() => { setChecks([]); setParallelChecks([]); })}>
       查看檢核進度
     </button>}
-    {checks.length > 0 && (checks.every(item => firstCheckAnswer(seen, item) !== undefined)
-      ? <p>陌生情境檢核，首次答對 {checks.filter(item => firstCheckAnswer(seen, item) === item.answer).length} / {checks.length} 題。</p>
-      : <p>陌生情境檢核已做 {checks.filter(item => firstCheckAnswer(seen, item) !== undefined).length} / {checks.length} 題。</p>)}
-    {parallelAnswered > 0 && (parallelChecks.every(item => firstCheckAnswer(seen, item) !== undefined)
-      ? <p>平行加測檢核，首次答對 {parallelChecks.filter(item => firstCheckAnswer(seen, item) === item.answer).length} / {parallelChecks.length} 題。</p>
-      : <p>平行加測檢核已做 {parallelAnswered} / {parallelChecks.length} 題。</p>)}
+    {checks.length > 0 && (() => {
+      const freshChecks = checks.filter(item => !seen.includes(reopenedFlag(item.id, item.contentVersion)));
+      const reopenedCount = checks.length - freshChecks.length;
+      if (checks.every(item => firstCheckAnswer(seen, item) !== undefined)) {
+        if (reopenedCount === 0) {
+          return <p>陌生情境檢核，首次答對 {checks.filter(item => firstCheckAnswer(seen, item) === item.answer).length} / {checks.length} 題。</p>;
+        }
+        return freshChecks.length > 0
+          ? <p>陌生情境檢核，首次答對 {freshChecks.filter(item => firstCheckAnswer(seen, item) === item.answer).length} / {freshChecks.length} 題（另 {reopenedCount} 題曾曝光重開不計分）。</p>
+          : <p>陌生情境檢核皆為曝光後重開練習，不計入首次陌生檢核計分。</p>;
+      }
+      return <p>陌生情境檢核已做 {checks.filter(item => firstCheckAnswer(seen, item) !== undefined).length} / {checks.length} 題。</p>;
+    })()}
+    {parallelAnswered > 0 && (() => {
+      const freshParallel = parallelChecks.filter(item => !seen.includes(reopenedFlag(item.id, item.contentVersion)));
+      const reopenedParallel = parallelChecks.length - freshParallel.length;
+      if (parallelChecks.every(item => firstCheckAnswer(seen, item) !== undefined)) {
+        if (reopenedParallel === 0) {
+          return <p>平行加測檢核，首次答對 {parallelChecks.filter(item => firstCheckAnswer(seen, item) === item.answer).length} / {parallelChecks.length} 題。</p>;
+        }
+        return freshParallel.length > 0
+          ? <p>平行加測檢核，首次答對 {freshParallel.filter(item => firstCheckAnswer(seen, item) === item.answer).length} / {freshParallel.length} 題（另 {reopenedParallel} 題曾曝光重開不計分）。</p>
+          : <p>平行加測檢核皆為曝光後重開練習，不計入首次陌生檢核計分。</p>;
+      }
+      return <p>平行加測檢核已做 {parallelAnswered} / {parallelChecks.length} 題。</p>;
+    })()}
     <p className="muted">尚未評量：未納入規準之自由口說、長篇寫作與即興對話（自由說寫程度尚未評量；本頁紀錄不代表 CEFR 認證）。</p>
   </section>;
 }

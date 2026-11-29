@@ -9,12 +9,16 @@ describe('LE-06 高階自由說寫三態評估規準', () => {
     evaluateOpenTask('caravan-negotiation', 1, text, { channel: 'writing', attemptId: 'a1', now: 1000, ...opts });
   const eval2 = (text: string, opts: Partial<Parameters<typeof evaluateOpenTask>[3]> = {}) =>
     evaluateOpenTask('caravan-negotiation', 2, text, { channel: 'writing', attemptId: 'a2', now: 2000, ...opts });
+  const evalArchive = (text: string, attemptId = 'ar1') =>
+    evaluateOpenTask('archive-dispatch', 1, text, { channel: 'writing', attemptId, now: 3000 });
 
-  it('同義改寫、英美拼寫差異與輕微錯字可判定達標（met）', () => {
+  it('同義改寫、英美拼寫差異、正確否定與安全合規表述可判定達標（met）', () => {
     const r = eval1('We should divert via the woodland path because our 2.8 tons cargo exceeds the stone bridge limit.');
     expect(r.verdict).toBe('met');
     const typo = eval1("Let's take the forrest road since 2.8 tonnes is too heavy for the bridg.");
     expect(typo.verdict).toBe('met');
+    const negIgnore = eval1('We must not ignore the weight limit; take the forest road because 2.8 tons exceeds the 2.5-ton bridge limit.');
+    expect(negIgnore.verdict).toBe('met');
   });
 
   it('正確否定句與 not only 結構不被粗略否定規則誤殺', () => {
@@ -24,8 +28,10 @@ describe('LE-06 高階自由說寫三態評估規準', () => {
     expect(notOnly.verdict).toBe('met');
   });
 
-  it('明確否定目標路線、矛盾安排、錯誤事實與關鍵字堆砌不誤過', () => {
+  it('明確否定目標路線、無視限重強過石橋、矛盾安排、錯誤事實與關鍵字堆砌不誤過', () => {
     expect(eval1('Do not take the forest road; just use the stone bridge with our 2.8 tons cargo.').verdict).toBe('not_met');
+    expect(eval1('We can cross the bridge despite the weight limit.').verdict).toBe('not_met');
+    expect(eval1('We can cross the bridge despite the weight limit.').reasons).toContain('unsafe_bridge_route');
     expect(eval1('We should take the forest road because 2.8 tonnes exceeds 2.5, and also cross the stone bridge now.').verdict).toBe('not_met');
     expect(eval1('The bridge carries 6 tons, so we can just take the stone bridge safely.').verdict).toBe('not_met');
     // 關鍵字堆砌（無動詞／句法關聯）：不得判為 met
@@ -42,7 +48,7 @@ describe('LE-06 高階自由說寫三態評估規準', () => {
     expect(badAsr.reasons).toContain('unreliable_speech_transcript');
   });
 
-  it('互動狀態機第二輪：沿用第一輪舊答案無法過關；更新 4 點前通知條件後可達標，錯時間判未達', () => {
+  it('互動狀態機第二輪：處理 4 點前精確時間、拒絕 4:30／後延與錯誤 10 分鐘延誤', () => {
     const turn1Answer = 'We should take the forest road because 2.8 tonnes exceeds the bridge limit.';
     const reusedOnTurn2 = eval2(turn1Answer);
     expect(reusedOnTurn2.verdict).toBe('not_met');
@@ -52,28 +58,79 @@ describe('LE-06 高階自由說寫三態評估規準', () => {
     expect(lateReply.verdict).toBe('not_met');
     expect(lateReply.reasons).toContain('deadline_or_notice_violated');
 
+    const halfPastFour = eval2(`${turn1Answer} We will notify the client before 4:30 p.m.`);
+    expect(halfPastFour.verdict).toBe('not_met');
+    expect(halfPastFour.reasons).toContain('deadline_or_notice_violated');
+
+    const fourThirtyWords = eval2(`${turn1Answer} I will call the client before four thirty p.m. about the 25-minute delay.`);
+    expect(fourThirtyWords.verdict).toBe('not_met');
+    expect(fourThirtyWords.reasons).toContain('deadline_or_notice_violated');
+
+    const wrongDelay = eval2(`${turn1Answer} I will call the client before 4 p.m. about the 10-minute delay.`);
+    expect(wrongDelay.verdict).toBe('not_met');
+    expect(wrongDelay.reasons).toContain('factual_constraint_mismatch');
+
+    for (const badMin of ['20-minute', '30-minute', 'seventy-minute', '0.25-minute', 'half-hour', 'one hundred twenty-five-minute']) {
+      const wrongOtherDelay = eval2(`${turn1Answer} I will call the client before 4 p.m. about the ${badMin} delay.`);
+      expect(wrongOtherDelay.verdict).toBe('not_met');
+      expect(wrongOtherDelay.reasons).toContain('factual_constraint_mismatch');
+    }
+
+    const ambiguousByFour = eval2(`${turn1Answer} I will call the client by 4 p.m. about the 25-minute delay.`);
+    expect(ambiguousByFour.verdict).not.toBe('met');
+
+    const atThree = eval2(`${turn1Answer} I will call the client at 3 p.m. about the 25-minute delay.`);
+    expect(atThree.verdict).toBe('met');
+
     const validTurn2 = eval2(`${turn1Answer} I will call the client before 4 p.m. about the 25-minute delay.`);
     expect(validTurn2.verdict).toBe('met');
   });
 
-  it('工作坊補寄任務能辨識同義安排並攔下只寄錄影之錯誤方案', () => {
-    const good = evaluateOpenTask('workshop-dispatch', 1, 'Please upload the handout together with the video so absent participants can finish the task later.', {
-      channel: 'writing', attemptId: 'w1', now: 1,
-    });
+  it('館藏補件任務（獨立於 LE-03）：需同時含目錄與掃描膠卷，支援並列句且攔下漏件／否定目的', () => {
+    const good = evalArchive('Please upload the catalog index together with the scanned microfiche so off-site researchers can finish reviewing the ledger later.', 'ar-good');
     expect(good.verdict).toBe('met');
-    const bad = evaluateOpenTask('workshop-dispatch', 1, 'Share the recording alone and do not share the exercise sheet.', {
-      channel: 'writing', attemptId: 'w2', now: 2,
-    });
+
+    const goodAnd = evalArchive('Please upload the catalog index and the scanned microfiche so off-site researchers can finish reviewing the ledger.', 'ar-and');
+    expect(goodAnd.verdict).toBe('met');
+
+    const goodRemoteCannotAttend = evalArchive('Please upload the catalog index and the scanned microfiche so remote researchers cannot attend today and can finish reviewing the ledger.', 'ar-neg-isolated');
+    expect(goodRemoteCannotAttend.verdict).toBe('met');
+
+    const passiveNeg = evalArchive('Please upload the catalog index and the scanned microfiche must not be sent so off-site researchers can finish reviewing the ledger.', 'ar-passive-neg');
+    expect(passiveNeg.verdict).toBe('not_met');
+
+    const passiveNever = evalArchive('The catalog index and the scanned microfiche should never be sent so off-site researchers can finish reviewing the ledger.', 'ar-passive-never');
+    expect(passiveNever.verdict).toBe('not_met');
+
+    const withheld = evalArchive('Keep the catalog index and the scanned microfiche here so off-site researchers can finish reviewing the ledger.', 'ar-keep-here');
+    expect(withheld.verdict).toBe('not_met');
+
+    const uploadAndKeepOnline = evalArchive('Please upload the catalog index and the scanned microfiche and keep the index available online so off-site researchers can finish reviewing the ledger.', 'ar-keep-online');
+    expect(uploadAndKeepOnline.verdict).toBe('met');
+
+    const missingScan = evalArchive('Please upload the catalog index so off-site researchers can finish reviewing the ledger later.', 'ar-miss');
+    expect(missingScan.verdict).not.toBe('met');
+
+    const negatedFinish = evalArchive('Please upload the catalog index and the scanned microfiche because off-site researchers cannot finish reviewing it.', 'ar-neg');
+    expect(negatedFinish.verdict).not.toBe('met');
+
+    const bad = evalArchive('Share the scanned microfiche alone and do not share the catalog index.', 'ar-bad');
     expect(bad.verdict).toBe('not_met');
   });
 
-  it('同一輸入可重現結果、存檔去重且上限 100 筆，不外洩自由輸入原文或逐字稿', () => {
+  it('同一輸入可重現結果、嚴格結構白名單驗證、上限 100 筆且不外洩自由輸入原文', () => {
     const first = eval1('We should take the forest road because 2.8 tonnes exceeds 2.5.');
     const second = eval1('We should take the forest road because 2.8 tonnes exceeds 2.5.');
     expect(first).toEqual(second);
 
     const dirty = { ...first, draft: 'secret draft', transcript: 'secret voice', text: 'raw input' };
-    const cleaned = sanitizeOpenAssessments([dirty, dirty]);
+    const invalidTurn = { ...first, attemptId: 'bad-turn', turn: 5 };
+    const invalidVersion = { ...first, attemptId: 'bad-ver', taskVersion: 'v999' };
+    const invalidReasons = { ...first, attemptId: 'bad-reason', reasons: ['arbitrary text'] };
+    const invalidEmptyCriteria = { ...first, attemptId: 'bad-crit', criteria: [] };
+    const invalidAllMetUnassessed = { ...first, attemptId: 'bad-un', verdict: 'unassessed', reasons: ['unsupported_expression'] };
+    const invalidMetWrongReason = { ...first, attemptId: 'bad-mr', verdict: 'met', reasons: ['unsafe_bridge_route'] };
+    const cleaned = sanitizeOpenAssessments([dirty, dirty, invalidTurn, invalidVersion, invalidReasons, invalidEmptyCriteria, invalidAllMetUnassessed, invalidMetWrongReason]);
     expect(cleaned).toEqual([first]);
     expect(JSON.stringify(cleaned)).not.toContain('secret');
 

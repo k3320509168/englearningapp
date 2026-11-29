@@ -25,8 +25,8 @@ listening:[
 [2,'I support improving the road, but I am not convinced widening it is the only way to do that.','我支持改善道路，但不認為拓寬已被證明是唯一辦法。|考量沿線施工對居民的影響，我主張維持路面現狀不做改善。|經過這幾個月的評估，我確信唯有拓寬路面才真正能改善交通。|擴寬車道只會吸引更多車潮湧入，對這條路線根本毫無正面幫助。','支持目的不等於接受某手段是唯一選項；也未否定其可能效用。'],
 [2,'The trees were planted to provide shade, although it will be years before they make a noticeable difference.','種樹是為了遮蔭，但要多年後才有明顯效果。|樹木種下當天就已提供完整遮蔭。|因為無法立即遮蔭，所有樹木已被移除。|種樹的唯一目的是測量時間。','目的與見效時程分開表達，沒有說計畫已取消。'],
 [2,'We have reduced the amount of packaging, but the material itself is still difficult to recycle.','包材用量減少了，但材質仍難回收。|材質變得易回收，但用量完全沒變。|包材已全部取消，不再使用任何材料。|減少用量已自動解決所有回收問題。','用量和材質可回收性是兩個不同面向。'],
-[3,'What looks like a saving on the construction budget may turn into higher maintenance costs over the building’s lifetime.','建造時看似省錢，卻可能帶來較高的長期維護費。|初期省錢保證終身維護費也較低。|維護費已被包含在所有工程報價中。|建築使用壽命與成本評估完全無關。','may 表可能性，重點是短期預算與全生命週期成本不同。'],
-[3,'The proposal would benefit frequent travellers more than occasional users, which is worth considering before calling it fair to everyone.','方案對常客較有利，宣稱人人公平前應考量差異。|所有使用者獲益已被證明完全相同。|偶爾使用者是唯一能得到好處的人。|說話者已要求禁止常客使用服務。','比較受益分配，不等於否定所有好處或要求禁用。'],
+[3,'What looks like a saving on the construction budget may turn into higher maintenance costs over the building’s lifetime.','建造時看似省錢，卻可能帶來較高的長期維護費。|只要壓低初期建造支出，後續各年度的維修開銷也會跟著下降。|日常養護與更新預算在簽約時多半已完整納入原始建造標單之中。|建築物預估使用年限長短與整體成本效益分析之間並沒有太大關聯。','may 表可能性，重點是短期預算與全生命週期成本不同。'],
+[3,'The proposal would benefit frequent travellers more than occasional users, which is worth considering before calling it fair to everyone.','方案對常客較有利，宣稱人人公平前應考量差異。|這套收費調整對各類乘客帶來的實際節省其實相差不遠。|多數好處實際上偏向偶爾搭車的乘客，常客反而獲益有限。|說話者建議乾脆限制高頻率乘客適用原本折扣或優待方案。','比較受益分配，不等於否定所有好處或要求禁用。'],
 [3,'I would welcome the improvement, but only if the households most affected by the work have a genuine say in how it is carried out.','我願支持改善，但條件是受影響最大的住戶能實際參與執行方式的決定。|只要最大受影響的住戶在工程前得知確切時程，說話者就願意支持原定做法。|說話者願意支持改善，但希望所有住戶等工程完工後再評估執行方式。|說話者願意支持工程，條件是受影響住戶對任何施作決定都擁有最終裁決權。','only if 明示必要條件；genuine say 是實質發言權，非單獨掌控所有決策。']
 ],
 voices:[

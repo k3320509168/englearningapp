@@ -25,7 +25,7 @@ listening:[
 [2,'The measurement includes the border, which means the picture itself needs to be smaller than that.','尺寸含邊框，所以圖案本身需更小。|尺寸只量圖案，邊框需另外加上去。|圖案本身應與含邊框總尺寸相等。|邊框有多寬都不會影響圖案可用空間。','總尺寸與內部可用尺寸不同。'],
 [2,'Try the arrangement without attaching anything first; it is much easier to change your mind at that stage.','先試擺別固定，那時改主意較容易。|先把每件都固定，才決定排列方式。|只要開始試擺，後來就不准再改。|說話者認為排列方式不需要任何選擇。','without attaching + first 設可逆試做階段。'],
 [2,'It is the distance between the holes that needs to match, not the distance from each hole to the outside edge.','要相同的是孔與孔間距，不是每孔到外緣距離。|要相同的是每孔到外緣距離，孔距無關。|每個孔的直徑與孔距必須相同。|說話者要求孔距與邊距兩種數值都相等。','明確對比兩個測量位置。'],
-[3,'The instructions give a minimum drying time, so reaching that time does not mean every piece will be ready under all conditions.','說明給最低乾燥時間，到時不保證所有條件下每件都乾。|到最低時間即保證任何環境每件都已乾。|最低時間代表超過之後不能再等待。|說話者確認每件材料本來需要相同時間。','minimum 是下限，不是各條件充分保證；非施工安全指南。'],
+[3,'The instructions give a minimum drying time, so reaching that time does not mean every piece will be ready under all conditions.','說明給最低乾燥時間，到時不保證所有條件下每件都乾。|只要順利撐過手冊標註的最短時數，表面通常已能乾透施工。|超過最低時數代表塗料性質已經開始穩定，便不宜再延長等待。|說話者指出同批零件吸收水分相近，因此實際乾燥節奏相差不大。','minimum 是下限，不是各條件充分保證；非施工安全指南。'],
 [3,'I would keep the template until you have checked the first copy; otherwise you may reproduce the same small error several times.','先核對第一份再丟模板，否則可能複製同一小錯多次。|模板只要保留，就不需要核對任何複本。|先做完所有複本，再看第一份是否有錯。|說話者已確定第一份有錯，所以禁止繼續試做。','保留模板便利核對修正，may 只是風險可能。'],
 [3,'A close match is enough here; trying to make it exact would add work without changing whether the pieces fit.','此處近似就夠，追求完全一致只加工作而不改能否合上。|只有完全一致才可合上，近似一定無法使用。|兩片是否合上與尺寸毫無關係。|說話者認為應不比較就隨意拿兩片。','本步驟精度需求有限，不泛化所有組件要求。']
 ],

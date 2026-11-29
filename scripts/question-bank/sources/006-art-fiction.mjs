@@ -83,7 +83,7 @@ listening:[
 [2,'The documentary’s intimacy should not distract us from the choices involved in what it allows us to see.','紀錄片的親近感不應讓人忽略可見內容經過選擇。|親近感已證明攝影完全沒有任何取捨。|只要存在選擇，所有畫面就必定造假。|觀眾已被提供所有未剪輯素材。','真實親近的效果仍與編輯選擇並存。'],
 [2,'The final scene does not answer the earlier question so much as change what we take the question to have been.','最後一幕與其說回答先前問題，不如說改變我們對問題本身的理解。|最後一幕逐段呼應先前的伏筆，替讀者原先關注的疑問提供明確答案。|先前引發懸念的問題後來被交代為誤解，與最後一幕的主旨並無關聯。|多數觀眾在進入最後一幕之前，就已隱約預見這種對問題的重構方向。','not so much A as B 將功能定位為重新框定問題。'],
 [3,'The adaptation is faithful in a more demanding sense than literal reproduction: it finds a different means of creating a comparable uncertainty.','改編的忠實在於用不同手段重建相近的不確定感，而非逐字重現。|評斷一部作品改編是否忠實，唯一的客觀標準是看對白是否一字不差。|由於影像與文字屬於不同媒介，改編版本注定無法保留原作的任何氛圍。|這部改編電影替原著補上了明確結局，把原有的曖昧與不確定感徹底抹除。','效果層次的忠實與表面複製不同。'],
-[3,'What seems at first like a failure to choose a perspective becomes a way of making each perspective disclose what it cannot accommodate.','最初看似未選定觀點，後來成為讓每種觀點顯露自身盲點的方法。|作品最後證明每種觀點都能完整容納全部經驗。|作者在第一頁便明確宣布唯一正確立場。|缺少觀點只使作品完全沒有可供分析的內容。','多觀點結構揭露各自限制，不能簡化為沒有選擇或皆完全正確。'],
+[3,'What seems at first like a failure to choose a perspective becomes a way of making each perspective disclose what it cannot accommodate.','最初看似未選定觀點，後來成為讓每種觀點顯露自身盲點的方法。|小說推進到後半段逐漸證實某個敘事視角其實能容納多數複雜經驗。|作者早在開篇序幕裡便透過旁白暗示自己最終認同的主要立場。|遲遲沒有選定統一敘事軸線，讓讀者較難捕捉文本想傳達的重點。','多觀點結構揭露各自限制，不能簡化為沒有選擇或皆完全正確。'],
 [3,'The restraint would seem evasive if the withheld explanation were the point; instead, the withholding makes our demand for an explanation part of the subject.','如果被隱去的解釋本身才是重點，克制可能顯得像迴避；但作品讓我們為何想要解釋也成了主題。|作品刻意延後交代，讓觀眾先猜答案，最後再用完整解釋印證其中一種猜測。|因為未交代的真相才是核心，作品對它保持沉默，因而迴避了原本要處理的主題。|克制的安排讓觀眾容易放下對解釋的需求，將注意力轉回角色已經說出口的話。','後句重新界定 withholding 的藝術功能，並非一概替缺乏解釋開脫。']
 ],
 voices:[

@@ -25,7 +25,7 @@ listening:[
 [2,'I would rather lose an hour checking the bridge than save an hour and risk everyone’s lives.','我寧願花一小時檢查橋，也不願省時間卻冒全隊生命危險。|我建議不檢查以最快速度通過。|橋已被確定不能通行，所以沒有選擇。|說話者認為檢查能保證永遠不會有意外。','明確比較時間成本與風險，不保證檢查消除所有風險。'],
 [2,'Her allegiance is to the people of the valley, not necessarily to whoever occupies the throne.','她忠於山谷人民，不一定忠於坐在王位上的任何人。|她曾公開立誓，不論今後由哪位繼承者登基掌權都會服從號令。|為了爭取宮廷信任，她其實已不再把山谷居民的生計放在心上。|她之所以拒絕效忠現任國王，是因為她正準備親自宣布登基。','忠誠對象區分人民與掌權者。'],
 [2,'The spell can reveal a hidden door, but it cannot tell us what lies beyond it.','法術能顯示隱藏門，卻不能告訴我們門後有什麼。|看見門就已知道門後完全安全。|法術完全無法發現任何入口。|法術已提供所有地下路線的完整地圖。','資訊能力有範圍限制，發現入口不等於了解後方。'],
-[3,'The promise sounds generous until we notice that the ruler is offering to restore a freedom he had no right to remove.','承諾初聽大方，但其實只是恢復統治者本無權剝奪的自由。|統治者原本擁有永久剝奪自由的無限權力。|承諾已增加每個人原本沒有的全部特權。|說話者只是在稱讚演說聲音很大。','恢復既有權利與額外施惠不同，善意姿態受正當性質疑。'],
+[3,'The promise sounds generous until we notice that the ruler is offering to restore a freedom he had no right to remove.','承諾初聽大方，但其實只是恢復統治者本無權剝奪的自由。|統治者依照現行憲章本來就擁有暫時凍結民眾自由的裁量空間。|這項新公告實質擴張了公民以前並未享有的額外集會特權。|說話者主要是讚許統治者在典禮場合公開許諾時語氣顯得親切誠懇。','恢復既有權利與額外施惠不同，善意姿態受正當性質疑。'],
 [3,'I do not doubt that the captain wants peace; I doubt that demanding unconditional obedience is the only way to secure it.','我不質疑隊長想要和平，只質疑無條件服從是唯一達成方法。|我同意目前只能靠無條件服從維持和平，但仍不確定隊長是否真心想達成和平。|我相信隊長想要和平，因此也認定大家必須無條件服從才有可能達成。|我質疑隊長是否真心想要和平，但認同在特定條件下，指揮命令可能有用。','區分目標動機與手段唯一性，非全盤否定秩序需求。'],
 [3,'The warning may be intended to protect us, but we should still ask whether it describes a danger or merely discourages a question.','警告可能出於保護，但仍須問它在描述危險，還是在阻止提問。|既然說話者抱持善意想提醒夥伴，那這項警告本身的內容大致上便值得採信。|出於提醒動機而發出的各種警告，到頭來往往只是為了刻意掩蓋錯誤的判斷。|只要底下有人舉手追問細節，就代表原來說好的風險本身其實並不存在。','善意可能性不免除內容與話語功能的檢驗。']
 ],

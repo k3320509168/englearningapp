@@ -26,7 +26,7 @@ listening:[
 [2,'I would rather play a shorter match properly than rush through a full one.','我寧可好好打一場較短比賽，也不願匆忙打完整場。|我寧可匆忙打完規定全程也不縮短。|我想取消比賽改成討論規則。|我只願看短比賽而不想參與。','rather 比較兩個參與方式，不是拒絕打球。'],
 [2,'The booking is for the court, not for a lesson, so nobody will be there to coach us.','預約的是場地而非課程，所以不會有教練教我們。|這次訂位同時包含場地使用權以及一堂一對一教練指導課。|這面場地在該時段原則上只開放給有駐場教練陪同的學員。|原本預約套裝裡附帶的指導課程因為教練請假而臨時遭到取消。','not for a lesson 說明原安排，非臨時取消。'],
 [3,'She makes it look easy, which is probably why people underestimate how much practice goes into it.','她做得看似輕鬆，可能使人低估背後練習量。|她不用練習，所以表現總是輕鬆。|旁人認為她練太多而影響表現。|她刻意讓技巧看起來比實際更難。','表現自然不等於不需練習；probably 保留推測。'],
-[3,'I would not call it cheating, but I can see why the others felt it went against the spirit of the game.','我不會稱為作弊，但理解其他人為何覺得違背遊戲精神。|我確認對方違反明文規則，理應受罰。|我認為其他人已接受這種做法。|我無法理解其他人為何在意此事。','區分明文作弊定性與精神層面的不滿。'],
+[3,'I would not call it cheating, but I can see why the others felt it went against the spirit of the game.','我不會稱為作弊，但理解其他人為何覺得違背遊戲精神。|在我看來這已違反明文賽事規則，裁判理當直接做出罰則判定。|隊上多數成員後來都表示可以理解這種做法，並接受最終比數。|我無法體會其他成員為何對這個細節反應激烈，覺得有點多慮。','區分明文作弊定性與精神層面的不滿。'],
 [3,'The results matter to me, just not enough to make me give up enjoying the afternoon.','我在意結果，但不至於犧牲下午的樂趣。|我只要輸就會認定下午毫無價值。|我對結果完全不感興趣也不會查看。|我願意為了贏而放棄任何休閒活動。','just not enough 限制程度，非否定在意。']
 ],
 voices:[
@@ -145,7 +145,7 @@ listening:[
 [2,'The rivalry gives the event its energy; the mythology of mutual hatred is largely a promotional embellishment.','競爭帶來活力；彼此仇恨的傳說多半是宣傳加油添醋。|彼此仇恨已被確認是活動活力的唯一來源。|競爭本身是宣傳捏造，雙方從未交手。|說話者認為只要宣傳就能讓雙方真正敵視。','承認 rivalry，區分其與宣傳誇大的 hatred。'],
 [3,'It is a peculiar meritocracy that treats the advantages required to enter the contest as though they were achievements secured by winning it.','這種唯才觀把入場前所需優勢，當成獲勝後才掙得的成就，令人質疑。|這種唯才觀承認入場優勢，並已在計分時充分補償。|說話者認為勝者在入場前不可能有任何能力。|比賽只看入場時間先後，並未評估競賽表現。','揭露先備條件被追認為勝利應得的循環正當化。'],
 [3,'The memoir allows disappointment to remain disappointment, rather than conscripting it into an uplifting account of inevitable personal growth.','回憶錄讓失望保有失望本身，不硬納入必然成長的勵志敘事。|回憶錄主張失望已被後來成就證明毫無損失。|作者否認任何人曾經因挫折而獲得成長。|作者把每次失望都當成下一次勝利的可靠預兆。','拒絕必然救贖框架，不否認有時成長。'],
-[3,'He invokes the spirit of the game with an eloquence that would be more persuasive had he shown comparable concern when the disputed tactic favoured his side.','他雄辯訴諸遊戲精神，但若先前招數有利己方時也同樣在意，會更有說服力。|他一貫關心同一招數，因此這次雄辯更有說服力。|說話者因他措辭優美而不再考慮先前立場。|有爭議招數曾有利對方，所以他現在首次提出反對。','反事實條件點出立場一致性的欠缺，不單批評說話技巧。']
+[3,'He invokes the spirit of the game with an eloquence that would be more persuasive had he shown comparable concern when the disputed tactic favoured his side.','他雄辯訴諸遊戲精神，但若先前招數有利己方時也同樣在意，會更有說服力。|他先前對同類爭議招數就一直維持相同批判尺度，使這番發言更有力量。|說話者因為欣賞他措辭講究、條理分明，選擇不再追究先前雙重標準。|當類似招數過去有利對手陣營時他選擇沉默，直到現在才首次發聲抗議。','反事實條件點出立場一致性的欠缺，不單批評說話技巧。']
 ],
 voices:[
 ['equanimity','面對壓力起伏仍保持平靜的心態',1,'n.','She accepted the setback with equanimity.','她平靜接受挫折。'],

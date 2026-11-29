@@ -82,7 +82,7 @@ listening:[
 [2,'I would distinguish obedience to an office from loyalty to the purpose for which the office exists.','我會區分服從職位與忠於該職位存在目的。|任何職位的目的都只在於服從。|忠於目的必然表示反對每個命令。|說話者拒絕承認任何共同責任。','制度角色與其目的可以形成不同義務解讀。'],
 [2,'The warning may contain a real danger and still be used to silence questions that have nothing to do with that danger.','警告可能涉及真危險，同時被用來壓下與危險無關的問題。|危險只要真實，就能正當化壓制所有提問。|警告只要被濫用，就證明危險虛構。|所有被壓制的問題都已確定直接造成危險。','事實內容與政治使用方式可分開檢驗。'],
 [2,'A concession made under pressure can still improve the situation, though it should not be redescribed as spontaneous generosity.','壓力下的讓步仍可改善情況，但不應改說成自發慷慨。|只要受到壓力，讓步就不可能帶來任何好處。|讓步已證明完全沒有外在壓力。|說話者認為改善結果必定證明善意動機。','效果與動機分開，保留改善但拒絕不當動機包裝。'],
-[3,'The treaty’s apparent symmetry conceals a difference between the party that defines the exceptions and the party that must live with them.','條約表面對稱，卻掩蓋誰界定例外、誰承受例外的差異。|雙方已平等掌握所有例外定義與後果。|條約沒有任何形式上的相似安排。|只要文字對稱，實質權力就必定相同。','文字對稱不等於實際權限與負擔對稱。'],
+[3,'The treaty’s apparent symmetry conceals a difference between the party that defines the exceptions and the party that must live with them.','條約表面對稱，卻掩蓋誰界定例外、誰承受例外的差異。|締約雙方就例外條款的解釋權限與實際後果達成了對等安排。|條約連表面措辭也沒有維持對稱結構，顯出雙方立場差異。|只要條文敘述保持書面對稱，雙方的實質裁量權便趨於接近。','文字對稱不等於實際權限與負擔對稱。'],
 [3,'What looks like a restoration of trust may be no more than a temporary alignment of interests that leaves the original grievance intact.','看似恢復信任，可能只是利益暫時一致，原有不滿仍在。|只要共同合作就已永久消除所有不滿。|利益一致已證明雙方從未有過衝突。|說話者斷言任何信任都完全不可能存在。','合作行為有替代解釋，may 保留可能性而不否定一切信任。'],
 [3,'The promise to protect everyone becomes difficult to evaluate when those denied protection are first reclassified as people to whom the promise never applied.','若未受保護者先被重新分類為承諾不涵蓋的人，保護所有人的承諾就難以評估。|若先把所有被排除者補列為受保護對象，說話者認為反而會更難界定承諾。|說話者的疑問是保護措施夠不夠有效，因為涵蓋哪些人已有一致的界定。|被排除者的身分分類給了我們清楚證據，證明原先承諾的保護範圍從未改變。','事後改變涵蓋對象可使承諾免於檢驗。']
 ],
@@ -140,7 +140,7 @@ listening:[
 [2,'The concession is revocable at the very discretion it is supposed to restrain.','讓步能由它原本應限制的同一裁量權撤回。|讓步已把裁量權永久交給受保護者。|撤回只能由獨立且共同同意的程序決定。|說話者確認裁量權在讓步前就已不存在。','制衡措施取決於被制衡權力，穩定性受質疑。'],
 [2,'The oath is invoked as though fidelity to its words settled fidelity to its purpose.','誓言被援引得好像忠於字句就已等於忠於其目的。|說話者已確認字句與目的在所有情境都相反。|誓言完全沒有任何可供解釋的文字。|所有人已共同重新定義誓言目的。','字面遵守與目的實現不必自動相同。'],
 [3,'What is presented as a rebellion against authority may be an insistence that authority remain answerable to the grounds on which it originally claimed obedience.','所謂反叛權威，可能是在要求權威仍須回應其最初要求服從的理由。|反對者其實是拒絕接受權威原本的立足點，主張重新設立全新規範。|當局之所以遭遇抗爭，主要是因為過去曾受質疑的規定已失去效力。|只要權威曾經獲得多數人的順從，往後便無須再為其合理性作出說明。','挑戰可訴諸原有正當性標準，不必是全面否定。'],
-[3,'The victory is hollow not because nothing has changed, but because the change leaves untouched the power to recreate the grievance at will.','勝利空洞不是因毫無改變，而是仍保留可任意重造不滿的權力。|勝利已移除所有造成不滿的可能條件。|沒有任何改變發生，這是唯一批評。|說話者認為改變只要有限就完全沒有價值。','承認改變，但指出根源權力未受限制。'],
+[3,'The victory is hollow not because nothing has changed, but because the change leaves untouched the power to recreate the grievance at will.','勝利空洞不是因毫無改變，而是仍保留可任意重造不滿的權力。|這次勝利徹底改寫了原有體制，消解造成以往衝突的主要根源。|實際上並沒有產生任何具體變化，這是說話者抱怨的核心理由。|說話者認為凡是沒有觸及權力結構的有限改良，本身就毫無意義。','承認改變，但指出根源權力未受限制。'],
 [3,'The narrative withholds the easy comfort of a villain who knows he is lying, asking instead how an honest self-image can survive practices that require others not to speak.','敘事追問真誠的自我形象如何與壓制別人發聲共存。|敘事把沉默解釋為旁人對角色真誠的信任，進而替他辯護。|敘事聚焦角色察覺自己說謊後，如何維持誠實形象。|敘事的重點是角色怎樣讓旁人誤信他，而非他如何看待自己。','主題在自我理解與壓制行為的張力，而非單純惡意解釋。']
 ],
 voices:[

@@ -130,7 +130,7 @@ reading:[
 [3,'【語意】The assurance is not so much contradicted by the small print as rendered almost vacuous by it. What is the most precise criticism?','The qualifications leave the assurance with very little substantive commitment.|The qualifications explicitly state the exact opposite of the assurance.|The assurance and qualifications concern entirely unrelated services.|The small print adds commitments that make the assurance stronger.','vacuous 指實質承諾被條件掏空；句子刻意區分掏空與直接矛盾。']
 ],
 listening:[
-[1,'equivocation','利用用語含糊或多義來避免明確表態|將所有用語逐一精確定義|不加保留地承認自己有錯|因缺少資訊而暫停調查','equivocation 指含糊其詞、閃避承諾，也可利用詞義轉換造成論證歧義。'],
+[1,'equivocation','利用用語含糊或多義來避免明確表態|在討論時逐項界定用語並明確表明立場|坦率承認先前判斷失誤並請求協助調整|因掌握資訊不足而暫緩做出正式決定','equivocation 指含糊其詞、閃避承諾，也可利用詞義轉換造成論證歧義。'],
 [1,'circumlocution','不直接說明而使用迂迴冗長的措辭|為了清楚而精簡重點的措辭|將事件按照日期排列的方式|只用單一字母標示的縮寫','circumlocution 指繞圈子說話，核心是間接而冗長。'],
 [1,'for all practical purposes','就實際效果而言|只供理論討論而與實際無關|為了完成每一項原訂程序|在任何想像得到的情境都毫無例外','for all practical purposes 限定在實際作用層次，不等於所有邏輯情境都絕對相同。'],
 [1,'The assurance is carefully worded to imply more than it actually commits the company to.','保證刻意讓人聯想到比公司實際承諾更多的內容。|公司已明確承諾所有可能聯想到的事項。|措辭完全沒有暗示，只列出可執行條款。|公司公開撤回了原先的全部承諾。','imply 與 commit to 的落差是重點；暗示不是可直接等同的承諾。'],

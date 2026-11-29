@@ -24,7 +24,7 @@ listening:[
 [2,'We can move the desk, but I would check that the door still opens fully before settling on that corner.','可搬桌子，但選定那個角落前我會確認門能全開。|桌子已搬好，所以門現在確定能全開。|說話者主張不管門是否受阻都用那個角落。|說話者要求拆門之後才能討論搬桌子。','建議先檢查空間相容性，非已確認結果或施工要求。'],
 [2,'I agreed to look after the plants while you were away, not to reorganise the whole balcony.','我答應你不在時照顧植物，不是重整整個陽台。|我答應重整陽台，但沒有答應碰植物。|我原本拒絕幫忙，現在才同意照顧植物。|我已把植物重新擺好，只剩陽台地板。','區分同意任務的範圍。'],
 [2,'The spare room is available, provided you do not need it before the boxes have been collected.','空房可用，前提是你不需要在箱子被取走前用。|箱子留在空房多久都不會影響使用。|空房只能在箱子被取走前暫時使用。|說話者已確認箱子今天一定會被取走。','條件限定可使用時間，未給取件確切日期。'],
-[2,'The repair looks neat, though we have not yet had enough rain to see whether it has solved the leak.','修補外觀看來整齊，但雨還不夠多，未能驗證是否止漏。|修補已經歷大雨，因此確認完全不漏。|修補因外觀不整齊而被確定無效。|只要外觀整齊，就不必再看下雨情況。','外觀品質與功能驗證不同，未提供施工建議。'],
+[2,'The repair looks neat, though we have not yet had enough rain to see whether it has solved the leak.','修補外觀看來整齊，但雨還不夠多，未能驗證是否止漏。|修補完成後已接連歷經幾場大雨，因此確認屋頂滲漏問題已經解決。|由於修補接縫的外觀顯得粗糙，團隊懷疑實際防水效果多半不太理想。|只要表面收邊看起來夠整齊俐落，就不太需要等待大雨來驗證成果。','外觀品質與功能驗證不同，未提供施工建議。'],
 [3,'It is not the mess itself that bothers me so much as never knowing who is expected to deal with it.','比起凌亂本身，更困擾我的是不知該由誰處理。|最困擾我的是東西多，責任分配倒很清楚。|我不在意由誰處理，只要求立刻購買新收納櫃。|我已決定只要不是自己整理就不再介意。','not ... so much as ... 比較困擾來源，重點在責任不明。'],
 [3,'The room feels more spacious now, even though we have actually added a small table.','房間現在感覺更寬敞，儘管實際多放一張小桌。|房間擴建後才有空間放原來那張大桌。|多放桌子使房間比以前更擁擠。|房間只是看來更大，家具其實全移除了。','空間感與家具件數不必反向連動，未說擴建。'],
 [3,'I appreciate the offer to help; I would just rather decide together what needs changing before anyone starts.','謝謝願意幫忙，只希望開始前先一起決定改什麼。|我會接受幫忙，但只有你自行決定改動才有效率。|我拒絕任何改動，也不願再討論是否幫忙。|我希望你先做完，之後我再說哪些不該改。','接受善意並要求先共同決策，非全盤拒絕。']

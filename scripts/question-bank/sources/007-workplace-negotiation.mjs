@@ -21,7 +21,7 @@ listening:[
 [1,'take precedence','具有優先地位|與其他事項完全同時完成|放棄既有承諾|先向每個人道歉','take precedence 是優先，不是單純時間先後。'],
 [1,'I can take that on, as long as we agree which of my current tasks can wait.','只要先說定哪些現有工作能延後，我就能接下來。|我已無條件答應同時完成所有工作。|我拒絕討論任何現有工作的安排。|我只在要求把新工作永久取消。','接新任務以重新安排優先順序為條件。'],
 [1,'The suggestion is worth considering, even if we cannot implement it immediately.','建議值得考慮，即使無法立刻實施。|建議因無法立刻實施而毫無價值。|建議已經完整實施並不需再討論。|所有值得考慮的建議都必須當天實施。','價值與立即實施能力是不同判斷。'],
-[2,'I would rather flag the problem now than let you discover it after the deadline.','我寧願現在提醒問題，不願讓你在期限後才發現。|我希望先隱藏問題以免影響期限。|問題已在期限後由你先發現。|我只有在你要求後才會討論問題。','flag a problem 是提出警示，rather...than... 表選擇提早說明。'],
+[2,'I would rather flag the problem now than let you discover it after the deadline.','我寧願現在提醒問題，不願讓你在期限後才發現。|我想先觀望幾天，免得太早提出反而打亂原本排程。|這個問題已經在期限後浮現，現在才轉來請你接手。|我打算等專案過了這輪期限，再找適當時機和你討論。','flag a problem 是提出警示，rather...than... 表選擇提早說明。'],
 [2,'We have agreed on the outcome, but not yet on who will be responsible for each step.','目標成果已議定，但各步驟由誰負責還沒定。|各步驟分工已定，但沒有任何共同目標。|雙方已取消所有合作。|只要目標一致，就代表責任歸屬也已清楚。','outcome 與 responsibilities 分開，不能把前者當成後者。'],
 [2,'The request sounds reasonable in isolation, but we need to consider what happens if every department asks for the same exception.','單看要求似乎合理，但還得考量各部門都要求同一例外的影響。|這項申請因為單獨審視頗為合情合理，所以管理層原則上已經準備直接核准。|目前其他幾個主要部門也陸續遞交了類似申請，我們必須先把舊案清理完。|說話者認為即使只看這個部門本身的需求，這樣的例外條件依然顯得過於勉強。','in isolation 對照全局與先例效果，沒有預設已普遍發生。'],
 [2,'I am happy to revisit the decision if new information comes to light.','若出現新資訊，我願重新檢視決定。|決定已經撤回，無需任何理由。|任何新資訊都不會影響原決定。|說話者只想重新拜訪會議地點。','revisit decision 是重新考慮，以新資訊為條件。'],
@@ -141,7 +141,7 @@ listening:[
 [2,'The disclaimer is doing much of the work that an explicit refusal would have done, while preserving the appearance that no refusal has occurred.','免責說詞實際上發揮了多數拒絕作用，同時保留未拒絕的表象。|那段補充說明的實際效果相當於正面點頭答應了對方提出的請求。|說話者只在逐字比較這兩份合約草案在附註條文上的頁數篇幅差異。|書面裡的婉拒用意與那段免責聲明在實務運作上其實彼此毫無關聯。','著重實際話語功能與表面承諾不同。'],
 [3,'One can acknowledge the tact of the formulation while noticing that its tact depends on making the other party infer a refusal the speaker declines to own.','可以承認措辭圓融，同時看到它把推知拒絕的責任交給對方，說話者卻不明認。|措辭的圓融在於說話者願意先明說拒絕，讓另一方自行決定如何回應。|另一方從措辭中察覺拒絕，但說話者認為這種解讀誤會了原本的請求。|措辭之所以得體，是因為說話者願意等對方開口後，再正式承認自己拒絕。','評價技巧與分配溝通責任可以分開。'],
 [3,'What is offered as a concession to dissent may be a way of giving dissent a place from which it cannot affect anything consequential.','看似容納異議的讓步，可能把異議安置在無法影響重大事項的位置。|這項制度上的折衷方案把多數重要決策權轉交給反對派，讓異議能主導議程。|說話者指出這套會議規則在條文與實務上都未替反對意見保留表達出口。|只要在議程上替反對意見設有固定席次與發言時段，這份機制便能影響實質結論。','納入表達不必然等於實質影響，may 保留對機制的分析。'],
-[3,'The magnanimity of the gesture is easier to appreciate if we forget that the right being graciously restored was not the giver’s to withhold in the first place.','若忘了對方本無權扣留這項權利，恢復權利的姿態才比較像寬宏。|給予者原本有明確權利永久剝奪該權利。|恢復權利被描述為與任何恩惠姿態毫無關聯。|說話者主要在稱讚給予者無條件犧牲。','以原本無權扣留的事物施惠，削弱magnanimity的正當性。']
+[3,'The magnanimity of the gesture is easier to appreciate if we forget that the right being graciously restored was not the giver’s to withhold in the first place.','若忘了對方本無權扣留這項權利，恢復權利的姿態才比較像寬宏。|給予者原本有明確權限決定是否發還，卻選擇展現主動釋出善意的姿態。|說話者認為恢復權利純屬制度正常調整，與對外展現的姿態並無關係。|說話者重點在肯定對方承受實際損失後，仍大度替相關人士恢復原有權利。','以原本無權扣留的事物施惠，削弱magnanimity的正當性。']
 ],
 voices:[
 ['circumspect','行事言談審慎周全的',1,'adj.','She remained circumspect about the promised timetable.','她對承諾的時程仍很審慎。'],

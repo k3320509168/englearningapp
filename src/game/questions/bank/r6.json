@@ -2511,9 +2511,9 @@
       "speak": "I would rather flag the problem now than let you discover it after the deadline.",
       "options": [
         "A. 我寧願現在提醒問題，不願讓你在期限後才發現。",
-        "B. 我希望先隱藏問題以免影響期限。",
-        "C. 問題已在期限後由你先發現。",
-        "D. 我只有在你要求後才會討論問題。"
+        "B. 我想先觀望幾天，免得太早提出反而打亂原本排程。",
+        "C. 這個問題已經在期限後浮現，現在才轉來請你接手。",
+        "D. 我打算等專案過了這輪期限，再找適當時機和你討論。"
       ],
       "ans": "A",
       "explain": "flag a problem 是提出警示，rather...than... 表選擇提早說明。"
@@ -3459,10 +3459,10 @@
       "knowledgeType": "discourse",
       "desc": "【短文】A tour includes transport to the island but not the return ferry. The return must be booked separately, and evening places are limited. What should travellers arrange?",
       "options": [
-        "A. Cancellation of every island activity.",
-        "B. Payment only after all evening ferries have left.",
+        "A. Immediate cancellation of planned island excursions prior to boarding.",
+        "B. Confirmation of dinner seating before paying for the outbound ferry ticket.",
         "C. A separate return booking rather than assuming a round trip is included.",
-        "D. A second outbound journey on the same morning."
+        "D. A second outbound ferry reservation on the same morning before departure."
       ],
       "ans": "C",
       "explain": "方案只包含去程，回程須另訂；這是資訊範圍理解。"
@@ -5008,9 +5008,9 @@
       "speak": "I would not call it cheating, but I can see why the others felt it went against the spirit of the game.",
       "options": [
         "A. 我不會稱為作弊，但理解其他人為何覺得違背遊戲精神。",
-        "B. 我確認對方違反明文規則，理應受罰。",
-        "C. 我認為其他人已接受這種做法。",
-        "D. 我無法理解其他人為何在意此事。"
+        "B. 在我看來這已違反明文賽事規則，裁判理當直接做出罰則判定。",
+        "C. 隊上多數成員後來都表示可以理解這種做法，並接受最終比數。",
+        "D. 我無法體會其他成員為何對這個細節反應激烈，覺得有點多慮。"
       ],
       "ans": "A",
       "explain": "區分明文作弊定性與精神層面的不滿。"
@@ -5789,9 +5789,9 @@
       "speak": "The repair looks neat, though we have not yet had enough rain to see whether it has solved the leak.",
       "options": [
         "A. 修補外觀看來整齊，但雨還不夠多，未能驗證是否止漏。",
-        "B. 修補已經歷大雨，因此確認完全不漏。",
-        "C. 修補因外觀不整齊而被確定無效。",
-        "D. 只要外觀整齊，就不必再看下雨情況。"
+        "B. 修補完成後已接連歷經幾場大雨，因此確認屋頂滲漏問題已經解決。",
+        "C. 由於修補接縫的外觀顯得粗糙，團隊懷疑實際防水效果多半不太理想。",
+        "D. 只要表面收邊看起來夠整齊俐落，就不太需要等待大雨來驗證成果。"
       ],
       "ans": "A",
       "explain": "外觀品質與功能驗證不同，未提供施工建議。"
@@ -11085,9 +11085,9 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "I would not call it silent. You could hear the rain, but there was none of the usual machinery noise.",
       "options": [
-        "A. 雨聲和機械聲都比平常更大。",
-        "B. 機械仍運轉，只有雨聲消失。",
-        "C. 說話者把沉默當成不願交談。",
+        "A. 室外雨聲與廠房裡的機械聲都顯得比平常清楚許多。",
+        "B. 機械設備仍持續運轉，只有外頭雨聲在半夜漸漸停了。",
+        "C. 說話者認為現場氣氛之所以沉寂，是因為大家不願開口。",
         "D. 不算無聲：有雨聲，但沒有平常的機械聲。"
       ],
       "ans": "D",
@@ -30346,9 +30346,9 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "The guide described the walk as gentle, but that was before she knew how much of the path had been washed away.",
       "options": [
-        "A. 導遊只是在形容說話聲音柔和。",
-        "B. 導遊是在充分了解損壞後保證輕鬆。",
-        "C. 步道損壞已被確認完全不影響路程。",
+        "A. 導遊之所以使用輕鬆這個詞，只是形容大家沿途交談時氣氛緩和。",
+        "B. 導遊確認過沿途沖毀路段後，依然向團員保證路況輕鬆好走。",
+        "C. 現場確認步道沖毀區域不大，幾乎不會影響既定登山行程的節奏。",
         "D. 導遊先說路程輕鬆，當時還不知道步道有多少被沖毀。"
       ],
       "ans": "D",

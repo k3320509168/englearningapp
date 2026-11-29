@@ -27,7 +27,7 @@ listening:[
 [2,'That sound could be a bird, but I would rather check than put a name to it yet.','那可能是鳥聲，但我想確認後再辨認名稱。|說話者一聽到聲響便能確定那是哪個物種。|只要林間傳出清脆鳥鳴就大致無須再多觀察。|說話者擔心干擾棲地，打算取消記錄這段聲音。','could 表可能；暫緩定名而非否認聲音存在。'],
 [3,'The visitor centre is nearby as the crow flies, but the path follows the river, so allow more time than the map suggests.','中心直線距離近，但沿河步道較長，宜多留時間。|步道雖沿著河走，但實際路程比地圖上的直線更短。|中心距離近，地圖所示的步行時間也足以應付。|應預留時間，因為中心離河邊比原本想像的還遠。','as the crow flies 是直線距離，不等於可走路程。'],
 [3,'Seeing fewer birds today does not necessarily mean there are fewer in the area; they may simply be harder to spot.','今天看到的鳥較少，也可能只是比較難發現牠們。|鳥變得難找，是因為這個區域的鳥確實減少。|今天的紀錄說明鳥離開了區內較容易觀察的地方。|今天雖較難觀察，目擊數仍足以證明鳥群減少。','區分可偵測性與實際數量，may 提供替代可能。'],
-[3,'The guide described the walk as gentle, but that was before she knew how much of the path had been washed away.','導遊先說路程輕鬆，當時還不知道步道有多少被沖毀。|導遊是在充分了解損壞後保證輕鬆。|步道損壞已被確認完全不影響路程。|導遊只是在形容說話聲音柔和。','before she knew 限定最初評估的資訊狀態。']
+[3,'The guide described the walk as gentle, but that was before she knew how much of the path had been washed away.','導遊先說路程輕鬆，當時還不知道步道有多少被沖毀。|導遊確認過沿途沖毀路段後，依然向團員保證路況輕鬆好走。|現場確認步道沖毀區域不大，幾乎不會影響既定登山行程的節奏。|導遊之所以使用輕鬆這個詞，只是形容大家沿途交談時氣氛緩和。','before she knew 限定最初評估的資訊狀態。']
 ],
 voices:[
 ['undergrowth','樹木下方密生的灌木與植物',1,'n.','The bird disappeared into the undergrowth.','鳥消失在林下灌叢中。'],

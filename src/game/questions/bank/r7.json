@@ -498,9 +498,9 @@
       "speak": "I can see why the tradition matters, even if I am less convinced by the claim that it must remain unchanged.",
       "options": [
         "A. 我理解傳統的重要，但不太認同它必須原封不動。",
-        "B. 我否認這項傳統對任何人有意義。",
-        "C. 我同意這項傳統永遠不能改變。",
-        "D. 我主張每年都必須全面廢除傳統。"
+        "B. 我懷疑這項傳統對當前成員仍具實質意義。",
+        "C. 我認為這項傳統長期維持固定做法仍有其理由。",
+        "D. 我建議透過年度檢討逐步調整傳統並保留核心。"
       ],
       "ans": "A",
       "explain": "even if 分開理解價值與接受不變主張兩件事；不能推論主張廢除。"
@@ -1323,10 +1323,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "The benefit is real but unevenly distributed, a distinction the average tends to obscure.",
       "options": [
-        "A. 分配不均就表示所有人都毫無收益。",
+        "A. 利益既然整體為正，平均數就足以說明分配問題並不明顯。",
         "B. 利益確實存在，但分配不均，平均數容易掩蓋這個差異。",
-        "C. 平均數已完整反映每個人的全部經驗。",
-        "D. 利益不存在，所以沒有分配問題。"
+        "C. 平均數雖有誤差，仍大體反映多數參與者得到的實際回報。",
+        "D. 整體利益相當有限，因此很難在平均數中看出分配落差。"
       ],
       "ans": "B",
       "explain": "肯定總體利益，同時指出平均會掩蓋分配差異。"
@@ -1339,10 +1339,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "What we describe as a saving depends in part on whose costs we include and whose time we treat as expendable.",
       "options": [
-        "A. 任何成本都無法量度或比較。",
-        "B. 說話者主張所有人時間的價值已完全相同。",
+        "A. 這項分析主張不同角色的成本與時間難以客觀衡量或對比。",
+        "B. 說話者認為各類參與者的時間價值相近，不需另行計入成本。",
         "C. 所謂節省部分取決於納入誰的成本，以及把誰的時間當成可耗用。",
-        "D. 只要支出總額下降，就已納入所有人的代價。"
+        "D. 只要帳面支出總額下降，方案就算替各方省下等值的營運成本。"
       ],
       "ans": "C",
       "explain": "成本範圍與時間價值的選擇會改變節省的定義。"
@@ -2133,9 +2133,9 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "The final scene does not answer the earlier question so much as change what we take the question to have been.",
       "options": [
-        "A. 最後一幕逐項回答了所有先前問題。",
-        "B. 先前問題被證明是無關故事的印刷錯誤。",
-        "C. 觀眾在最後一幕以前就已完全知道這個改變。",
+        "A. 最後一幕逐段呼應先前的伏筆，替讀者原先關注的疑問提供明確答案。",
+        "B. 先前引發懸念的問題後來被交代為誤解，與最後一幕的主旨並無關聯。",
+        "C. 多數觀眾在進入最後一幕之前，就已隱約預見這種對問題的重構方向。",
         "D. 最後一幕與其說回答先前問題，不如說改變我們對問題本身的理解。"
       ],
       "ans": "D",
@@ -2915,10 +2915,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "The difficulty is that an invitation to be candid can coexist with a strong expectation that candour will be reassuring.",
       "options": [
-        "A. 坦白只可能讓所有人感到不快。",
+        "A. 說話者認為坦白往往容易傷及感情，因此不太贊成直接表明立場。",
         "B. 困難在於邀請坦白，同時又強烈期待坦白內容必須令人安心。",
-        "C. 邀請坦白已排除對回應內容的任何期待。",
-        "D. 令人安心的話必定不坦白。"
+        "C. 邀請對方坦白，就意味著已準備接受令人不安的真實批評。",
+        "D. 凡是出於善意而令人安心的回應，通常就稱不上真正坦白。"
       ],
       "ans": "B",
       "explain": "張力在真誠表達與預期答案之間，不把安心和坦白一概互斥。"
@@ -3478,9 +3478,9 @@
       "knowledgeType": "discourse",
       "desc": "【立場】The procedure is defensible in the abstract but poorly calibrated to the circumstances of delayed travellers. What is the criticism?",
       "options": [
-        "A. The procedure has no conceivable rationale in any context.",
-        "B. Delayed travellers are said to require no assistance.",
-        "C. The procedure is praised as responsive to every circumstance.",
+        "A. The procedure lacks an intelligible rationale even when applied to ordinary circumstances.",
+        "B. Travellers facing long delays tend to waive assistance under the existing procedure.",
+        "C. The procedure has been praised for adapting seamlessly across irregular travel conditions.",
         "D. A generally justifiable process may be unsuitable for the situation in which it is applied."
       ],
       "ans": "D",
@@ -3778,9 +3778,9 @@
       "speak": "The treaty’s apparent symmetry conceals a difference between the party that defines the exceptions and the party that must live with them.",
       "options": [
         "A. 條約表面對稱，卻掩蓋誰界定例外、誰承受例外的差異。",
-        "B. 雙方已平等掌握所有例外定義與後果。",
-        "C. 條約沒有任何形式上的相似安排。",
-        "D. 只要文字對稱，實質權力就必定相同。"
+        "B. 締約雙方就例外條款的解釋權限與實際後果達成了對等安排。",
+        "C. 條約連表面措辭也沒有維持對稱結構，顯出雙方立場差異。",
+        "D. 只要條文敘述保持書面對稱，雙方的實質裁量權便趨於接近。"
       ],
       "ans": "A",
       "explain": "文字對稱不等於實際權限與負擔對稱。"
@@ -4167,9 +4167,9 @@
       "speak": "I can see why the dish attracts attention, though I suspect its novelty contributes more to its appeal than its flavour does.",
       "options": [
         "A. 我理解它為何引人注意，但懷疑吸引力更多來自新奇而非滋味。",
-        "B. 說話者完全無法理解料理受到注意的原因。",
-        "C. 說話者認為吸引力完全來自熟悉的味道。",
-        "D. 說話者只在抱怨上菜時間。"
+        "B. 我實在看不出這道料理究竟有何特色，值得引起討論與關注。",
+        "C. 我同意這道料理之所以受歡迎，主要歸功於穩定而耐吃的傳統風味。",
+        "D. 我真正覺得可惜的是現場服務與上菜節奏，幾乎沒提到料理本身。"
       ],
       "ans": "A",
       "explain": "承認料理引人注意，同時比較新奇與滋味對吸引力的貢獻。"
@@ -9399,10 +9399,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "The question is not whether the substitute is good, but whether the feature it lacks is the one that made the original useful to us.",
       "options": [
-        "A. 說話者只關心替代品是否來自同一包裝。",
+        "A. 說話者最在意的重點是替代品能否沿用原先的包裝設計與外觀標示。",
         "B. 問題非替代品好不好，而是它缺的是否正是原品對我們有用之處。",
-        "C. 替代品既然評價好，就不必比較缺少的功能。",
-        "D. 原品已被證明完全沒有任何實用功能。"
+        "C. 既然替代品的整體評價不差，我們就不需過度計較缺少那項單一功能。",
+        "D. 舊款原品雖然早年口碑不錯，但目前已很難在現行流程中發揮功用。"
       ],
       "ans": "B",
       "explain": "按需求比較特徵，不用總評取代適配。"
@@ -26004,10 +26004,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "There is no denying the event has raised the town’s profile; whether residents regard that as an unqualified benefit is another matter.",
       "options": [
-        "A. 居民已無條件支持所有活動影響。",
-        "B. 說話者否認居民有權對活動表達意見。",
+        "A. 居民多半將知名度提升視為正面成果，對細節幾乎不抱疑問。",
+        "B. 說話者認為居民是否肯定活動成果，取決於後續旅遊統計數字。",
         "C. 活動確實提高知名度，但居民是否認為全是好處仍是另一回事。",
-        "D. 活動沒有提高知名度，所以居民一致反對。"
+        "D. 活動並未真正提升知名度，但居民整體仍認同活動帶來的效益。"
       ],
       "ans": "C",
       "explain": "先承認曝光效果，再區分居民對淨利益的評價；unqualified 是不附帶保留的。"
@@ -26289,10 +26289,10 @@
       "knowledgeType": "discourse",
       "desc": "【語域】Which sentence acknowledges a trade-off without declaring the proposal unacceptable?",
       "options": [
-        "A. Any proposal with a cost must be rejected immediately.",
-        "B. The costs are irrelevant because a benefit exists.",
+        "A. Because the proposal carries notable drawbacks, it should be withdrawn promptly.",
+        "B. The associated costs require less attention once clear benefits are demonstrated.",
         "C. The proposal offers gains, though these come at a cost that merits examination.",
-        "D. The proposal has no gains worth acknowledging."
+        "D. The proposal appears to lack measurable gains that would justify further review."
       ],
       "ans": "C",
       "explain": "承認利益並檢視代價，不等於先判定必須接受或拒絕。"
@@ -28014,9 +28014,9 @@
       "speak": "A facsimile can show us details the original is too fragile to expose, without replacing the original’s historical status.",
       "options": [
         "A. 複本可讓人看原件太脆弱而不便展示的細節，卻不取代原件歷史地位。",
-        "B. 複本能展示細節，所以歷史地位必與原件相同。",
-        "C. 原件因脆弱而不再具有任何可研究價值。",
-        "D. 複本只能顯示原件沒有的新加細節。"
+        "B. 只要複本製作足夠精密並呈現關鍵細節，研究價值便與原件等量齊觀。",
+        "C. 原件因材質過於脆弱而難以公開翻閱，在實務上幾乎不再具史料價值。",
+        "D. 複本能補全原件已經磨損的畫面與註記，甚至比原件提供更多新細節。"
       ],
       "ans": "A",
       "explain": "展示功能與歷史原件身分不同。"
@@ -29768,10 +29768,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "We have kept enough of the old design to make the connection legible, without asking the actor to move in a museum exhibit.",
       "options": [
-        "A. 要求演員在博物館外完全不能移動。",
+        "A. 團隊要求演員只能在舞台固定定點演出，以免損壞借自館藏的展品原件。",
         "B. 保留足夠舊設計讓人辨識關聯，但不要求演員穿上博物館展品。",
-        "C. 保留每項舊設計，活動方便完全不列考量。",
-        "D. 刪掉所有舊設計，避免觀眾認出來源。"
+        "C. 為了維持視覺歷史感，設計團隊完整復原舊裝並把活動方便放到次要位置。",
+        "D. 考量演員舞台動作流暢度，新版戲服刪除了與舊設計相關的視覺元素。"
       ],
       "ans": "B",
       "explain": "connection legible是可辨關聯；後半以museum exhibit對照表演所用服裝，並非要求在館內不能移動。"
@@ -31647,10 +31647,10 @@
       "knowledgeType": "discourse",
       "desc": "【證券發行】An initial public offering underwriter performs book building in order to:",
       "options": [
-        "A. prohibit retail investors from opening brokerage accounts.",
-        "B. calculate the depreciation schedule of office furniture.",
+        "A. guarantee fixed short-term dividend yields for retail subscribers regardless of market appetite.",
+        "B. eliminate mandatory quiet-period disclosure rules imposed on executive officers after filing.",
         "C. gauge institutional investor demand and price shares appropriately before trading debuts.",
-        "D. bind printed corporate annual reports in leather covers."
+        "D. liquidate existing preferred shares through secondary private placement auctions prior to listing."
       ],
       "ans": "C",
       "explain": "投資銀行承銷商透過詢價圈購（Book building）評估機構投資人的認購意向，藉此為新股上市進行合理定價。"

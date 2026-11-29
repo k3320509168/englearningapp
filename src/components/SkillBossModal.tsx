@@ -8,6 +8,7 @@ import { elementDef } from '../game/character';
 import { isSpeechRecognitionSupported } from '../game/speech';
 import { keepFocus } from './keepFocus';
 import { loadBank } from '../game/questions/bank/loader';
+import { loadGeneratedVocab } from '../game/vocab';
 
 // 擴充魔王（聽說讀寫）：每位只用一種能力的題目，題目來自已到達的區域
 export default function SkillBossModal() {
@@ -21,10 +22,12 @@ export default function SkillBossModal() {
   useEffect(() => {
     let cancelled = false;
     const prepare = async () => {
-      for (let region = 0; region < skillBossRegionCount(unlockedIndex); region++) {
-        await loadBank(region);
-        if (cancelled) return;
-      }
+      const count = skillBossRegionCount(unlockedIndex);
+      await Promise.all([
+        loadGeneratedVocab(),
+        ...Array.from({ length: count }, (_, region) => loadBank(region)),
+      ]);
+      if (cancelled) return;
       setPrepared({ region: unlockedIndex, pool: prepareSkillBossPool(unlockedIndex) });
     };
     void prepare();

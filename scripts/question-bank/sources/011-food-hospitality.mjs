@@ -27,7 +27,7 @@ listening:[
 [2,'The service was slow rather than unfriendly; the staff apologised and kept us informed.','服務速度慢，不是態度不友善；員工有道歉並說明情況。|員工故意不理會我們且沒有說明。|餐點很快送來，但服務態度差。|說話者認為道歉代表完全沒有延誤。','rather than 區分速度與態度，後句支持友善解讀。'],
 [3,'I would recommend it for a relaxed lunch, but perhaps not for a meeting where you need to hear every word.','適合輕鬆午餐，但可能不適合需要聽清每句話的會議。|說話者認為餐廳不適合任何午餐。|餐廳已保證會議全程安靜。|推薦只適用於不需要吃飯的人。','按使用目的作條件式推薦，暗示聲音環境限制。'],
 [3,'The new menu gives vegetarians more choice, even though it has fewer dishes overall.','新菜單總菜數減少，素食者可選的卻增加。|所有客人的選擇都必然同時增加。|素食菜全部取消而其他菜增加。|總菜數與素食菜數被明確說成相同。','總量與特定分類可以反向變化。'],
-[3,'Her review is enthusiastic about the cooking, less so about what she considers an unnecessarily formal atmosphere.','她很欣賞料理，對自己認為過度正式的氣氛則較不熱衷。|她完全否定料理但喜歡正式氣氛。|她宣稱所有客人都厭惡正式餐廳。|料理與氣氛都被她同樣熱烈稱讚。','less so 承接 enthusiastic，作程度較低的評價。']
+[3,'Her review is enthusiastic about the cooking, less so about what she considers an unnecessarily formal atmosphere.','她很欣賞料理，對自己認為過度正式的氣氛則較不熱衷。|她不太滿意這家餐廳的料理水準，反倒相當欣賞現場莊重典雅的氣氛。|她建議讀者若想體驗更正式的用餐禮儀，應優先關注餐廳裝潢而非菜色。|她稱讚主廚在料理風味與整體用餐氣氛的營造上，都帶來同樣突出的體驗。','less so 承接 enthusiastic，作程度較低的評價。']
 ],
 voices:[
 ['hospitality','熱情接待客人的態度與做法',1,'n.','We appreciated their hospitality.','我們很感謝他們的熱情款待。'],

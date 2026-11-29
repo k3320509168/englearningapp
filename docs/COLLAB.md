@@ -559,3 +559,5 @@
 - 2026-11-27 Codex × Antigravity（Gemini 4 Hydrogen High）｜首次開圖只載入前線區域。補素材本、碎片題、神聖鍛造等待／關閉重進測試，弱網時不提前開題或扣次數。正式桌面樣本到商隊首題少傳約 3.34 MB，受控手機弱網首題耗時未顯示改善。
 
 - 2026-11-28 製作人指定 Antigravity 為主要程式建構者，Codex 轉任顧問，負責方案、審查與獨立驗收。接手程式基準為 `origin/codex/game-audit-fixes` 的 `0020c18`。分工與待驗項目見 [PM_STATUS](PM_STATUS.md) 和 [驗收佇列](QA_EXECUTION_QUEUE.md)。
+
+- 2026-11-29 Antigravity（主建構者，分支 `agy/round5`）｜完成三項接手任務：(1) 主包拆包與全域詞庫延後按需載入（`index` gzip `850.25 -> 117.33 kB`，Phaser 獨立分塊，精選分區詞條優先順序受測試保護；預覽受控手機 FCP `2472 -> 1276 ms`、商隊首題 `3190 -> 2622.4 ms`、傳送 `750,214 bytes`，桌面傳送 `1,104,820 bytes`）；(2) 審修 12 道高階聽讀題並納入 `lint-reviewed-distractors.ts`（59 -> 71 題，`review-signals` 由 638 降至 626）；(3) LE-01 將去個資且具 `objective`/`family`/`context`（未審查保留 `'unknown'`）的 `learningEvidence` 納入主存檔 v28 與 `LearningGrowthPanel`。全套 `tsc`、`lint`、`validate:questions`（15,865 題）、66 檔／575 項 Vitest、`vite build` 及 `caravan`/`mode-entrances`/`performance` 瀏覽器回歸（含三尺寸截圖）均已通過；已清理外接碟 `._*` 暫存檔，請 Codex 顧問接續複核與獨立驗收。

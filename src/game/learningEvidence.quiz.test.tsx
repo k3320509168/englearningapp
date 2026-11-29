@@ -3,6 +3,7 @@ import React, { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import QuizRunner from '../components/QuizRunner';
+import LearningGrowthPanel from '../components/LearningGrowthPanel';
 import { DEFAULT_CHARACTER } from './character';
 import { initialSave, useSaveStore } from '../store/saveStore';
 import { readLearningEvidence } from './learningEvidence';
@@ -86,4 +87,22 @@ it('離開測驗視窗後匯入或重置，Game層仍清掉本機證據', async 
   expect(readLearningEvidence().entries).toHaveLength(1);
   await act(async () => { await useSaveStore.persist.rehydrate(); });
   expect(readLearningEvidence().entries).toEqual([]);
+});
+
+it('QuizRunner 將已審查情境 metadata 寫入主存檔，LearningGrowthPanel 同步顯示但不誇大程度', async () => {
+  const reviewedChoice: Question = {
+    type: 'choice', skill: 'reading',
+    desc: '【職場文法】David ___ an engineer at a tech company in Taipei.',
+    options: ['A. is', 'B. are'], ans: 'A',
+  };
+  await render([reviewedChoice]);
+  await click('is');
+  const saved = useSaveStore.getState().learningEvidence;
+  expect(saved).toHaveLength(1);
+  expect(saved[0]).toMatchObject({ context: 'work', objective: 'g:be_verb', family: 'occupation', outcome: 'correct' });
+
+  await act(async () => root.render(<LearningGrowthPanel />));
+  expect(document.body.textContent).toContain('固定答案練習 1 次');
+  expect(document.body.textContent).toContain('已涵蓋 1 種經審查的情境家族（1 項學習目標，共 1 次）');
+  expect(document.body.textContent).toContain('自由說寫程度尚未評量');
 });

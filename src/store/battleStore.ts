@@ -61,6 +61,7 @@ import {
   goldenReadingLimit,
 } from '../game/golden';
 import type { MapRunStats } from '../game/stars';
+import { loadGeneratedVocab } from '../game/vocab';
 
 // 戰鬥進行中的狀態（不存檔）。React 負責作答介面與計時（呼叫 tick），Phaser 訂閱 event 播放動畫。
 //
@@ -492,6 +493,7 @@ export const useBattleStore = create<BattleState>()((set, get) => {
     if (golden) decks = goldenDecks![goldenTier(stageIdx)];
     else if (s.mode === 'normal') advanceStageProgress(s.levelKey, stageIdx);
     const stage = s.mode === 'normal' ? withRevenge(s.stages[stageIdx], stageIdx, s.levelIdx) : s.stages[stageIdx];
+    if (stage.revenge) void loadGeneratedVocab();
     const stages = s.stages.map((st, i) => (i === stageIdx ? stage : st));
     // 首領戰（一般模式）：魔王祝福＋各自的技能（沒有統一的護盾）；一般關連續 NORMAL_WAVES 隻怪物（新手前幾關少一點）。
     // 這些規則說明會停住計時，等玩家點一下（blocking），不然一閃而過看不懂
@@ -1469,6 +1471,7 @@ export const useBattleStore = create<BattleState>()((set, get) => {
 
     // 擴充魔王：單一頭目戰，題目只來自一種能力；用正式隊伍（含成長）挑戰
     startSkillBoss: (id, pool) => {
+      void loadGeneratedVocab();
       const def = skillBossDef(id)!;
       const { upgrades, party: ids, character, heroes, unlockedIndex } = save();
       const levelIdx = Math.min(unlockedIndex, LEVELS.length - 1);

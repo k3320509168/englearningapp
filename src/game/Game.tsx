@@ -1,45 +1,11 @@
-import TransferModal from '../components/TransferModal';
-import { useEffect, useRef } from 'react';
-import Phaser from 'phaser';
-import MapScene from './MapScene';
-import MainScene from './MainScene';
-import { backgroundBackdrop } from './art/backgrounds';
+import { lazy, Suspense, useEffect, useRef } from 'react';
+import type Phaser from 'phaser';
 import { useBattleStore } from '../store/battleStore';
-import BattleHUD from '../components/BattleHUD';
 import MapToolbar from '../components/MapToolbar';
-import SettingsModal from '../components/SettingsModal';
-import StoryLogModal from '../components/StoryLogModal';
-import AdventureModal from '../components/AdventureModal';
-import TutorialModal from '../components/TutorialModal';
-import ShopModal from '../components/ShopModal';
-import HeroModal from '../components/HeroModal';
-import CodexModal from '../components/CodexModal';
 import MapLevelBar from '../components/MapLevelBar';
-import MicPermissionModal from '../components/MicPermissionModal';
-import CharacterModal from '../components/CharacterModal';
-import SummonModal from '../components/SummonModal';
-import RegionModal from '../components/RegionModal';
-import StoryModal from '../components/StoryModal';
-import GrowthModal from '../components/GrowthModal';
-import TrueNameModal from '../components/TrueNameModal';
-import GoldenModal from '../components/GoldenModal';
-import DailyModal from '../components/DailyModal';
-import LoginRewardModal from '../components/LoginRewardModal';
-import SkillBossModal from '../components/SkillBossModal';
+import { loadBank } from './questions/bank/loader';
 import CelebrationOverlay from '../components/CelebrationOverlay';
 import TicketWheel from '../components/TicketWheel';
-import ReviewModal from '../components/ReviewModal';
-import WordStudy from '../components/WordStudy';
-import PlacementModal from '../components/PlacementModal';
-import GateTrialModal from '../components/GateTrialModal';
-import ShardQuizModal from '../components/ShardQuizModal';
-import { loadBank } from './questions/bank/loader';
-import { loadGeneratedVocab } from './vocab';
-import HolyForgeModal from '../components/HolyForgeModal';
-import RushModal from '../components/RushModal';
-import TowerModal from '../components/TowerModal';
-import WorldBossModal from '../components/WorldBossModal';
-import CaravanModal from '../components/CaravanModal';
 import { CloudConflict } from '../components/CloudSave';
 import SaveRecoveryNotice from '../components/SaveRecoveryNotice';
 import { initCloud } from '../cloud/cloudSave';
@@ -55,6 +21,38 @@ import { TOWER_FLOORS, towerRegion } from './modes';
 import { useDailyRefresh } from '../components/useDailyRefresh';
 import { useLearningEvidenceLifecycle } from '../components/useLearningEvidenceLifecycle';
 
+// 首屏不直接開啟的彈窗與戰鬥介面採按需載入，縮減手機弱網首次下載與解析時間
+const BattleHUD = lazy(() => import('../components/BattleHUD'));
+const TransferModal = lazy(() => import('../components/TransferModal'));
+const SettingsModal = lazy(() => import('../components/SettingsModal'));
+const StoryLogModal = lazy(() => import('../components/StoryLogModal'));
+const AdventureModal = lazy(() => import('../components/AdventureModal'));
+const TutorialModal = lazy(() => import('../components/TutorialModal'));
+const ShopModal = lazy(() => import('../components/ShopModal'));
+const HeroModal = lazy(() => import('../components/HeroModal'));
+const CodexModal = lazy(() => import('../components/CodexModal'));
+const MicPermissionModal = lazy(() => import('../components/MicPermissionModal'));
+const CharacterModal = lazy(() => import('../components/CharacterModal'));
+const SummonModal = lazy(() => import('../components/SummonModal'));
+const RegionModal = lazy(() => import('../components/RegionModal'));
+const StoryModal = lazy(() => import('../components/StoryModal'));
+const GrowthModal = lazy(() => import('../components/GrowthModal'));
+const TrueNameModal = lazy(() => import('../components/TrueNameModal'));
+const GoldenModal = lazy(() => import('../components/GoldenModal'));
+const DailyModal = lazy(() => import('../components/DailyModal'));
+const LoginRewardModal = lazy(() => import('../components/LoginRewardModal'));
+const SkillBossModal = lazy(() => import('../components/SkillBossModal'));
+const ReviewModal = lazy(() => import('../components/ReviewModal'));
+const WordStudy = lazy(() => import('../components/WordStudy'));
+const PlacementModal = lazy(() => import('../components/PlacementModal'));
+const GateTrialModal = lazy(() => import('../components/GateTrialModal'));
+const ShardQuizModal = lazy(() => import('../components/ShardQuizModal'));
+const HolyForgeModal = lazy(() => import('../components/HolyForgeModal'));
+const RushModal = lazy(() => import('../components/RushModal'));
+const TowerModal = lazy(() => import('../components/TowerModal'));
+const WorldBossModal = lazy(() => import('../components/WorldBossModal'));
+const CaravanModal = lazy(() => import('../components/CaravanModal'));
+
 // 遊戲畫布固定 800x480 的邏輯座標，由 Phaser 依容器大小等比縮放（RWD）
 export const GAME_WIDTH = 800;
 export const GAME_HEIGHT = 480;
@@ -67,14 +65,21 @@ export default function Game() {
   const mapRegion = useSaveStore(s => s.unlockedIndex);
   useEffect(() => {
     const parent = gameRef.current;
-    if (parent) parent.style.backgroundImage = `url("${backgroundBackdrop(inBattle ? battleRegion : mapRegion, parent.clientWidth / Math.max(1, parent.clientHeight))}")`;
+    if (!parent) return;
+    let cancelled = false;
+    void import('./art/backgrounds').then(({ backgroundBackdrop }) => {
+      if (cancelled) return;
+      parent.style.backgroundImage = `url("${backgroundBackdrop(inBattle ? battleRegion : mapRegion, parent.clientWidth / Math.max(1, parent.clientHeight))}")`;
+    });
+    return () => { cancelled = true; };
   }, [inBattle, battleRegion, mapRegion]);
   const modal = useUiStore(s => s.modal);
+  const studyWord = useUiStore(s => s.studyWord);
 
   // 地圖與戰鬥切換時回到頁面頂端，避免畫面上方（關卡名稱）被捲出畫面
   useEffect(() => { window.scrollTo(0, 0); }, [inBattle]);
-  // 地圖只預載目前前線。其餘分區等進入對應關卡、副本或圖鑑時才下載。
-  useEffect(() => { void loadBank(useSaveStore.getState().unlockedIndex).then(() => loadGeneratedVocab()); }, []);
+  // 地圖只預載目前前線題庫與當區詞庫；全域詞庫延後至圖鑑、複習、快答等跨區查詞場景再載入。
+  useEffect(() => { void loadBank(useSaveStore.getState().unlockedIndex); }, []);
 
   // 切到別的 App 或分頁時停止英文發音（音樂與音效在各自的模組裡暫停）
   useEffect(() => {
@@ -189,12 +194,18 @@ export default function Game() {
     let observer: ResizeObserver | null = null;
     let cancelled = false;
 
-    // 先載入像素字型，避免 Phaser 用預設字型畫出文字
+    // 先載入像素字型與畫布引擎，避免首屏主包阻塞 UI 顯示，也避免 Phaser 用預設字型畫出文字
     Promise.all([
-      document.fonts.load('700 20px "Pixelify Sans"'),
-      document.fonts.load('400 20px "Pixelify Sans"'),
-      document.fonts.load('400 20px "Press Start 2P"'),
-    ]).catch(() => undefined).finally(() => {
+      Promise.all([
+        document.fonts.load('700 20px "Pixelify Sans"'),
+        document.fonts.load('400 20px "Pixelify Sans"'),
+        document.fonts.load('400 20px "Press Start 2P"'),
+      ]).catch(() => undefined),
+      import('phaser'),
+      import('./MapScene'),
+      import('./MainScene'),
+      import('./art/backgrounds'),
+    ]).then(([, { default: Phaser }, { default: MapScene }, { default: MainScene }, { backgroundBackdrop }]) => {
       if (cancelled) return;
       const g = new Phaser.Game({
         type: Phaser.AUTO,
@@ -227,7 +238,7 @@ export default function Game() {
         parent.style.backgroundImage = `url("${backgroundBackdrop(r, parent.clientWidth / Math.max(1, parent.clientHeight))}")`;
       });
       observer.observe(parent);
-    });
+    }).catch(() => undefined);
 
     return () => {
       cancelled = true;
@@ -240,40 +251,42 @@ export default function Game() {
     <div className={`game-shell ${inBattle ? 'is-battle' : 'is-map'}`}>
       {!inBattle && <MapToolbar />}
       <div ref={gameRef} className="game-canvas" />
-      {inBattle ? <BattleHUD /> : <MapLevelBar />}
-      {modal === 'settings' && <SettingsModal />}
-      {modal === 'storyLog' && <StoryLogModal />}
-      {modal === 'adventure' && <AdventureModal />}
-      {modal === 'tutorial' && <TutorialModal />}
-      {modal === 'shop' && <ShopModal />}
-      {modal === 'heroes' && <HeroModal />}
-      {modal === 'codex' && <CodexModal />}
-      {modal === 'mic' && <MicPermissionModal />}
-      {modal === 'character' && <CharacterModal />}
-      {modal === 'summon' && <SummonModal />}
-      {modal === 'region' && <RegionModal />}
-      {modal === 'story' && <StoryModal />}
-      {modal === 'growth' && <GrowthModal />}
-      {modal === 'trueName' && <TrueNameModal />}
-      {modal === 'golden' && <GoldenModal />}
-      {modal === 'daily' && <DailyModal />}
-      {modal === 'loginReward' && <LoginRewardModal />}
-      {modal === 'review' && <ReviewModal />}
-      {modal === 'placement' && <PlacementModal />}
-      {modal === 'gateTrial' && <GateTrialModal />}
-      {modal === 'shardQuiz' && <ShardQuizModal />}
-      {modal === 'holyForge' && <HolyForgeModal />}
-      {modal === 'rush' && <RushModal />}
-      {modal === 'tower' && <TowerModal />}
-      {modal === 'worldBoss' && <WorldBossModal />}
-      {modal === 'caravan' && <CaravanModal />}
-      {modal === 'transfer' && <TransferModal />}
+      <Suspense fallback={null}>
+        {inBattle ? <BattleHUD /> : <MapLevelBar />}
+        {modal === 'settings' && <SettingsModal />}
+        {modal === 'storyLog' && <StoryLogModal />}
+        {modal === 'adventure' && <AdventureModal />}
+        {modal === 'tutorial' && <TutorialModal />}
+        {modal === 'shop' && <ShopModal />}
+        {modal === 'heroes' && <HeroModal />}
+        {modal === 'codex' && <CodexModal />}
+        {modal === 'mic' && <MicPermissionModal />}
+        {modal === 'character' && <CharacterModal />}
+        {modal === 'summon' && <SummonModal />}
+        {modal === 'region' && <RegionModal />}
+        {modal === 'story' && <StoryModal />}
+        {modal === 'growth' && <GrowthModal />}
+        {modal === 'trueName' && <TrueNameModal />}
+        {modal === 'golden' && <GoldenModal />}
+        {modal === 'daily' && <DailyModal />}
+        {modal === 'loginReward' && <LoginRewardModal />}
+        {modal === 'review' && <ReviewModal />}
+        {modal === 'placement' && <PlacementModal />}
+        {modal === 'gateTrial' && <GateTrialModal />}
+        {modal === 'shardQuiz' && <ShardQuizModal />}
+        {modal === 'holyForge' && <HolyForgeModal />}
+        {modal === 'rush' && <RushModal />}
+        {modal === 'tower' && <TowerModal />}
+        {modal === 'worldBoss' && <WorldBossModal />}
+        {modal === 'caravan' && <CaravanModal />}
+        {modal === 'transfer' && <TransferModal />}
+        {modal === 'skillBoss' && <SkillBossModal />}
+        {studyWord && <WordStudy />}
+      </Suspense>
       <CelebrationOverlay />
       <TicketWheel />
       <CloudConflict />
       <SaveRecoveryNotice />
-      {modal === 'skillBoss' && <SkillBossModal />}
-      <WordStudy />
     </div>
   );
 }

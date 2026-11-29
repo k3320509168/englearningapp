@@ -1,5 +1,5 @@
 {
-  "measuredAt": "2026-11-21T18:15:09.900Z",
+  "measuredAt": "2026-11-29T04:50:39.767Z",
   "url": "http://127.0.0.1:5184/englearningapp/",
   "expectedSamples": 2,
   "allProfilesMeasured": true,
@@ -23,42 +23,96 @@
         "uploadBytesPerSecond": -1
       },
       "metrics": {
-        "adventureVisibleMs": 375.80000000447035,
-        "caravanVisibleMs": 1188,
-        "adventureToCaravanMs": 812.1999999955297,
-        "fcpMs": 244,
-        "domContentLoadedMs": 112.5,
-        "loadEventEndMs": 186.5,
-        "snapshotAtMs": 1189.5,
-        "completedResourceCount": 26,
-        "completedResourceTransferBytes": 5911528,
-        "navigationTransferBytes": 900,
-        "completedTransferBytesIncludingNavigation": 5912428,
-        "completedEncodedBodyBytes": 5904328,
+        "adventureVisibleMs": 154.10000002384186,
+        "caravanVisibleMs": 1829.6000000238419,
+        "adventureToCaravanMs": 1675.5,
+        "fcpMs": 148,
+        "domContentLoadedMs": 55.800000071525574,
+        "loadEventEndMs": 56.200000047683716,
+        "snapshotAtMs": 1832.1000000238419,
+        "completedResourceCount": 27,
+        "completedResourceTransferBytes": 1103815,
+        "navigationTransferBytes": 1005,
+        "completedTransferBytesIncludingNavigation": 1104820,
+        "completedEncodedBodyBytes": 1096420,
         "resources": [
           {
-            "path": "/englearningapp/assets/index-BT1JvTRK.css",
-            "initiatorType": "link",
-            "startTimeMs": 8,
-            "durationMs": 5.899999998509884,
-            "transferBytes": 43350,
-            "encodedBodyBytes": 43050,
-            "decodedBodyBytes": 155456
+            "path": "/englearningapp/assets/index-Cpbio-Iv.js",
+            "initiatorType": "script",
+            "startTimeMs": 7.700000047683716,
+            "durationMs": 23.600000023841858,
+            "transferBytes": 116684,
+            "encodedBodyBytes": 116384,
+            "decodedBodyBytes": 362230
           },
           {
-            "path": "/englearningapp/assets/index-jswWaWVk.js",
-            "initiatorType": "script",
-            "startTimeMs": 8,
-            "durationMs": 46.30000000447035,
-            "transferBytes": 834617,
-            "encodedBodyBytes": 834317,
-            "decodedBodyBytes": 2957952
+            "path": "/englearningapp/assets/preload-helper-DxY8VoIc.js",
+            "initiatorType": "other",
+            "startTimeMs": 7.800000071525574,
+            "durationMs": 12.399999976158142,
+            "transferBytes": 1111,
+            "encodedBodyBytes": 811,
+            "decodedBodyBytes": 1534
+          },
+          {
+            "path": "/englearningapp/assets/enemyPatterns-qH1Dt3gq.js",
+            "initiatorType": "other",
+            "startTimeMs": 7.800000071525574,
+            "durationMs": 13.399999976158142,
+            "transferBytes": 1728,
+            "encodedBodyBytes": 1428,
+            "decodedBodyBytes": 3151
+          },
+          {
+            "path": "/englearningapp/assets/synergy-C_Zsfzks.js",
+            "initiatorType": "other",
+            "startTimeMs": 7.800000071525574,
+            "durationMs": 16.399999976158142,
+            "transferBytes": 983,
+            "encodedBodyBytes": 683,
+            "decodedBodyBytes": 1175
+          },
+          {
+            "path": "/englearningapp/assets/golden-DBu4N14e.js",
+            "initiatorType": "other",
+            "startTimeMs": 7.800000071525574,
+            "durationMs": 17.199999928474426,
+            "transferBytes": 999,
+            "encodedBodyBytes": 699,
+            "decodedBodyBytes": 1053
+          },
+          {
+            "path": "/englearningapp/assets/uiStore-rQLL24PY.js",
+            "initiatorType": "other",
+            "startTimeMs": 7.800000071525574,
+            "durationMs": 31.199999928474426,
+            "transferBytes": 228458,
+            "encodedBodyBytes": 228158,
+            "decodedBodyBytes": 821560
+          },
+          {
+            "path": "/englearningapp/assets/battleStore-BOJR2npa.js",
+            "initiatorType": "other",
+            "startTimeMs": 7.899999976158142,
+            "durationMs": 20.100000023841858,
+            "transferBytes": 31386,
+            "encodedBodyBytes": 31086,
+            "decodedBodyBytes": 83699
+          },
+          {
+            "path": "/englearningapp/assets/index-Dl8Tmb53.css",
+            "initiatorType": "link",
+            "startTimeMs": 7.899999976158142,
+            "durationMs": 21.100000023841858,
+            "transferBytes": 43135,
+            "encodedBodyBytes": 42835,
+            "decodedBodyBytes": 154045
           },
           {
             "path": "/englearningapp/assets/roboto-latin-700-normal-BZpUvMxY.woff2",
             "initiatorType": "css",
-            "startTimeMs": 168,
-            "durationMs": 1.7000000029802322,
+            "startTimeMs": 73.5,
+            "durationMs": 3,
             "transferBytes": 22540,
             "encodedBodyBytes": 22240,
             "decodedBodyBytes": 22240
@@ -66,8 +120,8 @@
           {
             "path": "/englearningapp/assets/pixelify-sans-latin-700-normal-D3Xxx3QE.woff2",
             "initiatorType": "css",
-            "startTimeMs": 171.10000000149012,
-            "durationMs": 1.2000000029802322,
+            "startTimeMs": 77,
+            "durationMs": 2.5,
             "transferBytes": 8204,
             "encodedBodyBytes": 7904,
             "decodedBodyBytes": 7904
@@ -75,204 +129,159 @@
           {
             "path": "/englearningapp/assets/pixelify-sans-latin-400-normal-DLrIX9QE.woff2",
             "initiatorType": "css",
-            "startTimeMs": 177.20000000298023,
-            "durationMs": 1.6999999955296516,
+            "startTimeMs": 83.89999997615814,
+            "durationMs": 2.3000000715255737,
             "transferBytes": 7992,
             "encodedBodyBytes": 7692,
             "decodedBodyBytes": 7692
           },
           {
+            "path": "/englearningapp/assets/backgrounds-DEqRkGEa.js",
+            "initiatorType": "script",
+            "startTimeMs": 91.70000004768372,
+            "durationMs": 9.399999976158142,
+            "transferBytes": 3481,
+            "encodedBodyBytes": 3181,
+            "decodedBodyBytes": 7157
+          },
+          {
+            "path": "/englearningapp/assets/phaser.esm-5wlkaNVP.js",
+            "initiatorType": "script",
+            "startTimeMs": 91.70000004768372,
+            "durationMs": 71.39999997615814,
+            "transferBytes": 354606,
+            "encodedBodyBytes": 354306,
+            "decodedBodyBytes": 1367948
+          },
+          {
             "path": "/englearningapp/assets/press-start-2p-latin-400-normal-_wFEWmAB.woff2",
             "initiatorType": "css",
-            "startTimeMs": 206.39999999850988,
-            "durationMs": 2.600000001490116,
+            "startTimeMs": 92.80000007152557,
+            "durationMs": 7.699999928474426,
             "transferBytes": 12812,
             "encodedBodyBytes": 12512,
             "decodedBodyBytes": 12512
           },
           {
+            "path": "/englearningapp/assets/MapScene-CJLYAmqo.js",
+            "initiatorType": "script",
+            "startTimeMs": 93,
+            "durationMs": 8.300000071525574,
+            "transferBytes": 2006,
+            "encodedBodyBytes": 1706,
+            "decodedBodyBytes": 3326
+          },
+          {
+            "path": "/englearningapp/assets/sprites-BtmRpVen.js",
+            "initiatorType": "script",
+            "startTimeMs": 93.10000002384186,
+            "durationMs": 9.700000047683716,
+            "transferBytes": 5546,
+            "encodedBodyBytes": 5246,
+            "decodedBodyBytes": 14729
+          },
+          {
+            "path": "/englearningapp/assets/fx-ByQevoAA.js",
+            "initiatorType": "script",
+            "startTimeMs": 93.10000002384186,
+            "durationMs": 13.100000023841858,
+            "transferBytes": 2429,
+            "encodedBodyBytes": 2129,
+            "decodedBodyBytes": 5284
+          },
+          {
+            "path": "/englearningapp/assets/enemyNames-eWrsdOKV.js",
+            "initiatorType": "script",
+            "startTimeMs": 93.20000004768372,
+            "durationMs": 15.399999976158142,
+            "transferBytes": 644,
+            "encodedBodyBytes": 344,
+            "decodedBodyBytes": 344
+          },
+          {
+            "path": "/englearningapp/assets/MainScene-fzPzzbJQ.js",
+            "initiatorType": "script",
+            "startTimeMs": 93.20000004768372,
+            "durationMs": 18.100000023841858,
+            "transferBytes": 16435,
+            "encodedBodyBytes": 16135,
+            "decodedBodyBytes": 51006
+          },
+          {
             "path": "/englearningapp/assets/r3-D-ysuqs4.js",
             "initiatorType": "script",
-            "startTimeMs": 207.10000000149012,
-            "durationMs": 16.200000002980232,
-            "transferBytes": 131944,
-            "encodedBodyBytes": 131644,
+            "startTimeMs": 94,
+            "durationMs": 37.200000047683716,
+            "transferBytes": 130789,
+            "encodedBodyBytes": 130489,
             "decodedBodyBytes": 477520
           },
           {
             "path": "/englearningapp/assets/vocab-r3-BiKWvN0R.js",
             "initiatorType": "script",
-            "startTimeMs": 207.20000000298023,
-            "durationMs": 11.399999998509884,
-            "transferBytes": 101848,
-            "encodedBodyBytes": 101548,
+            "startTimeMs": 94.10000002384186,
+            "durationMs": 33.10000002384186,
+            "transferBytes": 101088,
+            "encodedBodyBytes": 100788,
             "decodedBodyBytes": 298768
           },
           {
             "path": "/englearningapp/favicon-32.png",
             "initiatorType": "other",
-            "startTimeMs": 252.30000000447035,
-            "durationMs": 1.5999999940395355,
+            "startTimeMs": 104.30000007152557,
+            "durationMs": 7.399999976158142,
             "transferBytes": 528,
             "encodedBodyBytes": 228,
             "decodedBodyBytes": 228
           },
           {
-            "path": "/englearningapp/assets/generated-vocab-B7huQWvP.js",
+            "path": "/englearningapp/assets/AdventureModal-BsM-HIGP.js",
             "initiatorType": "script",
-            "startTimeMs": 310.5,
-            "durationMs": 125.10000000149012,
-            "transferBytes": 1383794,
-            "encodedBodyBytes": 1383494,
-            "decodedBodyBytes": 5536389
+            "startTimeMs": 455.8000000715256,
+            "durationMs": 4,
+            "transferBytes": 2005,
+            "encodedBodyBytes": 1705,
+            "decodedBodyBytes": 3291
           },
           {
-            "path": "/englearningapp/assets/r0-Df0Q-oT4.js",
+            "path": "/englearningapp/assets/Modal-DiCNCMIb.js",
             "initiatorType": "script",
-            "startTimeMs": 310.6000000014901,
-            "durationMs": 9.299999997019768,
-            "transferBytes": 83212,
-            "encodedBodyBytes": 82912,
-            "decodedBodyBytes": 323224
+            "startTimeMs": 455.89999997615814,
+            "durationMs": 3.8000000715255737,
+            "transferBytes": 1284,
+            "encodedBodyBytes": 984,
+            "decodedBodyBytes": 984
           },
           {
-            "path": "/englearningapp/assets/vocab-r0-BTNE6Jb2.js",
+            "path": "/englearningapp/assets/CaravanModal-CYd_pKiA.js",
             "initiatorType": "script",
-            "startTimeMs": 310.70000000298023,
-            "durationMs": 7.5,
-            "transferBytes": 64560,
-            "encodedBodyBytes": 64260,
-            "decodedBodyBytes": 191096
+            "startTimeMs": 1039.2000000476837,
+            "durationMs": 4.100000023841858,
+            "transferBytes": 5041,
+            "encodedBodyBytes": 4741,
+            "decodedBodyBytes": 12438
           },
           {
-            "path": "/englearningapp/assets/r1-yzEskPh7.js",
+            "path": "/englearningapp/assets/useSpeak-CMKuxe2w.js",
             "initiatorType": "script",
-            "startTimeMs": 329.5,
-            "durationMs": 10.700000002980232,
-            "transferBytes": 85265,
-            "encodedBodyBytes": 84965,
-            "decodedBodyBytes": 332084
+            "startTimeMs": 1039.3000000715256,
+            "durationMs": 3.899999976158142,
+            "transferBytes": 913,
+            "encodedBodyBytes": 613,
+            "decodedBodyBytes": 1186
           },
           {
-            "path": "/englearningapp/assets/vocab-r1-DmsiodDD.js",
-            "initiatorType": "script",
-            "startTimeMs": 329.6000000014901,
-            "durationMs": 9.399999998509884,
-            "transferBytes": 74115,
-            "encodedBodyBytes": 73815,
-            "decodedBodyBytes": 210127
-          },
-          {
-            "path": "/englearningapp/assets/vocab-r2-D6x8RCAV.js",
-            "initiatorType": "script",
-            "startTimeMs": 345.5,
-            "durationMs": 8.100000001490116,
-            "transferBytes": 71653,
-            "encodedBodyBytes": 71353,
-            "decodedBodyBytes": 208459
-          },
-          {
-            "path": "/englearningapp/assets/r2-D1chMa72.js",
-            "initiatorType": "script",
-            "startTimeMs": 345.5,
-            "durationMs": 8.899999998509884,
-            "transferBytes": 86652,
-            "encodedBodyBytes": 86352,
-            "decodedBodyBytes": 319567
-          },
-          {
-            "path": "/englearningapp/assets/r4-DRSdZzCN.js",
-            "initiatorType": "script",
-            "startTimeMs": 360.80000000447035,
-            "durationMs": 15.199999995529652,
-            "transferBytes": 143998,
-            "encodedBodyBytes": 143698,
-            "decodedBodyBytes": 493242
-          },
-          {
-            "path": "/englearningapp/assets/vocab-r4-fttVhAhZ.js",
-            "initiatorType": "script",
-            "startTimeMs": 360.8999999985099,
-            "durationMs": 12.300000004470348,
-            "transferBytes": 109432,
-            "encodedBodyBytes": 109132,
-            "decodedBodyBytes": 313478
-          },
-          {
-            "path": "/englearningapp/assets/vocab-r5-BNuEWJWY.js",
-            "initiatorType": "script",
-            "startTimeMs": 378.70000000298023,
-            "durationMs": 13.600000001490116,
-            "transferBytes": 139494,
-            "encodedBodyBytes": 139194,
-            "decodedBodyBytes": 405462
-          },
-          {
-            "path": "/englearningapp/assets/r5-DEp3ziuU.js",
-            "initiatorType": "script",
-            "startTimeMs": 378.70000000298023,
-            "durationMs": 18.399999998509884,
-            "transferBytes": 210509,
-            "encodedBodyBytes": 210209,
-            "decodedBodyBytes": 706062
-          },
-          {
-            "path": "/englearningapp/assets/vocab-r6-CKGrYnd-.js",
-            "initiatorType": "script",
-            "startTimeMs": 399.5,
-            "durationMs": 32.600000001490116,
-            "transferBytes": 310745,
-            "encodedBodyBytes": 310445,
-            "decodedBodyBytes": 983609
-          },
-          {
-            "path": "/englearningapp/assets/r6-Z8OkX5Ev.js",
-            "initiatorType": "script",
-            "startTimeMs": 399.5,
-            "durationMs": 36.70000000298023,
-            "transferBytes": 412432,
-            "encodedBodyBytes": 412132,
-            "decodedBodyBytes": 1363403
-          },
-          {
-            "path": "/englearningapp/assets/vocab-r7-ClxLhbaF.js",
-            "initiatorType": "script",
-            "startTimeMs": 457.30000000447035,
-            "durationMs": 27.19999999552965,
-            "transferBytes": 341935,
-            "encodedBodyBytes": 341635,
-            "decodedBodyBytes": 1169034
-          },
-          {
-            "path": "/englearningapp/assets/r7-Bd0sJllY.js",
-            "initiatorType": "script",
-            "startTimeMs": 457.30000000447035,
-            "durationMs": 31.899999998509884,
-            "transferBytes": 483910,
-            "encodedBodyBytes": 483610,
-            "decodedBodyBytes": 1407427
-          },
-          {
-            "path": "/englearningapp/assets/vocab-r8-CPTOGCjo.js",
-            "initiatorType": "script",
-            "startTimeMs": 577.8000000044703,
-            "durationMs": 18,
-            "transferBytes": 307463,
-            "encodedBodyBytes": 307163,
-            "decodedBodyBytes": 1060883
-          },
-          {
-            "path": "/englearningapp/assets/r8-CjlMG6is.js",
-            "initiatorType": "script",
-            "startTimeMs": 577.8000000044703,
-            "durationMs": 22.599999994039536,
-            "transferBytes": 438524,
-            "encodedBodyBytes": 438224,
-            "decodedBodyBytes": 1278866
+            "path": "/englearningapp/assets/CaravanModal-CHT470hu.css",
+            "initiatorType": "link",
+            "startTimeMs": 1039.3999999761581,
+            "durationMs": 3.700000047683716,
+            "transferBytes": 988,
+            "encodedBodyBytes": 688,
+            "decodedBodyBytes": 1843
           }
         ]
       },
-      "browserVersion": "157.0.8103.79"
+      "browserVersion": "158.0.8127.37"
     },
     {
       "profile": {
@@ -285,42 +294,96 @@
         "uploadBytesPerSecond": 125000
       },
       "metrics": {
-        "adventureVisibleMs": 2555.39999999851,
-        "caravanVisibleMs": 3192.2000000029802,
-        "adventureToCaravanMs": 636.8000000044703,
-        "fcpMs": 2472,
-        "domContentLoadedMs": 2194,
-        "loadEventEndMs": 2769,
-        "snapshotAtMs": 3199.8000000044703,
-        "completedResourceCount": 9,
-        "completedResourceTransferBytes": 1163835,
-        "navigationTransferBytes": 900,
-        "completedTransferBytesIncludingNavigation": 1164735,
-        "completedEncodedBodyBytes": 1161735,
+        "adventureVisibleMs": 1329.1999999284744,
+        "caravanVisibleMs": 2622.399999976158,
+        "adventureToCaravanMs": 1293.2000000476837,
+        "fcpMs": 1276,
+        "domContentLoadedMs": 1130.2999999523163,
+        "loadEventEndMs": 1131.1000000238419,
+        "snapshotAtMs": 2626,
+        "completedResourceCount": 26,
+        "completedResourceTransferBytes": 749209,
+        "navigationTransferBytes": 1005,
+        "completedTransferBytesIncludingNavigation": 750214,
+        "completedEncodedBodyBytes": 742114,
         "resources": [
           {
-            "path": "/englearningapp/assets/index-jswWaWVk.js",
+            "path": "/englearningapp/assets/index-Cpbio-Iv.js",
             "initiatorType": "script",
-            "startTimeMs": 114.70000000298023,
-            "durationMs": 1860.1000000014901,
-            "transferBytes": 834617,
-            "encodedBodyBytes": 834317,
-            "decodedBodyBytes": 2957952
+            "startTimeMs": 115.79999995231628,
+            "durationMs": 734.2000000476837,
+            "transferBytes": 116684,
+            "encodedBodyBytes": 116384,
+            "decodedBodyBytes": 362230
           },
           {
-            "path": "/englearningapp/assets/index-BT1JvTRK.css",
+            "path": "/englearningapp/assets/preload-helper-DxY8VoIc.js",
+            "initiatorType": "other",
+            "startTimeMs": 115.89999997615814,
+            "durationMs": 113.20000004768372,
+            "transferBytes": 1111,
+            "encodedBodyBytes": 811,
+            "decodedBodyBytes": 1534
+          },
+          {
+            "path": "/englearningapp/assets/enemyPatterns-qH1Dt3gq.js",
+            "initiatorType": "other",
+            "startTimeMs": 115.89999997615814,
+            "durationMs": 130.5,
+            "transferBytes": 1728,
+            "encodedBodyBytes": 1428,
+            "decodedBodyBytes": 3151
+          },
+          {
+            "path": "/englearningapp/assets/uiStore-rQLL24PY.js",
+            "initiatorType": "other",
+            "startTimeMs": 115.89999997615814,
+            "durationMs": 961.7999999523163,
+            "transferBytes": 228458,
+            "encodedBodyBytes": 228158,
+            "decodedBodyBytes": 821560
+          },
+          {
+            "path": "/englearningapp/assets/synergy-C_Zsfzks.js",
+            "initiatorType": "other",
+            "startTimeMs": 116.60000002384186,
+            "durationMs": 118.5,
+            "transferBytes": 983,
+            "encodedBodyBytes": 683,
+            "decodedBodyBytes": 1175
+          },
+          {
+            "path": "/englearningapp/assets/golden-DBu4N14e.js",
+            "initiatorType": "other",
+            "startTimeMs": 116.60000002384186,
+            "durationMs": 223.5,
+            "transferBytes": 999,
+            "encodedBodyBytes": 699,
+            "decodedBodyBytes": 1053
+          },
+          {
+            "path": "/englearningapp/assets/index-Dl8Tmb53.css",
             "initiatorType": "link",
-            "startTimeMs": 115.39999999850988,
-            "durationMs": 272.30000000447035,
-            "transferBytes": 43350,
-            "encodedBodyBytes": 43050,
-            "decodedBodyBytes": 155456
+            "startTimeMs": 116.60000002384186,
+            "durationMs": 429.89999997615814,
+            "transferBytes": 43135,
+            "encodedBodyBytes": 42835,
+            "decodedBodyBytes": 154045
+          },
+          {
+            "path": "/englearningapp/assets/battleStore-BOJR2npa.js",
+            "initiatorType": "other",
+            "startTimeMs": 116.60000002384186,
+            "durationMs": 463,
+            "transferBytes": 31386,
+            "encodedBodyBytes": 31086,
+            "decodedBodyBytes": 83699
           },
           {
             "path": "/englearningapp/assets/roboto-latin-700-normal-BZpUvMxY.woff2",
             "initiatorType": "css",
-            "startTimeMs": 2401.7000000029802,
-            "durationMs": 184.69999999552965,
+            "startTimeMs": 1202.3999999761581,
+            "durationMs": 211.5,
             "transferBytes": 22540,
             "encodedBodyBytes": 22240,
             "decodedBodyBytes": 22240
@@ -328,8 +391,8 @@
           {
             "path": "/englearningapp/assets/pixelify-sans-latin-700-normal-D3Xxx3QE.woff2",
             "initiatorType": "css",
-            "startTimeMs": 2414.39999999851,
-            "durationMs": 138.90000000596046,
+            "startTimeMs": 1213.7999999523163,
+            "durationMs": 133.70000004768372,
             "transferBytes": 8204,
             "encodedBodyBytes": 7904,
             "decodedBodyBytes": 7904
@@ -337,51 +400,150 @@
           {
             "path": "/englearningapp/assets/pixelify-sans-latin-400-normal-DLrIX9QE.woff2",
             "initiatorType": "css",
-            "startTimeMs": 2442.10000000149,
-            "durationMs": 141.70000000298023,
+            "startTimeMs": 1241.2999999523163,
+            "durationMs": 139.20000004768372,
             "transferBytes": 7992,
             "encodedBodyBytes": 7692,
             "decodedBodyBytes": 7692
           },
           {
+            "path": "/englearningapp/assets/backgrounds-DEqRkGEa.js",
+            "initiatorType": "script",
+            "startTimeMs": 1275.3999999761581,
+            "durationMs": 132.5,
+            "transferBytes": 3481,
+            "encodedBodyBytes": 3181,
+            "decodedBodyBytes": 7157
+          },
+          {
             "path": "/englearningapp/assets/press-start-2p-latin-400-normal-_wFEWmAB.woff2",
             "initiatorType": "css",
-            "startTimeMs": 2504.7000000029802,
-            "durationMs": 177.5,
+            "startTimeMs": 1279.6000000238419,
+            "durationMs": 172.79999995231628,
             "transferBytes": 12812,
             "encodedBodyBytes": 12512,
             "decodedBodyBytes": 12512
           },
           {
-            "path": "/englearningapp/assets/r3-D-ysuqs4.js",
+            "path": "/englearningapp/assets/MapScene-CJLYAmqo.js",
             "initiatorType": "script",
-            "startTimeMs": 2508.5,
-            "durationMs": 594.3000000044703,
-            "transferBytes": 131944,
-            "encodedBodyBytes": 131644,
-            "decodedBodyBytes": 477520
+            "startTimeMs": 1279.6999999284744,
+            "durationMs": 181.90000009536743,
+            "transferBytes": 2006,
+            "encodedBodyBytes": 1706,
+            "decodedBodyBytes": 3326
+          },
+          {
+            "path": "/englearningapp/assets/sprites-BtmRpVen.js",
+            "initiatorType": "script",
+            "startTimeMs": 1280.5,
+            "durationMs": 223.5,
+            "transferBytes": 5546,
+            "encodedBodyBytes": 5246,
+            "decodedBodyBytes": 14729
+          },
+          {
+            "path": "/englearningapp/assets/fx-ByQevoAA.js",
+            "initiatorType": "script",
+            "startTimeMs": 1280.5,
+            "durationMs": 238.5,
+            "transferBytes": 2429,
+            "encodedBodyBytes": 2129,
+            "decodedBodyBytes": 5284
+          },
+          {
+            "path": "/englearningapp/assets/enemyNames-eWrsdOKV.js",
+            "initiatorType": "script",
+            "startTimeMs": 1280.6999999284744,
+            "durationMs": 280.3000000715256,
+            "transferBytes": 644,
+            "encodedBodyBytes": 344,
+            "decodedBodyBytes": 344
+          },
+          {
+            "path": "/englearningapp/assets/MainScene-fzPzzbJQ.js",
+            "initiatorType": "script",
+            "startTimeMs": 1280.6999999284744,
+            "durationMs": 313.3000000715256,
+            "transferBytes": 16435,
+            "encodedBodyBytes": 16135,
+            "decodedBodyBytes": 51006
           },
           {
             "path": "/englearningapp/assets/vocab-r3-BiKWvN0R.js",
             "initiatorType": "script",
-            "startTimeMs": 2509.10000000149,
-            "durationMs": 533.7000000029802,
-            "transferBytes": 101848,
-            "encodedBodyBytes": 101548,
+            "startTimeMs": 1284.6000000238419,
+            "durationMs": 942.2999999523163,
+            "transferBytes": 101088,
+            "encodedBodyBytes": 100788,
             "decodedBodyBytes": 298768
+          },
+          {
+            "path": "/englearningapp/assets/r3-D-ysuqs4.js",
+            "initiatorType": "script",
+            "startTimeMs": 1284.6000000238419,
+            "durationMs": 1031.8999999761581,
+            "transferBytes": 130789,
+            "encodedBodyBytes": 130489,
+            "decodedBodyBytes": 477520
           },
           {
             "path": "/englearningapp/favicon-32.png",
             "initiatorType": "other",
-            "startTimeMs": 3003.2000000029802,
-            "durationMs": 102.19999999552965,
+            "startTimeMs": 1299.7999999523163,
+            "durationMs": 330.2000000476837,
             "transferBytes": 528,
             "encodedBodyBytes": 228,
             "decodedBodyBytes": 228
+          },
+          {
+            "path": "/englearningapp/assets/AdventureModal-BsM-HIGP.js",
+            "initiatorType": "script",
+            "startTimeMs": 1386.1999999284744,
+            "durationMs": 297.3000000715256,
+            "transferBytes": 2005,
+            "encodedBodyBytes": 1705,
+            "decodedBodyBytes": 3291
+          },
+          {
+            "path": "/englearningapp/assets/Modal-DiCNCMIb.js",
+            "initiatorType": "script",
+            "startTimeMs": 1386.5,
+            "durationMs": 318.60000002384186,
+            "transferBytes": 1284,
+            "encodedBodyBytes": 984,
+            "decodedBodyBytes": 984
+          },
+          {
+            "path": "/englearningapp/assets/useSpeak-CMKuxe2w.js",
+            "initiatorType": "script",
+            "startTimeMs": 2294.100000023842,
+            "durationMs": 103.89999997615814,
+            "transferBytes": 913,
+            "encodedBodyBytes": 613,
+            "decodedBodyBytes": 1186
+          },
+          {
+            "path": "/englearningapp/assets/CaravanModal-CYd_pKiA.js",
+            "initiatorType": "script",
+            "startTimeMs": 2294.100000023842,
+            "durationMs": 127.79999995231628,
+            "transferBytes": 5041,
+            "encodedBodyBytes": 4741,
+            "decodedBodyBytes": 12438
+          },
+          {
+            "path": "/englearningapp/assets/CaravanModal-CHT470hu.css",
+            "initiatorType": "link",
+            "startTimeMs": 2294.899999976158,
+            "durationMs": 112,
+            "transferBytes": 988,
+            "encodedBodyBytes": 688,
+            "decodedBodyBytes": 1843
           }
         ]
       },
-      "browserVersion": "157.0.8103.79"
+      "browserVersion": "158.0.8127.37"
     }
   ]
 }

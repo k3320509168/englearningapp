@@ -1,7 +1,12 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { LEARNING_EVIDENCE_KEY, MAX_LEARNING_EVIDENCE, clearLearningEvidence, readLearningEvidence, recordLearningEvidence } from './learningEvidence';
+import {
+  LEARNING_EVIDENCE_KEY, MAX_LEARNING_EVIDENCE, appendLearningEvidenceList, clearLearningEvidence,
+  evidenceContextFor, readLearningEvidence, recordLearningEvidence, sanitizeLearningEvidence,
+} from './learningEvidence';
 import type { LearningEvidence } from './learningEvidence';
+import { SAVE_VERSION, initialSave, migrateSave, useSaveStore } from '../store/saveStore';
+import { exportSaveCode, parseSaveCode } from '../cloud/cloudSave';
 const sample = (id: number): LearningEvidence => ({
   attemptId: `run:${id}`, runId: 'run', itemId: 'item', at: id, task: 'fixed-answer', skill: 'speaking',
   mode: 'typed', outcome: 'correct', source: 'quiz', voiceFallback: true,
@@ -35,4 +40,39 @@ it('儲存被停用不阻止遊戲作答', () => {
   vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('quota'); });
   expect(recordLearningEvidence(sample(1))).toBe(false);
   expect(() => clearLearningEvidence()).not.toThrow();
+});
+it('對照已審查情境輸出 objective/family/context，未審查題保持 unknown', () => {
+  expect(evidenceContextFor({
+    type: 'choice', skill: 'reading',
+    desc: '【職場文法】David ___ an engineer at a tech company in Taipei.',
+    options: ['A. is', 'B. am'], ans: 'A',
+  })).toEqual({ context: 'work', objective: 'g:be_verb', family: 'occupation' });
+  expect(evidenceContextFor({
+    type: 'choice', skill: 'reading', desc: 'Unreviewed question stem', options: ['A. one', 'B. two'], ans: 'A',
+  })).toEqual({ context: 'unknown' });
+});
+it('v28 存檔遷移與匯入匯出保留經清理的學習證據，舊版不從戰績補造', () => {
+  const reviewed: LearningEvidence = { ...sample(9), context: 'work', objective: 'g:be_verb', family: 'occupation' };
+  const dirty = { ...reviewed, transcript: 'leaky words', name: 'Student Name' };
+  const badSkipped = { ...sample(10), mode: 'skipped', outcome: 'correct' };
+  expect(sanitizeLearningEvidence([dirty, dirty, badSkipped])).toEqual([reviewed]);
+
+  let list: LearningEvidence[] = [];
+  for (let i = 0; i < 305; i++) list = appendLearningEvidenceList(list, sample(i));
+  expect(list).toHaveLength(MAX_LEARNING_EVIDENCE);
+
+  // 舊版存檔即使有圖鑑/知識紀錄，也不補造學習證據
+  const legacy = migrateSave({
+    ...initialSave,
+    codex: { k1: { question: { type: 'choice', desc: 'Old', options: ['A. a', 'B. b'], ans: 'A' }, correct: 10, wrong: 0, firstSeenAt: 1, lastSeenAt: 2 } },
+    knowledge: { k1: { wins: [1, 2], dueAt: 3 } },
+  }, 27);
+  expect(legacy.learningEvidence).toEqual([]);
+
+  // 主存檔可攜：匯出再解析後能經 migrateSave 保留學習證據且不外洩額外欄位
+  useSaveStore.setState({ ...structuredClone(initialSave), learningEvidence: [reviewed] });
+  const parsed = parseSaveCode(exportSaveCode());
+  expect(parsed?.version).toBe(SAVE_VERSION);
+  const restored = migrateSave(parsed!.state, parsed!.version);
+  expect(restored.learningEvidence).toEqual([reviewed]);
 });

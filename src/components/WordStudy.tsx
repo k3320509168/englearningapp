@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useMemo } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { useUiStore } from '../store/uiStore';
 import { useSaveStore } from '../store/saveStore';
-import { VOCAB, vocabByKey, vocabSenses, vocabKey } from '../game/vocab';
+import { VOCAB, loadGeneratedVocab, vocabByKey, vocabSenses, vocabKey } from '../game/vocab';
 import { masteryStars } from '../game/progression';
 import Modal from './Modal';
 import { useSpeak } from './useSpeak';
@@ -49,21 +49,32 @@ export default function WordStudy() {
   const openStudy = useUiStore(s => s.openStudy);
   const close = useUiStore(s => s.closeStudy);
   const [copied, setCopied] = useState(false);
+  const [vocabTick, setVocabTick] = useState(0);
 
-  // 取得全詞庫鍵值列表以便前後翻閱導航
+  // 打開跨區單字學習卡時才按需載入全域詞庫，載入完成後刷新詞條查詢
+  useEffect(() => {
+    if (!key) return;
+    let cancelled = false;
+    void loadGeneratedVocab().then(() => {
+      if (!cancelled) setVocabTick(v => v + 1);
+    });
+    return () => { cancelled = true; };
+  }, [key]);
+
+  // 取得全詞庫鍵值列表以便前後翻閱導航（保留即時讀取，讓動態補入詞條後重渲染立即生效）
   const vocabKeys = Object.keys(VOCAB);
 
   // 尋找規範化的標準大寫 Key，確保大小寫容錯與索引精確匹配
   const canonicalKey = useMemo(() => {
-    if (!key) return null;
+    if (!key || vocabTick < 0) return null;
     const direct = key.toUpperCase();
     if (VOCAB[direct]) return direct;
     const stripped = direct.replace(/[^A-Z]/g, '');
     if (VOCAB[stripped]) return stripped;
     return direct;
-  }, [key]);
+  }, [key, vocabTick]);
 
-  const currentIndex = useMemo(() => (canonicalKey ? vocabKeys.indexOf(canonicalKey) : -1), [canonicalKey, vocabKeys]);
+  const currentIndex = canonicalKey ? vocabKeys.indexOf(canonicalKey) : -1;
 
   // 前後導航切換
   const hasPrev = currentIndex > 0;

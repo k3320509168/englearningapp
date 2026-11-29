@@ -11,7 +11,8 @@ import { useSaveStore } from '../store/saveStore';
 import { sfx } from '../game/sfx';
 import { useSpeak } from './useSpeak';
 import { keepFocus } from './keepFocus';
-import { evidenceItemId, newEvidenceRunId, recordLearningEvidence } from '../game/learningEvidence';
+import { evidenceContextFor, evidenceItemId, newEvidenceRunId, recordLearningEvidence } from '../game/learningEvidence';
+import type { LearningEvidence } from '../game/learningEvidence';
 
 // 測驗作答：一題一題出，答完立刻顯示對錯與正確答案，按「下一題」繼續。
 // 沒有計時、不扣血；答錯的字一樣記進錯題本。聽力題一出就播放，可以重播、慢速。
@@ -57,7 +58,8 @@ export default function QuizRunner({ questions, label, onAnswer, lastLabel = '�
     if (!raw || submitted.current.has(idx)) return false;
     submitted.current.add(idx);
     const audio = audioRequests.current.get(idx);
-    recordLearningEvidence({
+    const meta = evidenceContextFor(raw);
+    const entry: LearningEvidence = {
       attemptId: `${runId.current}:${idx}`, runId: runId.current, itemId: evidenceItemId(raw),
       at: Date.now(), task: 'fixed-answer', skill: questionSkill(raw),
       mode: skipped ? 'skipped' : q.type === 'voice' ? 'speech' : q.type === 'choice' ? 'choice' : 'typed',
@@ -65,8 +67,10 @@ export default function QuizRunner({ questions, label, onAnswer, lastLabel = '�
       source: blind ? 'blind' : review ? 'review' : 'quiz',
       voiceFallback: raw.type === 'voice' && q.type !== 'voice',
       modelAudioRequested: audio?.model ?? false, listeningPlaysRequested: audio?.plays ?? 0,
-      slowAudioRequested: audio?.slow ?? false, context: 'unknown',
-    });
+      slowAudioRequested: audio?.slow ?? false, ...meta,
+    };
+    recordLearningEvidence(entry);
+    useSaveStore.getState().appendLearningEvidence(entry);
     return true;
   };
   // 不顯示對錯：答完直接換下一題

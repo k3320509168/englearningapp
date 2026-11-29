@@ -10,6 +10,7 @@ import { useRegionBankReady } from './useRegionBankReady';
 import { sfx } from '../game/sfx';
 import { keepFocus } from './keepFocus';
 import { quickSpellingExtra } from '../game/questionHelp';
+import { loadGeneratedVocab } from '../game/vocab';
 import { answerLabel } from '../game/answerLabel';
 
 // 每日素材本：60 秒狂熱快答。只出玩家學過（圖鑑裡）的題目，答完立刻下一題，練語感和反應速度；
@@ -33,6 +34,15 @@ export default function RushModal() {
   const inputRef = useRef<HTMLInputElement>(null);
   const say = useSpeak();
   const q = questions?.[idx % (questions?.length || 1)];
+  const [, setVocabTick] = useState(0);
+  // 打開快答挑戰時按需載入全域詞庫以補足跨區拼寫提示
+  useEffect(() => {
+    let cancelled = false;
+    void loadGeneratedVocab().then(() => {
+      if (!cancelled) setVocabTick(v => v + 1);
+    });
+    return () => { cancelled = true; };
+  }, []);
 
   const start = () => {
     if (!bankReady || runRef.current) return;

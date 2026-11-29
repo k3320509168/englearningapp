@@ -27,7 +27,7 @@ listening:[
 [2,'I thought I had mastered the topic until I had to explain it without looking at my notes.','直到不看筆記解釋時，我才發現自己未如原想那麼熟練。|我在第一次接觸主題前就已能完整解釋。|我認為只要有筆記就不需要理解。|老師已要求我永遠不得再看筆記。','thought...until... 表後來經驗修正原先自評。'],
 [3,'A correct answer obtained with a hint is useful practice, but it tells us less about independent recall than an answer produced unaided.','提示下答對有練習價值，但較難證明獨立回想能力。|提示下答對完全沒有任何學習價值。|有提示和無提示都已證明相同的獨立能力。|只要答案正確，就能確定沒有使用提示。','保留練習價值，同時區分能力證據的強弱。'],
 [3,'The progress is encouraging, though we need to see whether it persists after the intensive support has been withdrawn.','進步值得鼓勵，但還要觀察密集支援撤除後能否維持。|支援撤除後的表現已獲長期證實。|進步不存在，只是教師計分出錯。|說話者反對任何形式的學習支援。','persistence after withdrawal 是尚待觀察的條件，不是否定已見進步。'],
-[3,'It is tempting to choose the familiar expression, but the question is testing whether it suits this particular relationship between the speakers.','熟悉表達容易讓人想選，但本題考的是它是否適合說話者關係。|最熟悉的說法在每種關係中都最恰當。|說話者之間的關係不會影響語氣。|本題只測拼字，完全不涉及使用情境。','familiarity 與 appropriateness 不同，語域取決於關係。']
+[3,'It is tempting to choose the familiar expression, but the question is testing whether it suits this particular relationship between the speakers.','熟悉表達容易讓人想選，但本題考的是它是否適合說話者關係。|平時最常聽到的自然說法，在多數正式或私下對談場合中往往都較為妥當。|這道題主要測驗考生是否能辨識詞彙意義，不太需要考量雙方的親疏遠近。|本題刻意設計用來檢查常見單字拼法，與兩位說話者在對話中的關係無關。','familiarity 與 appropriateness 不同，語域取決於關係。']
 ],
 voices:[
 ['autonomy','能自主作決定的能力或權利',1,'n.','The course gives learners greater autonomy.','課程給學習者更多自主空間。'],

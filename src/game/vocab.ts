@@ -176,6 +176,7 @@ const BASE_VOCAB: Record<string, VocabEntry> = {
 // 題目對應的單字：首屏包含基礎手寫詞庫；各分區題庫載入時透過 addBankVocab 注入，全域詞典則背景非同步載入
 export const VOCAB: Record<string, VocabEntry> = { ...BASE_VOCAB };
 
+const generatedKeys = new Set<string>();
 let generatedVocabPromise: Promise<void> | null = null;
 export function loadGeneratedVocab(): Promise<void> {
   if (!generatedVocabPromise) {
@@ -183,7 +184,10 @@ export function loadGeneratedVocab(): Promise<void> {
       .then(mod => {
         const data = mod.default as Record<string, VocabEntry>;
         for (const [k, v] of Object.entries(data)) {
-          if (!VOCAB[k]) VOCAB[k] = v;
+          if (!VOCAB[k]) {
+            VOCAB[k] = v;
+            generatedKeys.add(k);
+          }
         }
       })
       .catch(err => {
@@ -205,12 +209,17 @@ export function getRegionVocab(regionIdx: number): Record<string, VocabEntry> | 
   return REGION_VOCABS[regionIdx];
 }
 
-// CEFR 題庫的單字資料：分區域載入時加進來（已有的字不覆蓋）
+// CEFR 題庫的單字資料：分區域載入時加進來（優先覆蓋全域詞典的同名舊條目，已由分區載入的字不覆蓋）
 export function addBankVocab(vocab: Record<string, VocabEntry>, regionIdx?: number) {
   if (regionIdx !== undefined) {
     setRegionVocab(regionIdx, vocab);
   }
-  for (const [k, v] of Object.entries(vocab)) if (!VOCAB[k]) VOCAB[k] = v;
+  for (const [k, v] of Object.entries(vocab)) {
+    if (!VOCAB[k] || generatedKeys.has(k)) {
+      VOCAB[k] = v;
+      generatedKeys.delete(k);
+    }
+  }
 }
 
 // 單字的所有詞性與例句：有完整資料就用，沒有就用主要意思與例句；主要意思一定排第一個

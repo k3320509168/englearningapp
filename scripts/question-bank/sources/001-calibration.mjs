@@ -99,7 +99,7 @@ listening: [
 [2,'I grant the point, though it scarcely disposes of the larger objection.','我接受這一點，但它幾乎沒有解決較大的質疑。|我拒絕這一點，也承認所有質疑已解決。|我接受這一點，因此撤回所有反對。|我要求丟棄比較大的物品。','grant 是承認，scarcely disposes of 是否定已充分解決；有限承認不等於撤回主要質疑。'],
 [3,'One could admire the ingenuity of the justification without being remotely persuaded by it.','即使欣賞辯解的巧思，也可能完全不被說服。|欣賞巧思就必然接受辯解。|辯解已獲所有人一致認同。|說話者否認辯解有任何巧思可言。','without being remotely persuaded 把技巧評價與論證說服力分開；could 表示可有這種立場。'],
 [3,'The policy has acquired an air of inevitability that owes more to repetition than to any demonstration of necessity.','政策看似無可避免，主要因反覆宣傳，而非必要性已獲證明。|政策的必要性已透過充分證據確立。|政策從未被任何人重複提及。|說話者已證明政策在所有情況都不可能實施。','owes more to A than B 比較來源；質疑必然感的依據，不是證明政策不能實施。'],
-[3,'To say the outcome was foreseeable is not to say that any particular participant foresaw it, still less that they intended it.','結果可預見，不代表特定參與者真的預見，更不代表刻意造成。|結果可預見就證明所有人刻意促成。|所有參與者都已承認預見並計畫結果。|結果不可預見，因此沒有人需要解釋。','依序區分可預見性、實際預見與意圖；still less 進一步排除更強推論。']
+[3,'To say the outcome was foreseeable is not to say that any particular participant foresaw it, still less that they intended it.','結果可預見，不代表特定參與者真的預見，更不代表刻意造成。|既然這個結果事先就能預料，就表示參與其中的人多半也早有打算促成。|即使部分參與者事後並不承認自己的意圖，事件當下其實已超出可預見範圍。|說話者重點在於釐清責任，認為事前能預見風險便比刻意造成更值得追究。','依序區分可預見性、實際預見與意圖；still less 進一步排除更強推論。']
 ],
 voices: [['disingenuous','不坦誠而故作天真的'],['circumspection','行事審慎周全'],['a moot point','有爭議的論點；也可指已無實際意義的問題'],['damning with faint praise','以微弱稱讚暗示貶抑'],['a distinction without a difference','沒有實質差異的區分'],['The concession is more apparent than real','讓步表面大於實質'],['His professed neutrality rings decidedly hollow','他宣稱的中立聽來相當空洞'],['Foreseeability does not in itself establish intent','可預見性本身不能證明意圖']],
 words: [

@@ -1,8 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Modal from './Modal';
 import { dueMistakes, SWEEP_DAILY_MAX, SWEEP_PER_STREAK, SWEEP_STREAK, useSaveStore } from '../store/saveStore';
 import { useUiStore } from '../store/uiStore';
-import { VOCAB, vocabKey } from '../game/vocab';
+import { VOCAB, loadGeneratedVocab, vocabKey } from '../game/vocab';
 import { answerLabel } from '../game/answerLabel';
 import { questionKey } from '../game/battle';
 import { continueJourney } from '../game/startLevel';
@@ -23,6 +23,15 @@ export default function ReviewModal() {
   const due = useMemo(() => dueMistakes(mistakes, now, 50), [mistakes, now]);
   const total = Object.keys(mistakes).length;
   const sweepTickets = useSaveStore(s => s.sweepTickets);
+  const [, setVocabTick] = useState(0);
+  // 開啟複習視窗時才按需載入全域詞庫，確保跨區錯題可顯示「打開單字字典」按鈕
+  useEffect(() => {
+    let cancelled = false;
+    void loadGeneratedVocab().then(() => {
+      if (!cancelled) setVocabTick(v => v + 1);
+    });
+    return () => { cancelled = true; };
+  }, []);
   // 修煉場：直接在這裡練錯題，連續答對 5 題送 3 張掃蕩券
   const [training, setTraining] = useState<Question[] | null>(null);
   const [streak, setStreak] = useState(0);

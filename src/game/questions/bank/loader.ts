@@ -22,10 +22,11 @@ export function loadBank(regionIdx: number): Promise<void> {
   return pending.get(regionIdx)!;
 }
 
-// 先載入目前區域（最快能玩），其餘的在背景依序載入
+// 先載入目前區域（最快能玩），其餘分區與全域詞庫並行載入避免串行阻塞
 export async function loadBanksFrom(regionIdx: number): Promise<void> {
   await loadBank(regionIdx);
-  // 背景空閒時間非同步載入全域詞庫，絕不阻塞主執行緒首屏
-  void loadGeneratedVocab();
-  for (let i = 0; i < BANK_COUNT; i++) await loadBank(i);
+  await Promise.all([
+    loadGeneratedVocab(),
+    ...Array.from({ length: BANK_COUNT }, (_, i) => loadBank(i)),
+  ]);
 }

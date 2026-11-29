@@ -27,7 +27,7 @@ listening:[
 [2,'By the time we realised the settings had changed, several files had already been shared publicly.','發現設定改變時，已有幾個檔案公開分享。|設定在所有檔案刪除後才改變。|我們在任何檔案公開前就已發現並阻止。|所有檔案都確定從未對外分享。','兩個過去完成式交代發現前已發生的設定變化和公開分享。'],
 [3,'An improvement in average performance does not necessarily mean that every user will notice a difference.','平均表現提升不代表每位使用者都會察覺差異。|每位使用者的表現都已被證明完全相同。|平均表現提升必定代表任何人都受益。|只要有人沒察覺差異，平均數就一定是錯的。','not necessarily 阻止從平均推到每一個個體的過度概括。'],
 [3,'I would be more comfortable recommending it if the company were clearer about how long the data is retained.','若公司更清楚說明資料保留多久，我會更願意推薦。|公司已清楚說明保留時間，所以我無條件推薦。|我只關心裝置的外觀，資料政策不重要。|公司已承諾完全不收集任何資料。','假設語氣表達推薦的保留條件；沒有斷言公司不收集資料。'],
-[3,'The screenshot may be genuine, but without the surrounding conversation we cannot be sure what the message was responding to.','截圖可能是真的，但缺少前後文就難以確定訊息回應的是什麼。|截圖真實就能保證所有解讀都正確。|缺少前後文足以證明截圖是偽造的。|我們已經完整掌握對話中的每個細節。','區分影像真實性與語境完整性；缺脈絡不直接證明造假。']
+[3,'The screenshot may be genuine, but without the surrounding conversation we cannot be sure what the message was responding to.','截圖可能是真的，但缺少前後文就難以確定訊息回應的是什麼。|只要能確認這張截圖並未經過修圖，我們就能夠安心採信其中的解讀方向。|由於目前手邊缺乏前後對話紀錄，這已足以說明該張截圖是刻意剪輯造假。|我們大致已看過前後幾則關鍵對話，因此對這段訊息的來龍去脈相當清楚。','區分影像真實性與語境完整性；缺脈絡不直接證明造假。']
 ],
 voices:[
 ['interdependent','彼此依賴而互相影響的',1,'adj.','The two systems are interdependent.','這兩套系統互相依賴。'],

@@ -1,3 +1,5 @@
+import { appendLearningEvidenceList, sanitizeLearningEvidence } from '../game/learningEvidence';
+import type { LearningEvidence } from '../game/learningEvidence';
 import { revisedLexicalKeys, revisedQuestion } from '../game/questionRevisions';
 import { allowance, allowanceCap, catchupXp, frontierRecommendedLevel, isCatchupSource } from '../game/xpCatchup';
 import { firstClearXp, learningXp } from '../game/experiencePool';
@@ -56,7 +58,7 @@ import type { WorldBossReward } from '../game/worldBoss';
 
 // 玩家存檔（存在瀏覽器 localStorage）。
 // 修改資料結構時：SAVE_VERSION +1，並在 migrateSave 補上舊版轉換，避免舊存檔壞掉。
-export const SAVE_VERSION = 27;
+export const SAVE_VERSION = 28;
 
 // 錯題本＝間隔重複（SRS）的複習清單：box 越高，下次複習間隔越長
 export interface MistakeRecord {
@@ -205,6 +207,7 @@ interface SaveData {
   skillBossCleared: string[];
   // 戰鬥中已看過的情境提示
   hintsSeen: string[];
+  learningEvidence: LearningEvidence[];
   _weaponBossBackfilled?: boolean;
 }
 
@@ -302,6 +305,7 @@ interface SaveActions {
   setLeader: (id: MemberId) => void;
   placeMember: (id: MemberId, slot: number) => void; // 拖拉英雄到第 slot 格（0 = 隊長）：換位、替換或補上空位
   clearParty: () => void; // 一鍵撤下：只留主角當隊長
+  appendLearningEvidence: (entry: LearningEvidence) => void;
   resetProgress: () => void; // 全部歸零，從建立主角重新開始
 }
 
@@ -375,6 +379,7 @@ export const initialSave: SaveData = {
   weekly: null,
   skillBossCleared: [],
   hintsSeen: [],
+  learningEvidence: [],
 };
 
 export const TICKET_BUY_WEEKLY = 5;
@@ -663,6 +668,10 @@ export function migrateSave(persisted: unknown, version: number): SaveData {
       if (migrated.bossDown.includes(idx)) migrated.firstClearXpClaimed[`${r.id}:${regionStageCount(idx) - 1}`] = true;
     });
   }
+  // v28：固定答案學習證據納入主存檔，統一經 schema/去個資過濾；舊版資料不從戰績補造。
+  migrated.learningEvidence = version < 28 && !Array.isArray(data.learningEvidence)
+    ? []
+    : sanitizeLearningEvidence(migrated.learningEvidence);
   return migrated;
 }
 
@@ -1484,6 +1493,12 @@ export const useSaveStore = create<SaveData & SaveActions>()(
         // 隊伍至少要有一人：有主角就留主角，否則留目前的隊長
         clearParty: () => set(s => ({ party: s.character ? ['player'] : s.party.slice(0, 1) })),
 
+        // 追加經檢查與去個資的固定答案學習證據，隨遊戲存檔同步與匯入／匯出（上限 300 筆）。
+        appendLearningEvidence: (entry) => set(s => {
+          const next = appendLearningEvidenceList(s.learningEvidence, entry);
+          return next === s.learningEvidence ? {} : { learningEvidence: next };
+        }),
+
         // 只保留設定、新手引導進度與主角
         // 重置：全部歸零（主角、劇情、提示、設定都清掉），回到建立主角
         resetProgress: () => set({ ...initialSave }),
@@ -1506,7 +1521,7 @@ export const useSaveStore = create<SaveData & SaveActions>()(
         sweepTickets: s.sweepTickets, wheelClaimed: s.wheelClaimed, ticketBuys: s.ticketBuys, weaponTicketBuys: s.weaponTicketBuys, trainingGoldDay: s.trainingGoldDay, trainingGoldCount: s.trainingGoldCount, wheelPending: s.wheelPending, wheelDry: s.wheelDry, trainingDay: s.trainingDay, trainingGiven: s.trainingGiven,
         mapStars: s.mapStars, bestStage: s.bestStage, storySeen: s.storySeen, storyRewardClaimed: s.storyRewardClaimed,
         player: s.player, classPaths: s.classPaths, homeClass: s.homeClass, classBadges: s.classBadges, heroLevel: s.heroLevel, materials: s.materials, equipment: s.equipment, equipped: s.equipped,
-        trueName: s.trueName, trueNameRewarded: s.trueNameRewarded, goldenBest: s.goldenBest, titles: s.titles, worldBossRewardWeek: s.worldBossRewardWeek, daily: s.daily, weekly: s.weekly, skillBossCleared: s.skillBossCleared, hintsSeen: s.hintsSeen,
+        trueName: s.trueName, trueNameRewarded: s.trueNameRewarded, goldenBest: s.goldenBest, titles: s.titles, worldBossRewardWeek: s.worldBossRewardWeek, daily: s.daily, weekly: s.weekly, skillBossCleared: s.skillBossCleared, hintsSeen: s.hintsSeen, learningEvidence: s.learningEvidence,
       }),
     },
   ),

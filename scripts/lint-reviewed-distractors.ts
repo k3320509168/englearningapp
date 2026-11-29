@@ -62,6 +62,18 @@ const reviewed: [number, string, ('reading' | 'listening')?][] = [
   [8, "【短文】An official says that the consultation demonstrated public support", "reading"],
   [7, "【範圍】The pattern is suggestive of seasonal movement, though the observa", "reading"],
   [6, "【語氣】The scout says, The path is passable, though I would not call it s", "reading"],
+  [8, "【文法】Had the ombudsman not intervened ex officio, the systemic", "reading"],
+  [8, "What is presented as a rebellion against authority may be an ins"],
+  [6, "Her review is enthusiastic about the cooking, less so about wha"],
+  [8, "To say the outcome was foreseeable is not to say that any parti"],
+  [7, "What troubles me is not that the exhibition takes a position, b"],
+  [6, "The screenshot may be genuine, but without the surrounding conv"],
+  [6, "It is tempting to choose the familiar expression, but the quest"],
+  [6, "The request sounds reasonable in isolation, but we need to cons"],
+  [7, "The boundary is being presented as a withdrawal of affection, w"],
+  [8, "He is punctilious about courtesy in a way that makes declining "],
+  [8, "The invitation to choose is oddly weighted when one answer is d"],
+  [6, "I am not saying the schedule is impossible; I am saying it leav"],
 ];
 for (const [region, prefix, skill = 'listening'] of reviewed) {
   const pool = QUESTION_POOL[LEVELS[region]];

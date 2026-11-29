@@ -8,17 +8,20 @@ import {
   TRANSFER_PRACTICE_ITEMS, transferDueAt, transferEvidenceEntry,
 } from '../game/transferPractice';
 import type { TransferItem } from '../game/transferPractice';
+import type { LearningEvidence } from '../game/learningEvidence';
 
 const practice = TRANSFER_PRACTICE_ITEMS;
 
-function recordTransferEvidence(item: TransferItem, correct: boolean) {
+function commitTransfer(flags: readonly string[], evidence?: LearningEvidence): boolean {
   try {
-    const entry = transferEvidenceEntry(item, correct);
-    recordLearningEvidence(entry);
-    useSaveStore.getState().appendLearningEvidence(entry);
+    useSaveStore.getState().recordTransferProgress(flags, evidence);
   } catch {
-    // 儲存空間不足不應中斷新情境練習／檢核
+    return false;
   }
+  if (evidence) {
+    try { recordLearningEvidence(evidence); } catch { /* sidecar 失敗不影響主存檔 */ }
+  }
+  return true;
 }
 
 export default function TransferModal() {
@@ -31,6 +34,9 @@ export default function TransferModal() {
   const [parallelOpen, setParallelOpen] = useState(false);
   const [loadError, setLoadError] = useState(false);
   const [retry, setRetry] = useState(0);
+  // 記錄開啟視窗前已曝光過且未作答的旗標，防止看完題重開／查資料後再答仍拿首次陌生檢核證據
+  const [priorSeenSnapshot] = useState<ReadonlySet<string>>(() => new Set(useSaveStore.getState().storySeen));
+
   const due = transferDueAt(seen);
   const unlocked = due !== null && now >= due;
   useEffect(() => {
@@ -51,20 +57,22 @@ export default function TransferModal() {
     );
     return () => { active = false; };
   }, [unlocked, retry]);
-  const remaining = practice.find(item => !seen.includes(practiceFlag(item.id)));
+  const remaining = practice.find(item => !seen.includes(practiceFlag(item.id, item.contentVersion)));
   const check = unlocked ? checks.find(item => firstCheckAnswer(seen, item) === undefined) : undefined;
-  const parallelStarted = parallelChecks.some(item => seen.includes(exposureFlag(item.id)) || firstCheckAnswer(seen, item) !== undefined);
+  const parallelStarted = parallelChecks.some(item => seen.includes(exposureFlag(item.id, item.contentVersion)) || firstCheckAnswer(seen, item) !== undefined);
   const parallelCheck = unlocked && !check && (parallelOpen || parallelStarted)
     ? parallelChecks.find(item => firstCheckAnswer(seen, item) === undefined)
     : undefined;
   const item = remaining ?? check ?? parallelCheck;
+  const itemExposureKey = item ? exposureFlag(item.id, item.contentVersion) : '';
+  const reopenedAfterExposure = Boolean(item?.role === 'check' && priorSeenSnapshot.has(itemExposureKey));
 
   // 獨立檢核題一經顯示即記下曝光標記，防止重覆重整或同家族重複算遷移證據
   useEffect(() => {
     if (item?.role !== 'check') return;
-    const current = useSaveStore.getState();
-    if (!current.storySeen.includes(exposureFlag(item.id))) {
-      current.markStorySeen(exposureFlag(item.id));
+    const key = exposureFlag(item.id, item.contentVersion);
+    if (!useSaveStore.getState().storySeen.includes(key)) {
+      commitTransfer([key]);
     }
   }, [item]);
 
@@ -76,6 +84,9 @@ export default function TransferModal() {
         <h3>{item.context}</h3>
         <p lang="en">{item.source}</p>
         <p>選出最符合新條件的安排。</p>
+        {reopenedAfterExposure && (
+          <p className="muted" role="status">此題先前已曝光過題面，本次作答僅供練習，不記入首次陌生檢核證據。</p>
+        )}
         {item.options.map((option, index) => <button type="button" className="btn" lang="en" key={option}
           style={{ height: 'auto', whiteSpace: 'normal', textAlign: 'left' }}
           onClick={() => {
@@ -83,18 +94,25 @@ export default function TransferModal() {
             if (item.role === 'check') {
               const availableAt = transferDueAt(current.storySeen);
               if (availableAt === null || Date.now() < availableAt || firstCheckAnswer(current.storySeen, item) !== undefined) return;
-              current.markStorySeen(checkFlag(item.id, index));
-              recordTransferEvidence(item, index === item.answer);
+              const flag = checkFlag(item.id, index, item.contentVersion);
+              const evidence = reopenedAfterExposure ? undefined : transferEvidenceEntry(item, index === item.answer);
+              if (!commitTransfer([flag], evidence)) {
+                setFeedback('儲存空間不足，未能寫入此次檢核結果。');
+              }
               return;
             }
-            if (current.storySeen.includes(practiceFlag(item.id))) return;
-            setFeedback(index === item.answer ? item.explanation : '再讀一次條件，找出能同時滿足限制的安排。');
-            if (index !== item.answer) return;
-            const flag = practiceFlag(item.id);
-            if (practice.every(entry => entry.id === item.id || current.storySeen.includes(practiceFlag(entry.id)))) {
-              useSaveStore.setState({ storySeen: [...current.storySeen, flag, startFlag(Date.now())] });
-            } else current.markStorySeen(flag);
-            recordTransferEvidence(item, true);
+            if (current.storySeen.includes(practiceFlag(item.id, item.contentVersion))) return;
+            const correct = index === item.answer;
+            const flag = practiceFlag(item.id, item.contentVersion);
+            const allDone = correct && practice.every(entry => entry.id === item.id || current.storySeen.includes(practiceFlag(entry.id, entry.contentVersion)));
+            const flags = correct ? (allDone ? [flag, startFlag(Date.now(), item.contentVersion)] : [flag]) : [];
+            // 僅首次點擊該練習題時寫入 first-attempt 證據（同題 attemptId 去重，不會被重試答對覆寫）
+            const evidence = transferEvidenceEntry(item, correct);
+            if (!commitTransfer(flags, evidence)) {
+              setFeedback('儲存空間不足，未能保存此次練習進度。');
+              return;
+            }
+            setFeedback(correct ? item.explanation : '再讀一次條件，找出能同時滿足限制的安排。');
           }}>{option}</button>)}
         {item.role === 'check' && <p>檢核會保存每題第一次作答，全題完成後查看解析。</p>}
       </> : due !== null && !unlocked ? <>

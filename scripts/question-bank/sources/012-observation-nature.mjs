@@ -24,7 +24,7 @@ listening:[
 [2,'The clearing is sheltered from the wind, though the ground stays wet long after the rain has stopped.','空地避風，但雨停很久後地面仍濕。|空地很乾燥卻始終強風不斷。|雨一停地面就立刻變乾。|說話者表示空地完全沒有下過雨。','優點與限制並存，sheltered 不表示地面乾燥。'],
 [2,'Please record what you actually see, and put any guesses in a separate column.','請記錄實際所見，把推測放另一欄。|請刪掉全部觀察只留下猜測。|只要猜測合理就當作親眼所見。|所有欄位都必須填同一句話。','要求區分觀察與推測，不是完全禁止推測。'],
 [2,'We are unlikely to see much from here unless the fog clears.','除非霧散，否則從這裡大概看不到太多。|即使霧很濃也確定能看清一切。|霧散後仍已確定不能看到任何東西。|說話者要求大家立即停止觀察。','unless 提出能見度改善的必要條件，unlikely 留機率。'],
-[2,'That sound could be a bird, but I would rather check than put a name to it yet.','那可能是鳥聲，但我想確認後再辨認名稱。|說話者已確定是哪一種鳥。|只要聽到聲音就不必檢查。|說話者拒絕記錄任何聲音。','could 表可能；暫緩定名而非否認聲音存在。'],
+[2,'That sound could be a bird, but I would rather check than put a name to it yet.','那可能是鳥聲，但我想確認後再辨認名稱。|說話者一聽到聲響便能確定那是哪個物種。|只要林間傳出清脆鳥鳴就大致無須再多觀察。|說話者擔心干擾棲地，打算取消記錄這段聲音。','could 表可能；暫緩定名而非否認聲音存在。'],
 [3,'The visitor centre is nearby as the crow flies, but the path follows the river, so allow more time than the map suggests.','中心直線距離近，但沿河步道較長，宜多留時間。|步道雖沿著河走，但實際路程比地圖上的直線更短。|中心距離近，地圖所示的步行時間也足以應付。|應預留時間，因為中心離河邊比原本想像的還遠。','as the crow flies 是直線距離，不等於可走路程。'],
 [3,'Seeing fewer birds today does not necessarily mean there are fewer in the area; they may simply be harder to spot.','今天看到的鳥較少，也可能只是比較難發現牠們。|鳥變得難找，是因為這個區域的鳥確實減少。|今天的紀錄說明鳥離開了區內較容易觀察的地方。|今天雖較難觀察，目擊數仍足以證明鳥群減少。','區分可偵測性與實際數量，may 提供替代可能。'],
 [3,'The guide described the walk as gentle, but that was before she knew how much of the path had been washed away.','導遊先說路程輕鬆，當時還不知道步道有多少被沖毀。|導遊是在充分了解損壞後保證輕鬆。|步道損壞已被確認完全不影響路程。|導遊只是在形容說話聲音柔和。','before she knew 限定最初評估的資訊狀態。']

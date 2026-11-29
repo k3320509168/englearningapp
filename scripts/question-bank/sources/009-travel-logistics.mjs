@@ -84,7 +84,7 @@ listening:[
 [2,'The operator can expedite the review, but cannot honestly promise that a faster review will reach a different conclusion.','業者能加速審查，但不能誠實保證加快就會改變結論。|加速審查已保證所有申請獲准。|結論若相同就證明審查完全沒進行。|說話者拒絕任何改進處理時間的可能。','速度與結果分開，較快不等於較有利。'],
 [3,'The process becomes circular when the only acceptable proof of failure is a record that the failing service was responsible for producing.','唯一可用的失敗證據有賴出問題的服務本身產生。|服務原本可出具紀錄，但程序要求由另一機關驗證。|可先用其他證據提出主張，再請出問題的服務確認。|問題在於現有紀錄能證明故障，卻無法證明誰應負責。','證明要求依賴失靈服務本身，造成實際取證障礙。'],
 [3,'The language promises discretion at the point where the automated process has already made discretion practically unavailable.','措辭在宣稱可裁量時，自動流程其實已使裁量難以實行。|流程已把每個決定完全交給個人判斷。|說話者認為所有自動化都不可能有規則。|裁量權已被明文宣布沒有任何限制。','名義權限與實際操作能力存在落差。'],
-[3,'It is reassuring to be told that someone owns the problem, but less so when ownership means only forwarding it to a department that has already declined it.','有人承擔問題聽來安心，但若只是轉給已拒絕的部門，安心就有限。|承擔已表示所有部門共同解決完成。|轉送一定等同於負起實質處理責任。|說話者主張任何問題都不應交給相關部門。','名義ownership與有效處理分開評價。']
+[3,'It is reassuring to be told that someone owns the problem, but less so when ownership means only forwarding it to a department that has already declined it.','有人承擔問題聽來安心，但若只是轉給已拒絕的部門，安心就有限。|既然窗口承諾有專人負責追蹤，代表多個關聯部門已經協調出完整解法。|只要案件在系統裡正式轉送到另一個承辦單位，原單位通常便已落實處理義務。|說話者主張一遇到棘手案件就不宜再往上通報，免得浪費行政審核的資源。','名義ownership與有效處理分開評價。']
 ],
 voices:[
 ['pertinent','與問題直接相關而切題的',1,'adj.','That distinction is pertinent to the complaint.','那個區分與申訴直接相關。'],

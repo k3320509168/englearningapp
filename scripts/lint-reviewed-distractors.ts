@@ -92,6 +92,16 @@ const reviewed: [number, string, ('reading' | 'listening')?][] = [
   [8, "It is a curious kind of participation in which residents may sp"],
   [8, "What is offered as a concession to dissent may be a way of givi"],
   [8, "The apology asks to be judged by the pain of making it rather t"],
+  [7, "It is reassuring to be told that someone owns the problem, but "],
+  [6, "an acquired taste"],
+  [6, "That sound could be a bird, but I would rather check than put a"],
+  [7, "The foreign minister urged negotiating parties not to let the p"],
+  [6, "The booking is for the court, not for a lesson, so nobody will "],
+  [7, "【企業併購】In corporate acquisitions, what is the primary purpose of co", "reading"],
+  [7, "It would be premature to attribute the decline solely to the ne"],
+  [8, "The phrase does rhetorical work that the supporting evidence ha"],
+  [8, "The disclaimer is doing much of the work that an explicit refus"],
+  [8, "I can admire her forbearance while wondering how long the relat"],
 ];
 for (const [region, prefix, skill = 'listening'] of reviewed) {
   const pool = QUESTION_POOL[LEVELS[region]];

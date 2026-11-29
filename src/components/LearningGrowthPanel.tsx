@@ -9,10 +9,11 @@ import { firstCheckAnswer, practiceFlag, TRANSFER_PRACTICE_ITEMS } from '../game
 export default function LearningGrowthPanel() {
   const seen = useSaveStore(s => s.storySeen);
   const entries = useSaveStore(s => s.learningEvidence);
+  const openAssessments = useSaveStore(s => s.openAssessments);
   const knowledge = useSaveStore(s => s.knowledge);
   const codex = useSaveStore(s => s.codex);
   const placement = useSaveStore(s => s.placement);
-  const practiced = TRANSFER_PRACTICE_ITEMS.filter(item => seen.includes(practiceFlag(item.id))).length;
+  const practiced = TRANSFER_PRACTICE_ITEMS.filter(item => seen.includes(practiceFlag(item.id, item.contentVersion))).length;
   const speaking = entries.filter(entry => entry.skill === 'speaking' && entry.mode === 'speech' && !entry.voiceFallback);
   const fallback = entries.filter(entry => entry.voiceFallback && entry.mode === 'typed').length;
   const skipped = entries.filter(entry => entry.mode === 'skipped').length;
@@ -25,6 +26,11 @@ export default function LearningGrowthPanel() {
   const crossDayCount = knowledgeList.filter(record => record.wins.length >= 2).length;
   const stableCount = knowledgeList.filter(isStable).length;
   const { trackedObjectives, shiftedObjectives } = crossContextStats(codex);
+  const openMet = openAssessments.filter(a => a.verdict === 'met').length;
+  const openNotMet = openAssessments.filter(a => a.verdict === 'not_met').length;
+  const openUnassessed = openAssessments.filter(a => a.verdict === 'unassessed').length;
+  const openSpeech = openAssessments.filter(a => a.channel === 'speech_transcript' && a.verdict === 'met').length;
+  const openFallback = openAssessments.filter(a => a.channel === 'keyboard_fallback').length;
   // 已完成檢核才載入成績內容，成長頁在等待期間也不曝光題面。
   const [checks, setChecks] = useState<readonly import('../game/transferPractice').TransferItem[]>([]);
   const [parallelChecks, setParallelChecks] = useState<readonly import('../game/transferPractice').TransferItem[]>([]);
@@ -52,9 +58,12 @@ export default function LearningGrowthPanel() {
       {reviewed.length > 0 && <p>已涵蓋 {uniqueContexts.size} 個經審查情境、{uniqueFamilies.size} 組情境家族（{uniqueObjectives.size} 項學習目標，共 {reviewed.length} 次）。</p>}
       <p>此處僅統計測驗／複習／盲測與新情境視窗最近 {MAX_LEARNING_EVIDENCE} 筆固定作答，已納入存檔與備份。</p>
     </> : <p>還沒有可驗證的固定答案答題紀錄。</p>}
-    {shiftedObjectives > 0 && <p>主線複習換情境答對：{shiftedObjectives} / {trackedObjectives} 項考點完成不同情境答對。</p>}
-    <h3>新情境挑戰</h3>
+    {shiftedObjectives > 0 && <p>圖鑑不同情境題曾答對：{shiftedObjectives} / {trackedObjectives} 項考點（含複習或一般關卡累計；非單一首次陌生檢核）。</p>}
+    <h3>新情境挑戰與互動評估</h3>
     <p>練習完成 {practiced} / {TRANSFER_PRACTICE_ITEMS.length} 個情境。</p>
+    {openAssessments.length > 0 && (
+      <p>互動說寫試點：達標 {openMet} 次、未達 {openNotMet} 次、未評 {openUnassessed} 次（可信語音達標 {openSpeech} 次，鍵盤備援改計文字 {openFallback} 次）。</p>
+    )}
     {answered > 0 && checks.length === 0 && <button type="button" className="btn"
       onClick={() => void import('../game/transferCheckItems').then(module => {
         setChecks(module.TRANSFER_CHECK_ITEMS);
@@ -68,6 +77,6 @@ export default function LearningGrowthPanel() {
     {parallelAnswered > 0 && (parallelChecks.every(item => firstCheckAnswer(seen, item) !== undefined)
       ? <p>平行加測檢核，首次答對 {parallelChecks.filter(item => firstCheckAnswer(seen, item) === item.answer).length} / {parallelChecks.length} 題。</p>
       : <p>平行加測檢核已做 {parallelAnswered} / {parallelChecks.length} 題。</p>)}
-    <p className="muted">尚未評量：自由口說、自由寫作與即興對話（自由說寫程度尚未評量；本頁紀錄不代表 CEFR 認證）。</p>
+    <p className="muted">尚未評量：未納入規準之自由口說、長篇寫作與即興對話（自由說寫程度尚未評量；本頁紀錄不代表 CEFR 認證）。</p>
   </section>;
 }

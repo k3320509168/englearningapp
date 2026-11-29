@@ -24,7 +24,7 @@ listening:[
 [2,'You do not need to be fast, but you do need to be comfortable cycling for an hour.','不用騎得快，但需能自在騎一小時。|必須以最快速度騎完一小時。|只要騎得快就不必騎滿時段。|活動只有一小時的騎車教學。','速度非條件，持續騎乘的適應程度才是條件。'],
 [2,'We lost on points, though we won more individual games than they did.','我們總分輸了，儘管贏的個別場次較多。|我們總分較高，但贏的場次較少。|雙方總分與勝場都一樣。|比賽只有一場而我們輸了。','總分與勝場數是不同計分層次。'],
 [2,'I would rather play a shorter match properly than rush through a full one.','我寧可好好打一場較短比賽，也不願匆忙打完整場。|我寧可匆忙打完規定全程也不縮短。|我想取消比賽改成討論規則。|我只願看短比賽而不想參與。','rather 比較兩個參與方式，不是拒絕打球。'],
-[2,'The booking is for the court, not for a lesson, so nobody will be there to coach us.','預約的是場地而非課程，所以不會有教練教我們。|預約包括場地和一堂教練課。|只有教練能用我們預約的場地。|教練已取消原本包含的課程。','not for a lesson 說明原安排，非臨時取消。'],
+[2,'The booking is for the court, not for a lesson, so nobody will be there to coach us.','預約的是場地而非課程，所以不會有教練教我們。|這次訂位同時包含場地使用權以及一堂一對一教練指導課。|這面場地在該時段原則上只開放給有駐場教練陪同的學員。|原本預約套裝裡附帶的指導課程因為教練請假而臨時遭到取消。','not for a lesson 說明原安排，非臨時取消。'],
 [3,'She makes it look easy, which is probably why people underestimate how much practice goes into it.','她做得看似輕鬆，可能使人低估背後練習量。|她不用練習，所以表現總是輕鬆。|旁人認為她練太多而影響表現。|她刻意讓技巧看起來比實際更難。','表現自然不等於不需練習；probably 保留推測。'],
 [3,'I would not call it cheating, but I can see why the others felt it went against the spirit of the game.','我不會稱為作弊，但理解其他人為何覺得違背遊戲精神。|我確認對方違反明文規則，理應受罰。|我認為其他人已接受這種做法。|我無法理解其他人為何在意此事。','區分明文作弊定性與精神層面的不滿。'],
 [3,'The results matter to me, just not enough to make me give up enjoying the afternoon.','我在意結果，但不至於犧牲下午的樂趣。|我只要輸就會認定下午毫無價值。|我對結果完全不感興趣也不會查看。|我願意為了贏而放棄任何休閒活動。','just not enough 限制程度，非否定在意。']

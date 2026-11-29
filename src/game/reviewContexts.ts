@@ -62,8 +62,9 @@ export function crossContextStats(history: Readonly<Record<string, { correct: nu
     const solved = entries.filter(entry => (history[entry.key]?.correct ?? 0) > 0);
     if (solved.length === 0) continue;
     trackedObjectives++;
-    const distinct = new Set(solved.map(entry => `${entry.family}::${entry.context}`));
-    if (distinct.size >= 2) shiftedObjectives++;
+    // 須存在至少兩道在 family 與 context 兩維度皆相異的已答對題目
+    const hasBothDistinct = solved.some((a, i) => solved.slice(i + 1).some(b => a.family !== b.family && a.context !== b.context));
+    if (hasBothDistinct) shiftedObjectives++;
   }
   return { trackedObjectives, shiftedObjectives };
 }

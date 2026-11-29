@@ -16,7 +16,7 @@ reading:[
 [3,'【短文】A menu describes a dish as traditional. The chef explains that the recipe varies between neighbouring villages. What does this suggest?','A tradition can contain variation rather than a single fixed recipe.|The dish has no connection with any established practice.|One village must have copied a recipe incorrectly.|The chef has proved that all versions taste identical.','traditional 不必等於唯一不變版本；地方差異不自動否定傳統。']
 ],
 listening:[
-[1,'an acquired taste','起初未必喜歡、逐漸才會欣賞的味道或事物|一吃就必定人人喜歡的味道|只能透過購買取得的食材|已經失去的味覺能力','acquired taste 強調透過接觸逐漸欣賞。'],
+[1,'an acquired taste','起初未必喜歡、逐漸才會欣賞的味道或事物|剛入口就讓人立刻愛上、十分順口的日常食物|需要透過特定餐廳預訂才能買到的稀有食材|因為過度烹調而逐漸失去原有滋味的食材料理','acquired taste 強調透過接觸逐漸欣賞。'],
 [1,'take it with a pinch of salt','對那個說法持保留態度|把那份食物徹底醃漬|照字面完全相信那個說法|先拒絕聽對方說完','此慣用語指不要全盤照單全收。'],
 [1,'cater for different tastes','照顧不同喜好|要求所有人改成同一口味|測量每種食材的重量|只向熟悉的人供餐','cater for 表滿足需求，tastes 在此指喜好。'],
 [1,'good value for money','以所付價格而言很划算|價格必定是全市最低|任何人都不用付錢|品質完全不受價格影響','value for money 評估價格與所得價值，不保證最低價。'],

@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { afterEach, beforeEach, expect, it } from 'vitest';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import TransferModal from '../components/TransferModal';
 import { initialSave, useSaveStore } from '../store/saveStore';
 import { DEFAULT_CHARACTER } from './character';
 import {
-  TRANSFER_DELAY, TRANSFER_PRACTICE_ITEMS, exposureFlag, practiceFlag, startFlag,
+  TRANSFER_DELAY, TRANSFER_PRACTICE_ITEMS, checkFlag, exposureFlag, practiceFlag, startFlag,
 } from './transferPractice';
 
 let root: Root;
@@ -75,4 +75,49 @@ it('LE-03：練習、第一批延後檢核、第二批平行檢核、曝光與�
   const evidenceBefore = useSaveStore.getState().learningEvidence;
   expect(evidenceBefore).toHaveLength(4);
   expect(new Set(evidenceBefore.map(e => e.family)).size).toBe(4);
+});
+
+it('LE-03 審查邊界：曝光後重開不計首次陌生證據、練習錯答保留首答紀錄、寫入異常不分裂狀態', async () => {
+  const eightDaysAgo = Date.now() - TRANSFER_DELAY - 60_000;
+  // 1) 練習首錯後再對：首答應為 incorrect，不應把重試誤報成一次就對
+  useSaveStore.setState({
+    ...structuredClone(initialSave),
+    character: { ...DEFAULT_CHARACTER },
+  });
+  await act(async () => root.render(<TransferModal />));
+  await click('Keep the reading room');
+  await click('Move the meeting downstairs');
+  expect(useSaveStore.getState().learningEvidence).toHaveLength(1);
+  expect(useSaveStore.getState().learningEvidence[0]).toMatchObject({ itemId: 'transfer:library', outcome: 'incorrect' });
+  expect(useSaveStore.getState().storySeen).toContain(practiceFlag('library'));
+
+  // 2) 檢核題先前已曝光但未作答 -> 重開應提示僅供練習且不寫入首次陌生證據
+  await act(async () => root.unmount());
+  document.body.innerHTML = '<div id="root"></div>';
+  root = createRoot(document.getElementById('root')!);
+  useSaveStore.setState({
+    ...structuredClone(initialSave),
+    character: { ...DEFAULT_CHARACTER },
+    storySeen: [
+      ...TRANSFER_PRACTICE_ITEMS.map(item => practiceFlag(item.id)),
+      startFlag(eightDaysAgo),
+      exposureFlag('exhibit'),
+    ],
+  });
+  await act(async () => root.render(<TransferModal />));
+  await act(async () => { await new Promise(r => setTimeout(r, 20)); });
+  expect(document.body.textContent).toContain('此題先前已曝光過題面，本次作答僅供練習');
+  await click('Remove the workplace before sending the layout to print.');
+  expect(useSaveStore.getState().storySeen).toContain(checkFlag('exhibit', 1));
+  expect(useSaveStore.getState().learningEvidence).toEqual([]);
+
+  // 3) 若原子寫入拋錯，記憶體不殘留無證據的檢核旗標
+  const spy = vi.spyOn(useSaveStore.getState(), 'recordTransferProgress').mockImplementation(() => {
+    throw new Error('quota');
+  });
+  await act(async () => { await new Promise(r => setTimeout(r, 10)); });
+  await click('Share the exercise sheet alongside the recording');
+  expect(document.body.textContent).toContain('儲存空間不足');
+  expect(useSaveStore.getState().storySeen).not.toContain(checkFlag('workshop', 2));
+  spy.mockRestore();
 });

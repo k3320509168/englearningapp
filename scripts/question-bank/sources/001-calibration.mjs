@@ -63,7 +63,7 @@ listening: [
 [2,'Her account is broadly consistent with the records, save for one significant discrepancy.','她的說法大致符合紀錄，但有一項重要出入。|她的說法與所有紀錄完全相反。|她的說法沒有任何出入。|她已刪除所有重要紀錄。','save for 表示除了；broadly consistent 不等於完全一致。'],
 [3,'If the recommendation sounds measured, that is because the evidence is suggestive rather than definitive.','建議措辭審慎，因為證據只提供線索，尚未定論。|建議措辭強硬，因為證據已完全確定。|研究者認為所有證據毫無價值。|建議的重點是測量儀器的尺寸。','measured 指審慎克制；suggestive rather than definitive 表示證據尚不足以定論。'],
 [3,'The apparent consensus masks substantial disagreement about how the policy should be implemented.','表面的共識掩蓋了執行方式上的重大分歧。|大家連政策是否存在都完全不知情。|所有人已就執行細節完全一致。|政策因沒有任何共識而已被撤回。','apparent consensus 與 masks disagreement 形成表面一致、實質仍有歧見的對照。'],
-[3,'It would be premature to attribute the decline solely to the new rules, given that demand had already begun to fall.','需求早已下降，因此現在把跌幅全歸因於新規則還太早。|新規則已被證明是下降的唯一原因。|需求直到規則取消後才開始下降。|說話者確定新規則完全沒有影響。','solely 是關鍵；反對唯一歸因，不等於主張新規則完全無效。']
+[3,'It would be premature to attribute the decline solely to the new rules, given that demand had already begun to fall.','需求早已下降，因此現在把跌幅全歸因於新規則還太早。|近來的銷售數據已經足以證實新規則是這次下跌的關鍵主因。|市場需求是在這套新制暫停實施之後才開始呈現明顯滑落趨勢。|說話者評估這套新規則在實施前後並未對市場交易造成實際干擾。','solely 是關鍵；反對唯一歸因，不等於主張新規則完全無效。']
 ],
 voices: [['corroboration','佐證'],['equivocal','模稜兩可的'],['a qualified endorsement','有所保留的支持'],['in the final analysis','歸根究柢'],['on the face of it','乍看之下'],['The evidence warrants a more nuanced interpretation','證據值得更細緻的解讀'],['We must distinguish correlation from causation','我們必須區分相關與因果'],['Their apparent consensus conceals fundamental disagreements','他們表面的共識掩藏了根本分歧']],
 words: [

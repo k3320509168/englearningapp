@@ -32,10 +32,11 @@ export const TRANSFER_PRACTICE_ITEMS: readonly TransferItem[] = [
 
 export const TRANSFER_DELAY = 7 * 24 * 60 * 60 * 1000;
 const PREFIX = 'scenario:transfer:v1:';
-export const practiceFlag = (id: string) => `${PREFIX}practice:${id}`;
-export const startFlag = (at: number) => `${PREFIX}start:${at}`;
-export const checkFlag = (id: string, index: number) => `${PREFIX}check:${id}:${index}`;
-export const exposureFlag = (id: string) => `${PREFIX}exposed:${id}`;
+const scopeFor = (version = 'v1') => (version === 'v1' ? PREFIX : `scenario:transfer:${version}:`);
+export const practiceFlag = (id: string, version = 'v1') => `${scopeFor(version)}practice:${id}`;
+export const startFlag = (at: number, version = 'v1') => `${scopeFor(version)}start:${at}`;
+export const checkFlag = (id: string, index: number, version = 'v1') => `${scopeFor(version)}check:${id}:${index}`;
+export const exposureFlag = (id: string, version = 'v1') => `${scopeFor(version)}exposed:${id}`;
 
 export function transferEvidenceEntry(item: TransferItem, correct: boolean, at = Date.now()): LearningEvidence {
   return {
@@ -58,13 +59,13 @@ export function transferEvidenceEntry(item: TransferItem, correct: boolean, at =
   };
 }
 export function firstCheckAnswer(seen: readonly string[], item: TransferItem) {
-  const flag = seen.find(value => value.startsWith(`${PREFIX}check:${item.id}:`));
+  const flag = seen.find(value => value.startsWith(`${scopeFor(item.contentVersion)}check:${item.id}:`));
   if (!flag) return undefined;
   const index = Number(flag.slice(flag.lastIndexOf(':') + 1));
   return Number.isInteger(index) && index >= 0 && index < item.options.length ? index : undefined;
 }
 export function transferDueAt(seen: readonly string[]) {
-  if (!TRANSFER_PRACTICE_ITEMS.filter(item => item.role === 'practice').every(item => seen.includes(practiceFlag(item.id)))) return null;
+  if (!TRANSFER_PRACTICE_ITEMS.filter(item => item.role === 'practice').every(item => seen.includes(practiceFlag(item.id, item.contentVersion)))) return null;
   const stamp = seen.find(value => value.startsWith(`${PREFIX}start:`));
   const at = stamp ? Number(stamp.slice(stamp.lastIndexOf(':') + 1)) : NaN;
   return Number.isSafeInteger(at) && at > 0 ? at + TRANSFER_DELAY : null;

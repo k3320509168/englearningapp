@@ -1,5 +1,7 @@
 import { appendLearningEvidenceList, sanitizeLearningEvidence } from '../game/learningEvidence';
 import type { LearningEvidence } from '../game/learningEvidence';
+import { appendOpenAssessmentList, sanitizeOpenAssessments } from '../game/openTasks';
+import type { OpenAssessment } from '../game/openTasks';
 import { revisedLexicalKeys, revisedQuestion } from '../game/questionRevisions';
 import { allowance, allowanceCap, catchupXp, frontierRecommendedLevel, isCatchupSource } from '../game/xpCatchup';
 import { firstClearXp, learningXp } from '../game/experiencePool';
@@ -58,7 +60,7 @@ import type { WorldBossReward } from '../game/worldBoss';
 
 // 玩家存檔（存在瀏覽器 localStorage）。
 // 修改資料結構時：SAVE_VERSION +1，並在 migrateSave 補上舊版轉換，避免舊存檔壞掉。
-export const SAVE_VERSION = 28;
+export const SAVE_VERSION = 29;
 
 // 錯題本＝間隔重複（SRS）的複習清單：box 越高，下次複習間隔越長
 export interface MistakeRecord {
@@ -208,6 +210,7 @@ interface SaveData {
   // 戰鬥中已看過的情境提示
   hintsSeen: string[];
   learningEvidence: LearningEvidence[];
+  openAssessments: OpenAssessment[];
   _weaponBossBackfilled?: boolean;
 }
 
@@ -306,6 +309,8 @@ interface SaveActions {
   placeMember: (id: MemberId, slot: number) => void; // 拖拉英雄到第 slot 格（0 = 隊長）：換位、替換或補上空位
   clearParty: () => void; // 一鍵撤下：只留主角當隊長
   appendLearningEvidence: (entry: LearningEvidence) => void;
+  recordTransferProgress: (flags: readonly string[], evidence?: LearningEvidence) => void;
+  recordOpenAssessment: (entry: OpenAssessment) => void;
   resetProgress: () => void; // 全部歸零，從建立主角重新開始
 }
 
@@ -380,6 +385,7 @@ export const initialSave: SaveData = {
   skillBossCleared: [],
   hintsSeen: [],
   learningEvidence: [],
+  openAssessments: [],
 };
 
 export const TICKET_BUY_WEEKLY = 5;
@@ -672,6 +678,10 @@ export function migrateSave(persisted: unknown, version: number): SaveData {
   migrated.learningEvidence = version < 28 && !Array.isArray(data.learningEvidence)
     ? []
     : sanitizeLearningEvidence(migrated.learningEvidence);
+  // v29：高階自由說寫三態評估納入主存檔，僅留結構化判定，不存原文或逐字稿。
+  migrated.openAssessments = version < 29 && !Array.isArray(data.openAssessments)
+    ? []
+    : sanitizeOpenAssessments(migrated.openAssessments);
   return migrated;
 }
 
@@ -1499,6 +1509,24 @@ export const useSaveStore = create<SaveData & SaveActions>()(
           return next === s.learningEvidence ? {} : { learningEvidence: next };
         }),
 
+        // 原子化寫入新情境挑戰旗標與作答證據，避免持久化異常造成兩處狀態不一致。
+        recordTransferProgress: (flags, evidence) => set(s => {
+          const nextSeen = flags.some(f => !s.storySeen.includes(f))
+            ? [...s.storySeen, ...flags.filter(f => !s.storySeen.includes(f))]
+            : s.storySeen;
+          const nextEv = evidence ? appendLearningEvidenceList(s.learningEvidence, evidence) : s.learningEvidence;
+          if (nextSeen === s.storySeen && nextEv === s.learningEvidence) return {};
+          return {
+            ...(nextSeen !== s.storySeen ? { storySeen: nextSeen } : {}),
+            ...(nextEv !== s.learningEvidence ? { learningEvidence: nextEv } : {}),
+          };
+        }),
+
+        recordOpenAssessment: (entry) => set(s => {
+          const next = appendOpenAssessmentList(s.openAssessments, entry);
+          return next === s.openAssessments ? {} : { openAssessments: next };
+        }),
+
         // 只保留設定、新手引導進度與主角
         // 重置：全部歸零（主角、劇情、提示、設定都清掉），回到建立主角
         resetProgress: () => set({ ...initialSave }),
@@ -1521,7 +1549,7 @@ export const useSaveStore = create<SaveData & SaveActions>()(
         sweepTickets: s.sweepTickets, wheelClaimed: s.wheelClaimed, ticketBuys: s.ticketBuys, weaponTicketBuys: s.weaponTicketBuys, trainingGoldDay: s.trainingGoldDay, trainingGoldCount: s.trainingGoldCount, wheelPending: s.wheelPending, wheelDry: s.wheelDry, trainingDay: s.trainingDay, trainingGiven: s.trainingGiven,
         mapStars: s.mapStars, bestStage: s.bestStage, storySeen: s.storySeen, storyRewardClaimed: s.storyRewardClaimed,
         player: s.player, classPaths: s.classPaths, homeClass: s.homeClass, classBadges: s.classBadges, heroLevel: s.heroLevel, materials: s.materials, equipment: s.equipment, equipped: s.equipped,
-        trueName: s.trueName, trueNameRewarded: s.trueNameRewarded, goldenBest: s.goldenBest, titles: s.titles, worldBossRewardWeek: s.worldBossRewardWeek, daily: s.daily, weekly: s.weekly, skillBossCleared: s.skillBossCleared, hintsSeen: s.hintsSeen, learningEvidence: s.learningEvidence,
+        trueName: s.trueName, trueNameRewarded: s.trueNameRewarded, goldenBest: s.goldenBest, titles: s.titles, worldBossRewardWeek: s.worldBossRewardWeek, daily: s.daily, weekly: s.weekly, skillBossCleared: s.skillBossCleared, hintsSeen: s.hintsSeen, learningEvidence: s.learningEvidence, openAssessments: s.openAssessments,
       }),
     },
   ),

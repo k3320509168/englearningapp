@@ -154,7 +154,7 @@ export default function QuizRunner({ questions, label, onAnswer, lastLabel = '�
     : answerLabel(q).text;
 
   return (
-    <section className="quiz">
+    <section className="quiz" data-skill={questionSkill(raw)}>
       <p className="quiz-count">{label(idx)}</p>
       <div className="question-card">
         <p className="q-desc">{q.desc.replace(/^【[^】]*試煉】/, '')}{spellingExtra(q) && <small className="q-extra">（{spellingExtra(q)}）</small>}</p>

@@ -86,7 +86,7 @@ listening:[
 [2,'I would call the change reversible only if putting things back is a realistic option, not merely a theoretical possibility.','只有實際能恢復而非理論上可能，我才稱改動可逆。|只要理論上能恢復，是否有資源執行並不重要。|說話者認為改動一經完成就永遠無法回復。|恢復後必須看起來更好，才可稱為可逆。','reversible 的實用標準須看可執行性。'],
 [3,'The disagreement is less about tidiness than about who gets to define what counts as clutter in a shared space.','爭議較關乎誰有權定義共用空間的雜物，而非整潔本身。|雙方對雜物定義完全一致，只爭執誰該出錢。|其中一方明確要求共用空間不應有任何物品。|說話者認為只要訂清潔時間就已解決定義問題。','定義與決策權是核心，不只物品是否整齊。'],
 [3,'The new arrangement distributes inconvenience more evenly, which may be why those previously spared it are the least enthusiastic.','新安排較平均分攤不便，可能因此讓原本免受者最不熱衷。|新安排把不便集中給原本受最多影響的人。|原本免受不便者因而成為最熱烈支持者。|大家同樣不熱衷，證明新安排並沒有改變。','may 推測阻力來源，先前無負擔者如今需分擔。'],
-[3,'A scheme that works only when nobody uses their private corner differently is less flexible than its open layout suggests.','若私有角落只要用途不同就行不通，方案比開放格局看來更缺彈性。|開放格局已保證每個角落能同時滿足任何用途。|說話者認為私有角落必須取消才能有彈性。|方案的彈性只取決於房間是否足夠寬敞明亮。','外觀開放與不同使用方式可共存的彈性不同。']
+[3,'A scheme that works only when nobody uses their private corner differently is less flexible than its open layout suggests.','若私有角落只要用途不同就行不通，方案比開放格局看來更缺彈性。|開放式的空間規劃通常已能充分容納每位住戶各自的額外需求。|說話者建議縮小甚至取消私有角落，才能釋出足夠的共用彈性。|這種住居方案的彈性程度主要取決於室內採光與整體坪數大小。','外觀開放與不同使用方式可共存的彈性不同。']
 ],
 voices:[
 ['habitable','適合人居住的',1,'adj.','The upper room is now habitable.','樓上房間現在適合居住。'],

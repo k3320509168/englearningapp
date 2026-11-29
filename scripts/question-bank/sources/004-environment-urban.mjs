@@ -84,7 +84,7 @@ listening:[
 [2,'The benefit is real but unevenly distributed, a distinction the average tends to obscure.','利益確實存在，但分配不均，平均數容易掩蓋這個差異。|平均數雖有誤差，仍大體反映多數參與者得到的實際回報。|整體利益相當有限，因此很難在平均數中看出分配落差。|利益既然整體為正，平均數就足以說明分配問題並不明顯。','肯定總體利益，同時指出平均會掩蓋分配差異。'],
 [3,'What we describe as a saving depends in part on whose costs we include and whose time we treat as expendable.','所謂節省部分取決於納入誰的成本，以及把誰的時間當成可耗用。|只要帳面支出總額下降，方案就算替各方省下等值的營運成本。|這項分析主張不同角色的成本與時間難以客觀衡量或對比。|說話者認為各類參與者的時間價值相近，不需另行計入成本。','成本範圍與時間價值的選擇會改變節省的定義。'],
 [3,'The pilot’s success is encouraging, though scaling it up would require conditions that the pilot itself did not have to secure.','試辦成功值得鼓勵，但擴大需要試辦時不必自行確保的條件。|試辦成功已保證全市擴大必定成功。|擴大實施所需條件已全部由試辦證明不重要。|說話者否認試辦曾產生任何好結果。','試辦證據不能直接保證擴大，資源與條件可能不同。'],
-[3,'We should distinguish a solution that relocates inconvenience from one that reduces it, even if both improve the view from the city centre.','即使市中心看起來都改善，仍應區分轉移不便與真正減少不便。|市中心變美就代表所有地方不便都已減少。|只要不便被移動，就完全無法讓任何人獲益。|兩種方案的所有效果都被證明相同。','從中心視角的改善不等於整體負擔減少。']
+[3,'We should distinguish a solution that relocates inconvenience from one that reduces it, even if both improve the view from the city centre.','即使市中心看起來都改善，仍應區分轉移不便與真正減少不便。|只要市中心景觀與秩序得到改善，周邊區域負擔通常也跟著減輕。|把不便分散到較遠街區往往難以改善整體體感，反而增加管理負擔。|兩種方案既然都能改善核心區域環境，實際治理成效應當相差不遠。','從中心視角的改善不等於整體負擔減少。']
 ],
 voices:[
 ['intergenerational','涉及不同世代之間的',1,'adj.','The decision raises questions of intergenerational fairness.','這項決定涉及世代公平問題。'],
@@ -116,7 +116,7 @@ lexicon:[
 },
 8:{
 reading:[
-[1,'【細微語意】The proposal is expedient rather than farsighted. What contrast is intended?','It serves an immediate practical need without demonstrating long-term wisdom.|It is impractical now but certain to succeed later.|It is rejected because it has no immediate use.|It has been designed solely for a distant future need.','expedient 肯定眼前方便可用，farsighted 指長遠眼光；未保證未來成敗。'],
+[1,'【細微語意】The proposal is expedient rather than farsighted. What contrast is intended?','It serves an immediate practical need without demonstrating long-term wisdom.|It appears impractical under present rules while proving durable over future years.|It is being set aside mainly because it fails to satisfy current operational needs.|It was drafted primarily around speculative priorities rather than pressing realities.','expedient 肯定眼前方便可用，farsighted 指長遠眼光；未保證未來成敗。'],
 [1,'【語用】The report calls the displaced shops commercially marginal. What does this wording risk doing?','Treating limited profitability as a reason to discount their wider significance.|Establishing that every shop operated without customers.|Admitting that profitability has no bearing on the report’s categories.|Proving that the shops had no importance to local residents.','marginal 的商業框架可能淡化社會角色；風險不是已證明店家毫無意義。'],
 [1,'【文法】So pervasive ___ that alternatives were scarcely discussed.','was the assumption|the assumption was|has the assumption|the assumption being','So＋形容詞置首的此倒裝結構為 So pervasive was the assumption that...。'],
 [1,'【修辭】The cost is described as modest without specifying for whom. What is the most relevant objection?','Affordability is being implied without a defined point of reference.|Every modest cost is necessarily affordable to every person.|The cost cannot be stated because it has no numerical value.|Calling a cost modest explicitly identifies the poorest payer.','modest 是相對評價，缺少對象或基準，便無法支持對所有人的可負擔性暗示。'],
@@ -133,7 +133,7 @@ listening:[
 [1,'instrumentalisation','把人或事物當成達成另一目的的工具|把樂曲改成無人聲的演奏版本|取消所有衡量工具的程序|完全不考慮任何實際目的','在本題抽象語境 instrumentalisation 指工具化，不是配器。'],
 [1,'a fait accompli','在他人能表態前已成定局的事|仍未提出任何內容的計畫|經所有相關者事先一致同意的決定|只為討論而不會執行的假設','fait accompli 是既成事實，常使他人難以再改變。'],
 [1,'on sufferance','因被勉強容許而暫時存在|因獲得積極支持而永久保障|為了公開表達對痛苦的認同|在沒有任何限制下自由決定','on sufferance 指被容忍而非受到積極接納。'],
-[1,'The language of improvement leaves remarkably little room for those whose lives are being improved against their wishes.','改善的語言幾乎沒有容納那些被違背意願地改善生活的人。|所有受影響者都已明確要求同樣的改善。|說話者反對任何人改善生活的可能。|改善內容已由每位居民共同決定。','反諷指向改善敘事排除當事人意願，不是反對所有改善。'],
+[1,'The language of improvement leaves remarkably little room for those whose lives are being improved against their wishes.','改善的語言幾乎沒有容納那些被違背意願地改善生活的人。|多數受影響居民最初便曾主動申請推行類似的更新與改善計畫。|說話者基本上質疑都市更新做法，傾向維持現狀而非推動改變。|具體改善內容早先已經過當地代表反覆協商後才共同拍板定案。','反諷指向改善敘事排除當事人意願，不是反對所有改善。'],
 [1,'The designation does not merely describe the area; it helps make a particular future for it appear natural.','這個稱呼不只描述地區，也使某種未來走向看似自然。|稱呼對人們理解未來完全沒有作用。|該地區的未來已由自然災害唯一決定。|說話者只是在比較地名發音。','描述性標籤也能形塑期待，not merely 表兼有建構作用。'],
 [2,'What is defended as pragmatism may amount to accepting constraints that the proposal itself has helped to create.','被辯護為務實的做法，可能是在接受提案本身促成的限制。|所有限制都已被證明完全來自外部。|務實做法已自動消除全部限制。|說話者認為提案一定沒有任何可行部分。','may amount to 保留批評可能性，重點在限制並非全然外生。'],
 [2,'The residents are visible in the account as obstacles to be managed, rather less so as people whose judgement might be worth hearing.','居民被描寫成待處理障礙，較少被當成值得傾聽判斷的人。|這份報告將當地居民擺在最核心的位置，認為最終規劃應該交由他們主導。|整份報告只聚焦於工程預算與施工時程，裡頭並沒有出現當地居民的相關描述。|說話者本人認同報告的做法，覺得在技術規劃面前居民的直覺看法不必太認真。','visible as A rather less as B 對照再現角色，不是居民完全缺席。'],

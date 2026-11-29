@@ -40,27 +40,30 @@ async function openTrial(page: Page) {
 
 async function playTrial(dialog: Locator, count: number, pass: boolean, region = 0) {
   await expect(dialog.locator('.quiz-count')).toContainText(`第 1 / ${count} 題`);
-  const questions = await dialog.page().evaluate(async (region): Promise<{ q: Question; speech: boolean; extra: string; utterance: string }[]> => {
+  const questions = await dialog.page().evaluate(async (region): Promise<{ q: Question; skill: string; speech: boolean; extra: string; utterance: string }[]> => {
     const knowledgePath = '/src/game/knowledge.ts';
     const battlePath = '/src/game/battle.ts';
+    const questionDataPath = '/src/game/QuestionData.ts';
     const { regionIndex } = await import(knowledgePath);
     const { voiceFallback } = await import(battlePath);
+    const { questionSkill } = await import(questionDataPath);
     const questionHelpPath = '/src/game/questionHelp.ts';
     const speechPath = '/src/game/speech.ts';
     const { spellingExtra } = await import(questionHelpPath);
     const { speakableText } = await import(speechPath);
     return [...regionIndex(region).values()].flat().map((raw: Question) => {
       const q = voiceFallback(raw);
-      return { q, speech: raw.type === 'voice', extra: spellingExtra(q), utterance: q.speak ? speakableText(q.speak) : '' };
+      return { q, skill: questionSkill(raw), speech: raw.type === 'voice', extra: spellingExtra(q), utterance: q.speak ? speakableText(q.speak) : '' };
     });
   }, region);
   let speakingErrors = 0;
   for (let i = 0; i < count; i++) {
     await expect(dialog.locator('.quiz-count')).toContainText(`第 ${i + 1} / ${count} 題`);
+    const domSkill = await dialog.locator('.quiz').getAttribute('data-skill');
     const prompt = await dialog.locator('.q-desc').evaluate(el => el.firstChild?.textContent);
     const options = await dialog.locator('.option-btn').allTextContents();
     const extra = await dialog.locator('.q-extra').allTextContents();
-    let matches = questions.filter(({ q }) => q.desc.replace(/^【[^】]*試煉】/, '') === prompt &&
+    let matches = questions.filter(({ q, skill }) => (!domSkill || skill === domSkill) && q.desc.replace(/^【[^】]*試煉】/, '') === prompt &&
       (q.type === 'choice' ? q.options?.every((o, index) => o[0] + o.slice(2) === options[index]) : options.length === 0));
     // 其他區的詞庫會背景載入，可能在答題間補上詞性。只有題面確實對應多種輸入答案時才辨認補充提示。
     if (!options.length && new Set(matches.map(({ q }) => q.ans)).size > 1) {

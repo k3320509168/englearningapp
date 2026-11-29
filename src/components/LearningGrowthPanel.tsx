@@ -1,11 +1,17 @@
 import { useState } from 'react';
 import { useSaveStore } from '../store/saveStore';
 import { MAX_LEARNING_EVIDENCE } from '../game/learningEvidence';
+import { isLearned, isStable } from '../game/knowledge';
+import { isPlacementReviewDue } from '../game/placementTest';
+import { crossContextStats } from '../game/reviewContexts';
 import { firstCheckAnswer, practiceFlag, TRANSFER_PRACTICE_ITEMS } from '../game/transferPractice';
 
 export default function LearningGrowthPanel() {
   const seen = useSaveStore(s => s.storySeen);
   const entries = useSaveStore(s => s.learningEvidence);
+  const knowledge = useSaveStore(s => s.knowledge);
+  const codex = useSaveStore(s => s.codex);
+  const placement = useSaveStore(s => s.placement);
   const practiced = TRANSFER_PRACTICE_ITEMS.filter(item => seen.includes(practiceFlag(item.id))).length;
   const speaking = entries.filter(entry => entry.skill === 'speaking' && entry.mode === 'speech' && !entry.voiceFallback);
   const fallback = entries.filter(entry => entry.voiceFallback && entry.mode === 'typed').length;
@@ -14,6 +20,11 @@ export default function LearningGrowthPanel() {
   const uniqueContexts = new Set(reviewed.map(entry => entry.context));
   const uniqueFamilies = new Set(reviewed.map(entry => `${entry.objective ?? ''}::${entry.family ?? ''}`).filter(v => !v.endsWith('::')));
   const uniqueObjectives = new Set(reviewed.map(entry => entry.objective).filter((value): value is string => Boolean(value)));
+  const knowledgeList = Object.values(knowledge);
+  const learnedCount = knowledgeList.filter(isLearned).length;
+  const crossDayCount = knowledgeList.filter(record => record.wins.length >= 2).length;
+  const stableCount = knowledgeList.filter(isStable).length;
+  const { trackedObjectives, shiftedObjectives } = crossContextStats(codex);
   // 已完成檢核才載入成績內容，成長頁在等待期間也不曝光題面。
   const [checks, setChecks] = useState<readonly import('../game/transferPractice').TransferItem[]>([]);
   const [parallelChecks, setParallelChecks] = useState<readonly import('../game/transferPractice').TransferItem[]>([]);
@@ -21,13 +32,27 @@ export default function LearningGrowthPanel() {
   const parallelAnswered = parallelChecks.filter(item => firstCheckAnswer(seen, item) !== undefined).length;
 
   return <section role="tabpanel" aria-label="英文練習" className="caravan-scenario">
-    <h3>固定答案作答紀錄</h3>
+    <h3>跨日記住與延後複測</h3>
+    <p>已接觸知識點 {learnedCount} 項；跨日（≥20 小時）再次答對 {crossDayCount} 項，穩定記憶 {stableCount} 項。</p>
+    {placement && (
+      <p>
+        {placement.reviewPassed
+          ? '7 天跳級延後複測：已通過鎖定。'
+          : isPlacementReviewDue(placement)
+            ? '7 天跳級延後複測：已到期，可至程度測驗檢核。'
+            : !placement.verified
+              ? '7 天跳級延後複測：待通過目前區域試煉後開始計時。'
+              : '7 天跳級延後複測：冷卻等待期，到期後開啟回顧檢查。'}
+      </p>
+    )}
+    <h3>固定答案作答與換情境</h3>
     {entries.length > 0 ? <>
       <p>固定答案練習 {entries.length} 次，其中 {entries.filter(entry => entry.outcome === 'correct').length} 次答對。</p>
       <p>指定表達語音作答 {speaking.length} 次，口說改鍵盤 {fallback} 次，跳過 {skipped} 次。</p>
       {reviewed.length > 0 && <p>已涵蓋 {uniqueContexts.size} 個經審查情境、{uniqueFamilies.size} 組情境家族（{uniqueObjectives.size} 項學習目標，共 {reviewed.length} 次）。</p>}
-      <p>此處僅統計測驗／複習／盲測視窗最近 {MAX_LEARNING_EVIDENCE} 筆固定答案作答（不含一般主線戰鬥），已納入存檔與備份。自由說寫程度尚未評量。</p>
+      <p>此處僅統計測驗／複習／盲測與新情境視窗最近 {MAX_LEARNING_EVIDENCE} 筆固定作答，已納入存檔與備份。</p>
     </> : <p>還沒有可驗證的固定答案答題紀錄。</p>}
+    {shiftedObjectives > 0 && <p>主線複習換情境答對：{shiftedObjectives} / {trackedObjectives} 項考點完成不同情境答對。</p>}
     <h3>新情境挑戰</h3>
     <p>練習完成 {practiced} / {TRANSFER_PRACTICE_ITEMS.length} 個情境。</p>
     {answered > 0 && checks.length === 0 && <button type="button" className="btn"
@@ -43,5 +68,6 @@ export default function LearningGrowthPanel() {
     {parallelAnswered > 0 && (parallelChecks.every(item => firstCheckAnswer(seen, item) !== undefined)
       ? <p>平行加測檢核，首次答對 {parallelChecks.filter(item => firstCheckAnswer(seen, item) === item.answer).length} / {parallelChecks.length} 題。</p>
       : <p>平行加測檢核已做 {parallelAnswered} / {parallelChecks.length} 題。</p>)}
+    <p className="muted">尚未評量：自由口說、自由寫作與即興對話（自由說寫程度尚未評量；本頁紀錄不代表 CEFR 認證）。</p>
   </section>;
 }

@@ -26,7 +26,7 @@ listening:[
 [2,'The character is sympathetic without being particularly admirable.','角色讓人能同情，卻未必值得欽佩。|角色受到欽佩，但完全無法引起同情。|角色因沒有缺點而讓人同情。|說話者認為同情和欽佩必定相同。','sympathetic 與 admirable 是不同評價，不能混同。'],
 [2,'The reviewer took the line literally, whereas the context suggests it was meant as a joke.','評論者按字面解讀，但前後文顯示那句話原是玩笑。|評論者和上下文都確定那是嚴肅承諾。|說話者主張所有句子都只能當玩笑。|評論者已承認自己沒有讀過那句話。','literally 與 joke 的語用差異會改變評價。'],
 [3,'The film leaves room for more than one interpretation, but not every interpretation is equally supported by what we see.','電影容許多種解讀，但各種解讀不一定同樣有畫面根據。|多重解讀就表示任何說法都同樣正確。|只要有畫面，就不可能存在不同解讀。|說話者認為觀眾只能重述劇情而不能解釋。','多義性不等於沒有證據界線。'],
-[3,'What disappointed me was not the lack of a happy ending, but the way the final decision contradicted everything we had learned about the character.','我失望的不是沒有圓滿結局，而是最後決定違背此前的角色塑造。|我只因結局不快樂就否定整部作品。|我認為最後決定充分延續角色一貫行為。|我不知道故事最後是否有任何決定。','not...but... 精確定位批評在人物一致性。'],
+[3,'What disappointed me was not the lack of a happy ending, but the way the final decision contradicted everything we had learned about the character.','我失望的不是沒有圓滿結局，而是最後決定違背此前的角色塑造。|我因為結局走向偏沉重而難以投入，連帶影響對整部作品前半段的評價。|我認為主角在結尾的抉擇頗為合理，大致延續了故事前半段一貫累積的性格。|讀完整個故事之後我仍抓不準結尾線索，不確定主角最後究竟做出什麼打算。','not...but... 精確定位批評在人物一致性。'],
 [3,'The quotation is accurate, but removing the next sentence makes it sound like the author supports a view she immediately goes on to question.','引文文字正確，但刪掉下一句後，作者被誤呈現為支持隨即遭她質疑的觀點。|這段引言雖然大致符合原意，但編輯在轉錄時替換了幾個影響語氣的關鍵字詞。|作者在緊接著的下一句中補充了更多實證例子，進一步替同一個看法背書支持。|只要引文段落逐字照原書抄錄無誤，後面緊接的句子本身通常不會改變文章立場。','準確摘字不保證立場呈現準確，後句改變論述功能。']
 ],
 voices:[

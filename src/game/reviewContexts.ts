@@ -51,3 +51,19 @@ export function preferReviewContext(
   });
   return fresh.length ? fresh : candidates;
 }
+
+export function crossContextStats(history: Readonly<Record<string, { correct: number; wrong: number }>>): {
+  trackedObjectives: number;
+  shiftedObjectives: number;
+} {
+  let trackedObjectives = 0;
+  let shiftedObjectives = 0;
+  for (const entries of byObjective.values()) {
+    const solved = entries.filter(entry => (history[entry.key]?.correct ?? 0) > 0);
+    if (solved.length === 0) continue;
+    trackedObjectives++;
+    const distinct = new Set(solved.map(entry => `${entry.family}::${entry.context}`));
+    if (distinct.size >= 2) shiftedObjectives++;
+  }
+  return { trackedObjectives, shiftedObjectives };
+}

@@ -1,11 +1,12 @@
 import { afterEach, expect, it } from 'vitest';
 import { questionKey } from '../game/battle';
+import type { Question } from '../game/types';
 import { DEFAULT_CHARACTER } from '../game/character';
 import { addBank, LEVELS } from '../game/QuestionData';
 import r0 from '../game/questions/bank/r0.json';
 import r7 from '../game/questions/bank/r7.json';
 import type { BankFile } from '../game/questions/bank';
-import { preferReviewContext, REVIEW_CONTEXTS } from '../game/reviewContexts';
+import { crossContextStats, preferReviewContext, REVIEW_CONTEXTS } from '../game/reviewContexts';
 import { setBattleRandom, useBattleStore } from './battleStore';
 import { initialSave, useSaveStore } from './saveStore';
 
@@ -69,4 +70,41 @@ it('C1 正式題考點到期後，從稽核場景移到分配或訂位場景', (
   setBattleRandom(() => 0);
   battle().chooseOption('A');
   expect([questionKey(allocation), questionKey(booking)]).toContain(questionKey(battle().original!));
+});
+
+it('LE-04：同題重刷不假報遷移；全數看過或無變式考點正常降級回既有抽題且不卡住主線', () => {
+  expect(crossContextStats({ [questionKey(work)]: history(10) })).toEqual({ trackedObjectives: 1, shiftedObjectives: 0 });
+  expect(crossContextStats({
+    [questionKey(work)]: history(1),
+    [questionKey(school)]: history(1),
+  })).toEqual({ trackedObjectives: 1, shiftedObjectives: 1 });
+
+  // 所有情境都已見過時：降級回原候選清單
+  const allSeen = preferReviewContext('g:be_verb', tagged, {
+    [questionKey(work)]: history(1),
+    [questionKey(school)]: history(1),
+    [questionKey(home)]: history(1),
+  });
+  expect(allSeen).toBe(tagged);
+
+  // 未列入 REVIEW_CONTEXTS 的一般知識點到期時，主線戰鬥正常出題不卡關
+  const plain: Question = { type: 'choice', desc: 'Which word means 鋯石?', ans: 'A', options: ['A. zirconium', 'B. diamond'], speak: 'zirconium' };
+  addBank(0, { normal: [plain], boss: [] });
+  useSaveStore.setState({
+    ...structuredClone(initialSave),
+    character: DEFAULT_CHARACTER,
+    codex: { [questionKey(plain)]: { question: plain, ...history(1), firstSeenAt: 0 } },
+    knowledge: { 'w:zirconium': { wins: [0], dueAt: 0 } },
+    settings: { ...initialSave.settings, showLessons: false },
+    hintsSeen: ['boss', 'skill'],
+  });
+  const battle = () => useBattleStore.getState();
+  setBattleRandom(() => 0.99);
+  battle().startLevel(LEVELS[0], undefined, 5);
+  useBattleStore.setState({ monsterHp: 1e9, monsterMaxHp: 1e9, question: plain, original: plain });
+  setBattleRandom(() => 0);
+  const starter: Question = { type: 'choice', desc: 'Which word means 火?', ans: 'A', options: ['A. fire', 'B. water'] };
+  useBattleStore.setState({ question: starter, original: starter });
+  battle().chooseOption('A');
+  expect(questionKey(battle().original!)).toBe(questionKey(plain));
 });

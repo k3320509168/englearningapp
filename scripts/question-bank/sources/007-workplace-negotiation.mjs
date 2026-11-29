@@ -27,7 +27,7 @@ listening:[
 [2,'I am happy to revisit the decision if new information comes to light.','若出現新資訊，我願重新檢視決定。|決定已經撤回，無需任何理由。|任何新資訊都不會影響原決定。|說話者只想重新拜訪會議地點。','revisit decision 是重新考慮，以新資訊為條件。'],
 [3,'The wording leaves us some room to manoeuvre, although I would not interpret that as permission to disregard the underlying agreement.','措辭留有調整空間，但不代表可忽視原協議。|調整空間已使原協議完全失效。|措辭沒有任何可作判斷的餘裕。|說話者確認每項原則都可任意放棄。','room to manoeuvre 指有限彈性，後句限制其範圍。'],
 [3,'A compromise is only useful if both sides understand what has been conceded and what has not.','妥協要有用，雙方需理解哪些已讓步、哪些尚未讓步。|妥協只要名字好聽就不需明確條件。|雙方必須放棄所有要求才算妥協。|理解讓步內容表示所有分歧都已永久消失。','重點是清楚知道讓步範圍，不是要求全盤讓步。'],
-[3,'It is not that I doubt your judgement; I need a record of the reasoning so that the decision can be explained to people who were not in the room.','我不是質疑你的判斷，而是需要理由紀錄，以便向未與會者解釋。|我要求紀錄是因已證明你的決定不誠實。|只要有與會者就不必再對外說明。|我只需要名單，不需要任何推理內容。','明確區分信任個人與可說明、可追溯的決策需求。']
+[3,'It is not that I doubt your judgement; I need a record of the reasoning so that the decision can be explained to people who were not in the room.','我不是質疑你的判斷，而是需要理由紀錄，以便向未與會者解釋。|我之所以要求補上詳細會議紀錄，是因為手邊線索已經指出該項決定有失公允。|只要當時在會議室裡參與討論的人都口頭點頭過關，之後通常不必再對外交代。|我這邊目前只需先確認出席人員名單即可，至於決策推論過程大可不必另行留存。','明確區分信任個人與可說明、可追溯的決策需求。']
 ],
 voices:[
 ['delegation','把責任或權限交付他人的過程',1,'n.','Effective delegation requires clear expectations.','有效委派需要明確期待。'],
@@ -140,7 +140,7 @@ listening:[
 [2,'Her acquiescence is being treated as endorsement, though the alternatives were never made remotely attractive.','她的順從被當成支持，但其他選項從未有起碼吸引力。|她已在多個同等可行選項中熱烈支持此案。|她完全沒有採取任何行動或回應。|說話者主張所有順從都必定出於強迫。','有限可選性使從順從推到積極支持成問題，未泛化所有情況。'],
 [2,'The disclaimer is doing much of the work that an explicit refusal would have done, while preserving the appearance that no refusal has occurred.','免責說詞實際上發揮了多數拒絕作用，同時保留未拒絕的表象。|免責說詞已明白同意所有要求。|說話者只在比較兩份法律文件長度。|明確拒絕與這段說詞在語用上完全無關。','著重實際話語功能與表面承諾不同。'],
 [3,'One can acknowledge the tact of the formulation while noticing that its tact depends on making the other party infer a refusal the speaker declines to own.','可以承認措辭圓融，同時看到它把推知拒絕的責任交給對方，說話者卻不明認。|措辭的圓融在於說話者願意先明說拒絕，讓另一方自行決定如何回應。|另一方從措辭中察覺拒絕，但說話者認為這種解讀誤會了原本的請求。|措辭之所以得體，是因為說話者願意等對方開口後，再正式承認自己拒絕。','評價技巧與分配溝通責任可以分開。'],
-[3,'What is offered as a concession to dissent may be a way of giving dissent a place from which it cannot affect anything consequential.','看似容納異議的讓步，可能把異議安置在無法影響重大事項的位置。|異議已被授予所有最終決策權。|說話者確認程序完全沒有讓異議出現。|只要有固定發言位置，就必定能影響決定。','納入表達不必然等於實質影響，may 保留對機制的分析。'],
+[3,'What is offered as a concession to dissent may be a way of giving dissent a place from which it cannot affect anything consequential.','看似容納異議的讓步，可能把異議安置在無法影響重大事項的位置。|這項制度上的折衷方案把多數重要決策權轉交給反對派，讓異議能主導議程。|說話者指出這套會議規則在條文與實務上都未替反對意見保留表達出口。|只要在議程上替反對意見設有固定席次與發言時段，這份機制便能影響實質結論。','納入表達不必然等於實質影響，may 保留對機制的分析。'],
 [3,'The magnanimity of the gesture is easier to appreciate if we forget that the right being graciously restored was not the giver’s to withhold in the first place.','若忘了對方本無權扣留這項權利，恢復權利的姿態才比較像寬宏。|給予者原本有明確權利永久剝奪該權利。|恢復權利被描述為與任何恩惠姿態毫無關聯。|說話者主要在稱讚給予者無條件犧牲。','以原本無權扣留的事物施惠，削弱magnanimity的正當性。']
 ],
 voices:[

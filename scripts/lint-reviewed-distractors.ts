@@ -82,6 +82,16 @@ const reviewed: [number, string, ('reading' | 'listening')?][] = [
   [8, "Her composure is not the absence of feeling, but a way of keepi"],
   [8, "I am not persuaded that giving a burden a monetary equivalent m"],
   [6, "The quotation is accurate, but removing the next sentence makes"],
+  [6, "What disappointed me was not the lack of a happy ending, but th"],
+  [6, "It is not that I doubt your judgement; I need a record of the "],
+  [8, "To call the procedure accessible because anyone may begin it is"],
+  [6, "The progress is encouraging, though we need to see whether it p"],
+  [7, "His silence is open to interpretation; it should not be recruit"],
+  [7, "The distinction is pertinent because it determines which proces"],
+  [6, "I would recommend it for a relaxed lunch, but perhaps not for a"],
+  [8, "It is a curious kind of participation in which residents may sp"],
+  [8, "What is offered as a concession to dissent may be a way of givi"],
+  [8, "The apology asks to be judged by the pain of making it rather t"],
 ];
 for (const [region, prefix, skill = 'listening'] of reviewed) {
   const pool = QUESTION_POOL[LEVELS[region]];

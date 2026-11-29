@@ -102,9 +102,11 @@ it('QuizRunner 將已審查情境 metadata 寫入主存檔，LearningGrowthPanel
   expect(saved[0]).toMatchObject({ context: 'work', objective: 'g:be_verb', family: 'occupation', outcome: 'correct' });
 
   await act(async () => root.render(<LearningGrowthPanel />));
+  expect(document.body.textContent).toContain('跨日記住與延後複測');
   expect(document.body.textContent).toContain('固定答案練習 1 次');
   expect(document.body.textContent).toContain('已涵蓋 1 個經審查情境、1 組情境家族（1 項學習目標，共 1 次）');
   expect(document.body.textContent).toContain('自由說寫程度尚未評量');
+  expect(document.body.textContent).toContain('不代表 CEFR 認證');
 });
 
 it('主存檔寫入證據拋錯時不阻塞QuizRunner顯示結果與繼續下一題，也不重複結算', async () => {

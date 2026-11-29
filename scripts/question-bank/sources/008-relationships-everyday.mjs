@@ -76,7 +76,7 @@ listening:[
 [1,'tactful','說話行事顧及他人感受而得體的|因害怕而完全無法表達|為顯優越而故意尖刻的|刻意省略所有必要資訊的','tactful 強調分寸，未必等於隱瞞或不表態。'],
 [1,'a qualified apology','有所保留而未完全承認的道歉|所有責任都明確承認的道歉|只有取得資格者才能說的道歉|事先已保證會被接受的道歉','qualified 指附有限定，並非專業資格。'],
 [1,'I can acknowledge the generosity without being comfortable with the expectations attached to it.','我可以承認對方大方，同時對附帶期待感到不自在。|只要承認大方就必須接受全部期待。|我否認這份協助有任何慷慨成分。|所有期待都已由我主動提出。','給予的價值與接受附帶關係的舒適度可以分開。'],
-[1,'His silence is open to interpretation; it should not be recruited as evidence of agreement.','他的沉默可有不同解讀，不應直接被拿來當同意證據。|他的沉默已明確表示全盤支持。|只有沉默才能證明真正同意。|說話者已確認沉默必定表示敵意。','不確定反應不能被單一方向挪用為證據。'],
+[1,'His silence is open to interpretation; it should not be recruited as evidence of agreement.','他的沉默可有不同解讀，不應直接被拿來當同意證據。|他在場上保持低調不語的態度，某種程度上已足以傳達點頭支持的意思。|在這種共識決會議中，若沒有開口表態反對，默不作聲往往比發言更有說服力。|說話者從當事人的反應推斷出隱含的抵觸與敵意，認為這場溝通已悄悄破局。','不確定反應不能被單一方向挪用為證據。'],
 [2,'The difficulty is that an invitation to be candid can coexist with a strong expectation that candour will be reassuring.','困難在於邀請坦白，同時又強烈期待坦白內容必須令人安心。|邀請坦白已排除對回應內容的任何期待。|令人安心的話必定不坦白。|坦白只可能讓所有人感到不快。','張力在真誠表達與預期答案之間，不把安心和坦白一概互斥。'],
 [2,'I am less troubled by the disagreement than by the pretence that there is no disagreement to discuss.','比起分歧本身，我更在意假裝沒有分歧可談。|我認為只要有分歧就應停止一切討論。|我已證明大家其實沒有不同意見。|我只是在反對使用討論這個字。','比較關切焦點，不是否認分歧存在。'],
 [2,'The remark may have been meant kindly, but its effect was to make the concern sound unreasonable before it had been heard.','那句話可能出於好意，效果卻是在聽清顧慮前先讓它顯得不合理。|那句話出於好意，真正的問題是說話者聽完顧慮後仍未提出解法。|那句話的語氣或許欠妥，卻讓原本受到忽略的顧慮得到認真看待。|說話者意在淡化顧慮，但對方有機會先把問題完整說明。','意圖保留可能性，但效果可另作批評。'],
@@ -137,7 +137,7 @@ listening:[
 [2,'I can admire her forbearance while wondering how long the relationship can depend on it without becoming lopsided.','我能欣賞她的容忍，也會問關係長期仰賴它是否會失衡。|我認為容忍已使關係永久公平。|我否認她有任何自我克制。|我主張任何關係都不應有一次讓步。','肯定個人特質，同時檢視依賴該特質的關係結構。'],
 [2,'The invitation to choose is oddly weighted when one answer is described as generous and the other as a disappointment.','當一種答案被稱大方、另一種被稱令人失望，選擇邀請便帶有不對等壓力。|提問者在說明選項時態度相當平和，讓聽者感受到兩種選擇其實處於對等位置。|因為其中一個選項從頭到尾並不明確，受邀者實際上無法釐清該怎麼作答。|只要把兩者分別貼上正面與負面評價，就已經等同於直接取消了對方的選擇權。','描述框架影響選擇成本，但不等於邏輯上毫無選項。'],
 [3,'What is presented as an inability to say no may partly be a situation in which saying no has been made to carry an unreasonable emotional price.','所謂不會拒絕，部分可能是拒絕被賦予不合理情感代價的處境。|拒絕能力完全與情境無關，只由個性決定。|所有拒絕都必定傷害他人，因此不應嘗試。|說話者確定任何人只要學一句話就能毫無代價地拒絕。','may partly 保留個人與情境共同作用，不以單一因素定論。'],
-[3,'The apology asks to be judged by the pain of making it rather than by the extent to which it names and repairs the harm.','道歉希望按說出口有多痛苦受評價，而非按承認與修復傷害的程度。|道歉已把全部注意力放在具體補救措施。|道歉完全沒有涉及道歉者的感受。|說話者認為作道歉必須毫無痛苦才算真誠。','評價重心從受害與補救移到道歉者成本，並非否認痛苦可真實。'],
+[3,'The apology asks to be judged by the pain of making it rather than by the extent to which it names and repairs the harm.','道歉希望按說出口有多痛苦受評價，而非按承認與修復傷害的程度。|這份道歉把主要的篇幅與心力都放在交代後續補救措施，誠意看來相當務實。|當事人在說明經過時態度顯得格外平淡冷靜，幾乎未曾提及自己內心的掙扎。|說話者主張真正的道歉必須維持從容大度，若是顯得勉強痛苦便不值得信任。','評價重心從受害與補救移到道歉者成本，並非否認痛苦可真實。'],
 [3,'There is a kind of solicitude that leaves the recipient less able to disagree, because disagreement has been made to look like ingratitude.','某種關切讓受助者更難反對，因反對被說成不知感恩。|關切已使所有人能毫無壓力表達不同意見。|受助者從未接獲任何幫助卻故意反對。|說話者認定所有關切都一定是操控。','指出特定形式的關切與反對成本，不泛化所有善意。']
 ],
 voices:[

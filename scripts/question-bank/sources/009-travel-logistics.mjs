@@ -77,7 +77,7 @@ listening:[
 [1,'contingency plan','因應可能意外情況的備案|保證所有意外不會發生的承諾|只記錄已結束旅程的清單|完全不容更改的唯一安排','contingency plan 為可能的變化預作準備，不保證排除風險。'],
 [1,'on a case by case basis','依每個個案分別判斷|不看情況而一律同意|只依申請表字數排序|在每個人出發後自動取消','case by case 強調個案處理。'],
 [1,'The assurance applies to the stated route, not to every onward arrangement a traveller may have made independently.','保證限指定路線，不能推及旅客自行安排的所有接續行程。|接續安排只要與指定路線有關，就在相同的保證範圍。|保證著重旅客自行安排的接續行程，指定路線另行處理。|指定路線的保證是否有效，取決於接續行程由誰安排。','精確限定對象，避免從一項保證推到全部安排。'],
-[1,'The distinction is pertinent because it determines which process is available, not merely what the form is called.','區分很相關，因它決定可用程序，不只影響表格名稱。|區分只改名稱而完全不影響程序。|所有程序已被統一取消。|表格名稱已足以保證每種補救。','pertinent 指切題；區分有實際程序後果。'],
+[1,'The distinction is pertinent because it determines which process is available, not merely what the form is called.','區分很相關，因它決定可用程序，不只影響表格名稱。|這組字眼上的細微差別主要用來整理內部表單分類，不太會牽動實際申請流程。|考量到受理案件數量繁多，窗口人員近日已將原本分流的兩套作業合併簡化。|只要申請人先把表單標題填寫正確無誤，後續往往就能順理成章取得補救方案。','pertinent 指切題；區分有實際程序後果。'],
 [2,'I would be cautious about describing the response as adequate merely because every prescribed step has been completed.','我不會只因規定步驟全做完就把回應稱為充分。|步驟完成已充分證明問題獲得解決。|任何規定步驟都必定無用。|說話者確認一個步驟也沒完成。','程序符合不自動等於實質充足，未否定程序價值。'],
 [2,'The system accommodates routine cases reasonably well; the difficulty begins where the categories fail to capture what actually happened.','系統對常規個案尚可，難題在分類無法涵蓋實際發生情況時開始。|常規個案之所以難處理，是因為現行分類把每個案件的特殊細節都納入考量。|分類已能涵蓋實際發生的情況，真正的難處是同一流程在各地執行得不一致。|分類對少見的例外相當有用，反倒是一般個案往往難以進入適當的流程。','有限肯定常規表現，指出邊界案例的適配問題。'],
 [2,'A confirmation of receipt is being mistaken for confirmation that the requested arrangement has been accepted.','收到申請的確認被誤當成安排已獲接受的確認。|申請已被明確拒絕受理。|通知同時保證收到與接受。|只有收到回覆後才可能提出申請。','receipt 與 acceptance 的語義對象不同。'],
@@ -140,7 +140,7 @@ listening:[
 [2,'The insistence on consistency becomes less persuasive when it means repeating a response whose inadequacy has already been acknowledged.','若一致性只是重複已承認不足的回覆，堅持一致就較難說服人。|只要前後幾份對外說法維持同樣口徑，先前的疏漏通常就自然算數過關。|這組回覆之所以遭質疑，主要是目前還沒有人點出其中哪個地方出了問題。|說話者主張團隊每次面對質疑都該提出完全相反的說法，以展現彈性思考。','一致性不應成為不修正已知問題的理由。'],
 [3,'What is described as an unfortunate oversight has recurred often enough to make the language of accident an inadequate account of the pattern.','所謂不幸疏漏反覆到一定程度後，偶發事故的說法已不足以解釋模式。|每次事件都已被證明是預謀違規。|只要事件重複，就不能再分析其原因。|說話者主張第一次疏漏已證明所有流程無效。','模式使偶發解釋不足，但不自動證成蓄意。'],
 [3,'The disclaimer preserves the provider’s freedom at the expense of the certainty that the headline assurance invites the customer to rely on.','免責條款保留提供者彈性，卻犧牲標題保證讓顧客依賴的確定性。|提供者與顧客的所有權利都同時擴大。|顧客已被明確告知不得依賴任何標題內容。|條款已消除提供者每種選擇空間。','雙方確定性和彈性的分配是批評焦點。'],
-[3,'To call the procedure accessible because anyone may begin it is to overlook the attrition built into what is required to finish it.','只因人人可開始就稱程序可及，忽略了完成要求內含的流失阻力。|人人已被保證能在相同時間完成程序。|開始程序本身已被禁止。|完成率已證明所有要求都完全沒有必要。','起點可進入不等於全程可使用，attrition 指途中流失。']
+[3,'To call the procedure accessible because anyone may begin it is to overlook the attrition built into what is required to finish it.','只因人人可開始就稱程序可及，忽略了完成要求內含的流失阻力。|只要這套程序向多數申請人開放起點，他們通常便能在相近的時間順利走完全程。|目前連申請進入第一階段程序的管道都已經暫停受理，外人幾乎無從遞件參與。|偏低的整體完成率正足以顯示原本設立的多數步驟過於瑣碎，大可先行大幅刪減。','起點可進入不等於全程可使用，attrition 指途中流失。']
 ],
 voices:[
 ['dilatoriness','拖拖拉拉而延緩處理的特性',1,'n.','The complaint concerned repeated dilatoriness.','申訴涉及反覆拖延。'],

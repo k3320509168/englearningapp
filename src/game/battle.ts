@@ -35,16 +35,36 @@ export function shuffleArray<T>(array: T[], random: () => number = Math.random):
   return newArr;
 }
 
-// 打亂選擇題選項並重新標上 A-D，避免玩家背答案位置
+const EXPLAIN_LETTER_RE = /([（(])([A-D])([）)])|((?:選項|正確答案(?:為|是)?|答案(?:為|是)?|故選|因此選|所以選|應選|選)\s*)([A-D])(?![A-Za-z0-9]| [a-z])/g;
+
+function remapExplainLetters(explain: string | undefined, letterMap: Record<string, string>): string | undefined {
+  if (!explain) return explain;
+  return explain.replace(EXPLAIN_LETTER_RE, (full, open, parenLetter, close, prefix, wordLetter) => {
+    if (parenLetter) return `${open}${letterMap[parenLetter] ?? parenLetter}${close}`;
+    if (wordLetter) return `${prefix}${letterMap[wordLetter] ?? wordLetter}`;
+    return full;
+  });
+}
+
+// 打亂選擇題選項並重新標上 A-D，避免玩家背答案位置，同時同步更新解析中的選項代號
 export function shuffleChoice(q: Question, random: () => number = Math.random): Question {
   if (q.type !== 'choice' || !q.options) return q;
   const correctIdx = CHOICE_LETTERS.indexOf(q.ans);
-  const items = q.options.map((opt, i) => ({ text: opt.replace(/^[A-D]\.\s*/, ''), correct: i === correctIdx }));
+  const items = q.options.map((opt, i) => ({
+    text: opt.replace(/^[A-D]\.\s*/, ''),
+    correct: i === correctIdx,
+    origLetter: CHOICE_LETTERS[i],
+  }));
   const shuffled = shuffleArray(items, random);
+  const letterMap: Record<string, string> = {};
+  shuffled.forEach((it, i) => {
+    if (it.origLetter) letterMap[it.origLetter] = CHOICE_LETTERS[i];
+  });
   return {
     ...q,
     options: shuffled.map((it, i) => `${CHOICE_LETTERS[i]}. ${it.text}`),
     ans: CHOICE_LETTERS[shuffled.findIndex(it => it.correct)],
+    ...(q.explain !== undefined ? { explain: remapExplainLetters(q.explain, letterMap) } : {}),
   };
 }
 

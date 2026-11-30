@@ -39,7 +39,7 @@ for(const [sourceIndex,source] of readdirSync(dir).filter(f=>/^\d.*\.mjs$/.test(
    const p=pos??(text.includes(' ')?'phr.':(text==='equivocal'||text==='disingenuous'?'adj.':'n.'));
    const ex=example??examples?.[0];
    const exZh=exampleZh??examples?.[1];
-   const explain=`${text} (${p})：${meaning}。${ex?`例句：${ex}（${exZh??''}）`:''}`;
+   const explain=`${text} (${p})：${meaning.replace(/。+$/,'')}。${ex?`例句：${ex}（${exZh??''}）`:''}`;
    questions.push({type:'voice',skill:'speaking',difficulty:difficulty??(i<3?1:i<5?2:3),knowledgeType:(difficulty??(i<3?1:i<5?2:3))===3?'discourse':'lexical',desc:`請唸出${text.includes(' ')?'':'單字'}：${meaning}`,ans:text.toUpperCase(),speak,explain});
    addVocab(text.toUpperCase(),{word:display??speak,pos:p,meaning,example:example??examples?.[0]??text[0].toUpperCase()+text.slice(1)+'.',exampleZh:exampleZh??examples?.[1]??meaning+'。'});
   });

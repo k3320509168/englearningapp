@@ -23,6 +23,24 @@ describe('shuffleChoice', () => {
     const q: Question = { type: 'spell', desc: '請拼出：書本', ans: 'BOOK' };
     expect(shuffleChoice(q)).toBe(q);
   });
+
+  it('remaps option letters referenced in explain to match the shuffled slots', () => {
+    const q: Question = {
+      type: 'choice',
+      desc: 'I ___ a student.',
+      options: ['A. am', 'B. is', 'C. are', 'D. be'],
+      ans: 'A',
+      explain: '正確答案是 A。(B) is 用於單數；選項 C 用於複數；故選 (A)。',
+    };
+    let s = 1;
+    const random = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+    const shuffled = shuffleChoice(q, random);
+    const isLetter = shuffled.options!.find(o => o.endsWith('. is'))![0];
+    const areLetter = shuffled.options!.find(o => o.endsWith('. are'))![0];
+    expect(shuffled.explain).toBe(
+      `正確答案是 ${shuffled.ans}。(${isLetter}) is 用於單數；選項 ${areLetter} 用於複數；故選 (${shuffled.ans})。`,
+    );
+  });
 });
 
 describe('applyLetter', () => {

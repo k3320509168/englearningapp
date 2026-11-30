@@ -3320,10 +3320,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "I would book the return now rather than assume there will be places left when we arrive.",
       "options": [
-        "A. 我已確認回程永遠不需要訂位。",
-        "B. 我認為抵達時間與行程安排完全無關。",
+        "A. 這班回程列車通常只在現場櫃台開放補位購買。",
+        "B. 說話者覺得回程車票的安排較少受到旺季影響。",
         "C. 我會現在先訂回程，不假定抵達後還有空位。",
-        "D. 我建議等所有空位都用完再決定。"
+        "D. 我覺得先抵達當地再看剩餘車位再訂也不遲。"
       ],
       "ans": "C",
       "explain": "建議先處理不確定的回程供應。"
@@ -3352,10 +3352,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "We were told the road might be closed, so we kept a second route in mind.",
       "options": [
-        "A. 我們在完全未收到提醒下取消行程。",
-        "B. 第二條路已被證明比所有路線更短。",
+        "A. 因為尚未收到最新通知，我們暫時取消這趟行程。",
+        "B. 預留的這條備選道路其實只比原定線多走一段。",
         "C. 因得知道路可能封閉，我們預先考慮了另一條路。",
-        "D. 道路已確定永久關閉，所以沒有任何路可走。"
+        "D. 道路因為天候狀況預警已關閉，目前暫時改道。"
       ],
       "ans": "C",
       "explain": "might 保留可能，second route 是備案。"
@@ -3368,9 +3368,9 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "The guarantee covers the replacement service, not every expense that might result from arriving later than planned.",
       "options": [
-        "A. 保證已承諾無條件支付每種後續損失。",
-        "B. 替代服務完全不在保證範圍內。",
-        "C. 抵達較晚已被證明不可能造成任何支出。",
+        "A. 這項旅途保證原則上涵蓋延誤後的住宿與餐點代償申請。",
+        "B. 由合作公司調派的替代接駁車並未納入原先票務保證中。",
+        "C. 說話者指出較晚抵達大多不太會產生額外開銷因此放心。",
         "D. 保證涵蓋替代服務，不是延後抵達可能帶來的全部費用。"
       ],
       "ans": "D",
@@ -3504,9 +3504,9 @@
       "knowledgeType": "discourse",
       "desc": "【短文】A train company reports that most services arrive on time. A commuter’s route is one of the few with repeated delays, and the published average combines all routes. Why may the claim not answer the commuter’s concern?",
       "options": [
-        "A. The average proves that the commuter has never been delayed.",
-        "B. Combining routes necessarily makes every arrival record false.",
-        "C. The commuter’s route is not part of any rail network.",
+        "A. The average suggests delays on branch routes balance earlier arrivals.",
+        "B. Combining routes tends to alter the scheduled times of regional lines.",
+        "C. The commuter’s line runs outside peak hours on a separate timetable.",
         "D. A network-wide average may conceal the experience of a particular route."
       ],
       "ans": "D",
@@ -3520,9 +3520,9 @@
       "desc": "【語用】The clerk says, We can offer a later service, but I cannot promise the same seat arrangement. What is available?",
       "options": [
         "A. An alternative departure without a guarantee of equivalent seating.",
-        "B. The original departure with every seat unchanged.",
-        "C. A guarantee that the whole group will sit together.",
-        "D. A refusal to offer any alternative journey."
+        "B. The earlier departure with reserved aisle seating intact.",
+        "C. Priority rebooking placing the party inside adjacent rows.",
+        "D. An explanation cancelling later departures along that corridor."
       ],
       "ans": "A",
       "explain": "offer 與 cannot promise 的範圍需一起保留。"
@@ -8250,9 +8250,9 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "The ending did not surprise me, but the way the actor reached it made it feel new.",
       "options": [
-        "A. 結局被完全改寫，所以我無法認出原故事。",
-        "B. 演員只因忘詞而使結局看來不同。",
-        "C. 我認為熟悉的結局不可能帶來任何新感受。",
+        "A. 劇終的轉折被人修改，使我看不太出原劇走向。",
+        "B. 演員因漏掉幾句台詞，意外讓收尾看起來不同。",
+        "C. 熟悉的結尾在現場看來通常較少帶來新鮮感受。",
         "D. 結局不意外，但演員演到結局的方式帶來新鮮感。"
       ],
       "ans": "D",
@@ -8280,10 +8280,10 @@
       "knowledgeType": "discourse",
       "desc": "【字彙】An understudy is a performer who ___.",
       "options": [
-        "A. has bought a cheaper ticket for the last row",
+        "A. buys discounted admission tickets for standing room in the rear",
         "B. learns a role in order to replace another performer if needed",
-        "C. watches a performance from below the stage",
-        "D. writes every word spoken by the leading actor"
+        "C. watches early run-throughs from seats beneath the main balcony",
+        "D. drafts stage notes alongside the leading performer’s dialogue"
       ],
       "ans": "B",
       "explain": "understudy 是準備必要時代演的人，不是看台下方的人。"
@@ -9774,10 +9774,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "a false alarm",
       "options": [
-        "A. 故意不設置的提醒工具",
-        "B. 永遠不會發聲的每種鬧鐘",
+        "A. 為了節省人力而取消的通知",
+        "B. 失去電源而無法響起的警鈴",
         "C. 以為出事而其實未出現該事的警報",
-        "D. 已確認且持續發生的事件"
+        "D. 經過查證且仍在持續的事故"
       ],
       "ans": "C",
       "explain": "false alarm 可非故意，核心誤報。"
@@ -9838,10 +9838,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "She knew the room had been changed, but that does not mean she knew where each object had been moved.",
       "options": [
-        "A. 她因不知物件位置而完全不知房間有改。",
-        "B. 每件物已回原位，所以問題不存在。",
+        "A. 因為答不出物件去處，她其實未曾察覺房變。",
+        "B. 房內多數擺設都維持舊位置，衝突多屬誤會。",
         "C. 她知房間改過，不代表知每件移去哪。",
-        "D. 知道房間改過已足以推知所有新位置。"
+        "D. 既然看出房內更動，也大致猜得出物件位置。"
       ],
       "ans": "C",
       "explain": "整體知情與具體細節知情不同。"
@@ -29909,9 +29909,9 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "We can change the booking, but the difference in fare will still apply.",
       "options": [
-        "A. 改訂已保證所有費用完全相同。",
-        "B. 票價差額會使改訂在任何情況都不可能。",
-        "C. 只有取消旅程才可保留原訂位。",
+        "A. 更改訂位時系統多會維持原票價水準。",
+        "B. 票價出現變動時旅客只好重買全額票。",
+        "C. 只有取消整趟預訂才適合重新排訂位。",
         "D. 可以改訂，但仍須處理票價差額。"
       ],
       "ans": "D",
@@ -29986,9 +29986,9 @@
       "knowledgeType": "discourse",
       "desc": "【短文】A route planner selects the quickest journey by adding scheduled travel times. It ignores the ten-minute walk between two different stations with similar names. What is missing?",
       "options": [
-        "A. A reason why scheduled travel time can never be useful.",
-        "B. The distinction between morning and evening fares.",
-        "C. Proof that all station names refer to one building.",
+        "A. An allowance explaining why timetables become outdated rapidly.",
+        "B. The distinction between peak and off-peak ticket surcharges.",
+        "C. Confirmation that similar station names share one concourse.",
         "D. A practical transfer requirement not included in the time calculation."
       ],
       "ans": "D",
@@ -32086,9 +32086,9 @@
       "speak": "It could have fallen behind the drawer, though we should look before saying that is what happened.",
       "options": [
         "A. 可能掉抽屜後，但要查看才說就是如此。",
-        "B. 已親眼看見掉落，所以不需再查。",
-        "C. 因尚未查就已證明不可能在後面。",
-        "D. 說話者要求把抽屜後所有物件都丟棄。"
+        "B. 已經親眼看過它掉在後方，不必多檢查。",
+        "C. 由於還沒移動抽屜，大概不在後方空隙。",
+        "D. 說話者建議把抽屜後留著的物品移去別處。"
       ],
       "ans": "A",
       "explain": "couldhave可能過去，後句要求查證而非定論。"

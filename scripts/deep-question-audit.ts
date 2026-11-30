@@ -166,7 +166,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     }
   }
 
-  // 同步檢查診斷測驗題庫 (diag.json：陣列結構) 的文字外洩、重複詞與選項破綻
+  // 同步檢查診斷測驗題庫 (diag.json：陣列結構)；僅允許非選擇題（voice/spell/fill）依設計省略 explain，choice 仍強制檢查
   try {
     const diag = JSON.parse(readFileSync('src/game/questions/bank/diag.json', 'utf-8')) as unknown;
     if (!Array.isArray(diag)) {
@@ -174,7 +174,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     } else {
       (diag as Question[]).forEach((q, idx) => {
         diagCount++;
-        errors.push(...auditQuestion(q, `diag[${idx}](${q.type}, ${q.ans || q.speak})`, { requireExplain: false }));
+        errors.push(...auditQuestion(q, `diag[${idx}](${q.type}, ${q.ans || q.speak})`, { requireExplain: q.type === 'choice' }));
       });
     }
   } catch (e: unknown) {

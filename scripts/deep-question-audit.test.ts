@@ -66,10 +66,16 @@ describe('deep-question-audit rules', () => {
     expect(errs.some(e => e.includes('explain 宣稱答案為 C'))).toBe(true);
   });
 
-  it('allows omitted explain only when requireExplain is false while still enforcing text rules', () => {
+  it('allows omitted explain only when requireExplain is false while still requiring it for choice questions', () => {
     const diagVoice: Question = { type: 'voice', desc: '請唸出單字：家人', ans: 'FAMILY', speak: 'family' };
-    expect(auditQuestion(diagVoice, 'diag-ok', { requireExplain: false })).toEqual([]);
-    expect(auditQuestion({ ...diagVoice, desc: '請唸出：family family' }, 'diag-dup', { requireExplain: false })
+    expect(auditQuestion(diagVoice, 'diag-ok', { requireExplain: diagVoice.type === 'choice' })).toEqual([]);
+    expect(auditQuestion({ ...diagVoice, desc: '請唸出：family family' }, 'diag-dup', { requireExplain: diagVoice.type === 'choice' })
       .some(e => e.includes('重複英文單字'))).toBe(true);
+
+    const diagMissingChoiceExplain: Question = { ...baseChoice, explain: '' };
+    expect(
+      auditQuestion(diagMissingChoiceExplain, 'diag-choice-no-explain', { requireExplain: diagMissingChoiceExplain.type === 'choice' })
+        .some(e => e.includes('缺少 explain 解析')),
+    ).toBe(true);
   });
 });

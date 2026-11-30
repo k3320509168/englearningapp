@@ -13,6 +13,7 @@ import { addBankVocab } from './vocab';
 import { getPool, LEVELS } from './QuestionData';
 import { SAVE_VERSION, initialSave, migrateSave } from '../store/saveStore';
 import { revisedQuestion } from './questionRevisions';
+import type { Question } from './types';
 
 it('同中文提示的名詞與動詞都有可區分字數與詞性', () => {
   const noun = voiceFallback({ type: 'voice', desc: '請唸出：補償', ans: 'COMPENSATION', explain: 'compensation (n.)：補償' });
@@ -87,7 +88,7 @@ it('017 文法題排除可辯護的 having not been 雙解，035 關稅題錯項
   const distractors35 = q35!.options!.filter((_, i) => i !== q35!.ans.charCodeAt(0) - 65);
   expect(distractors35.every(o => /steel alloy|alloyed steel/i.test(o))).toBe(true);
 
-  const stale = { ...q35!, options: ['A. Unprocessed iron ore and finished machinery.', 'B. All steel products regardless of origin.', 'C. Imports originating from treaty partner nations.', 'D. Every category of mineral raw materials.'] };
+  const stale = { ...q35!, options: ['A. Unprocessed iron ore and finished machinery.', 'B. All steel products regardless of origin.', 'C. Imports originating from treaty partner nations.', 'D. Every category of mineral raw materials.'] } as Question;
   const key = questionKey(stale);
   expect(revisedQuestion(stale).options).toEqual(q35!.options);
   const migrated = migrateSave({

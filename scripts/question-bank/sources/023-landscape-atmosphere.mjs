@@ -22,7 +22,7 @@ listening:[
 [1,'The hill is not much higher from here, though the last part of the path is steeper.','從這裡山頂沒高多少，但末段路較陡。|山頂高出很多，末段路則完全平坦。|說話者確認剩餘高度與坡度意思相同。|山路已結束，所以不需再往上走。','剩餘高度與局部坡度不同。'],
 [1,'We could hear the river long before we could see it through the trees.','穿過樹間看見河之前很久，就聽到河聲。|先看見河很久後，才開始聽到聲音。|河被樹遮住，因此完全無法發出聲音。|說話者一直沒聽見也沒看見河。','聲音先於視覺線索。'],
 [2,'The light kept changing, so the same patch of hillside looked different every time I glanced back.','光一直變，每次回看同片山坡都不同。|山坡每次回看都已移到另一個位置。|光線從未改變，只有山坡顏色真的變了。|說話者只看山坡一次，所以無法比較。','光照改變表觀，不是地理位置移動。'],
-[2,'It was not raining under the trees, exactly; the rain had stopped, but the branches were still letting it go.','樹下不算正在下雨，是雨停後枝條仍落水。|雨還持續，但樹枝已完全乾燥。|說話者確認所有水都是河流濺上去的。|樹下完全沒水，所以不需區分來源。','修正下雨表象，擬人lettinggo指餘水滴落。'],
+[2,'It was not raining under the trees, exactly; the rain had stopped, but the branches were still letting it go.','樹下不算正在下雨，是雨停後枝條仍落水。|雨還持續著，只是茂密的枝葉稍微擋住風勢。|說話者確認林間落水多半是由附近溪岸濺起的。|樹冠下的地面乾燥如常，大致已無須撐傘遮避。','修正下雨表象，擬人lettinggo指餘水滴落。'],
 [2,'I had expected the road to feel empty at that hour, but the sound of a single cart seemed to fill the whole valley.','原以為那時路上空寂，一輛車聲卻彷彿充滿山谷。|路上有很多車，因此每輛聲音都無法聽清。|說話者看見整個山谷都停滿相同車輛。|馬車只有影子沒有聲音，所以山谷更安靜。','單聲在寂靜地景顯著，seemed非量測保證。'],
 [2,'The view opens up after the bend; from here the wall hides most of it.','彎後視野才開闊，此處牆擋了大部分。|此處已看見全部，彎後反而完全被牆擋。|彎後沒有路，所以視野與路線無關。|牆剛被拆掉，從這裡現在能看見全部。','現在/後續位置對比，opensup指視野展開。'],
 [3,'The place was peaceful without feeling abandoned; someone had swept the step and left a mug beside the door.','地方寧靜卻不像廢棄，掃過階梯和門邊杯子有生活痕跡。|地方完全廢棄，因門邊杯子證明多年沒有人。|階梯與杯子已被確認只是遊客中心的佈景。|說話者認為寧靜必定表示從未有人居住。','微小照料痕跡建立有人氣的平和印象。'],

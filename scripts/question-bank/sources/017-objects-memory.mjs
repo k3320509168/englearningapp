@@ -23,9 +23,9 @@ listening:[
 [1,'The original is kept upstairs; this is the copy visitors are allowed to handle.','原件放樓上，這是讓遊客觸摸的複本。|這是原件，樓上的複本禁止觸摸。|遊客可把樓上原件帶走，複本則留此處。|複本已遺失，所以改讓遊客觸摸原件。','區分展示用複本與原件的存放用途。'],
 [2,'I had remembered the room as enormous, but of course I was only six the last time I saw it.','我記得房間很大，不過上次看見時我才六歲。|房間已被確定擴建，所以現在比記憶大。|說話者六年前才來，因此記憶必然完全準確。|說話者已忘記房間，無法描述任何印象。','年齡視角可能影響大小記憶，未明說物理改建。'],
 [2,'The date on the frame tells us when it was presented, not necessarily when the picture was painted.','框上的日期是贈送時間，不一定是畫作完成時間。|框上日期已確定是畫作與框都製成的同一天。|畫作年代比贈送日期晚，所以日期必定偽造。|日期只說明照片沖洗時間，與贈送無關。','同一物件可有不同相關日期，不能直接互代。'],
-[2,'The collection began with one suitcase, and somehow the suitcase now takes up less room than everything we have added since.','收藏始於一只行李箱，如今後來新增的東西占空間更多。|所有收藏現在仍能裝進最初那只行李箱。|行李箱因後來縮小，所以看來比藏品小。|說話者決定丟掉新增藏品，只留下行李箱。','幽默敘述收藏擴增，未說縮小物件或決定丟棄。'],
+[2,'The collection began with one suitcase, and somehow the suitcase now takes up less room than everything we have added since.','收藏始於一只行李箱，如今後來新增的東西占空間更多。|我們後來只挑選輕便的紀念品，整批收藏大致仍裝得回該箱。|那只舊行李箱因為材質老舊略為變形，視覺上看來顯得較小。|說話者正打算整理出後來收進來的雜物，只保留最初那只箱。','幽默敘述收藏擴增，未說縮小物件或決定丟棄。'],
 [2,'Please do not straighten the bent handle; the bend is part of the story we are trying to preserve.','別把彎把手弄直，那彎曲是我們想保留的故事一部分。|把手已被矯直，所以需要重新弄彎。|故事證明把手本來就是直的，彎曲是誤會。|說話者只反對拍攝把手，並未談修整。','保存使用痕跡而非只追求整齊，非實際維修建議。'],
-[3,'I know it is not rare, but rarity is not really the point when it is the one I remember from our kitchen.','我知道它不罕見，但它是記憶中家裡那件，重點不在稀有。|它必定非常稀有，所以我才記得家裡有它。|只要新物件更罕見，就能完全取代原有回憶。|說話者不記得來處，只在乎轉售價值。','個人物件連結不同於市場稀有性。'],
+[3,'I know it is not rare, but rarity is not really the point when it is the one I remember from our kitchen.','我知道它不罕見，但它是記憶中家裡那件，重點不在稀有。|這件器皿在市面上相當少見，這才是我對家裡那件記憶深刻之因。|即使挑選工藝更罕見的替代品，也很難補回老家那種熟悉的懷舊感。|說話者早就不記得它當初放在何處，現在只關心二手收購價高低。','個人物件連結不同於市場稀有性。'],
 [3,'The label says unknown maker, which is more honest than attaching the name of someone whose work merely looks similar.','標籤寫作者不詳，比只因相似就冠上某人姓名更誠實。|相似外觀已足以確認作者，因此不詳標籤不誠實。|標籤承認作者不詳，表示物件沒有任何價值。|說話者建議選最有名的相似作者來吸引遊客。','相似不足以確定歸屬，承認未知可更準確。'],
 [3,'The letters are moving partly because they were never intended to explain a whole life to strangers.','信件感人，部分因為它們本無意向陌生人解釋整個人生。|信件原本專為陌生人寫完整傳記，所以令人感動。|信件因所有字都會移動而難以閱讀。|說話者覺得私人信件不應含有任何生活細節。','moving 在此感人；非公共完整自傳的片段感具有感染力。']
 ],

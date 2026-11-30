@@ -530,9 +530,9 @@
       "speak": "I would not say the performance was bad; it just did not live up to the expectations created by the reviews.",
       "options": [
         "A. 演出不算差，但未達評論讓人產生的期待。",
-        "B. 評論已警告演出很差，而說話者完全同意。",
-        "C. 說話者認為演出比所有評論說的都更出色。",
-        "D. 說話者沒有看演出，只讀了評論。"
+        "B. 多數評論早前就曾示警演出口碑欠佳，說話者大抵同意。",
+        "C. 說話者認為現場演出水準其實超越了好幾則劇評的誇讚。",
+        "D. 說話者當天還沒來得及親自觀戲，目前僅先瀏覽劇評。"
       ],
       "ans": "A",
       "explain": "not bad 與 did not live up to expectations 是有限肯定加期待落差，不能簡化為全盤否定。"
@@ -620,9 +620,9 @@
       "knowledgeType": "discourse",
       "desc": "【短文】A rail pass covers regional trains but excludes services that require a reservation. Lina plans to use a fast train for which a seat must be booked. What should she check?",
       "options": [
-        "A. Whether every regional train requires a seat booking.",
-        "B. Whether her pass includes all trains without exception.",
-        "C. Whether passengers can reserve a seat after leaving the train.",
+        "A. Whether local regional services ask passengers to reserve seats.",
+        "B. Whether her rail pass covers faster regional connections.",
+        "C. Whether passengers can book seats onboard after departure.",
         "D. Whether a separate ticket is needed for that service."
       ],
       "ans": "D",
@@ -902,10 +902,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "I am not suggesting the review is dishonest; I just want to know whether the writer received the product for free.",
       "options": [
-        "A. 我只是在詢問讀者是否能免費閱讀評論。",
+        "A. 我主要是想知道一般讀者能否免費試讀該雜誌的開箱文。",
         "B. 我沒有斷言評論不誠實，只想了解作者是否免費取得產品。",
-        "C. 我已證明作者收錢寫假評論。",
-        "D. 我認為免費取得產品必然讓評論虛假。"
+        "C. 我已從文字線索看出這篇書面評論其實隱瞞了廣告酬勞。",
+        "D. 我認為凡是免費收受廠商樣品寫的評論大致缺乏公信力。"
       ],
       "ans": "B",
       "explain": "not suggesting 限制指控強度；詢問取得產品方式是了解可能的利益關係。"
@@ -919,9 +919,9 @@
       "speak": "By the time we realised the settings had changed, several files had already been shared publicly.",
       "options": [
         "A. 發現設定改變時，已有幾個檔案公開分享。",
-        "B. 設定在所有檔案刪除後才改變。",
-        "C. 我們在任何檔案公開前就已發現並阻止。",
-        "D. 所有檔案都確定從未對外分享。"
+        "B. 隱私設定是在我們清點移除公開檔案後變的。",
+        "C. 我們趕在檔案遭外部連結存取前便已切斷設定。",
+        "D. 清單上的多數檔案事後確認並未開放公開檢視。"
       ],
       "ans": "A",
       "explain": "兩個過去完成式交代發現前已發生的設定變化和公開分享。"
@@ -1276,9 +1276,9 @@
       "speak": "The disruption should be temporary, provided the work stays on schedule.",
       "options": [
         "A. 只要工程如期，影響應是暫時的。",
-        "B. 工程是否如期都保證完全不影響生活。",
-        "C. 工程已確定無限期延誤。",
-        "D. 所有工程必須等影響消失後才開始。"
+        "B. 不論工期是否有變動，這段影響大致不會拖太久。",
+        "C. 施工延宕的風險偏高，目前進度看來已確定延後。",
+        "D. 團隊準備等周邊交通恢復正常後才動工開挖路面。"
       ],
       "ans": "A",
       "explain": "provided 設定條件，should 是合理預期而非無條件保證。"
@@ -1323,10 +1323,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "We have reduced the amount of packaging, but the material itself is still difficult to recycle.",
       "options": [
-        "A. 減少用量已自動解決所有回收問題。",
+        "A. 縮減包材體積通常就能順帶克服混紡原料在回收上的難題。",
         "B. 包材用量減少了，但材質仍難回收。",
-        "C. 材質變得易回收，但用量完全沒變。",
-        "D. 包材已全部取消，不再使用任何材料。"
+        "C. 外層材質已經改成可回收塑膠，只是整體用量沒什麼調整。",
+        "D. 團隊已徹底取消外包裝設計，改以可重複利用容器來配送。"
       ],
       "ans": "B",
       "explain": "用量和材質可回收性是兩個不同面向。"
@@ -1460,10 +1460,10 @@
       "knowledgeType": "discourse",
       "desc": "【短文】The recycling guide accepts clean paper containers but excludes those with a plastic lining. A takeaway cup is mostly paper but has such a lining. Which instruction follows the guide?",
       "options": [
-        "A. Put the cup in the collection only when it is full.",
+        "A. Put the cup in that collection when mostly dry.",
         "B. Do not place the cup in that paper collection.",
-        "C. Treat every mostly paper item as acceptable.",
-        "D. Remove every printed label before any recycling."
+        "C. Treat clean mostly-paper items as acceptable.",
+        "D. Rinse thin surface coatings before recycling."
       ],
       "ans": "B",
       "explain": "有塑膠內襯即符合排除條件，不能只看紙張比例。此為虛構指南，不代表各地實際規則。"
@@ -1490,9 +1490,9 @@
       "knowledgeType": "discourse",
       "desc": "【立場】The pedestrian scheme has improved the square, but its success should not obscure the difficulties faced by deliveries. What does the writer support?",
       "options": [
-        "A. Reversing the scheme because it has produced no benefits.",
-        "B. Ignoring deliveries because the square looks better.",
-        "C. Claiming that all users have benefited equally.",
+        "A. Scapping the pedestrian layout since shop owners oppose early changes.",
+        "B. Postponing delivery reviews while the redesigned square stays busy.",
+        "C. Assuming merchants adapted smoothly after pedestrian signs appeared.",
         "D. Recognising the improvement while addressing a remaining practical problem."
       ],
       "ans": "D",
@@ -1696,10 +1696,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "I would rather you explained your reasoning than simply told me which answer you selected.",
       "options": [
-        "A. 我要求你先選錯再解釋。",
-        "B. 我希望你把所有人的答案背下來。",
+        "A. 我希望你先挑出錯誤答案再來逐步核對推論的依據。",
+        "B. 我請你把課堂幾位組員的筆記先背下來當作練習底本。",
         "C. 我更希望你解釋推理，而不只報出選項。",
-        "D. 我只想知道選項，完全不需要原因。"
+        "D. 我只在意你最後勾了哪個選項，推論過程可以省略。"
       ],
       "ans": "C",
       "explain": "would rather...than... 比較兩種回應；重點在理由。"
@@ -1712,9 +1712,9 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "The task became easier once I recognised the pattern, although applying it in a new context still took practice.",
       "options": [
-        "A. 看出模式已自動解決所有新情境。",
-        "B. 說話者認為規律完全無法幫助解題。",
-        "C. 新情境與原本學習毫無關聯。",
+        "A. 一旦看出背後的規律，後面的新題目大概就能迎刃而解。",
+        "B. 說話者認為找出這套模式對處理實作題型幫助相當有限。",
+        "C. 新情境裡的做法與前面幾輪課堂練習大致上是互相獨立。",
         "D. 看出模式後題目較容易，但新情境運用仍須練習。"
       ],
       "ans": "D",
@@ -1900,9 +1900,9 @@
       "desc": "【推論】The course was challenging without being discouraging. Which description best fits?",
       "options": [
         "A. Learners had to work, but still felt able to make progress.",
-        "B. The material required no effort from anyone.",
-        "C. Learners were persuaded that improvement was impossible.",
-        "D. Every learner completed every task without making an error."
+        "B. The weekly tasks felt familiar with light mental strain.",
+        "C. Students concluded that steady gains remained out of reach.",
+        "D. Participants finished the practice units with rare errors."
       ],
       "ans": "A",
       "explain": "without being 區分有挑戰與使人氣餒；不等於完全無錯。"
@@ -6614,9 +6614,9 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "I know it is not rare, but rarity is not really the point when it is the one I remember from our kitchen.",
       "options": [
-        "A. 它必定非常稀有，所以我才記得家裡有它。",
-        "B. 只要新物件更罕見，就能完全取代原有回憶。",
-        "C. 說話者不記得來處，只在乎轉售價值。",
+        "A. 這件器皿在市面上相當少見，這才是我對家裡那件記憶深刻之因。",
+        "B. 即使挑選工藝更罕見的替代品，也很難補回老家那種熟悉的懷舊感。",
+        "C. 說話者早就不記得它當初放在何處，現在只關心二手收購價高低。",
         "D. 我知道它不罕見，但它是記憶中家裡那件，重點不在稀有。"
       ],
       "ans": "D",
@@ -9012,10 +9012,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "It was not raining under the trees, exactly; the rain had stopped, but the branches were still letting it go.",
       "options": [
-        "A. 樹下完全沒水，所以不需區分來源。",
+        "A. 樹冠下的地面乾燥如常，大致已無須撐傘遮避。",
         "B. 樹下不算正在下雨，是雨停後枝條仍落水。",
-        "C. 雨還持續，但樹枝已完全乾燥。",
-        "D. 說話者確認所有水都是河流濺上去的。"
+        "C. 雨還持續著，只是茂密的枝葉稍微擋住風勢。",
+        "D. 說話者確認林間落水多半是由附近溪岸濺起的。"
       ],
       "ans": "B",
       "explain": "修正下雨表象，擬人lettinggo指餘水滴落。"
@@ -29041,10 +29041,10 @@
       "knowledgeType": "discourse",
       "desc": "【短文】A restaurant says its menu is seasonal. When a customer complains that a favourite dish has disappeared, the owner explains that its main ingredient is no longer locally available. Which response follows the restaurant’s stated approach?",
       "options": [
-        "A. Claiming that seasonal menus must contain only cold food.",
-        "B. Removing all local ingredients from future menus.",
+        "A. Serving chilled salads mostly rather than cooked hot seasonal dishes.",
+        "B. Reducing local farm produce across upcoming holiday menu updates.",
         "C. Offering a different dish made with ingredients currently available locally.",
-        "D. Promising to serve every dish unchanged throughout the year."
+        "D. Keeping familiar signature mains stocked steadily throughout the calendar year."
       ],
       "ans": "C",
       "explain": "隨季節與當地食材調整菜單，提供當季替代菜色符合原則；不是全年固定不變。"
@@ -29176,9 +29176,9 @@
       "knowledgeType": "discourse",
       "desc": "【短文】An article links to an original study, but its headline replaces a possible association with a claim of proven cause. Why should the reader check the study itself?",
       "options": [
-        "A. Linking to a study guarantees that every headline is accurate.",
-        "B. A possible association always proves a direct cause.",
-        "C. The original study must reach the opposite conclusion to the headline.",
+        "A. Linking directly to an academic journal confirms the headline is sound.",
+        "B. A possible correlation usually establishes a direct physical cause.",
+        "C. The summary inside the study is bound to contradict the headline.",
         "D. The headline may overstate what the research supports."
       ],
       "ans": "D",
@@ -29432,9 +29432,9 @@
       "desc": "【句意】The instructor distinguished memorising a rule from knowing when to apply it. What distinction is made?",
       "options": [
         "A. Recalling information is different from using it appropriately.",
-        "B. Memorising always prevents any later application.",
-        "C. Rules can only be used by people unable to recall them.",
-        "D. Appropriate use never requires knowledge of a rule."
+        "B. Memorising a rule limits creative judgment in unfamiliar tasks.",
+        "C. Rules work smoothly when students skip recalling definitions.",
+        "D. Appropriate use relies on instinct rather than explicit recall."
       ],
       "ans": "A",
       "explain": "記住規則與依情境使用不同；沒有主張兩者互斥。"
@@ -31006,9 +31006,9 @@
       "speak": "The collection began with one suitcase, and somehow the suitcase now takes up less room than everything we have added since.",
       "options": [
         "A. 收藏始於一只行李箱，如今後來新增的東西占空間更多。",
-        "B. 所有收藏現在仍能裝進最初那只行李箱。",
-        "C. 行李箱因後來縮小，所以看來比藏品小。",
-        "D. 說話者決定丟掉新增藏品，只留下行李箱。"
+        "B. 我們後來只挑選輕便的紀念品，整批收藏大致仍裝得回該箱。",
+        "C. 那只舊行李箱因為材質老舊略為變形，視覺上看來顯得較小。",
+        "D. 說話者正打算整理出後來收進來的雜物，只保留最初那只箱。"
       ],
       "ans": "A",
       "explain": "幽默敘述收藏擴增，未說縮小物件或決定丟棄。"

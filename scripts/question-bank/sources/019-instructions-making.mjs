@@ -73,7 +73,7 @@ reading:[
 [3,'【短文】The maker changes two settings at once and obtains a better result. She credits the first change alone. What would a cautious account preserve?','Uncertainty about the separate contribution of each change.|Certainty that the second change had no effect because it was made later.|The assumption that improvements require changing only one setting.|The conclusion that neither change can have influenced the result.','多項同改無法只憑結果分離功效，不排除互動。']
 ],
 listening:[
-[1,'within the specified tolerance','在明定容許偏差範圍內|只要使用者願意接受就算合格|正好超過所有設定上限|完全不需與標準值比較','specified tolerance 為明定範圍，不是主觀忍耐。'],
+[1,'within the specified tolerance','在明定容許偏差範圍內|依組裝者個人習慣調整標準|略微超出圖面標註的誤差值|暫時省略尺寸誤差的對照檢查','specified tolerance 為明定範圍，不是主觀忍耐。'],
 [1,'not to scale','圖示未依實際比例繪製|實物完全沒有任何尺寸|不准把圖案放在秤上|每項距離都精確等於實物','not to scale 可保留結構順序，但不保證距離比例。'],
 [1,'an iterative adjustment','反覆檢查並逐步修正的調整|只做一次而不再檢視的改動|完全不需回饋的隨機選擇|僅在作品完成前禁止進行的程序','iterative 是重複循環，通常逐步修正。'],
 [1,'The tolerance applies to the gap, not to the overall width, so those are two separate checks.','容許偏差針對間隙而非總寬，因此需分開檢查。|容許偏差同時涵蓋間隙與總寬，只需檢查一次。|間隙沒有要求，總寬才有明定偏差。|總寬一符合就可略過所有間隙檢查。','適用對象不同，不可互相代替。'],
@@ -82,7 +82,7 @@ listening:[
 [2,'The measurement is precise, but it may be precisely wrong if the starting point has been misidentified.','量得精密，但若起點認錯，可能是精密地量錯。|只要量得精密，起點選哪裡都不影響正確性。|起點已被確認錯誤，所以所有刻度都需換掉。|說話者認為精密與正確在任何情況都不能並存。','precision 與參照正確性不同，may/if 為假設。'],
 [2,'Keep the orientation fixed while comparing the copies; otherwise left and right can appear to exchange places.','比較複本時固定朝向，否則左右可能看來互換。|比較時應反覆旋轉複本，才能保證左右不變。|複本內容已因觀察者改變方向而實際改寫。|說話者要求只比顏色，不准比較位置關係。','參照方向改變可改左右解讀，非物件內容真的變。'],
 [2,'The final step checks the outcome rather than causing it, so skipping the check does not establish that the earlier work succeeded.','最後一步是檢查非製造結果，省略它不證明前面成功。|省略檢查會自動讓前面做好的成果失去物理作用。|最後檢查已完成，所以前面每個過程必定相同。|只要做了前面步驟，檢查就完全沒有資訊價值。','檢驗與造成結果不同；未檢查無法當成成功證據。'],
-[3,'A wider tolerance may reduce the need for adjustment, but only if the wider range still meets the purpose of the design.','放寬容差可少調整，前提是範圍仍符合設計目的。|容差越寬就無條件越好，不必再看用途。|容差一放寬便必然無法製作任何物件。|調整次數少已足以證明結果適合所有用途。','放寬要求需以功能適配為界，不是所有精度都可犧牲。'],
+[3,'A wider tolerance may reduce the need for adjustment, but only if the wider range still meets the purpose of the design.','放寬容差可少調整，前提是範圍仍符合設計目的。|適度放寬容差通常有助加速現場組裝，較無須多看用途。|加工容差只要稍微放寬便容易讓整組零件出現配合問題。|現場調整次數明顯減少就顯示這批成品能勝任多數用途。','放寬要求需以功能適配為界，不是所有精度都可犧牲。'],
 [3,'The diagram is easier to read because it simplifies the mechanism; that is also why we should not infer every physical detail from it.','圖因簡化機制而易讀，也因此不能由圖推定全部實體細節。|簡化使圖更易讀，所以全部細節都比實物完整。|圖只要簡化，就無法提供任何正確機制資訊。|說話者只在抱怨圖太小而看不清印刷文字。','同一簡化帶來可讀性優點與細節限制。'],
 [3,'If the first attempt works, keep a record of the settings before changing them; success is harder to learn from when its conditions have been forgotten.','首次成功後先記設定再改，否則忘記條件便難從成功學習。|首次成功表示不必記設定，後來可憑記憶還原。|說話者確認改設定必會失敗，所以不准再嘗試。|只有失敗需要紀錄，成功則沒有可分析條件。','記錄成功條件利於理解與重現，不保證改動必失敗。']
 ],
@@ -139,9 +139,9 @@ listening:[
 [2,'A tolerance is meaningful only in relation to the function it protects; describing a deviation as small does not establish that it is harmless.','容差要對照保護的功能，偏離數字小不保證影響無害。|只要偏差數字小，就不需要再看物件實際用途。|功能已確定不受影響，所以任何容差都應取消。|說話者認為每個微小偏差都必定造成嚴重損壞。','相對功能判斷，拒絕無條件小即無害，也不說小必有害。'],
 [2,'The manual silently transfers a judgement from the designer to the user, while retaining the tone of a procedure that leaves nothing to judgement.','手冊暗中把判斷交給使用者，語氣卻像完全不需裁量。|手冊明白標出所有判斷點，所以使用者知道何時選擇。|設計者已替使用者完成全部判斷，只剩機械重複。|說話者反對使用者在任何情況作出自主決定。','隱藏需要判斷處與無裁量表象之落差。'],
 [2,'The result may vindicate the choice in this instance without establishing a rule that the same choice will serve every instance.','這次結果可支持此選擇，未證明每次都同樣適用。|這次結果已建立普遍規則，之後不必看任何條件。|說話者因單次成功而認為選擇反倒不值得採用。|相同選擇已在每種情況逐一獨立試驗成功。','單例成效與普遍外推不同，保留有限支持。'],
-[3,'The apparent simplicity comes from omitting the decisions an experienced maker supplies automatically; it is not necessarily a property a novice can inherit by reading the same page.','表面簡單靠熟手自動補足決策，新手讀同頁未必同樣容易。|熟手與新手只要讀相同頁，就會自動具備相同判斷。|說明已把所有決策完整寫出，只是熟手讀得較慢。|說話者認為新手永遠不可能透過指示學到任何技能。','熟練者內隱補足不可直接外推新手，同時不否認可學習。'],
+[3,'The apparent simplicity comes from omitting the decisions an experienced maker supplies automatically; it is not necessarily a property a novice can inherit by reading the same page.','表面簡單靠熟手自動補足決策，新手讀同頁未必同樣容易。|熟手與新手讀完這同一頁說明後，大致都能領會同套決斷基準。|說明書其實早把主要工序判斷細節都寫妥，只是熟手讀得較快。|說話者認為新手單靠反覆閱讀這類紙本指南便較難累積現場技術。','熟練者內隱補足不可直接外推新手，同時不否認可學習。'],
 [3,'The exception is framed as though it merely clarifies the rule, yet it removes precisely the cases in which compliance would test the rule’s adequacy.','例外看似只釐清規則，卻排除最能檢驗規則是否足夠的案例。|例外增加最困難案例，所以規則受到更嚴格測試。|規則本來沒有任何適用案例，例外才讓它開始可用。|說話者只質疑例外句子比主規則句子更長。','排例外可能讓規則免於關鍵反證，未說所有例外不合理。'],
-[3,'An instruction can be formally complete and pragmatically inadequate if following it requires knowing which of its stated steps do not apply here.','若使用者仍需知道本例哪些步驟不適用，形式完整仍可能實用不足。|指示只要形式完整，就足以保證任何人能判斷所有例外。|所有步驟在本例都已被明示適用，使用者只需依序操作。|說話者認為完整指示的字數必須少於未完整指示。','有列步驟不等於交代適用判斷，形式/語用充分性不同。']
+[3,'An instruction can be formally complete and pragmatically inadequate if following it requires knowing which of its stated steps do not apply here.','若使用者仍需知道本例哪些步驟不適用，形式完整仍可能實用不足。|指南只要在書面步驟上交待詳盡，便足讓現場人員判斷常見例外。|指南所列各條步驟大致上都適用眼前情況，只需要照順序逐一執行。|說話者認為清晰完整的操作指南理應把步驟篇幅寫得精簡一點較佳。','有列步驟不等於交代適用判斷，形式/語用充分性不同。']
 ],
 voices:[
 ['stipulation','作為要求明確提出的條件',1,'n.','The permission comes with a stipulation.','許可附有明定條件。'],

@@ -4523,9 +4523,9 @@
       "speak": "come into view",
       "options": [
         "A. 進入視野而看得見",
-        "B. 逐漸被所有人同意",
-        "C. 完全從記憶中消失",
-        "D. 在討論中改變意見"
+        "B. 獲得同行組員的贊同",
+        "C. 從筆記當中暫時刪去",
+        "D. 在討論後改變想法"
       ],
       "ans": "A",
       "explain": "come into view 描述開始可見。"
@@ -4722,10 +4722,10 @@
       "knowledgeType": "discourse",
       "desc": "【短文】After a week of rain, a stream is deeper than it was on the group’s previous visit. The guide warns against calling this its normal depth. Why?",
       "options": [
-        "A. Rainfall proves that all earlier measurements were false.",
-        "B. A stream has exactly the same depth at every location and time.",
+        "A. Heavy rainfall shows the previous depth reading came from a dry season.",
+        "B. A flowing stream settles back to one uniform depth right after rainfall.",
         "C. A recent unusual condition may make the current observation unrepresentative.",
-        "D. The current depth cannot be observed at all."
+        "D. The depth measurements were estimated loosely from the distant bank."
       ],
       "ans": "C",
       "explain": "近期降雨可能影響代表性，未否認當下深度真實。"
@@ -4991,9 +4991,9 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "She makes it look easy, which is probably why people underestimate how much practice goes into it.",
       "options": [
-        "A. 她不用練習，所以表現總是輕鬆。",
-        "B. 旁人認為她練太多而影響表現。",
-        "C. 她刻意讓技巧看起來比實際更難。",
+        "A. 由於她的天分高且少花時間加練，場上表現向來看來從容。",
+        "B. 旁人察覺她近期訓練負荷太高，擔心這會拖累臨場表現。",
+        "C. 她在練習時故意拉高動作難度，讓旁觀者以為比比賽更難。",
         "D. 她做得看似輕鬆，可能使人低估背後練習量。"
       ],
       "ans": "D",
@@ -5097,13 +5097,13 @@
       "knowledgeType": "discourse",
       "desc": "【假設語氣】The session ended an hour ago. If I had known it was outdoors, I ___ a warmer jacket with me yesterday.",
       "options": [
-        "A. would bring",
-        "B. will bring",
-        "C. have brought",
+        "A. would be bringing",
+        "B. will have brought",
+        "C. had already brought",
         "D. would have brought"
       ],
       "ans": "D",
-      "explain": "活動與帶外套的時機均已過去，if had known 對應未實現的過去結果 would have brought；不是現在或未來的混合條件句。"
+      "explain": "活動與帶外套的時機均已過去，if had known 對應未實現的過去結果 would have brought；不是現在進行或已完成條件。"
     },
     {
       "type": "choice",
@@ -8685,10 +8685,10 @@
       "knowledgeType": "discourse",
       "desc": "【字彙】Which verb means to accept that a message has been received?",
       "options": [
-        "A. enclose",
+        "A. postpone",
         "B. redirect",
         "C. acknowledge",
-        "D. postpone"
+        "D. circulate"
       ],
       "ans": "C",
       "explain": "acknowledge 在訊息語境可指確認收到，非一定贊同內容。"
@@ -8776,9 +8776,9 @@
       "desc": "【語用】Thanks for checking rather than just assuming, a writer replies after being asked whether an old plan still applies. What is appreciated?",
       "options": [
         "A. The decision to confirm a potentially outdated arrangement.",
-        "B. The other person’s promise never to change the old plan.",
-        "C. The absence of any need to discuss future arrangements.",
-        "D. The assumption that silence always means the plan is unchanged."
+        "B. The other person’s promise to keep the original schedule intact.",
+        "C. The convenience of settling later meetings without written notes.",
+        "D. The impression that quiet agreement leaves the plan unaltered."
       ],
       "ans": "A",
       "explain": "肯定查證，不保證原安排確實未變。"
@@ -10259,10 +10259,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "We were cooperating until we realised the instructions said share information, not share the final score.",
       "options": [
-        "A. 規則已要求共享分數，資訊則禁止交流。",
-        "B. 兩人已證實合作無論何時都違反規則。",
+        "A. 說明書指示玩家共享最終計分，但各自握有的牌面資訊不得揭露。",
+        "B. 兩隊後來查明在比賽中途互相配合的舉動已抵觸了這局的基本原則。",
         "C. 原本合作，後來發現規則是分享資訊不是共享最終分數。",
-        "D. 說話者明說資訊與分數在遊戲中定義相同。"
+        "D. 說話者解釋在這套計分規則中，牌桌資訊交換和總分計算並無明顯分別。"
       ],
       "ans": "C",
       "explain": "可分享的對象範圍不同，不必合作本身非法。"
@@ -10275,10 +10275,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "I would not call it a bad move just because the next card made it fail; we did not know that card was coming.",
       "options": [
-        "A. 任何不知道下一卡的選擇都自動算最佳策略。",
+        "A. 在牌序未知的情況下作出的策略選擇，通常較容易被列為穩健打法。",
         "B. 不能只因下張卡讓它失敗就說壞決策，當時不知道會來哪張。",
-        "C. 事後失敗已充分證明當時選擇必定不合理。",
-        "D. 說話者在落卡前已確知卡面而仍故意選錯。"
+        "C. 既然事後抽出來的牌讓那步落空，就顯示當初那項判斷並不穩妥。",
+        "D. 說話者在輪到這手行動前已大概推算出牌堆頂端接下來會出現的牌。"
       ],
       "ans": "B",
       "explain": "依當時資訊與結果區分，不保證決策原本必最佳。"
@@ -30466,9 +30466,9 @@
       "speak": "I would rather play a shorter match properly than rush through a full one.",
       "options": [
         "A. 我寧可好好打一場較短比賽，也不願匆忙打完整場。",
-        "B. 我寧可匆忙打完規定全程也不縮短。",
-        "C. 我想取消比賽改成討論規則。",
-        "D. 我只願看短比賽而不想參與。"
+        "B. 就算場次時間非常緊湊，我仍希望依規定打完全程。",
+        "C. 我們不如先暫停實戰比賽，把時間拿去討論場邊規則。",
+        "D. 今天我只打算在場邊看一場短賽，暫時不打算上場。"
       ],
       "ans": "A",
       "explain": "rather 比較兩個參與方式，不是拒絕打球。"
@@ -31696,10 +31696,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "I would not read too much into the short reply; she may have been answering between trains.",
       "options": [
-        "A. 她已明說在車上，所以我們確知所有來由。",
-        "B. 說話者認為短訊息從來不會帶有任何態度。",
+        "A. 她事先已告知正搭火車外出，因此我們早知她的行蹤。",
+        "B. 說話者覺得短短一兩行的訊息多半不會洩露寫信者態度。",
         "C. 別過度解讀簡短回覆，她可能在轉車空檔回的。",
-        "D. 短回覆已證實她生氣，不可能有其他原因。"
+        "D. 簡短回覆已足以顯露她對這項提議感到不太耐煩。"
       ],
       "ans": "C",
       "explain": "may 提替代解釋，非證實行蹤或否定所有語氣。"

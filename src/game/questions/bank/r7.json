@@ -4475,9 +4475,9 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "a tentative identification",
       "options": [
-        "A. 已排除所有異議的定論",
-        "B. 完全沒有觀察就作的虛構",
-        "C. 正式撤回所有分類的方法",
+        "A. 已經過幾位學者核准的最終定論",
+        "B. 缺少現場觀察便直接猜測的說法",
+        "C. 決定撤銷先前分類方法的正式通告",
         "D. 可以隨證據修正的暫定辨識"
       ],
       "ans": "D",
@@ -4555,10 +4555,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "The features are compatible with that identification, though none is distinctive enough to settle it on its own.",
       "options": [
-        "A. 所有特徵與辨識完全矛盾。",
-        "B. 沒有任何特徵曾被記錄。",
+        "A. 觀察到的幾項外型特徵大致上與該分類看法相衝突。",
+        "B. 現場筆記至今還沒有把關鍵的身體特徵仔細記下來。",
         "C. 特徵符合那個辨識，但沒有一項單獨足以定案。",
-        "D. 每項特徵都單獨唯一確定該種類。"
+        "D. 當中有幾項明顯特徵已足夠單獨確認該物種的歸屬。"
       ],
       "ans": "C",
       "explain": "相容不等於有獨特鑑別力；on its own 限定單一特徵。"
@@ -4571,10 +4571,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "The label is useful as a starting point, provided we do not let it dictate which details we notice.",
       "options": [
-        "A. 每個細節都已被證明同樣重要。",
+        "A. 紀錄顯示現場觀察到的幾項細節具有接近的重要度。",
         "B. 標籤可當起點，只要不讓它決定我們留意哪些細節。",
-        "C. 標籤應先決定哪些不符細節必須刪掉。",
-        "D. 說話者拒絕使用任何標籤。"
+        "C. 為了維持分類清楚，標籤最好決定哪些細節能略去。",
+        "D. 說話者認為初期田野觀察應盡量避開使用既有標籤。"
       ],
       "ans": "B",
       "explain": "分類的用途附有不讓預期篩掉觀察的條件。"
@@ -4896,10 +4896,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "a foregone conclusion",
       "options": [
-        "A. 賽後才出現的新證據",
+        "A. 比完之後才調出的計時紀錄",
         "B. 結果早已被視為可預知的事",
-        "C. 需要再三申訴的判決",
-        "D. 尚未訂定的賽事規則"
+        "C. 需要由主審再三商議的判決",
+        "D. 賽事主辦單位草擬中的規章"
       ],
       "ans": "B",
       "explain": "foregone conclusion 指被視為必然的結果。"
@@ -4928,10 +4928,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "in contention",
       "options": [
-        "A. 正在討論是否練習",
+        "A. 賽前討論個人訓練的計畫",
         "B. 仍有爭取勝利或資格的機會",
-        "C. 已確定獲得最終冠軍",
-        "D. 因爭議而被禁止參賽"
+        "C. 已在總排名中鎖定領先優勢",
+        "D. 因申訴程序而遭暫停出賽"
       ],
       "ans": "B",
       "explain": "in contention 指仍在競逐，未必領先。"
@@ -5083,10 +5083,10 @@
       "knowledgeType": "discourse",
       "desc": "【短文】A club removes rankings to reduce pressure but still allocates its best time slots according to recent results. What tension remains?",
       "options": [
-        "A. The best time slots are now distributed without considering results.",
-        "B. Removing rankings has necessarily made players more competitive.",
+        "A. The prime time slots are distributed without considering recent results.",
+        "B. Removing rankings has made regular players focus more on training.",
         "C. Competitive outcomes still determine access to a desirable benefit.",
-        "D. The club has eliminated every practical consequence of performance."
+        "D. The club has removed performance differences from court allocation."
       ],
       "ans": "C",
       "explain": "明面排名取消，資源分配仍依成績；不推論心理必然更競爭。"
@@ -8621,9 +8621,9 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "The invitation leaves the date to us, but the repeated mention of Saturday makes the freedom feel somewhat qualified.",
       "options": [
-        "A. 邀請已明令週六不得選，因此我們完全自由。",
-        "B. 反覆提週六已被確認只是日期印刷錯誤。",
-        "C. 說話者認為日期有任何建議就不可能協商。",
+        "A. 邀請函已經限定不得挑週末以外的日子，只好順從。",
+        "B. 信中反覆提到週六多半只是寄信者誤貼了舊稿日期。",
+        "C. 說話者認為信件只要拋出具體選項便較難展開協商。",
         "D. 日期雖交我們選，反覆提週六讓自由似乎受限。"
       ],
       "ans": "D",
@@ -8638,9 +8638,9 @@
       "speak": "The phrase at your convenience is courteous, but the deadline two lines later makes clear that convenience has a fairly narrow window.",
       "options": [
         "A. 方便時的客氣話受兩行後截止限制，實際時段不寬。",
-        "B. 信件讓對方任意決定何時答覆，完全沒有截止。",
-        "C. 截止只適用寄件者，所以收件者不需考慮。",
-        "D. 說話者要求把所有禮貌措辭從信中刪除。"
+        "B. 信件允許收件人自由決定幾週後才答覆，未設明文時限。",
+        "C. 結尾的期限主要針對寄信方內部安排，收件人不必在意。",
+        "D. 說話者主張公事信函應把開頭寒暄句省去以免讓人混淆。"
       ],
       "ans": "A",
       "explain": "禮貌語句需與明示時間條件合讀。"
@@ -10209,9 +10209,9 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "The strategy is robust to a bad draw, not immune to every possible sequence of bad draws.",
       "options": [
-        "A. 策略只要有一次壞抽就已確定完全失效。",
-        "B. 所有可能抽牌順序都已測試且必勝。",
-        "C. 說話者認為抽牌順序與任何策略無關。",
+        "A. 策略只要碰上一次壞抽就容易在中局出現結構崩解。",
+        "B. 先前幾種常見抽牌順序多半已納入測試，多半能獲勝。",
+        "C. 說話者認為初期的抽牌順序對這套佈局影響較不顯著。",
         "D. 策略可承受一次壞抽，不代表對所有連續壞抽免疫。"
       ],
       "ans": "D",
@@ -10226,9 +10226,9 @@
       "speak": "The tiebreaker decides who wins when scores are equal; it does not add points to make the scores unequal.",
       "options": [
         "A. 同分決勝規則決定勝者，不是加分把同分改成不同。",
-        "B. 決勝規則一定先替勝者加一分。",
-        "C. 只要有決勝規則，遊戲就不可能同分。",
-        "D. 決勝只在所有人同時放棄時適用。"
+        "B. 這條決勝規定會在比對結束時替勝出的一方補加一分。",
+        "C. 只要這套賽制採用同分決勝機制，比賽就極少見平局。",
+        "D. 決勝規定主要是在多數隊伍決定中途退賽時才派上用場。"
       ],
       "ans": "A",
       "explain": "排序決勝與改寫分數不同。"
@@ -10273,10 +10273,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "A rule that permits negotiation does not tell us that every agreement negotiated will remain enforceable after the teams separate.",
       "options": [
-        "A. 說話者確認遊戲明文禁止所有隊伍談話。",
+        "A. 說話者引述說明書規定，指比賽進行時隊伍間通常禁止談話。",
         "B. 准許協商，不等於團隊分開後每項協議仍可被規則強制執行。",
-        "C. 只要協商過，規則已保證所有承諾永久有效。",
-        "D. 團隊分開已使先前任何協商從未發生。"
+        "C. 只要雙方在回合前談定共識，規則便會將這份承諾保留到底。",
+        "D. 各隊分頭行動之後，先前的口頭協議大多會依慣例視作失效。"
       ],
       "ans": "B",
       "explain": "許可協商與承諾後續約束不同，限虛構遊戲。"
@@ -10364,9 +10364,9 @@
       "desc": "【語意】The retreat is tactical rather than an admission that the overall plan has failed. What is implied?",
       "options": [
         "A. A local withdrawal may support a broader aim.",
-        "B. Every withdrawn piece has been removed from the game permanently.",
-        "C. The player has abandoned every future attempt to score.",
-        "D. The plan’s success is guaranteed by retreating now."
+        "B. The pulled-back pieces are removed from play.",
+        "C. The player concedes control of the central board.",
+        "D. The plan becomes stronger after this single turn."
       ],
       "ans": "A",
       "explain": "局部退讓服務整體策略的可能，不承諾必勝。"
@@ -10408,10 +10408,10 @@
       "knowledgeType": "discourse",
       "desc": "【語用】A rule is clear once the organiser explains which meaning of bank it uses. What remains a design issue?",
       "options": [
-        "A. Whether all words with multiple meanings must be banned from games.",
+        "A. Whether unfamiliar board terms ought to be rewritten as verbs.",
         "B. Whether the written rule supplies that distinction without the organiser.",
-        "C. Whether the organiser has ever used the same word in conversation.",
-        "D. Whether every player has visited a financial institution."
+        "C. Whether the organiser explained that same word before play began.",
+        "D. Whether players recognise common financial meanings of the term."
       ],
       "ans": "B",
       "explain": "現場補充可消歧不代表文檔本身自足。"
@@ -11829,9 +11829,9 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "The absence of decoration is not an absence of decisions. Someone has chosen what not to put there.",
       "options": [
-        "A. 沒有裝飾證明設計者完全沒有參與。",
-        "B. 只要加上裝飾，就能取消先前所有選擇。",
-        "C. 說話者認為裝飾是唯一可討論的設計。",
+        "A. 素面布料顯示設計者尚未介入版型。",
+        "B. 若加上飾邊，便會覆寫先前的剪裁理念。",
+        "C. 說話者只著重裝飾細節的色彩搭配問題。",
         "D. 沒有裝飾不等於沒作設計選擇。"
       ],
       "ans": "D",
@@ -11846,9 +11846,9 @@
       "speak": "He seemed effortlessly elegant, although I later discovered that he had tried on almost everything he owned.",
       "options": [
         "A. 看似毫不費力地優雅，實際試了幾乎全部衣服。",
-        "B. 他隨手拿第一件衣服，後來才買其他衣服。",
-        "C. 他認為衣服越多，優雅就越不可能。",
-        "D. 說話者原先就目睹他試遍所有衣服。"
+        "B. 他挑了第一件順手的外套，後來又另購幾套衣褲。",
+        "C. 他向來覺得衣服越多樣反而較難穿得簡潔大方。",
+        "D. 說話者當天站在衣櫃旁看他反覆挑選每件衣物。"
       ],
       "ans": "A",
       "explain": "although/ later discovered對照原印象與後來得知的準備。"
@@ -11893,10 +11893,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "The patch makes the damage visible, but it also records that somebody decided the garment was worth keeping.",
       "options": [
-        "A. 說話者主張補丁必須保持完全隱形。",
+        "A. 說話者主張衣物上的補丁最好縫成近乎看不見的樣式。",
         "B. 補丁既顯破損，也留下有人認為衣服值得保留的痕跡。",
-        "C. 補丁證明衣服已被原主人丟棄。",
-        "D. 可見破損使保留衣服的意圖無從判斷。"
+        "C. 明顯的修補痕跡代表原主人曾打算將舊衣服徹底報廢。",
+        "D. 破損太過顯眼，讓人不太容易看出當初為何留下這件衣。"
       ],
       "ans": "B",
       "explain": "also增加對保留與修復意義的解讀，不只看缺損。"
@@ -12014,9 +12014,9 @@
       "desc": "【語用】The host says, You need not dress for anyone’s benefit but your own, then spends the evening commenting on guests’ clothes. What is the tension?",
       "options": [
         "A. The expressed freedom conflicts with the pressure created by the host’s attention.",
-        "B. The host has explicitly required every guest to wear the same colour.",
-        "C. The guests have agreed that personal preference is irrelevant.",
-        "D. The comments establish that the host designed every outfit."
+        "B. The host asked invited guests ahead of time to favour matching dark tones.",
+        "C. The guests arrived believing informal gatherings discourage attention to attire.",
+        "D. The evening comments indicate that the host advised on the outfits beforehand."
       ],
       "ans": "A",
       "explain": "口頭自由與持續衣著評論形成潛在壓力，未明說制服或設計者。"
@@ -29274,10 +29274,10 @@
       "knowledgeType": "discourse",
       "desc": "【短文】A game gives players unequal starting resources but different targets intended to balance the challenge. A reviewer asks whether the targets actually compensate. What is under examination?",
       "options": [
-        "A. Whether the reviewer has memorised every possible game sequence.",
+        "A. Whether players can predict common sequences in later rounds.",
         "B. The relation between initial advantages and the demands of winning.",
-        "C. Whether unequal resources must look identical in shape and colour.",
-        "D. The assumption that every player should draw the same card every turn."
+        "C. Whether unequal starting pieces share matching shapes and colours.",
+        "D. The fairness of drawing random cards from a single shared deck."
       ],
       "ans": "B",
       "explain": "起資源不等與勝利難度是否補償需實際評估，不預定平衡。"

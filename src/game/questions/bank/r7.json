@@ -3257,9 +3257,9 @@
       "speak": "recourse",
       "options": [
         "A. 遇到問題時可尋求的補救或求助途徑",
-        "B. 旅程最初出發的地點",
-        "C. 不需要申請就已獲得的名額",
-        "D. 每個人必須接受的同一處罰"
+        "B. 長途旅程表定最初辦理報到的集合據點",
+        "C. 尚未遞交正式申請便優先分配的候補名額",
+        "D. 多數違規案件依規章統一裁處的標準罰則"
       ],
       "ans": "A",
       "explain": "recourse 指可求助或補救的方法。"
@@ -3272,10 +3272,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "contingency plan",
       "options": [
-        "A. 完全不容更改的唯一安排",
+        "A. 經核定後就照常執行的固定流程",
         "B. 因應可能意外情況的備案",
-        "C. 保證所有意外不會發生的承諾",
-        "D. 只記錄已結束旅程的清單"
+        "C. 確保行程準時照表推進的承諾",
+        "D. 專供彙整已結案班次的稽核紀錄"
       ],
       "ans": "B",
       "explain": "contingency plan 為可能的變化預作準備，不保證排除風險。"
@@ -3320,10 +3320,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "I would be cautious about describing the response as adequate merely because every prescribed step has been completed.",
       "options": [
-        "A. 任何規定步驟都必定無用。",
-        "B. 說話者確認一個步驟也沒完成。",
+        "A. 多數制式規範下的應對步驟對實務助益相當有限。",
+        "B. 說話者指出承辦單位先前並未著手執行相關步驟。",
         "C. 我不會只因規定步驟全做完就把回應稱為充分。",
-        "D. 步驟完成已充分證明問題獲得解決。"
+        "D. 既然流程各階段都已照規定落實，問題大體算解決。"
       ],
       "ans": "C",
       "explain": "程序符合不自動等於實質充足，未否定程序價值。"
@@ -3352,10 +3352,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "The operator can expedite the review, but cannot honestly promise that a faster review will reach a different conclusion.",
       "options": [
-        "A. 結論若相同就證明審查完全沒進行。",
-        "B. 說話者拒絕任何改進處理時間的可能。",
+        "A. 若最後結論維持不變，代表加速後的審核只是重印舊結果。",
+        "B. 說話者坦承現行排程彈性有限，暫時難以縮短案件等待時間。",
         "C. 業者能加速審查，但不能誠實保證加快就會改變結論。",
-        "D. 加速審查已保證所有申請獲准。"
+        "D. 當局開放加急審查通道後，原本遭退件的申請大多獲准。"
       ],
       "ans": "C",
       "explain": "速度與結果分開，較快不等於較有利。"
@@ -3463,10 +3463,10 @@
       "knowledgeType": "discourse",
       "desc": "【短文】A service promises priority assistance to passengers who register in advance. The registration page closes before many passengers receive their tickets. What implementation problem arises?",
       "options": [
-        "A. Every passenger has registered before the page closes.",
-        "B. The promise has no relationship to the registration process.",
+        "A. Most departing travellers complete priority registration ahead of closing.",
+        "B. The priority offer operates independently from pre-departure check-in steps.",
         "C. Access to the promised priority depends on completing a step some users cannot yet take.",
-        "D. Priority assistance is explicitly available without any condition."
+        "D. Priority boarding remains open to passengers regardless of booking timing."
       ],
       "ans": "C",
       "explain": "所需程序可能早於使用者有條件完成的時間，阻礙取得承諾。"
@@ -3508,9 +3508,9 @@
       "knowledgeType": "discourse",
       "desc": "【短文】A provider advertises a seamless journey, while each subcontractor accepts responsibility only for its own segment. When a missed transfer occurs between segments, no party considers it within its remit. What gap is exposed?",
       "options": [
-        "A. Every segment has necessarily failed to operate.",
-        "B. The traveller has been given more responsibility than the contract states explicitly.",
-        "C. Subcontracting makes any successful journey impossible.",
+        "A. Individual route segments repeatedly fail to operate on schedule.",
+        "B. The passenger assumes wider liability than booking rules describe.",
+        "C. Subcontracted carriers prevent coordinated multi-leg routes cleanly.",
         "D. The advertised integrated experience lacks corresponding integrated responsibility."
       ],
       "ans": "D",
@@ -3524,9 +3524,9 @@
       "desc": "【推論】The policy is clear only if one already knows which category the case falls into. What would most improve its practical usefulness?",
       "options": [
         "A. Criteria and examples for deciding between the relevant categories.",
-        "B. A larger font for the category names alone.",
-        "C. A statement that categories never overlap under any circumstances.",
-        "D. Removal of every reference to the situations the policy addresses."
+        "B. Distinct typography highlighting main category headings.",
+        "C. A reassurance that administrative classes rarely overlap in use.",
+        "D. A concise revision omitting concrete booking scenario details."
       ],
       "ans": "A",
       "explain": "應先解決適用分類的判斷，不只是增強既有標籤。"
@@ -9335,9 +9335,9 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "on approval",
       "options": [
-        "A. 已經過所有主管逐一簽核",
-        "B. 完全不許退回或再作選擇",
-        "C. 只要有人稱讚就必須購買",
+        "A. 已獲核准直接配送且不予退換貨",
+        "B. 預先支付部分訂金以保留現行優惠",
+        "C. 附帶原廠標準保固條款的正式發票",
         "D. 先試看或檢視後再決定是否接受"
       ],
       "ans": "D",
@@ -9384,9 +9384,9 @@
       "speak": "The sample was supplied for comparison, not as a promise that every unit would have exactly the same grain.",
       "options": [
         "A. 樣品供比較，不保證每件紋理完全同樣。",
-        "B. 樣品已被保證是所有單品紋理的精確複製。",
-        "C. 樣品只用秤重，所以不能比較任何外觀。",
-        "D. 每件紋理不同已證明所有物件都用不同材質。"
+        "B. 該樣品用來示範大量批次出貨時將會呈現的一致紋理。",
+        "C. 這份展示樣品主要用於確認重量基準，尚未反映外表木紋。",
+        "D. 每件紋理出現細微差別時，多半意味製作材料改換了品種。"
       ],
       "ans": "A",
       "explain": "實物自然變異與示例保證範圍不同，未說材質種類。"
@@ -26934,9 +26934,9 @@
       "speak": "A confirmation of receipt is being mistaken for confirmation that the requested arrangement has been accepted.",
       "options": [
         "A. 收到申請的確認被誤當成安排已獲接受的確認。",
-        "B. 申請已被明確拒絕受理。",
-        "C. 通知同時保證收到與接受。",
-        "D. 只有收到回覆後才可能提出申請。"
+        "B. 承辦單位已在初步書面回覆中直接婉拒申請。",
+        "C. 系統寄發的確認函同時載明了收件與核准結果。",
+        "D. 申請人須先收到窗口初步回覆後，才算完成送件。"
       ],
       "ans": "A",
       "explain": "receipt 與 acceptance 的語義對象不同。"
@@ -26964,9 +26964,9 @@
       "knowledgeType": "discourse",
       "desc": "【語域】Which response distinguishes helpful guidance from a binding assurance?",
       "options": [
-        "A. The usual process guarantees that every application succeeds.",
-        "B. No process can be described until every case has been decided.",
-        "C. My guidance replaces all published conditions without qualification.",
+        "A. Following the standard process ensures that individual claims succeed.",
+        "B. Agents withhold process steps until pending reviews finish formally.",
+        "C. My briefing overrides printed booking conditions during busy periods.",
         "D. I can outline the usual process, though I cannot confirm the outcome of this application."
       ],
       "ans": "D",
@@ -28942,10 +28942,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "The accessory is optional for storage, but essential if you want to carry the case by its handle.",
       "options": [
-        "A. 配件只為裝飾，無任何功能差別。",
-        "B. 說話者已取消所有帶把手版本。",
+        "A. 這項配件偏向外觀點綴用途，對提行承重影響相當有限。",
+        "B. 說話者建議停產附帶手提把手的版本以簡化外殼設計。",
         "C. 只存放不需配件，但要用把手提就必需。",
-        "D. 配件無論存放或提走都完全不需。"
+        "D. 這套箱體同時適合長期固定存放，也能直接靠側邊提把拎走。"
       ],
       "ans": "C",
       "explain": "optional/essential依用途條件不同。"
@@ -29020,9 +29020,9 @@
       "desc": "【短文】A borrowing scheme counts success by how many items circulate, but not whether borrowers find suitable items or return repeatedly. What is the measurement’s limitation?",
       "options": [
         "A. Transaction volume does not fully describe the service’s usefulness.",
-        "B. More circulation necessarily makes a borrowing scheme less useful.",
-        "C. The scheme cannot record circulation without identifying every object’s maker.",
-        "D. Borrowers’ satisfaction can be inferred exactly from the number of labels."
+        "B. Rising checkout frequency tends to undermine local inventory quality.",
+        "C. Borrowing desks record turnover by cataloging each item’s origin.",
+        "D. Borrower satisfaction tracks reliably with total monthly checkouts."
       ],
       "ans": "A",
       "explain": "流量不代表適配/長期效用全部，非流量毫無價值。"

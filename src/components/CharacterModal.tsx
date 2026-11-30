@@ -52,7 +52,18 @@ export default function CharacterModal() {
   };
 
   return (
-    <Modal title={isNew ? '✨ 建立你的勇者' : '✨ 主角'} onClose={closeModal} closable={!isNew} wide>
+    <Modal
+      title={isNew ? '✨ 建立你的勇者' : '✨ 主角'}
+      onClose={closeModal}
+      closable={!isNew}
+      wide
+      footer={
+        <div className="tutorial-actions">
+          <button className="btn btn-ghost" onMouseDown={keepFocus} onClick={randomize}>🎲 隨機</button>
+          <button className="btn btn-primary" onMouseDown={keepFocus} onClick={confirm}>{isNew ? '開始冒險' : '儲存'}</button>
+        </div>
+      }
+    >
       {isNew && <p className="creator-intro muted">沉默魔王奪走了王國的語言。只有掌握古代咒語——英文——的勇者，才能奪回家園。</p>}
       <div className="creator">
         <section className="creator-preview" style={{ '--el': el.color } as CSSProperties}>
@@ -146,11 +157,6 @@ export default function CharacterModal() {
             </div>
           </section>
         </div>
-      </div>
-
-      <div className="tutorial-actions">
-        <button className="btn btn-ghost" onMouseDown={keepFocus} onClick={randomize}>🎲 隨機</button>
-        <button className="btn btn-primary" onMouseDown={keepFocus} onClick={confirm}>{isNew ? '開始冒險' : '儲存'}</button>
       </div>
     </Modal>
   );

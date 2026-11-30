@@ -6,8 +6,8 @@ import { keepFocus } from './keepFocus';
 const stack: symbol[] = [];
 
 // 共用彈出視窗：點背景或按 Esc 關閉。closable=false 時必須在視窗內完成操作（例如第一次建立角色）
-export default function Modal({ title, onClose, children, closable = true, wide = false }: {
-  title: string; onClose: () => void; children: ReactNode; closable?: boolean; wide?: boolean;
+export default function Modal({ title, onClose, children, footer, closable = true, wide = false }: {
+  title: string; onClose: () => void; children: ReactNode; footer?: ReactNode; closable?: boolean; wide?: boolean;
 }) {
   useEffect(() => {
     const id = Symbol('modal');
@@ -33,6 +33,7 @@ export default function Modal({ title, onClose, children, closable = true, wide 
           {closable && <button className="btn btn-ghost btn-small" onMouseDown={keepFocus} onClick={onClose} aria-label="關閉">✕</button>}
         </header>
         <div className="modal-body">{children}</div>
+        {footer && <footer className="modal-foot">{footer}</footer>}
       </div>
     </div>
   );

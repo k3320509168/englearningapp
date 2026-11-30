@@ -540,6 +540,12 @@ button { font: inherit; color: inherit; }
   overflow-y: hidden;
   padding: 12px 16px;
 }
+.modal-foot {
+  flex: 0 0 auto;
+  padding: 10px 16px;
+  background: var(--panel-2);
+  border-top: var(--px) solid var(--ink);
+}
 
 .tutorial-step { text-align: center; min-height: 210px; animation: slide-up 0.18s ease-out; }
 .tutorial-icon { font-size: 56px; }
@@ -643,7 +649,7 @@ button { font: inherit; color: inherit; }
 .creator { display: grid; gap: 16px; }
 @media (min-width: 760px) {
   .creator { grid-template-columns: 240px minmax(0, 1fr); align-items: start; }
-  .creator-preview { position: sticky; top: 72px; }
+  .creator-preview { position: sticky; top: 0; }
 }
 .creator-preview {
   display: flex;
@@ -1253,8 +1259,9 @@ html[data-reduce-motion] .member-hp.is-low::after { animation: none; }
   text-align: left;
 }
 .summon-rate-btn {
-  font-size: 11px;
-  padding: 3px 8px;
+  min-height: 32px;
+  font-size: 12px;
+  padding: 4px 10px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.18);
@@ -1346,16 +1353,15 @@ html[data-reduce-motion] .member-hp.is-low::after { animation: none; }
 .spark-track { width: 140px; height: 10px; border: 2px solid var(--ink); background: var(--bg); }
 .spark-track span { display: block; height: 100%; background: linear-gradient(90deg, #c98aff, #ffcd4b); }
 .summon-actions-card {
-  min-height: 124px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 10px;
-  padding: 12px 14px;
+  gap: 8px;
+  padding: 10px 12px;
   background: #1e1b34;
   border: 1px solid #3c355f;
   border-radius: 8px;
-  margin-top: 8px;
+  margin-top: 6px;
 }
 .summon-wallet-row {
   display: flex;
@@ -1393,7 +1399,7 @@ html[data-reduce-motion] .member-hp.is-low::after { animation: none; }
 .ticket-count { font-family: var(--font-ui); }
 .ticket-count b { font-family: var(--font-num); font-size: 13px; color: var(--accent); }
 .summon-sub { margin: 0 0 8px; font-family: var(--font-ui); color: var(--accent); }
-.summon-results { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.summon-results { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; }
 .summon-card {
   --rarity: var(--muted);
   position: relative;
@@ -1401,13 +1407,13 @@ html[data-reduce-motion] .member-hp.is-low::after { animation: none; }
   flex-direction: column;
   align-items: center;
   width: 100%;
-  padding: 10px 4px 6px;
+  padding: 8px 4px 5px;
   border: var(--px) solid var(--rarity);
   border-radius: 6px;
   background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--rarity) 35%, transparent), var(--panel-2) 70%);
   cursor: pointer;
 }
-.summon-card img { width: 64px; height: 54px; image-rendering: pixelated; }
+.summon-card img { width: 54px; height: 46px; image-rendering: pixelated; }
 .summon-card b { font-family: var(--font-word); font-size: 13px; }
 .summon-card small { color: var(--muted); font-size: 12px; }
 .summon-card.is-revealed { cursor: default; animation: reveal 0.45s cubic-bezier(0.18, 0.89, 0.32, 1.28) both; }
@@ -2799,6 +2805,7 @@ html[data-reduce-motion] .wheel-bulbs i { animation: none !important; }
 
 /* 程度測驗：自評起點 */
 .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+.pill-row .pill { min-height: 36px; padding: 6px 14px; }
 
 /* 劇情回顧：依章節分組 */
 .story-chapter { margin-bottom: 14px; }
@@ -3109,8 +3116,8 @@ html[data-reduce-motion] .wheel-bulbs i { animation: none !important; }
 .summon-results-section {
   animation: heroRevealPop 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28);
   scroll-margin-top: 24px;
-  margin-top: 16px;
-  padding: 14px 10px 10px;
+  margin-top: 10px;
+  padding: 10px 10px 8px;
   border-radius: 10px;
   background: rgba(255, 209, 92, 0.05);
   border: 2px dashed rgba(255, 209, 92, 0.45);
@@ -3235,6 +3242,12 @@ html[data-reduce-motion] .wheel-bulbs i { animation: none !important; }
   .is-battle .option-btn { font-size: 16px; padding: 8px; min-height: 48px; overflow-wrap: anywhere; }
   .is-battle .kbd-hint { display: none; }
   .is-battle .hud-stage { font-size: 14px; }
+  .is-battle .lesson { gap: 8px; }
+  .is-battle .lesson-title { font-size: 16px; }
+  .is-battle .lesson-card { min-height: 164px; padding: 12px 12px; gap: 6px; }
+  .is-battle .lesson-word { font-size: clamp(26px, 6vw, 34px); }
+  .is-battle .lesson-meaning { font-size: 18px; }
+  .is-battle .lesson .check { font-size: 13px; line-height: 1.35; padding-bottom: 4px; }
 }
 @media (max-width: 560px) {
   .is-battle .hud-top { row-gap: 4px; }
@@ -4220,8 +4233,8 @@ html[data-text-scale="large"] .game-shell.is-battle > .game-canvas { max-width: 
   border: 2px solid var(--border, #3a335a);
   border-radius: 8px;
   color: var(--text, #f0eef6);
-  font-family: var(--font-ui);
-  font-size: 13.5px;
+  font-family: var(--font-body);
+  font-size: 14px;
   outline: none;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
@@ -4231,7 +4244,9 @@ html[data-text-scale="large"] .game-shell.is-battle > .game-canvas { max-width: 
 }
 .codex-search-clear {
   position: absolute;
-  right: 10px;
+  right: 8px;
+  min-width: 32px;
+  min-height: 32px;
   background: none;
   border: none;
   color: #797194;

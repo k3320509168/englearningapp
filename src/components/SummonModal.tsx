@@ -53,17 +53,19 @@ export default function SummonModal() {
   const heroResultsRef = useRef<HTMLElement | null>(null);
   const weaponResultsRef = useRef<HTMLElement | null>(null);
 
-  // 抽卡結果平滑自動滾動到視野正中，第一時間展示抽卡驚喜
+  // 抽卡結果平滑自動滾動，避免上半部操作列被標題欄切半
   const scrollToTarget = (el: HTMLElement | null) => {
     if (!el) return;
     const scrollContainer = (el.closest('.modal-body') || el.closest('.modal')) as HTMLElement | null;
-    if (scrollContainer) {
-      const containerRect = scrollContainer.getBoundingClientRect();
-      const elRect = el.getBoundingClientRect();
-      const targetTop = scrollContainer.scrollTop + (elRect.top - containerRect.top) - 20;
-      scrollContainer.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
-    }
-    el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (!scrollContainer) return;
+    const containerRect = scrollContainer.getBoundingClientRect();
+    const prev = el.previousElementSibling as HTMLElement | null;
+    const anchor = prev && (el.getBoundingClientRect().bottom - prev.getBoundingClientRect().top <= scrollContainer.clientHeight - 16)
+      ? prev
+      : el;
+    const anchorRect = anchor.getBoundingClientRect();
+    const targetTop = scrollContainer.scrollTop + (anchorRect.top - containerRect.top) - 10;
+    scrollContainer.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
   };
 
   // 英雄抽卡結果自動滑動到底部結果區

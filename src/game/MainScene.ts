@@ -224,7 +224,7 @@ export default class MainScene extends Phaser.Scene {
     this.gaugeFill = this.add.rectangle(width - 274, 76, 250, 8, 0xff9a4d).setOrigin(0, 0).setDepth(81).setScale(0, 1);
     this.telegraphText = this.add.text(width - 24, 88, '', textStyle(15, '#ff8a8a', 4)).setOrigin(1, 0).setDepth(80);
     this.statusText = this.add.text(width - 24, 108, '', textStyle(16, '#ffcd4b', 4)).setOrigin(1, 0).setDepth(80);
-    this.stageText = this.add.text(width / 2, 88, '', labelStyle(20)).setOrigin(0.5, 0).setDepth(80);
+    this.stageText = this.add.text(width / 2, 92, '', labelStyle(18)).setOrigin(0.5, 0).setDepth(80);
 
     this.comboNum = this.add.text(36, 150, '', numStyle(40)).setOrigin(0, 0.5).setDepth(85);
     this.comboLabel = this.add.text(40, 190, '', textStyle(18, '#ffcd4b')).setOrigin(0, 0.5).setDepth(85);

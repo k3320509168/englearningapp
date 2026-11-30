@@ -1,0 +1,75 @@
+import { describe, expect, it } from 'vitest';
+import { auditQuestion } from './deep-question-audit';
+import type { Question } from '../src/game/types';
+
+describe('deep-question-audit rules', () => {
+  const baseChoice: Question = {
+    type: 'choice',
+    skill: 'reading',
+    desc: 'Pick the best option.',
+    options: ['A. Alpha', 'B. Beta', 'C. Gamma', 'D. Delta'],
+    ans: 'A',
+    explain: '說明清楚且不含任何矛盾。',
+  };
+
+  it('catches duplicate English words even when preceded by an allowlisted pair', () => {
+    const q: Question = {
+      ...baseChoice,
+      desc: 'He said had had, and then saw the the cat.',
+    };
+    const errs = auditQuestion(q, 'case-dup');
+    expect(errs.some(e => e.includes('重複英文單字') && e.includes('the the'))).toBe(true);
+  });
+
+  it('catches double Chinese punctuation even when ASCII ellipsis appears earlier', () => {
+    const q: Question = {
+      ...baseChoice,
+      explain: '前面...，結尾有錯誤。。',
+    };
+    const errs = auditQuestion(q, 'case-punct');
+    expect(errs.some(e => e.includes('重複中文標點'))).toBe(true);
+  });
+
+  it('allows legitimate technical/conjunction slashes and short symbols, while flagging asymmetric gloss tells', () => {
+    const allowedSlash: Question = {
+      ...baseChoice,
+      options: ['A. Read and/or write clearly', 'B. Skip the form', 'C. Close the office', 'D. Delay the trip'],
+    };
+    expect(auditQuestion(allowedSlash, 'case-andor')).toEqual([]);
+
+    const allowedParen: Question = {
+      ...baseChoice,
+      options: ['A. Both plus (+) and cross (x) modes', 'B. Scalar modes', 'C. Acoustic waves', 'D. Radio waves'],
+    };
+    expect(auditQuestion(allowedParen, 'case-symbol')).toEqual([]);
+
+    const badSlash: Question = {
+      ...baseChoice,
+      options: ['A. 辦理登記／入住', 'B. 結帳退房', 'C. 登機起飛', 'D. 詢問價格'],
+    };
+    expect(auditQuestion(badSlash, 'case-slash').some(e => e.includes('斜線提示破綻'))).toBe(true);
+
+    const badParen: Question = {
+      ...baseChoice,
+      options: ['A. 當地設施被授權處理（丟棄）貨物', 'B. 當地設施拒絕收貨', 'C. 貨物被重新出售', 'D. 貨物保存在倉庫'],
+    };
+    expect(auditQuestion(badParen, 'case-paren').some(e => e.includes('括號註解破綻'))).toBe(true);
+  });
+
+  it('catches LLM CoT leaks and mismatched explain answer letters', () => {
+    const badLeak: Question = {
+      ...baseChoice,
+      explain: '選項 C 正確，Wait, I need to fix this。',
+    };
+    const errs = auditQuestion(badLeak, 'case-leak');
+    expect(errs.some(e => e.includes('AI 草稿註記外洩'))).toBe(true);
+    expect(errs.some(e => e.includes('explain 宣稱答案為 C'))).toBe(true);
+  });
+
+  it('allows omitted explain only when requireExplain is false while still enforcing text rules', () => {
+    const diagVoice: Question = { type: 'voice', desc: '請唸出單字：家人', ans: 'FAMILY', speak: 'family' };
+    expect(auditQuestion(diagVoice, 'diag-ok', { requireExplain: false })).toEqual([]);
+    expect(auditQuestion({ ...diagVoice, desc: '請唸出：family family' }, 'diag-dup', { requireExplain: false })
+      .some(e => e.includes('重複英文單字'))).toBe(true);
+  });
+});

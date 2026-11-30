@@ -1,36 +1,39 @@
 import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import type { Question } from '../src/game/types';
 
 // 補充正式區域題庫的結構與靜態品質規則。語意、答案合理性與分級由內容審核處理。
-console.log('=== 正式區域題庫結構檢查 ===');
 
-const META_LEAK_RE = /\b(?:Wait,|incorrect based on|loop pattern|assign ans|must be chosen|Oops)\b|選項調整|為符合順序|此處答案為|FIXME|TODO/i;
-const DUP_WORD_RE = /\b([A-Za-z]{2,})\s+\1\b/i;
+const META_LEAK_RE = /\bWait\s*,|\b(?:incorrect based on|loop pattern|assign ans|must be chosen|Oops)\b|選項調整|為符合順序|此處答案為|FIXME|TODO/i;
+const DUP_WORD_RE = /\b([A-Za-z]{2,})\s+\1\b/gi;
 const ALLOWED_DUP_WORDS = new Set(['had', 'that', 'zero', 'can']);
-const DOUBLE_CJK_PUNCT_RE = /。。|，，|：：/;
+const DOUBLE_CJK_PUNCT_RE = /。。|，，|：：/g;
 const EXPLAIN_CLAIM_RES = [
   /(?:正確答案|答案)(?:為|是)?\s*[（(]?([A-D])(?![A-Za-z0-9])[）)]?/g,
   /(?:故選|因此選|所以選|應選)\s*[（(]?([A-D])(?![A-Za-z0-9])[）)]?/g,
-  /選項\s*[（(]?([A-D])[）)]?(?=\s*「[^」]*」\s*(?:最符合|最合理|最適合)|（[^）]*）\s*(?:完全相符|最符合|最合理|最適合)|為正確|為正解|才是)/g,
+  /選項\s*[（(]?([A-D])[）)]?(?=\s*(?:「[^」]*」\s*(?:最符合|最合理|最適合)|（[^）]*）\s*(?:完全相符|最符合|最合理|最適合)|為?正確|為正解|才是))/g,
 ];
 const EXPLANATORY_PAREN_RE = /\([^)]{4,}\)|（[^）]{2,}）/;
-const ALLOWED_SLASH_TERMS = new Set(['a/m', 'power/knowledge']);
+const ALLOWED_SLASH_RE = /\b(?:a\/M|power\/knowledge|and\/or|either\/or)\b/gi;
 
 function hasDisallowedSlashTell(corr: string, others: string[]): boolean {
   if (!/[／/]/.test(corr) || others.some(o => /[／/]/.test(o))) return false;
-  const cleaned = corr.replace(/\b(?:a\/M|power\/knowledge)\b/gi, '');
-  if (!/[／/]/.test(cleaned)) return false;
-  // 僅針對唯一包含斜線且屬於中文或詞義並列提示的正確選項報錯
-  return !ALLOWED_SLASH_TERMS.has(corr.toLowerCase());
+  const cleaned = corr.replace(ALLOWED_SLASH_RE, '');
+  return /[／/]/.test(cleaned);
 }
 
-let totalCount = 0;
-const errors: string[] = [];
-const seenKeys = new Set<string>();
+export interface AuditOptions {
+  seenKeys?: Set<string>;
+  requireExplain?: boolean;
+}
 
-function auditQuestion(q: Question, loc: string, checkUnique: boolean) {
+export function auditQuestion(q: Question, loc: string, options: AuditOptions = {}): string[] {
+  const { seenKeys, requireExplain = true } = options;
+  const errors: string[] = [];
+
   // 1. 去重鍵檢查
-  if (checkUnique) {
+  if (seenKeys) {
     const key = `${q.type}|${q.desc}|${q.speak || ''}`;
     if (seenKeys.has(key)) {
       errors.push(`${loc}: 重複題目 -> ${key}`);
@@ -39,8 +42,8 @@ function auditQuestion(q: Question, loc: string, checkUnique: boolean) {
     }
   }
 
-  // 2. 解析完整度
-  if (!q.explain || q.explain.trim() === '') {
+  // 2. 解析完整度（診斷測驗 diag.json 的口說／拼寫／填空不呈現解析，允許省略）
+  if (requireExplain && (!q.explain || q.explain.trim() === '')) {
     errors.push(`${loc}: 缺少 explain 解析`);
   }
 
@@ -49,7 +52,7 @@ function auditQuestion(q: Question, loc: string, checkUnique: boolean) {
     errors.push(`${loc}: 題幹 desc 為空`);
   }
 
-  // 3b. AI 思維洩漏、連續重複英文單字與雙重中文標點檢查
+  // 3b. AI 思維洩漏、連續重複英文單字與雙重中文標點檢查（逐一比對所有命中，不因前方合法項豁免後方錯誤）
   const textFields: [string, string][] = [
     ['desc', q.desc],
     ['speak', q.speak],
@@ -60,12 +63,13 @@ function auditQuestion(q: Question, loc: string, checkUnique: boolean) {
   for (const [fieldName, value] of textFields) {
     const leak = value.match(META_LEAK_RE);
     if (leak) errors.push(`${loc} (${fieldName}): 疑似 AI 草稿註記外洩 -> ${leak[0]}`);
-    const dup = value.match(DUP_WORD_RE);
-    if (dup && !ALLOWED_DUP_WORDS.has(dup[1].toLowerCase())) {
-      errors.push(`${loc} (${fieldName}): 重複英文單字 -> ${dup[0]}`);
+    for (const dup of value.matchAll(DUP_WORD_RE)) {
+      if (!ALLOWED_DUP_WORDS.has(dup[1].toLowerCase())) {
+        errors.push(`${loc} (${fieldName}): 重複英文單字 -> ${dup[0]}`);
+      }
     }
-    if (DOUBLE_CJK_PUNCT_RE.test(value) && !value.includes('...')) {
-      errors.push(`${loc} (${fieldName}): 重複中文標點 -> ${value.slice(0, 60)}`);
+    for (const punct of value.matchAll(DOUBLE_CJK_PUNCT_RE)) {
+      errors.push(`${loc} (${fieldName}): 重複中文標點 -> ${punct[0]} (${value.slice(Math.max(0, (punct.index ?? 0) - 10), (punct.index ?? 0) + 16)})`);
     }
   }
 
@@ -133,44 +137,58 @@ function auditQuestion(q: Question, loc: string, checkUnique: boolean) {
       errors.push(`${loc}: 口說題答案包含非法標點 -> ${q.ans}`);
     }
   }
+
+  return errors;
 }
 
-for (let r = 0; r <= 8; r++) {
-  const p = `src/game/questions/bank/r${r}.json`;
-  let data: { normal?: Question[]; boss?: Question[] };
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  console.log('=== 正式區域與診斷題庫結構檢查 ===');
+  let totalCount = 0;
+  let diagCount = 0;
+  const errors: string[] = [];
+  const seenKeys = new Set<string>();
+
+  for (let r = 0; r <= 8; r++) {
+    const p = `src/game/questions/bank/r${r}.json`;
+    let data: { normal?: Question[]; boss?: Question[] };
+    try {
+      data = JSON.parse(readFileSync(p, 'utf-8')) as { normal?: Question[]; boss?: Question[] };
+    } catch (e: unknown) {
+      errors.push(`r${r}: 無法讀取題庫檔案 ${e instanceof Error ? e.message : String(e)}`);
+      continue;
+    }
+
+    const all = [...(data.normal || []), ...(data.boss || [])];
+    for (let idx = 0; idx < all.length; idx++) {
+      const q = all[idx];
+      totalCount++;
+      errors.push(...auditQuestion(q, `r${r}[${idx}](${q.type}, ${q.ans || q.speak})`, { seenKeys }));
+    }
+  }
+
+  // 同步檢查診斷測驗題庫 (diag.json：陣列結構) 的文字外洩、重複詞與選項破綻
   try {
-    data = JSON.parse(readFileSync(p, 'utf-8')) as { normal?: Question[]; boss?: Question[] };
+    const diag = JSON.parse(readFileSync('src/game/questions/bank/diag.json', 'utf-8')) as unknown;
+    if (!Array.isArray(diag)) {
+      errors.push('diag.json: 預期為題目陣列');
+    } else {
+      (diag as Question[]).forEach((q, idx) => {
+        diagCount++;
+        errors.push(...auditQuestion(q, `diag[${idx}](${q.type}, ${q.ans || q.speak})`, { requireExplain: false }));
+      });
+    }
   } catch (e: unknown) {
-    errors.push(`r${r}: 無法讀取題庫檔案 ${e instanceof Error ? e.message : String(e)}`);
-    continue;
+    errors.push(`diag.json: 無法讀取診斷題庫檔案 ${e instanceof Error ? e.message : String(e)}`);
   }
 
-  const all = [...(data.normal || []), ...(data.boss || [])];
-  for (let idx = 0; idx < all.length; idx++) {
-    const q = all[idx];
-    totalCount++;
-    auditQuestion(q, `r${r}[${idx}](${q.type}, ${q.ans || q.speak})`, true);
+  console.log(`已檢查 ${totalCount} 道正式區域題目，以及 ${diagCount} 道診斷測驗題目。`);
+  console.log(`發現重大錯誤: ${errors.length} 項`);
+
+  if (errors.length > 0) {
+    console.log('錯誤範例 (前 10 項):');
+    errors.slice(0, 10).forEach(e => console.log('  ❌', e));
+    process.exit(1);
+  } else {
+    console.log('正式區域與診斷題庫結構檢查通過。');
   }
-}
-
-// 同步檢查診斷測驗題庫 (diag.json) 的文字外洩、重複詞與選項破綻
-try {
-  const diag = JSON.parse(readFileSync('src/game/questions/bank/diag.json', 'utf-8')) as Record<string, unknown>;
-  for (const [level, list] of Object.entries(diag)) {
-    if (!Array.isArray(list)) continue;
-    (list as Question[]).forEach((q, idx) => auditQuestion(q, `diag[${level}][${idx}](${q.type}, ${q.ans || q.speak})`, false));
-  }
-} catch (e: unknown) {
-  errors.push(`diag.json: 無法讀取診斷題庫檔案 ${e instanceof Error ? e.message : String(e)}`);
-}
-
-console.log(`已檢查 ${totalCount} 道正式區域題目。`);
-console.log(`發現重大錯誤: ${errors.length} 項`);
-
-if (errors.length > 0) {
-  console.log('錯誤範例 (前 10 項):');
-  errors.slice(0, 10).forEach(e => console.log('  ❌', e));
-  process.exit(1);
-} else {
-  console.log('正式區域題庫結構檢查通過。');
 }

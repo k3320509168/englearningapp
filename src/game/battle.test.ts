@@ -24,22 +24,57 @@ describe('shuffleChoice', () => {
     expect(shuffleChoice(q)).toBe(q);
   });
 
-  it('remaps option letters referenced in explain to match the shuffled slots', () => {
-    const q: Question = {
+  it('remaps option letters referenced in explain across all 24 permutations while preserving content letters', () => {
+    const base: Question = {
       type: 'choice',
-      desc: 'I ___ a student.',
-      options: ['A. am', 'B. is', 'C. are', 'D. be'],
-      ans: 'A',
-      explain: '正確答案是 A。(B) is 用於單數；選項 C 用於複數；故選 (A)。',
+      desc: 'The lamp is ___ the desk.',
+      options: ['A. in', 'B. on', 'C. of', 'D. to'],
+      ans: 'B',
+      explain:
+        '正確答案是 B。選項 A in 是在裡面；B on 是在表面上；C of 和 D to 不合。選項 A、C、D 皆錯，(B) 為正解，故選 B。維生素（A）與 Vitamin A / Option A 不變。',
     };
-    let s = 1;
-    const random = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
-    const shuffled = shuffleChoice(q, random);
-    const isLetter = shuffled.options!.find(o => o.endsWith('. is'))![0];
-    const areLetter = shuffled.options!.find(o => o.endsWith('. are'))![0];
-    expect(shuffled.explain).toBe(
-      `正確答案是 ${shuffled.ans}。(${isLetter}) is 用於單數；選項 ${areLetter} 用於複數；故選 (${shuffled.ans})。`,
-    );
+    const perms: number[][] = [];
+    const permute = (arr: number[], l = 0) => {
+      if (l === arr.length - 1) { perms.push([...arr]); return; }
+      for (let i = l; i < arr.length; i++) {
+        [arr[l], arr[i]] = [arr[i], arr[l]];
+        permute(arr, l + 1);
+        [arr[l], arr[i]] = [arr[i], arr[l]];
+      }
+    };
+    permute([0, 1, 2, 3]);
+    expect(perms).toHaveLength(24);
+
+    for (const perm of perms) {
+      // shuffleArray picks index j = floor(random() * (i + 1)) from i = 3 down to 1
+      const working = [0, 1, 2, 3];
+      const rolls: number[] = [];
+      for (let i = 3; i > 0; i--) {
+        const idx = working.indexOf(perm[i]);
+        rolls.push((idx + 0.1) / (i + 1));
+        [working[i], working[idx]] = [working[idx], working[i]];
+      }
+      let step = 0;
+      const shuffled = shuffleChoice(base, () => rolls[step++] ?? 0);
+      const letterFor = (word: string) => shuffled.options!.find(o => o.endsWith(`. ${word}`))![0];
+      const inL = letterFor('in');
+      const onL = letterFor('on');
+      const ofL = letterFor('of');
+      const toL = letterFor('to');
+      expect(shuffled.ans).toBe(onL);
+      expect(shuffled.explain).toBe(
+        `正確答案是 ${onL}。選項 ${inL} in 是在裡面；${onL} on 是在表面上；${ofL} of 和 ${toL} to 不合。選項 ${inL}、${ofL}、${toL} 皆錯，(${onL}) 為正解，故選 ${onL}。維生素（A）與 Vitamin A / Option A 不變。`,
+      );
+    }
+
+    const englishOnly: Question = {
+      type: 'choice',
+      desc: 'Select the nutrient.',
+      options: ['A. Vitamin A', 'B. Iron', 'C. Zinc', 'D. Water'],
+      ans: 'A',
+      explain: '(A) Vitamin A is essential; Option A matches.',
+    };
+    expect(shuffleChoice(englishOnly, () => 0).explain).toBe(englishOnly.explain);
   });
 });
 

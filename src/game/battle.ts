@@ -35,15 +35,27 @@ export function shuffleArray<T>(array: T[], random: () => number = Math.random):
   return newArr;
 }
 
-const EXPLAIN_LETTER_RE = /([（(])([A-D])([）)])|((?:選項|正確答案(?:為|是)?|答案(?:為|是)?|故選|因此選|所以選|應選|選)\s*)([A-D])(?![A-Za-z0-9]| [a-z])/g;
+const HAS_OPTION_CTX_RE = /選項|正確答案|答案(?:為|是)|故選|因此選|所以選|應選|[（(][A-D][）)]/;
+const EXPLAIN_LETTER_RE =
+  /([（(])([A-D])([）)])|((?:選項|正確答案(?:為|是)?|答案(?:為|是)?|故選|因此選|所以選|應選|選)\s*)([A-D])(?![A-Za-z0-9])|([；;、，,]\s*|(?:和|與|或)\s+)([A-D])(?![A-Za-z0-9:])(?=\s*(?:[、；，。：:]|\s*(?:[是為用表指對應可跟則不皆均與和或缺冠形動名單複]|[\u4e00-\u9fff]|[a-z]+(?:\s|$|[，。；])|[（(「])))/g;
+const NON_OPTION_PREFIX_RE = /(?:維生素|維他命|Vitamin|Level|Grade|Plan|Type|Part|Class)\s*$/i;
 
 function remapExplainLetters(explain: string | undefined, letterMap: Record<string, string>): string | undefined {
-  if (!explain) return explain;
-  return explain.replace(EXPLAIN_LETTER_RE, (full, open, parenLetter, close, prefix, wordLetter) => {
-    if (parenLetter) return `${open}${letterMap[parenLetter] ?? parenLetter}${close}`;
-    if (wordLetter) return `${prefix}${letterMap[wordLetter] ?? wordLetter}`;
-    return full;
-  });
+  if (!explain || !/[\u4e00-\u9fff]/.test(explain)) return explain;
+  const hasOptionCtx = HAS_OPTION_CTX_RE.test(explain);
+  return explain.replace(
+    EXPLAIN_LETTER_RE,
+    (full, open, parenLetter, close, kwPrefix, kwLetter, enumPrefix, enumLetter, offset, src) => {
+      if (parenLetter) {
+        const before = src.slice(Math.max(0, offset - 12), offset);
+        if (NON_OPTION_PREFIX_RE.test(before)) return full;
+        return `${open}${letterMap[parenLetter] ?? parenLetter}${close}`;
+      }
+      if (kwLetter) return `${kwPrefix}${letterMap[kwLetter] ?? kwLetter}`;
+      if (enumLetter && hasOptionCtx) return `${enumPrefix}${letterMap[enumLetter] ?? enumLetter}`;
+      return full;
+    },
+  );
 }
 
 // 打亂選擇題選項並重新標上 A-D，避免玩家背答案位置，同時同步更新解析中的選項代號

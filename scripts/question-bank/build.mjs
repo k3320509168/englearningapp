@@ -104,16 +104,36 @@ for(const [r,{normal,boss,vocab}] of regions){
  const path=`src/game/questions/bank/r${r}.json`;const vp=`src/game/questions/bank/vocab-r${r}.json`;
  for (const deck of [normal, boss]) for (const skill of ['listening', 'reading']) balanceAnswerPositions(deck, skill);
  const encoded=JSON.stringify({normal,boss},null,2)+'\n';const venc=JSON.stringify(vocab,null,2)+'\n';
- // 若在正式目錄且 r6 已擁有 3000+ 道完整合併審定題目，保留之；測試環境（含 tmp）則正常寫出供斷言
- let shouldWrite = true;
+ // 若在正式目錄且 r6 已擁有 3000+ 道完整合併審定題目，保留既有擴充與配對，僅就地同步來源 .mjs 有更新的題目
+ let mergedEncoded = encoded;
+ let writeVocab = true;
  try {
-  if (r === 6 && !process.cwd().includes('enggame-bank-') && readFileSync(path, 'utf8').length > 500000) {
-   shouldWrite = false;
+  const existingText = readFileSync(path, 'utf8');
+  if (r === 6 && !process.cwd().includes('enggame-bank-') && existingText.length > 500000) {
+   const existing = JSON.parse(existingText);
+   const builtByKey = new Map(all.map(q => [`${q.type}|${q.desc}|${q.speak ?? ''}`, q]));
+   const syncItem = (item) => {
+    const src = builtByKey.get(`${item.type}|${item.desc}|${item.speak ?? ''}`);
+    if (!src) return item;
+    if (src.type !== 'choice') return { ...item, ...src };
+    const srcCorrect = src.options.find(o => o.startsWith(src.ans + '. '))?.slice(3) ?? '';
+    const srcDistractors = src.options.filter(o => !o.startsWith(src.ans + '. ')).map(o => o.slice(3));
+    const ansIdx = letters.indexOf(item.ans);
+    if (ansIdx < 0 || srcDistractors.length !== 3) return { ...item, ...src };
+    let di = 0;
+    const options = [...letters].map((letter, idx) => `${letter}. ${idx === ansIdx ? srcCorrect : srcDistractors[di++]}`);
+    return { ...item, difficulty: src.difficulty, knowledgeType: src.knowledgeType, options, explain: src.explain, ...(src.grammar ? { grammar: src.grammar, grammarReview: src.grammarReview } : {}) };
+   };
+   const merged = {
+    normal: (existing.normal ?? []).map(syncItem),
+    boss: (existing.boss ?? []).map(syncItem),
+   };
+   mergedEncoded = JSON.stringify(merged, null, 2) + '\n';
+   writeVocab = false;
   }
  } catch {}
- if (shouldWrite) {
-  artifacts.push([path,encoded],[vp,venc]);
- }
+ artifacts.push([path, mergedEncoded]);
+ if (writeVocab) artifacts.push([vp, venc]);
  console.log(`r${r}: ${all.length} questions (${normal.length}/${boss.length}), ${Object.keys(vocab).length} vocabulary entries`);
 }
 

@@ -275,9 +275,9 @@
       "knowledgeType": "discourse",
       "desc": "【語意】The proposal is workable in principle, though several practical obstacles remain. Which summary is most accurate?",
       "options": [
-        "A. The obstacles have already been removed.",
-        "B. The proposal is fully ready to implement without changes.",
-        "C. The basic idea is impossible regardless of practical details.",
+        "A. The proposal is fully ready to implement without changes.",
+        "B. The basic idea is impossible regardless of practical details.",
+        "C. The obstacles have already been removed.",
         "D. The basic idea could work, but implementation is not yet straightforward."
       ],
       "ans": "D",
@@ -292,7 +292,7 @@
       "ans": "CONTINGENCY",
       "speak": "contingency",
       "vocabId": "R6:CONTINGENCY",
-      "explain": "口說表達「CONTINGENCY」(n.)：應變措施。例句：We discussed a contingency plan for heavy rain.（我們討論大雨備案。）"
+      "explain": "contingency (n.)：應變措施。"
     },
     {
       "type": "voice",
@@ -303,7 +303,7 @@
       "ans": "FEASIBILITY",
       "speak": "feasibility",
       "vocabId": "R6:FEASIBILITY",
-      "explain": "口說表達「FEASIBILITY」(n.)：可行性。例句：We checked the feasibility of an outdoor session.（我們確認戶外場次的可行性。）"
+      "explain": "feasibility (n.)：可行性。"
     },
     {
       "type": "voice",
@@ -314,7 +314,7 @@
       "ans": "MUTUALLY BENEFICIAL",
       "speak": "mutually beneficial",
       "vocabId": "R6:MUTUALLY BENEFICIAL",
-      "explain": "口說表達「MUTUALLY BENEFICIAL」(phr.)：互利的。例句：The agreement is mutually beneficial.（這項協議對雙方都有好處。）"
+      "explain": "mutually beneficial (phr.)：互利的。例句：The agreement is mutually beneficial.（這項協議對雙方都有好處。）"
     },
     {
       "type": "voice",
@@ -325,7 +325,7 @@
       "ans": "A MATTER OF PRIORITY",
       "speak": "a matter of priority",
       "vocabId": "R6:A MATTER OF PRIORITY",
-      "explain": "口說表達「A MATTER OF PRIORITY」(phr.)：應優先處理的事。例句：Restoring the water supply is a matter of priority.（恢復供水是應優先處理的事。）"
+      "explain": "a matter of priority (phr.)：應優先處理的事。例句：Restoring the water supply is a matter of priority.（恢復供水是應優先處理的事。）"
     },
     {
       "type": "voice",
@@ -336,7 +336,7 @@
       "ans": "WE SHOULD RECONSIDER THE UNDERLYING ASSUMPTIONS",
       "speak": "we should reconsider the underlying assumptions",
       "vocabId": "R6:WE SHOULD RECONSIDER THE UNDERLYING ASSUMPTIONS",
-      "explain": "口說表達「WE SHOULD RECONSIDER THE UNDERLYING ASSUMPTIONS」(phr.)：我們應重新考慮背後的假設。例句：We should reconsider the underlying assumptions.（我們應重新考慮背後的假設。）"
+      "explain": "We should reconsider the underlying assumptions (phr.)：我們應重新考慮背後的假設。"
     },
     {
       "type": "voice",
@@ -347,7 +347,7 @@
       "ans": "THE BENEFITS OUTWEIGH THE POTENTIAL DRAWBACKS",
       "speak": "the benefits outweigh the potential drawbacks",
       "vocabId": "R6:THE BENEFITS OUTWEIGH THE POTENTIAL DRAWBACKS",
-      "explain": "口說表達「THE BENEFITS OUTWEIGH THE POTENTIAL DRAWBACKS」(phr.)：好處大於潛在缺點。例句：The benefits outweigh the potential drawbacks.（好處大於潛在缺點。）"
+      "explain": "The benefits outweigh the potential drawbacks (phr.)：好處大於潛在缺點。"
     },
     {
       "type": "spell",
@@ -367,7 +367,7 @@
       "ans": "A",
       "speak": "accountability",
       "vocabId": "R6:ACCOUNTABILITY",
-      "explain": "ACCOUNTABILITY (n.)：須對決策負責的責任。填空答案為「A」。例句：The new rules strengthen public accountability.（新規則加強了對公眾負責的義務。）"
+      "explain": "ACCOUNTABILITY (n.)：須對決策負責的責任。例句：The new rules strengthen public accountability.（新規則加強了對公眾負責的義務。）"
     },
     {
       "type": "spell",
@@ -377,7 +377,7 @@
       "ans": "CONTINGENCY",
       "speak": "contingency",
       "vocabId": "R6:CONTINGENCY",
-      "explain": "CONTINGENCY (n.)：可能發生而須預作準備的意外情況。例句：We discussed a contingency plan for heavy rain.（我們討論大雨備案。）"
+      "explain": "CONTINGENCY (n.)：可能發生而須預作準備的意外情況。例句：We have a contingency plan for a power failure.（我們有停電時的應變計畫。）"
     },
     {
       "type": "spell",
@@ -387,7 +387,7 @@
       "ans": "FEASIBILITY",
       "speak": "feasibility",
       "vocabId": "R6:FEASIBILITY",
-      "explain": "FEASIBILITY (n.)：計畫能否實行的可行性。例句：We checked the feasibility of an outdoor session.（我們確認戶外場次的可行性。）"
+      "explain": "FEASIBILITY (n.)：計畫能否實行的可行性。例句：The engineers questioned the feasibility of the design.（工程師質疑這項設計的可行性。）"
     },
     {
       "type": "fill",
@@ -397,7 +397,7 @@
       "ans": "SL",
       "speak": "feasibility",
       "vocabId": "R6:FEASIBILITY",
-      "explain": "FEASIBILITY (n.)：計畫能否實行的可行性。填空答案為「SL」。例句：We checked the feasibility of an outdoor session.（我們確認戶外場次的可行性。）"
+      "explain": "FEASIBILITY (n.)：計畫能否實行的可行性。例句：The engineers questioned the feasibility of the design.（工程師質疑這項設計的可行性。）"
     },
     {
       "type": "spell",
@@ -697,7 +697,7 @@
       "ans": "ACCESSIBILITY",
       "speak": "accessibility",
       "vocabId": "R6:ACCESSIBILITY",
-      "explain": "口說表達「ACCESSIBILITY」(n.)：可供不同需求者便利使用的程度。例句：Accessibility was considered at every stage of the design.（設計的每個階段都考量了使用便利性。）"
+      "explain": "accessibility (n.)：可供不同需求者便利使用的程度。例句：The renovation improved accessibility for wheelchair users.（整修改善了輪椅使用者的通行便利性。）"
     },
     {
       "type": "voice",
@@ -708,7 +708,7 @@
       "ans": "RECIPROCITY",
       "speak": "reciprocity",
       "vocabId": "R6:RECIPROCITY",
-      "explain": "口說表達「RECIPROCITY」(n.)：相互給予或回應的互惠原則。例句：The exchange programme operates on the principle of reciprocity.（這項交流計畫依互惠原則運作。）"
+      "explain": "reciprocity (n.)：相互給予或回應的互惠原則。例句：The partnership is based on reciprocity rather than one-sided favours.（這項合作以互惠而非單方面施惠為基礎。）"
     },
     {
       "type": "voice",
@@ -719,7 +719,7 @@
       "ans": "SUBJECT TO AVAILABILITY",
       "speak": "subject to availability",
       "vocabId": "R6:SUBJECT TO AVAILABILITY",
-      "explain": "口說表達「SUBJECT TO AVAILABILITY」(phr.)：視供應或空位情況而定。例句：Late checkout is subject to availability.（延後退房須視空房情況而定。）"
+      "explain": "subject to availability (phr.)：視供應或空位情況而定。例句：Late checkout is subject to availability.（延後退房須視空房情況而定。）"
     },
     {
       "type": "voice",
@@ -730,7 +730,7 @@
       "ans": "A MUTUALLY ACCEPTABLE ARRANGEMENT",
       "speak": "a mutually acceptable arrangement",
       "vocabId": "R6:A MUTUALLY ACCEPTABLE ARRANGEMENT",
-      "explain": "口說表達「A MUTUALLY ACCEPTABLE ARRANGEMENT」(phr.)：雙方都能接受的安排。例句：We are seeking a mutually acceptable arrangement.（我們正在尋找雙方都能接受的安排。）"
+      "explain": "a mutually acceptable arrangement (phr.)：雙方都能接受的安排。例句：We are seeking a mutually acceptable arrangement.（我們正在尋找雙方都能接受的安排。）"
     },
     {
       "type": "voice",
@@ -741,7 +741,7 @@
       "ans": "WE CAN ACCOMMODATE YOUR REQUEST WITHIN REASON",
       "speak": "we can accommodate your request within reason",
       "vocabId": "R6:WE CAN ACCOMMODATE YOUR REQUEST WITHIN REASON",
-      "explain": "口說表達「WE CAN ACCOMMODATE YOUR REQUEST WITHIN REASON」(phr.)：在合理範圍內我們可以配合你的要求。例句：We can accommodate your request within reason.（在合理範圍內我們可以配合你的要求。）"
+      "explain": "We can accommodate your request within reason (phr.)：在合理範圍內我們可以配合你的要求。"
     },
     {
       "type": "voice",
@@ -752,7 +752,7 @@
       "ans": "THE REVISED SCHEDULE ALLOWS FOR UNEXPECTED DELAYS",
       "speak": "the revised schedule allows for unexpected delays",
       "vocabId": "R6:THE REVISED SCHEDULE ALLOWS FOR UNEXPECTED DELAYS",
-      "explain": "口說表達「THE REVISED SCHEDULE ALLOWS FOR UNEXPECTED DELAYS」(phr.)：修訂後的時程已預留意外延誤的餘裕。例句：The revised schedule allows for unexpected delays.（修訂後的時程已預留意外延誤的餘裕。）"
+      "explain": "The revised schedule allows for unexpected delays (phr.)：修訂後的時程已預留意外延誤的餘裕。"
     },
     {
       "type": "spell",
@@ -772,7 +772,7 @@
       "ans": "I",
       "speak": "accessibility",
       "vocabId": "R6:ACCESSIBILITY",
-      "explain": "ACCESSIBILITY (n.)：場所或服務可便利使用的程度。填空答案為「I」。例句：Accessibility was considered at every stage of the design.（設計的每個階段都考量了使用便利性。）"
+      "explain": "ACCESSIBILITY (n.)：場所或服務可便利使用的程度。例句：Accessibility was considered at every stage of the design.（設計的每個階段都考量了使用便利性。）"
     },
     {
       "type": "spell",
@@ -792,7 +792,7 @@
       "ans": "ACCOMMODATE",
       "speak": "accommodate",
       "vocabId": "R6:ACCOMMODATE",
-      "explain": "ACCOMMODATE (v.)：配合或滿足某人的需要。例句：They apologized and said the hotel hadn't accommodated all the guests.（他們道歉並表示飯店未能容納所有的客人。）"
+      "explain": "ACCOMMODATE (v.)：配合或滿足某人的需要。例句：The venue can accommodate requests for step-free access.（場地能配合無階梯通行的需求。）"
     },
     {
       "type": "fill",
@@ -802,7 +802,7 @@
       "ans": "OD",
       "speak": "accommodate",
       "vocabId": "R6:ACCOMMODATE",
-      "explain": "ACCOMMODATE (v.)：配合或滿足某人的需要。填空答案為「OD」。例句：They apologized and said the hotel hadn't accommodated all the guests.（他們道歉並表示飯店未能容納所有的客人。）"
+      "explain": "ACCOMMODATE (v.)：配合或滿足某人的需要。例句：The venue can accommodate requests for step-free access.（場地能配合無階梯通行的需求。）"
     },
     {
       "type": "spell",
@@ -854,9 +854,9 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "contingent on",
       "options": [
-        "A. 與某項條件毫不相關",
-        "B. 完全不受條件影響",
-        "C. 發生在另一件事之前",
+        "A. 完全不受條件影響",
+        "B. 發生在另一件事之前",
+        "C. 與某項條件毫不相關",
         "D. 取決於某項條件"
       ],
       "ans": "D",
@@ -886,8 +886,8 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "The service claims to be free, but some essential features are only available through a paid subscription.",
       "options": [
-        "A. 只要下載 app 就已付清終身訂閱費。",
-        "B. 所有功能都可以免費使用，沒有任何限制。",
+        "A. 所有功能都可以免費使用，沒有任何限制。",
+        "B. 只要下載 app 就已付清終身訂閱費。",
         "C. 服務標榜免費，但部分必要功能須付費訂閱才能用。",
         "D. 服務只接受紙本申請，不提供數位功能。"
       ],
@@ -1102,7 +1102,7 @@
       "ans": "INTERDEPENDENT",
       "speak": "interdependent",
       "vocabId": "R6:INTERDEPENDENT",
-      "explain": "口說表達「INTERDEPENDENT」(adj.)：彼此依賴而互相影響的。例句：The two systems are interdependent.（這兩套系統互相依賴。）"
+      "explain": "interdependent (adj.)：彼此依賴而互相影響的。例句：The two systems are interdependent.（這兩套系統互相依賴。）"
     },
     {
       "type": "voice",
@@ -1113,7 +1113,7 @@
       "ans": "TRACEABILITY",
       "speak": "traceability",
       "vocabId": "R6:TRACEABILITY",
-      "explain": "口說表達「TRACEABILITY」(n.)：能追查來源與歷程的特性。例句：The records improve traceability throughout the supply chain.（這些紀錄提升整條供應鏈的可追溯性。）"
+      "explain": "traceability (n.)：能追查來源與歷程的特性。例句：The records improve traceability throughout the supply chain.（這些紀錄提升整條供應鏈的可追溯性。）"
     },
     {
       "type": "voice",
@@ -1124,7 +1124,7 @@
       "ans": "IN THE ABSENCE OF EVIDENCE",
       "speak": "in the absence of evidence",
       "vocabId": "R6:IN THE ABSENCE OF EVIDENCE",
-      "explain": "口說表達「IN THE ABSENCE OF EVIDENCE」(phr.)：在缺乏證據的情況下。例句：In the absence of evidence, we should avoid making accusations.（在缺乏證據的情況下，我們應避免指控。）"
+      "explain": "in the absence of evidence (phr.)：在缺乏證據的情況下。例句：In the absence of evidence, we should avoid making accusations.（在缺乏證據的情況下，我們應避免指控。）"
     },
     {
       "type": "voice",
@@ -1135,7 +1135,7 @@
       "ans": "A POTENTIAL CONFLICT OF INTEREST",
       "speak": "a potential conflict of interest",
       "vocabId": "R6:A POTENTIAL CONFLICT OF INTEREST",
-      "explain": "口說表達「A POTENTIAL CONFLICT OF INTEREST」(phr.)：可能的利益衝突。例句：The author disclosed a potential conflict of interest.（作者揭露了可能的利益衝突。）"
+      "explain": "a potential conflict of interest (phr.)：可能的利益衝突。例句：The author disclosed a potential conflict of interest.（作者揭露了可能的利益衝突。）"
     },
     {
       "type": "voice",
@@ -1146,7 +1146,7 @@
       "ans": "THE HEADLINE OVERSTATES THE STRENGTH OF THE EVIDENCE",
       "speak": "the headline overstates the strength of the evidence",
       "vocabId": "R6:THE HEADLINE OVERSTATES THE STRENGTH OF THE EVIDENCE",
-      "explain": "口說表達「THE HEADLINE OVERSTATES THE STRENGTH OF THE EVIDENCE」(phr.)：標題誇大了證據的強度。例句：The headline overstates the strength of the evidence.（標題誇大了證據的強度。）"
+      "explain": "The headline overstates the strength of the evidence (phr.)：標題誇大了證據的強度。"
     },
     {
       "type": "voice",
@@ -1157,7 +1157,7 @@
       "ans": "WE SHOULD VERIFY THE CLAIM BEFORE SHARING IT",
       "speak": "we should verify the claim before sharing it",
       "vocabId": "R6:WE SHOULD VERIFY THE CLAIM BEFORE SHARING IT",
-      "explain": "口說表達「WE SHOULD VERIFY THE CLAIM BEFORE SHARING IT」(phr.)：分享之前我們應先核實說法。例句：We should verify the claim before sharing it.（分享之前我們應先核實說法。）"
+      "explain": "We should verify the claim before sharing it (phr.)：分享之前我們應先核實說法。"
     },
     {
       "type": "spell",
@@ -1197,7 +1197,7 @@
       "ans": "O",
       "speak": "disclosure",
       "vocabId": "R6:DISCLOSURE",
-      "explain": "DISCLOSURE (n.)：將原本未公開資訊揭露的行為。填空答案為「O」。例句：Full disclosure of the fees is required before purchase.（購買前必須完整揭露費用。）"
+      "explain": "DISCLOSURE (n.)：將原本未公開資訊揭露的行為。例句：Full disclosure of the fees is required before purchase.（購買前必須完整揭露費用。）"
     },
     {
       "type": "fill",
@@ -1207,7 +1207,7 @@
       "ans": "EI",
       "speak": "retention",
       "vocabId": "R6:RETENTION",
-      "explain": "RETENTION (n.)：將資料或物品持續保留。填空答案為「EI」。例句：The policy sets a limit on data retention.（政策限制資料保留時間。）"
+      "explain": "RETENTION (n.)：將資料或物品持續保留。例句：The policy sets a limit on data retention.（政策限制資料保留時間。）"
     },
     {
       "type": "fill",
@@ -1217,7 +1217,7 @@
       "ans": "HTI",
       "speak": "authenticity",
       "vocabId": "R6:AUTHENTICITY",
-      "explain": "AUTHENTICITY (n.)：事物為真而非偽造的特性。填空答案為「HTI」。例句：We could not confirm the authenticity of the recording.（我們無法確認錄音的真實性。）"
+      "explain": "AUTHENTICITY (n.)：事物為真而非偽造的特性。例句：We could not confirm the authenticity of the recording.（我們無法確認錄音的真實性。）"
     },
     {
       "type": "choice",
@@ -1243,9 +1243,9 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "resource allocation",
       "options": [
-        "A. 估算資源最初被發現的年份",
-        "B. 把使用過的資源全部丟棄",
-        "C. 將所有資源保留而禁止使用",
+        "A. 把使用過的資源全部丟棄",
+        "B. 將所有資源保留而禁止使用",
+        "C. 估算資源最初被發現的年份",
         "D. 把可用資源分配到不同用途"
       ],
       "ans": "D",
@@ -1292,8 +1292,8 @@
       "speak": "The figures include the energy used in production, not just the electricity consumed while the device is running.",
       "options": [
         "A. 裝置停止運轉時仍會自動生產電力。",
-        "B. 製造過程已被證明完全不耗能。",
-        "C. 數字只計算插電後的耗能。",
+        "B. 數字只計算插電後的耗能。",
+        "C. 製造過程已被證明完全不耗能。",
         "D. 數字納入製造耗能，不只計算運作時用電。"
       ],
       "ans": "D",
@@ -1431,8 +1431,8 @@
       "desc": "【短文】A city offers free bike hire for journeys under thirty minutes. Longer journeys incur a fee, even when the bike is returned to the original station. What determines whether a fee applies?",
       "options": [
         "A. Whether the rider uses the same bicycle twice.",
-        "B. The number of stations passed along the route.",
-        "C. Whether the bicycle returns to the same station.",
+        "B. Whether the bicycle returns to the same station.",
+        "C. The number of stations passed along the route.",
         "D. The duration of the journey."
       ],
       "ans": "D",
@@ -1507,7 +1507,7 @@
       "ans": "BIODIVERSITY",
       "speak": "biodiversity",
       "vocabId": "R6:BIODIVERSITY",
-      "explain": "口說表達「BIODIVERSITY」(n.)：生物種類與生態差異的多樣性。例句：The project aims to protect biodiversity along the river.（計畫旨在保護河岸生物多樣性。）"
+      "explain": "biodiversity (n.)：生物種類與生態差異的多樣性。例句：The project aims to protect biodiversity along the river.（計畫旨在保護河岸生物多樣性。）"
     },
     {
       "type": "voice",
@@ -1518,7 +1518,7 @@
       "ans": "VIABILITY",
       "speak": "viability",
       "vocabId": "R6:VIABILITY",
-      "explain": "口說表達「VIABILITY」(n.)：事物能持續存在或運作的可行程度。例句：The long-term viability of the service depends on reliable funding.（服務能否長期運作取決於穩定資金。）"
+      "explain": "viability (n.)：事物能持續存在或運作的可行程度。例句：The long-term viability of the service depends on reliable funding.（服務能否長期運作取決於穩定資金。）"
     },
     {
       "type": "voice",
@@ -1529,7 +1529,7 @@
       "ans": "A PROPORTIONATE RESPONSE",
       "speak": "a proportionate response",
       "vocabId": "R6:A PROPORTIONATE RESPONSE",
-      "explain": "口說表達「A PROPORTIONATE RESPONSE」(phr.)：與問題程度相稱的回應。例句：We need a proportionate response to the disruption.（我們需要與影響程度相稱的回應。）"
+      "explain": "a proportionate response (phr.)：與問題程度相稱的回應。例句：We need a proportionate response to the disruption.（我們需要與影響程度相稱的回應。）"
     },
     {
       "type": "voice",
@@ -1540,7 +1540,7 @@
       "ans": "A FORESEEABLE CONSEQUENCE",
       "speak": "a foreseeable consequence",
       "vocabId": "R6:A FORESEEABLE CONSEQUENCE",
-      "explain": "口說表達「A FORESEEABLE CONSEQUENCE」(phr.)：可以事先預見的後果。例句：Higher demand was a foreseeable consequence of the discount.（需求增加是折扣可以預見的後果。）"
+      "explain": "a foreseeable consequence (phr.)：可以事先預見的後果。例句：Higher demand was a foreseeable consequence of the discount.（需求增加是折扣可以預見的後果。）"
     },
     {
       "type": "voice",
@@ -1551,7 +1551,7 @@
       "ans": "THE BENEFITS MUST BE WEIGHED AGAINST THE COSTS",
       "speak": "the benefits must be weighed against the costs",
       "vocabId": "R6:THE BENEFITS MUST BE WEIGHED AGAINST THE COSTS",
-      "explain": "口說表達「THE BENEFITS MUST BE WEIGHED AGAINST THE COSTS」(phr.)：好處必須與成本一起權衡。例句：The benefits must be weighed against the costs.（好處必須與成本一起權衡。）"
+      "explain": "The benefits must be weighed against the costs (phr.)：好處必須與成本一起權衡。"
     },
     {
       "type": "voice",
@@ -1562,7 +1562,7 @@
       "ans": "RESIDENTS SHOULD HAVE A SAY IN THE PROCESS",
       "speak": "residents should have a say in the process",
       "vocabId": "R6:RESIDENTS SHOULD HAVE A SAY IN THE PROCESS",
-      "explain": "口說表達「RESIDENTS SHOULD HAVE A SAY IN THE PROCESS」(phr.)：居民應在過程中有發言權。例句：Residents should have a say in the process.（居民應在過程中有發言權。）"
+      "explain": "Residents should have a say in the process (phr.)：居民應在過程中有發言權。"
     },
     {
       "type": "spell",
@@ -1602,7 +1602,7 @@
       "ans": "S",
       "speak": "emissions",
       "vocabId": "R6:EMISSIONS",
-      "explain": "EMISSIONS (n.)：排放到空氣中的氣體或物質。填空答案為「S」。例句：The plan sets a target for reducing emissions.（計畫設定減少排放的目標。）"
+      "explain": "EMISSIONS (n.)：排放到空氣中的氣體或物質。例句：The plan sets a target for reducing emissions.（計畫設定減少排放的目標。）"
     },
     {
       "type": "fill",
@@ -1612,7 +1612,7 @@
       "ans": "AI",
       "speak": "scarcity",
       "vocabId": "R6:SCARCITY",
-      "explain": "SCARCITY (n.)：可用物品或資源不足的情況。填空答案為「AI」。例句：Water scarcity forced the town to revise its plans.（缺水迫使城鎮修改計畫。）"
+      "explain": "SCARCITY (n.)：可用物品或資源不足的情況。例句：Water scarcity forced the town to revise its plans.（缺水迫使城鎮修改計畫。）"
     },
     {
       "type": "fill",
@@ -1622,7 +1622,7 @@
       "ans": "PCE",
       "speak": "displacement",
       "vocabId": "R6:DISPLACEMENT",
-      "explain": "DISPLACEMENT (n.)：人或事物被迫離開原本位置。填空答案為「PCE」。例句：The redevelopment caused the displacement of several small businesses.（重建使幾家小店被迫搬遷。）"
+      "explain": "DISPLACEMENT (n.)：人或事物被迫離開原本位置。例句：The redevelopment caused the displacement of several small businesses.（重建使幾家小店被迫搬遷。）"
     },
     {
       "type": "choice",
@@ -1791,8 +1791,8 @@
       "desc": "【時態語意】She began lessons last spring and still attends them. Which form links that start to an activity continuing now? She ___ the language for almost a year.",
       "options": [
         "A. will have been studying",
-        "B. was studying",
-        "C. had been studying",
+        "B. had been studying",
+        "C. was studying",
         "D. has been studying"
       ],
       "ans": "D",
@@ -1916,7 +1916,7 @@
       "ans": "AUTONOMY",
       "speak": "autonomy",
       "vocabId": "R6:AUTONOMY",
-      "explain": "口說表達「AUTONOMY」(n.)：能自主作決定的能力或權利。例句：The course gives learners greater autonomy.（課程給學習者更多自主空間。）"
+      "explain": "autonomy (n.)：能自主作決定的能力或權利。例句：The course gives learners greater autonomy.（課程給學習者更多自主空間。）"
     },
     {
       "type": "voice",
@@ -1927,7 +1927,7 @@
       "ans": "ATTAINMENT",
       "speak": "attainment",
       "vocabId": "R6:ATTAINMENT",
-      "explain": "口說表達「ATTAINMENT」(n.)：經過學習或努力達到的成果。例句：The report measures attainment rather than attendance alone.（報告衡量學習成果，不只看出席。）"
+      "explain": "attainment (n.)：經過學習或努力達到的成果。例句：The report measures attainment rather than attendance alone.（報告衡量學習成果，不只看出席。）"
     },
     {
       "type": "voice",
@@ -1938,7 +1938,7 @@
       "ans": "A TRANSFERABLE SKILL",
       "speak": "a transferable skill",
       "vocabId": "R6:A TRANSFERABLE SKILL",
-      "explain": "口說表達「A TRANSFERABLE SKILL」(phr.)：能轉用到其他情境的技能。例句：Clear communication is a transferable skill.（清楚溝通是能轉用到其他情境的技能。）"
+      "explain": "a transferable skill (phr.)：能轉用到其他情境的技能。例句：Clear communication is a transferable skill.（清楚溝通是能轉用到其他情境的技能。）"
     },
     {
       "type": "voice",
@@ -1949,7 +1949,7 @@
       "ans": "A GAP IN UNDERSTANDING",
       "speak": "a gap in understanding",
       "vocabId": "R6:A GAP IN UNDERSTANDING",
-      "explain": "口說表達「A GAP IN UNDERSTANDING」(phr.)：理解上的缺口。例句：Her explanation revealed a gap in understanding.（她的解釋顯示理解上的缺口。）"
+      "explain": "a gap in understanding (phr.)：理解上的缺口。例句：Her explanation revealed a gap in understanding.（她的解釋顯示理解上的缺口。）"
     },
     {
       "type": "voice",
@@ -1960,7 +1960,7 @@
       "ans": "FEEDBACK SHOULD IDENTIFY A PRACTICAL NEXT STEP",
       "speak": "feedback should identify a practical next step",
       "vocabId": "R6:FEEDBACK SHOULD IDENTIFY A PRACTICAL NEXT STEP",
-      "explain": "口說表達「FEEDBACK SHOULD IDENTIFY A PRACTICAL NEXT STEP」(phr.)：回饋應指出實際可行的下一步。例句：Feedback should identify a practical next step.（回饋應指出實際可行的下一步。）"
+      "explain": "Feedback should identify a practical next step (phr.)：回饋應指出實際可行的下一步。"
     },
     {
       "type": "voice",
@@ -1971,7 +1971,7 @@
       "ans": "WE NEED EVIDENCE OF INDEPENDENT APPLICATION",
       "speak": "we need evidence of independent application",
       "vocabId": "R6:WE NEED EVIDENCE OF INDEPENDENT APPLICATION",
-      "explain": "口說表達「WE NEED EVIDENCE OF INDEPENDENT APPLICATION」(phr.)：我們需要獨立運用能力的證據。例句：We need evidence of independent application.（我們需要獨立運用能力的證據。）"
+      "explain": "We need evidence of independent application (phr.)：我們需要獨立運用能力的證據。"
     },
     {
       "type": "spell",
@@ -2011,7 +2011,7 @@
       "ans": "R",
       "speak": "reinforcement",
       "vocabId": "R6:REINFORCEMENT",
-      "explain": "REINFORCEMENT (n.)：使行為或學習效果更穩固的強化。填空答案為「R」。例句：Regular reinforcement helps maintain the skill.（定期強化有助維持技能。）"
+      "explain": "REINFORCEMENT (n.)：使行為或學習效果更穩固的強化。例句：Regular reinforcement helps maintain the skill.（定期強化有助維持技能。）"
     },
     {
       "type": "fill",
@@ -2021,7 +2021,7 @@
       "ans": "RN",
       "speak": "comprehension",
       "vocabId": "R6:COMPREHENSION",
-      "explain": "COMPREHENSION (n.)：理解語言或內容的能力。填空答案為「RN」。例句：The questions assess comprehension rather than pronunciation.（題目評量理解而非發音。）"
+      "explain": "COMPREHENSION (n.)：理解語言或內容的能力。例句：The questions assess comprehension rather than pronunciation.（題目評量理解而非發音。）"
     },
     {
       "type": "fill",
@@ -2031,7 +2031,7 @@
       "ans": "SEN",
       "speak": "perseverance",
       "vocabId": "R6:PERSEVERANCE",
-      "explain": "PERSEVERANCE (n.)：遇到困難仍持續努力的毅力。填空答案為「SEN」。例句：Learning the technique took perseverance.（學會技巧需要毅力。）"
+      "explain": "PERSEVERANCE (n.)：遇到困難仍持續努力的毅力。例句：The project required perseverance through several setbacks.（計畫需要在多次挫折中持續努力。）"
     },
     {
       "type": "choice",
@@ -2321,7 +2321,7 @@
       "ans": "EVOCATIVE",
       "speak": "evocative",
       "vocabId": "R6:EVOCATIVE",
-      "explain": "口說表達「EVOCATIVE」(adj.)：能喚起鮮明感受或記憶的。例句：The photographs are evocative of a vanished way of life.（照片喚起對已消逝生活方式的鮮明感受。）"
+      "explain": "evocative (adj.)：能喚起鮮明感受或記憶的。例句：The photographs are evocative of a vanished way of life.（照片喚起對已消逝生活方式的鮮明感受。）"
     },
     {
       "type": "voice",
@@ -2332,7 +2332,7 @@
       "ans": "PLAUSIBILITY",
       "speak": "plausibility",
       "vocabId": "R6:PLAUSIBILITY",
-      "explain": "口說表達「PLAUSIBILITY」(n.)：情節或說法合理可信的程度。例句：The final scene tests the plausibility of the plot.（最後一幕考驗情節的可信程度。）"
+      "explain": "plausibility (n.)：情節或說法合理可信的程度。例句：The final scene tests the plausibility of the plot.（最後一幕考驗情節的可信程度。）"
     },
     {
       "type": "voice",
@@ -2343,7 +2343,7 @@
       "ans": "AN UNRELIABLE NARRATOR",
       "speak": "an unreliable narrator",
       "vocabId": "R6:AN UNRELIABLE NARRATOR",
-      "explain": "口說表達「AN UNRELIABLE NARRATOR」(phr.)：敘述未必可信的敘事者。例句：The novel makes careful use of an unreliable narrator.（小說審慎運用不可靠敘事者。）"
+      "explain": "an unreliable narrator (phr.)：敘述未必可信的敘事者。例句：The novel makes careful use of an unreliable narrator.（小說審慎運用不可靠敘事者。）"
     },
     {
       "type": "voice",
@@ -2354,7 +2354,7 @@
       "ans": "A DELIBERATE CONTRAST",
       "speak": "a deliberate contrast",
       "vocabId": "R6:A DELIBERATE CONTRAST",
-      "explain": "口說表達「A DELIBERATE CONTRAST」(phr.)：刻意營造的對比。例句：The silence creates a deliberate contrast with the earlier noise.（沉默與先前喧鬧形成刻意對比。）"
+      "explain": "a deliberate contrast (phr.)：刻意營造的對比。例句：The silence creates a deliberate contrast with the earlier noise.（沉默與先前喧鬧形成刻意對比。）"
     },
     {
       "type": "voice",
@@ -2365,7 +2365,7 @@
       "ans": "THE ENDING REWARDS ATTENTION TO EARLIER CLUES",
       "speak": "the ending rewards attention to earlier clues",
       "vocabId": "R6:THE ENDING REWARDS ATTENTION TO EARLIER CLUES",
-      "explain": "口說表達「THE ENDING REWARDS ATTENTION TO EARLIER CLUES」(phr.)：結局讓留意先前線索的人得到回報。例句：The ending rewards attention to earlier clues.（結局讓留意先前線索的人得到回報。）"
+      "explain": "The ending rewards attention to earlier clues (phr.)：結局讓留意先前線索的人得到回報。"
     },
     {
       "type": "voice",
@@ -2376,7 +2376,7 @@
       "ans": "THE ATMOSPHERE REMAINS CONVINCING DESPITE THE UNUSUAL SETTING",
       "speak": "the atmosphere remains convincing despite the unusual setting",
       "vocabId": "R6:THE ATMOSPHERE REMAINS CONVINCING DESPITE THE UNUSUAL SETTING",
-      "explain": "口說表達「THE ATMOSPHERE REMAINS CONVINCING DESPITE THE UNUSUAL SETTING」(phr.)：即使設定不尋常氛圍仍令人信服。例句：The atmosphere remains convincing despite the unusual setting.（即使設定不尋常氛圍仍令人信服。）"
+      "explain": "The atmosphere remains convincing despite the unusual setting (phr.)：即使設定不尋常氛圍仍令人信服。"
     },
     {
       "type": "spell",
@@ -2406,7 +2406,7 @@
       "ans": "CHRONOLOGY",
       "speak": "chronology",
       "vocabId": "R6:CHRONOLOGY",
-      "explain": "CHRONOLOGY (n.)：事件依時間先後排列的順序。例句：The chronology is clearer after the correction.（修正後時序更清楚。）"
+      "explain": "CHRONOLOGY (n.)：事件依時間先後排列的順序。例句：The film rearranges the chronology of the novel.（電影重新安排小說的事件時序。）"
     },
     {
       "type": "fill",
@@ -2416,7 +2416,7 @@
       "ans": "O",
       "speak": "irony",
       "vocabId": "R6:IRONY",
-      "explain": "IRONY (n.)：字面說法與實際意圖或情況的反差。填空答案為「O」。例句：The irony becomes clear in the final exchange.（反諷在最後的對話中變得清楚。）"
+      "explain": "IRONY (n.)：字面說法與實際意圖或情況的反差。例句：The irony becomes clear in the final exchange.（反諷在最後的對話中變得清楚。）"
     },
     {
       "type": "fill",
@@ -2426,7 +2426,7 @@
       "ans": "TR",
       "speak": "satire",
       "vocabId": "R6:SATIRE",
-      "explain": "SATIRE (n.)：透過幽默誇張批評社會現象的作品或手法。填空答案為「TR」。例句：The story uses satire to question the obsession with status.（故事以諷刺質疑對地位的執著。）"
+      "explain": "SATIRE (n.)：透過幽默誇張批評社會現象的作品或手法。例句：The story uses satire to question the obsession with status.（故事以諷刺質疑對地位的執著。）"
     },
     {
       "type": "fill",
@@ -2436,7 +2436,7 @@
       "ans": "AAI",
       "speak": "adaptation",
       "vocabId": "R6:ADAPTATION",
-      "explain": "ADAPTATION (n.)：將作品改為另一種形式的版本。填空答案為「AAI」。例句：The adaptation changes the setting but preserves the central conflict.（改編版更換背景，卻保留核心衝突。）"
+      "explain": "ADAPTATION (n.)：將作品改為另一種形式的版本。例句：The adaptation changes the setting but preserves the central conflict.（改編版更換背景，卻保留核心衝突。）"
     },
     {
       "type": "choice",
@@ -2574,10 +2574,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "A compromise is only useful if both sides understand what has been conceded and what has not.",
       "options": [
-        "A. 雙方必須放棄所有要求才算妥協。",
-        "B. 理解讓步內容表示所有分歧都已永久消失。",
+        "A. 雙方通常須先釋出大幅度善意與讓步才算達成協議。",
+        "B. 只要釐清雙方原先的立場歧異，問題便多半自行消散。",
         "C. 妥協要有用，雙方需理解哪些已讓步、哪些尚未讓步。",
-        "D. 妥協只要名字好聽就不需明確條件。"
+        "D. 只要條文措辭夠得體，大致共識就足以促成具體妥協。"
       ],
       "ans": "C",
       "explain": "重點是清楚知道讓步範圍，不是要求全盤讓步。"
@@ -2604,9 +2604,9 @@
       "knowledgeType": "discourse",
       "desc": "【句意】The offer is open to negotiation. What does this imply?",
       "options": [
-        "A. The offer has already been withdrawn.",
-        "B. The recipient must accept every term unchanged.",
-        "C. The recipient has been guaranteed every requested change.",
+        "A. The offer was closed shortly after draft comments arrived.",
+        "B. The recipient agrees to accept standard contract wording unchanged.",
+        "C. The recipient was given an assurance that requested revisions pass.",
         "D. Some terms may be discussed rather than treated as final."
       ],
       "ans": "D",
@@ -2650,9 +2650,9 @@
       "desc": "【短文】A supervisor asks for a report by Friday but says the figures must be verified first. The analyst expects verification to finish on Monday. What should the analyst raise?",
       "options": [
         "A. The conflict between the requested deadline and the verification requirement.",
-        "B. A guarantee that unverified figures are already acceptable.",
-        "C. A claim that the report has no deadline.",
-        "D. A request to remove every numerical result permanently."
+        "B. An assurance that preliminary figures are already clear for publication.",
+        "C. A claim that Friday serves only as an internal target date.",
+        "D. A suggestion to move numerical appendices into a follow-up note."
       ],
       "ans": "A",
       "explain": "兩項要求在預估時程上衝突，應澄清優先順序而非自行假設可省驗證。"
@@ -2664,10 +2664,10 @@
       "knowledgeType": "discourse",
       "desc": "【語氣】I appreciate the effort, but this is not quite what we agreed. What is being communicated?",
       "options": [
-        "A. An unconditional acceptance of the result.",
+        "A. A formal confirmation accepting the revised report without adjustment.",
         "B. Recognition of the work alongside concern about whether it meets the agreement.",
-        "C. Confirmation that the work precisely matches the agreement.",
-        "D. A claim that no effort was made."
+        "C. Confirmation that the finished draft closely matches what was discussed.",
+        "D. A polite remark indicating that little preparation went into the draft."
       ],
       "ans": "B",
       "explain": "前半肯定付出，but 指出成果與約定有落差。"
@@ -2680,9 +2680,9 @@
       "desc": "【短文】An employee is told she may arrange her own hours, provided someone remains available to answer customer calls throughout the day. What limits the flexibility?",
       "options": [
         "A. The need to maintain coverage for customer calls.",
-        "B. A requirement that she work every hour of the day alone.",
-        "C. A ban on discussing schedules with colleagues.",
-        "D. A rule that every employee must arrive at the same time."
+        "B. A requirement that she cover the entire daytime schedule alone.",
+        "C. A preference that colleagues avoid swapping morning shifts.",
+        "D. A policy asking staff to clock in during the same morning hour."
       ],
       "ans": "A",
       "explain": "條件是服務不中斷，未要求她單獨全日值班或全員同時上班。"
@@ -2726,7 +2726,7 @@
       "ans": "DELEGATION",
       "speak": "delegation",
       "vocabId": "R6:DELEGATION",
-      "explain": "口說表達「DELEGATION」(n.)：把責任或權限交付他人的過程。例句：Effective delegation requires clear expectations.（有效委派需要明確期待。）"
+      "explain": "delegation (n.)：把責任或權限交付他人的過程。例句：Effective delegation requires clear expectations.（有效委派需要明確期待。）"
     },
     {
       "type": "voice",
@@ -2737,7 +2737,7 @@
       "ans": "INITIATIVE",
       "speak": "initiative",
       "vocabId": "R6:INITIATIVE",
-      "explain": "口說表達「INITIATIVE」(n.)：未待指示而主動採取行動的能力。例句：The role requires initiative as well as cooperation.（職務需要主動性，也需要合作。）"
+      "explain": "initiative (n.)：未待指示而主動採取行動的能力。例句：The role requires initiative as well as cooperation.（職務需要主動性，也需要合作。）"
     },
     {
       "type": "voice",
@@ -2748,7 +2748,7 @@
       "ans": "A WORKABLE COMPROMISE",
       "speak": "a workable compromise",
       "vocabId": "R6:A WORKABLE COMPROMISE",
-      "explain": "口說表達「A WORKABLE COMPROMISE」(phr.)：實際可行的妥協。例句：The discussion produced a workable compromise.（討論產生實際可行的妥協。）"
+      "explain": "a workable compromise (phr.)：實際可行的妥協。例句：The discussion produced a workable compromise.（討論產生實際可行的妥協。）"
     },
     {
       "type": "voice",
@@ -2759,7 +2759,7 @@
       "ans": "A CLEAR CHAIN OF RESPONSIBILITY",
       "speak": "a clear chain of responsibility",
       "vocabId": "R6:A CLEAR CHAIN OF RESPONSIBILITY",
-      "explain": "口說表達「A CLEAR CHAIN OF RESPONSIBILITY」(phr.)：明確的責任歸屬體系。例句：The process needs a clear chain of responsibility.（流程需要明確的責任歸屬體系。）"
+      "explain": "a clear chain of responsibility (phr.)：明確的責任歸屬體系。例句：The process needs a clear chain of responsibility.（流程需要明確的責任歸屬體系。）"
     },
     {
       "type": "voice",
@@ -2770,7 +2770,7 @@
       "ans": "WE SHOULD CLARIFY THE LIMITS OF THAT COMMITMENT",
       "speak": "we should clarify the limits of that commitment",
       "vocabId": "R6:WE SHOULD CLARIFY THE LIMITS OF THAT COMMITMENT",
-      "explain": "口說表達「WE SHOULD CLARIFY THE LIMITS OF THAT COMMITMENT」(phr.)：我們應釐清這項承諾的界線。例句：We should clarify the limits of that commitment.（我們應釐清這項承諾的界線。）"
+      "explain": "We should clarify the limits of that commitment (phr.)：我們應釐清這項承諾的界線。"
     },
     {
       "type": "voice",
@@ -2781,7 +2781,7 @@
       "ans": "THE DEADLINE CONFLICTS WITH THE VERIFICATION REQUIREMENT",
       "speak": "the deadline conflicts with the verification requirement",
       "vocabId": "R6:THE DEADLINE CONFLICTS WITH THE VERIFICATION REQUIREMENT",
-      "explain": "口說表達「THE DEADLINE CONFLICTS WITH THE VERIFICATION REQUIREMENT」(phr.)：期限與驗證要求互相衝突。例句：The deadline conflicts with the verification requirement.（期限與驗證要求互相衝突。）"
+      "explain": "The deadline conflicts with the verification requirement (phr.)：期限與驗證要求互相衝突。"
     },
     {
       "type": "spell",
@@ -2821,7 +2821,7 @@
       "ans": "G",
       "speak": "delegate",
       "vocabId": "R6:DELEGATE",
-      "explain": "DELEGATE (v.)：把責任或權限交付他人。填空答案為「G」。例句：The organiser will delegate the smaller tasks.（主辦者會委派較小任務。）"
+      "explain": "DELEGATE (v.)：把責任或權限交付他人。例句：She learned to delegate routine decisions.（她學會把例行決策交付他人。）"
     },
     {
       "type": "fill",
@@ -2831,7 +2831,7 @@
       "ans": "OT",
       "speak": "prioritise",
       "vocabId": "R6:PRIORITISE",
-      "explain": "PRIORITISE (v.)：依重要性排列並優先處理。填空答案為「OT」。例句：We need to prioritise requests that affect safety.（我們需要優先處理影響安全的要求。）"
+      "explain": "PRIORITISE (v.)：依重要性排列並優先處理。例句：We need to prioritise requests that affect safety.（我們需要優先處理影響安全的要求。）"
     },
     {
       "type": "fill",
@@ -2841,7 +2841,7 @@
       "ans": "STI",
       "speak": "consultation",
       "vocabId": "R6:CONSULTATION",
-      "explain": "CONSULTATION (n.)：決策前徵詢意見的過程。填空答案為「STI」。例句：The change followed consultation with staff.（變更在諮詢員工後進行。）"
+      "explain": "CONSULTATION (n.)：決策前徵詢意見的過程。例句：The change followed consultation with staff.（變更在諮詢員工後進行。）"
     },
     {
       "type": "choice",
@@ -2851,9 +2851,9 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "reassurance",
       "options": [
-        "A. 要求他人承擔所有風險的命令",
-        "B. 把已確認資料刪除的程序",
-        "C. 在完全確定以前禁止提問",
+        "A. 要求他人承擔額外責任與風險的通知",
+        "B. 將剛建立好的專案文件封存之流程",
+        "C. 在會議結論發布前暫停討論的規則",
         "D. 減輕他人疑慮而給予安心的話或行動"
       ],
       "ans": "D",
@@ -2868,9 +2868,9 @@
       "speak": "take something personally",
       "options": [
         "A. 把某件事視為針對自己的批評或冒犯",
-        "B. 親手完成某項工作而不求助",
-        "C. 把公共物品帶回私人住所",
-        "D. 逐字記錄對方說過的話"
+        "B. 未先詢問隊友便獨自完成團體作業",
+        "C. 忘記把共用的工作器材歸還回原處",
+        "D. 逐字整理會議紀錄以供往後成員查詢"
       ],
       "ans": "A",
       "explain": "take something personally 涉及把言行解讀為針對個人。"
@@ -2915,10 +2915,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "I was disappointed, but I can see why you made that choice.",
       "options": [
-        "A. 我已確定同意每個後續決定。",
+        "A. 既然已經理解當時原因，往後類似的安排便照辦理。",
         "B. 我感到失望，但能理解你為何那樣選。",
-        "C. 理解原因代表我完全沒有失望。",
-        "D. 我認為你的選擇根本不可能有理由。"
+        "C. 既然能體諒對方的處境，就代表心裡其實並無遺憾。",
+        "D. 我認為你當時做這決定前大概沒有考慮實際因素。"
       ],
       "ans": "B",
       "explain": "情緒反應與理解理由是不同面向。"
@@ -2947,10 +2947,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "The offer was generous, though accepting it would leave me feeling obliged to return the favour.",
       "options": [
-        "A. 說話者要求對方立即回報自己。",
+        "A. 說話者盼望對方儘早說明回報時間，以減少不安。",
         "B. 提議很大方，但接受會讓我覺得有回報人情的義務。",
-        "C. 提議因附帶明文收費而不算任何幫助。",
-        "D. 接受已被確定不會產生任何心理負擔。"
+        "C. 提議因另外列出分擔收費明細而不算無償協助。",
+        "D. 既然對方主動大方提供協助，接受就無心理負擔。"
       ],
       "ans": "B",
       "explain": "正面評價與人情負擔可同時存在，未說對方明文索取。"
@@ -2979,9 +2979,9 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "It is possible to understand someone’s reasons without agreeing that those reasons justify the way they treated you.",
       "options": [
-        "A. 只要理解理由，就必須承認所有行為合理。",
-        "B. 不認同行為就表示完全沒聽懂理由。",
-        "C. 說話者主張任何人都不可能有可理解的動機。",
+        "A. 既然大致明白對方出發點，就代表對其作法已感到滿意。",
+        "B. 若仍難以接受當時對待方式，多半表示未曾聽進對方理由。",
+        "C. 說話者認為人在情緒緊繃時很難有連貫合理的處事動機。",
         "D. 可以理解對方理由，卻不認為理由足以正當化其對待方式。"
       ],
       "ans": "D",
@@ -3054,10 +3054,10 @@
       "knowledgeType": "discourse",
       "desc": "【短文】Jo offers to pay for a shared holiday booking, provided everyone transfers their share by Sunday. One friend assumes the offer means Jo will cover the whole cost. What has been misunderstood?",
       "options": [
-        "A. Sunday has been identified as the departure date.",
+        "A. Sunday was treated as the deadline for confirming travel rooms.",
         "B. Paying upfront has been confused with paying on everyone’s behalf permanently.",
-        "C. The booking date has been mistaken for a travel destination.",
-        "D. Jo has offered to cancel the holiday for everyone."
+        "C. The booking date has been mistaken for the start of the holiday.",
+        "D. Jo has offered to cancel the group booking if replies come late."
       ],
       "ans": "B",
       "explain": "先代付款不等於全額請客；條件要求各自轉回費用。"
@@ -3131,7 +3131,7 @@
       "ans": "CONSIDERATE",
       "speak": "considerate",
       "vocabId": "R6:CONSIDERATE",
-      "explain": "口說表達「CONSIDERATE」(adj.)：會顧及他人感受與需要的。例句：A considerate reply acknowledges the other person’s situation.（體貼的回覆會顧及對方處境。）"
+      "explain": "considerate (adj.)：會顧及他人感受與需要的。例句：It was considerate of you to ask first.（你先詢問，很替人著想。）"
     },
     {
       "type": "voice",
@@ -3142,7 +3142,7 @@
       "ans": "RESENTMENT",
       "speak": "resentment",
       "vocabId": "R6:RESENTMENT",
-      "explain": "口說表達「RESENTMENT」(n.)：因受到不公平對待而積累的不滿。例句：Unspoken expectations can lead to resentment.（未明說的期待可能造成積怨。）"
+      "explain": "resentment (n.)：因受到不公平對待而積累的不滿。例句：Unspoken expectations can lead to resentment.（未明說的期待可能造成積怨。）"
     },
     {
       "type": "voice",
@@ -3153,7 +3153,7 @@
       "ans": "A REASONABLE BOUNDARY",
       "speak": "a reasonable boundary",
       "vocabId": "R6:A REASONABLE BOUNDARY",
-      "explain": "口說表達「A REASONABLE BOUNDARY」(phr.)：合理的界線。例句：Setting a reasonable boundary can prevent confusion.（設定合理界線可以避免混淆。）"
+      "explain": "a reasonable boundary (phr.)：合理的界線。例句：Setting a reasonable boundary can prevent confusion.（設定合理界線可以避免混淆。）"
     },
     {
       "type": "voice",
@@ -3164,7 +3164,7 @@
       "ans": "A GESTURE OF GOODWILL",
       "speak": "a gesture of goodwill",
       "vocabId": "R6:A GESTURE OF GOODWILL",
-      "explain": "口說表達「A GESTURE OF GOODWILL」(phr.)：表示善意的舉動。例句：The invitation was a gesture of goodwill.（邀請是一個善意舉動。）"
+      "explain": "a gesture of goodwill (phr.)：表示善意的舉動。例句：The invitation was a gesture of goodwill.（邀請是一個善意舉動。）"
     },
     {
       "type": "voice",
@@ -3175,7 +3175,7 @@
       "ans": "UNDERSTANDING A REASON DOES NOT REQUIRE AGREEMENT",
       "speak": "understanding a reason does not require agreement",
       "vocabId": "R6:UNDERSTANDING A REASON DOES NOT REQUIRE AGREEMENT",
-      "explain": "口說表達「UNDERSTANDING A REASON DOES NOT REQUIRE AGREEMENT」(phr.)：理解理由不代表必須同意。例句：Understanding a reason does not require agreement.（理解理由不代表必須同意。）"
+      "explain": "Understanding a reason does not require agreement (phr.)：理解理由不代表必須同意。"
     },
     {
       "type": "voice",
@@ -3186,7 +3186,7 @@
       "ans": "THE ARRANGEMENT NEEDS TO WORK FOR EVERYONE",
       "speak": "the arrangement needs to work for everyone",
       "vocabId": "R6:THE ARRANGEMENT NEEDS TO WORK FOR EVERYONE",
-      "explain": "口說表達「THE ARRANGEMENT NEEDS TO WORK FOR EVERYONE」(phr.)：這個安排需要對每個人都可行。例句：The arrangement needs to work for everyone.（這個安排需要對每個人都可行。）"
+      "explain": "The arrangement needs to work for everyone (phr.)：這個安排需要對每個人都可行。"
     },
     {
       "type": "spell",
@@ -3226,7 +3226,7 @@
       "ans": "A",
       "speak": "hesitation",
       "vocabId": "R6:HESITATION",
-      "explain": "HESITATION (n.)：行動或表態前的猶豫。填空答案為「A」。例句：She answered after a moment’s hesitation.（她遲疑片刻後回答。）"
+      "explain": "HESITATION (n.)：行動或表態前的猶豫。例句：Her hesitation suggested that she needed more time.（她的猶豫顯示需要更多時間。）"
     },
     {
       "type": "fill",
@@ -3236,7 +3236,7 @@
       "ans": "IT",
       "speak": "obligation",
       "vocabId": "R6:OBLIGATION",
-      "explain": "OBLIGATION (n.)：應履行某事的責任或義務。填空答案為「IT」。例句：We have a legal obligation to protect your privacy.（我們有法律義務保護你的隱私。）"
+      "explain": "OBLIGATION (n.)：應履行某事的責任或義務。例句：There is no obligation to accept the invitation.（沒有接受邀請的義務。）"
     },
     {
       "type": "fill",
@@ -3246,7 +3246,7 @@
       "ans": "OOT",
       "speak": "accommodating",
       "vocabId": "R6:ACCOMMODATING",
-      "explain": "ACCOMMODATING (adj.)：願意配合他人需要的。填空答案為「OOT」。例句：The host was accommodating about the change of plans.（主人願意配合計畫變更。）"
+      "explain": "ACCOMMODATING (adj.)：願意配合他人需要的。例句：The host was accommodating about the change of plans.（主人願意配合計畫變更。）"
     },
     {
       "type": "choice",
@@ -3256,9 +3256,9 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "subject to confirmation",
       "options": [
-        "A. 必須由旅客取消才能成立",
-        "B. 已完成最終確認而不會改變",
-        "C. 只要提出申請就自動批准",
+        "A. 已完成最終確認而不會改變",
+        "B. 只要提出申請就自動批准",
+        "C. 必須由旅客取消才能成立",
         "D. 尚待確認才算確定"
       ],
       "ans": "D",
@@ -3536,7 +3536,7 @@
       "ans": "ITINERARY",
       "speak": "itinerary",
       "vocabId": "R6:ITINERARY",
-      "explain": "口說表達「ITINERARY」(n.)：旅程中各段安排的行程表。例句：Planning a detailed itinerary requires a lot of research.（規劃一份詳細的行程需要做很多研究。）"
+      "explain": "itinerary (n.)：旅程中各段安排的行程表。例句：The itinerary includes time for the transfer.（行程表納入轉乘時間。）"
     },
     {
       "type": "voice",
@@ -3547,7 +3547,7 @@
       "ans": "DISRUPTION",
       "speak": "disruption",
       "vocabId": "R6:DISRUPTION",
-      "explain": "口說表達「DISRUPTION」(n.)：使原本正常進行受到干擾的情況。例句：The notice explains the expected disruption.（公告說明預期的中斷影響。）"
+      "explain": "disruption (n.)：使原本正常進行受到干擾的情況。例句：The disruption affected several connecting services.（中斷影響了幾個銜接班次。）"
     },
     {
       "type": "voice",
@@ -3558,7 +3558,7 @@
       "ans": "A PROTECTED CONNECTION",
       "speak": "a protected connection",
       "vocabId": "R6:A PROTECTED CONNECTION",
-      "explain": "口說表達「A PROTECTED CONNECTION」(phr.)：已有銜接保障安排的轉乘。例句：We asked whether the ticket included a protected connection.（我們詢問票券是否包含轉乘保障。）"
+      "explain": "a protected connection (phr.)：已有銜接保障安排的轉乘。例句：We asked whether the ticket included a protected connection.（我們詢問票券是否包含轉乘保障。）"
     },
     {
       "type": "voice",
@@ -3569,7 +3569,7 @@
       "ans": "A PROVISIONAL RESERVATION",
       "speak": "a provisional reservation",
       "vocabId": "R6:A PROVISIONAL RESERVATION",
-      "explain": "口說表達「A PROVISIONAL RESERVATION」(phr.)：尚未完全確定的預訂。例句：The email refers to a provisional reservation.（電郵提到的是暫定預訂。）"
+      "explain": "a provisional reservation (phr.)：尚未完全確定的預訂。例句：The email refers to a provisional reservation.（電郵提到的是暫定預訂。）"
     },
     {
       "type": "voice",
@@ -3580,7 +3580,7 @@
       "ans": "THE CONFIRMATION DOES NOT GUARANTEE IMMEDIATE AVAILABILITY",
       "speak": "the confirmation does not guarantee immediate availability",
       "vocabId": "R6:THE CONFIRMATION DOES NOT GUARANTEE IMMEDIATE AVAILABILITY",
-      "explain": "口說表達「THE CONFIRMATION DOES NOT GUARANTEE IMMEDIATE AVAILABILITY」(phr.)：這份確認不保證立即可用。例句：The confirmation does not guarantee immediate availability.（這份確認不保證立即可用。）"
+      "explain": "The confirmation does not guarantee immediate availability (phr.)：這份確認不保證立即可用。"
     },
     {
       "type": "voice",
@@ -3591,7 +3591,7 @@
       "ans": "WE SHOULD ALLOW FOR THE TRANSFER BETWEEN STATIONS",
       "speak": "we should allow for the transfer between stations",
       "vocabId": "R6:WE SHOULD ALLOW FOR THE TRANSFER BETWEEN STATIONS",
-      "explain": "口說表達「WE SHOULD ALLOW FOR THE TRANSFER BETWEEN STATIONS」(phr.)：我們應預留站與站之間的轉乘時間。例句：We should allow for the transfer between stations.（我們應預留站與站之間的轉乘時間。）"
+      "explain": "We should allow for the transfer between stations (phr.)：我們應預留站與站之間的轉乘時間。"
     },
     {
       "type": "spell",
@@ -3601,7 +3601,7 @@
       "ans": "ITINERARY",
       "speak": "itinerary",
       "vocabId": "R6:ITINERARY",
-      "explain": "ITINERARY (n.)：旅程中各段安排的行程表。例句：Planning a detailed itinerary requires a lot of research.（規劃一份詳細的行程需要做很多研究。）"
+      "explain": "ITINERARY (n.)：旅程中各段安排的行程表。例句：The itinerary was revised after the ferry changed its timetable.（渡輪改時刻後，行程表也修改了。）"
     },
     {
       "type": "spell",
@@ -3631,7 +3631,7 @@
       "ans": "O",
       "speak": "detour",
       "vocabId": "R6:DETOUR",
-      "explain": "DETOUR (n.)：避開原路障礙而繞行的路線。填空答案為「O」。例句：The detour adds twenty minutes to the journey.（繞道使旅程多二十分鐘。）"
+      "explain": "DETOUR (n.)：避開原路障礙而繞行的路線。例句：The detour adds twenty minutes to the journey.（繞道使旅程多二十分鐘。）"
     },
     {
       "type": "fill",
@@ -3641,7 +3641,7 @@
       "ans": "VO",
       "speak": "provisional",
       "vocabId": "R6:PROVISIONAL",
-      "explain": "PROVISIONAL (adj.)：尚待確認或可能更改的暫定的。填空答案為「VO」。例句：The timetable remains provisional.（時刻表仍是暫定。）"
+      "explain": "PROVISIONAL (adj.)：尚待確認或可能更改的暫定的。例句：The timetable remains provisional.（時刻表仍是暫定。）"
     },
     {
       "type": "fill",
@@ -3651,7 +3651,7 @@
       "ans": "NCI",
       "speak": "connection",
       "vocabId": "R6:CONNECTION",
-      "explain": "CONNECTION (n.)：旅途中銜接轉搭的班次。填空答案為「NCI」。例句：The internet connection is very slow here.（這裡的網路連線很慢。）"
+      "explain": "CONNECTION (n.)：旅途中銜接轉搭的班次。例句：The delay caused us to miss the connection.（延誤使我們錯過銜接班次。）"
     },
     {
       "type": "choice",
@@ -3741,9 +3741,9 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "I would rather lose an hour checking the bridge than save an hour and risk everyone’s lives.",
       "options": [
-        "A. 說話者認為檢查能保證永遠不會有意外。",
-        "B. 我建議不檢查以最快速度通過。",
-        "C. 橋已被確定不能通行，所以沒有選擇。",
+        "A. 我建議不檢查以最快速度通過。",
+        "B. 橋已被確定不能通行，所以沒有選擇。",
+        "C. 說話者認為檢查能保證永遠不會有意外。",
         "D. 我寧願花一小時檢查橋，也不願省時間卻冒全隊生命危險。"
       ],
       "ans": "D",
@@ -3773,9 +3773,9 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "The promise sounds generous until we notice that the ruler is offering to restore a freedom he had no right to remove.",
       "options": [
-        "A. 說話者主要是讚許統治者在典禮場合公開許諾時語氣顯得親切誠懇。",
-        "B. 統治者依照現行憲章本來就擁有暫時凍結民眾自由的裁量空間。",
-        "C. 這項新公告實質擴張了公民以前並未享有的額外集會特權。",
+        "A. 統治者依照現行憲章本來就擁有暫時凍結民眾自由的裁量空間。",
+        "B. 這項新公告實質擴張了公民以前並未享有的額外集會特權。",
+        "C. 說話者主要是讚許統治者在典禮場合公開許諾時語氣顯得親切誠懇。",
         "D. 承諾初聽大方，但其實只是恢復統治者本無權剝奪的自由。"
       ],
       "ans": "D",
@@ -3941,7 +3941,7 @@
       "ans": "ALLEGIANCE",
       "speak": "allegiance",
       "vocabId": "R6:ALLEGIANCE",
-      "explain": "口說表達「ALLEGIANCE」(n.)：對人群組織或原則的忠誠。例句：Her allegiance remained with the villagers.（她仍忠於村民。）"
+      "explain": "allegiance (n.)：對人群組織或原則的忠誠。例句：Her allegiance remained with the villagers.（她仍忠於村民。）"
     },
     {
       "type": "voice",
@@ -3952,7 +3952,7 @@
       "ans": "DEFIANCE",
       "speak": "defiance",
       "vocabId": "R6:DEFIANCE",
-      "explain": "口說表達「DEFIANCE」(n.)：公然抗拒命令或權威的態度。例句：His silence was interpreted as defiance.（他的沉默被解讀為抗命。）"
+      "explain": "defiance (n.)：公然抗拒命令或權威的態度。例句：His silence was interpreted as defiance.（他的沉默被解讀為抗命。）"
     },
     {
       "type": "voice",
@@ -3963,7 +3963,7 @@
       "ans": "A CONDITIONAL PROMISE",
       "speak": "a conditional promise",
       "vocabId": "R6:A CONDITIONAL PROMISE",
-      "explain": "口說表達「A CONDITIONAL PROMISE」(phr.)：附有條件的承諾。例句：The guardian made a conditional promise.（守護者作了附條件承諾。）"
+      "explain": "a conditional promise (phr.)：附有條件的承諾。例句：The guardian made a conditional promise.（守護者作了附條件承諾。）"
     },
     {
       "type": "voice",
@@ -3974,7 +3974,7 @@
       "ans": "A LEGITIMATE CLAIM",
       "speak": "a legitimate claim",
       "vocabId": "R6:A LEGITIMATE CLAIM",
-      "explain": "口說表達「A LEGITIMATE CLAIM」(phr.)：具有合理根據的主張。例句：The steward must examine each legitimate claim.（管事必須檢視每項有根據的主張。）"
+      "explain": "a legitimate claim (phr.)：具有合理根據的主張。例句：The steward must examine each legitimate claim.（管事必須檢視每項有根據的主張。）"
     },
     {
       "type": "voice",
@@ -3985,7 +3985,7 @@
       "ans": "AN OPEN ROAD DOES NOT GUARANTEE SAFE PASSAGE",
       "speak": "an open road does not guarantee safe passage",
       "vocabId": "R6:AN OPEN ROAD DOES NOT GUARANTEE SAFE PASSAGE",
-      "explain": "口說表達「AN OPEN ROAD DOES NOT GUARANTEE SAFE PASSAGE」(phr.)：道路開通不保證通行安全。例句：An open road does not guarantee safe passage.（道路開通不保證通行安全。）"
+      "explain": "An open road does not guarantee safe passage (phr.)：道路開通不保證通行安全。"
     },
     {
       "type": "voice",
@@ -3996,7 +3996,7 @@
       "ans": "THE PROMISE RESTORES A FREEDOM RATHER THAN GRANTING PRIVILEGE",
       "speak": "the promise restores a freedom rather than granting privilege",
       "vocabId": "R6:THE PROMISE RESTORES A FREEDOM RATHER THAN GRANTING PRIVILEGE",
-      "explain": "口說表達「THE PROMISE RESTORES A FREEDOM RATHER THAN GRANTING PRIVILEGE」(phr.)：承諾恢復自由而非給予特權。例句：The promise restores a freedom rather than granting privilege.（承諾恢復自由而非給予特權。）"
+      "explain": "The promise restores a freedom rather than granting privilege (phr.)：承諾恢復自由而非給予特權。"
     },
     {
       "type": "spell",
@@ -4036,7 +4036,7 @@
       "ans": "U",
       "speak": "truce",
       "vocabId": "R6:TRUCE",
-      "explain": "TRUCE (n.)：交戰雙方暫時停止戰鬥的協議。填空答案為「U」。例句：The truce allowed the villagers to leave safely.（休戰讓村民安全離開。）"
+      "explain": "TRUCE (n.)：交戰雙方暫時停止戰鬥的協議。例句：The truce allowed the villagers to leave safely.（休戰讓村民安全離開。）"
     },
     {
       "type": "fill",
@@ -4046,7 +4046,7 @@
       "ans": "CT",
       "speak": "evacuation",
       "vocabId": "R6:EVACUATION",
-      "explain": "EVACUATION (n.)：把人員從危險地點撤離的行動。填空答案為「CT」。例句：The evacuation began before the storm reached the valley.（風暴抵達山谷前就開始撤離。）"
+      "explain": "EVACUATION (n.)：把人員從危險地點撤離的行動。例句：The evacuation began before the storm reached the valley.（風暴抵達山谷前就開始撤離。）"
     },
     {
       "type": "fill",
@@ -4056,7 +4056,7 @@
       "ans": "NTA",
       "speak": "sanctuary",
       "vocabId": "R6:SANCTUARY",
-      "explain": "SANCTUARY (n.)：可躲避危險而獲得庇護的地方。填空答案為「NTA」。例句：The old hall became a sanctuary for travellers.（舊廳堂成了旅人的庇護所。）"
+      "explain": "SANCTUARY (n.)：可躲避危險而獲得庇護的地方。例句：The old hall became a sanctuary for travellers.（舊廳堂成了旅人的庇護所。）"
     },
     {
       "type": "choice",
@@ -4346,7 +4346,7 @@
       "ans": "HOSPITALITY",
       "speak": "hospitality",
       "vocabId": "R6:HOSPITALITY",
-      "explain": "口說表達「HOSPITALITY」(n.)：熱情接待客人的態度與做法。例句：We appreciated their hospitality.（我們很感謝他們的熱情款待。）"
+      "explain": "hospitality (n.)：熱情接待客人的態度與做法。例句：We appreciated their hospitality.（我們很感謝他們的熱情款待。）"
     },
     {
       "type": "voice",
@@ -4357,7 +4357,7 @@
       "ans": "SEASONING",
       "speak": "seasoning",
       "vocabId": "R6:SEASONING",
-      "explain": "口說表達「SEASONING」(n.)：用來增添食物滋味的調味料。例句：The soup needs a little more seasoning.（湯需要再加一點調味料。）"
+      "explain": "seasoning (n.)：用來增添食物滋味的調味料。例句：The soup needs a little more seasoning.（湯需要再加一點調味料。）"
     },
     {
       "type": "voice",
@@ -4368,7 +4368,7 @@
       "ans": "A GENEROUS HELPING",
       "speak": "a generous helping",
       "vocabId": "R6:A GENEROUS HELPING",
-      "explain": "口說表達「A GENEROUS HELPING」(phr.)：相當大的一份食物。例句：She served a generous helping of rice.（她盛了滿滿一份飯。）"
+      "explain": "a generous helping (phr.)：相當大的一份食物。例句：She served a generous helping of rice.（她盛了滿滿一份飯。）"
     },
     {
       "type": "voice",
@@ -4379,7 +4379,7 @@
       "ans": "FRESHLY PREPARED FOOD",
       "speak": "freshly prepared food",
       "vocabId": "R6:FRESHLY PREPARED FOOD",
-      "explain": "口說表達「FRESHLY PREPARED FOOD」(phr.)：剛製作好的食物。例句：The café serves freshly prepared food.（咖啡館供應現做食物。）"
+      "explain": "freshly prepared food (phr.)：剛製作好的食物。例句：The café serves freshly prepared food.（咖啡館供應現做食物。）"
     },
     {
       "type": "voice",
@@ -4390,7 +4390,7 @@
       "ans": "THE PRICE INCLUDES A SMALL SIDE DISH",
       "speak": "the price includes a small side dish",
       "vocabId": "R6:THE PRICE INCLUDES A SMALL SIDE DISH",
-      "explain": "口說表達「THE PRICE INCLUDES A SMALL SIDE DISH」(phr.)：價格包含一份小配菜。例句：The price includes a small side dish.（價格包含一份小配菜。）"
+      "explain": "The price includes a small side dish (phr.)：價格包含一份小配菜。"
     },
     {
       "type": "voice",
@@ -4401,7 +4401,7 @@
       "ans": "TRADITIONAL RECIPES CAN VARY FROM PLACE TO PLACE",
       "speak": "traditional recipes can vary from place to place",
       "vocabId": "R6:TRADITIONAL RECIPES CAN VARY FROM PLACE TO PLACE",
-      "explain": "口說表達「TRADITIONAL RECIPES CAN VARY FROM PLACE TO PLACE」(phr.)：傳統食譜會隨地方而不同。例句：Traditional recipes can vary from place to place.（傳統食譜會隨地方而不同。）"
+      "explain": "Traditional recipes can vary from place to place (phr.)：傳統食譜會隨地方而不同。"
     },
     {
       "type": "spell",
@@ -4421,7 +4421,7 @@
       "ans": "INGREDIENT",
       "speak": "ingredient",
       "vocabId": "R6:INGREDIENT",
-      "explain": "INGREDIENT (n.)：製作某道食物所用的一種食材。例句：I purchased fresh vegetable ingredients at the organic market yesterday.（我昨天在有機市集購買了新鮮的蔬菜食材原料。）"
+      "explain": "INGREDIENT (n.)：製作某道食物所用的一種食材。例句：The main ingredient is rice.（主要食材是米。）"
     },
     {
       "type": "spell",
@@ -4444,7 +4444,7 @@
       "ans": "S",
       "speak": "cuisine",
       "vocabId": "R6:CUISINE",
-      "explain": "CUISINE (n.)：某地區或文化的烹飪風格。填空答案為「S」。例句：The menu celebrates regional cuisine.（菜單呈現地方料理風格。）"
+      "explain": "CUISINE (n.)：某地區或文化的烹飪風格。例句：The menu celebrates regional cuisine.（菜單呈現地方料理風格。）"
     },
     {
       "type": "fill",
@@ -4454,7 +4454,7 @@
       "ans": "ET",
       "speak": "reservation",
       "vocabId": "R6:RESERVATION",
-      "explain": "RESERVATION (n.)：預先訂妥座位或房間的安排。填空答案為「ET」。例句：Our reservation is for six thirty.（我們預訂六點半。）"
+      "explain": "RESERVATION (n.)：預先訂妥座位或房間的安排。例句：Our reservation is for six thirty.（我們預訂六點半。）"
     },
     {
       "type": "fill",
@@ -4464,7 +4464,7 @@
       "ans": "OTO",
       "speak": "portion",
       "vocabId": "R6:PORTION",
-      "explain": "PORTION (n.)：分給一人食用的一份食物。填空答案為「OTO」。例句：The portion was surprisingly large.（份量大得令人驚訝。）"
+      "explain": "PORTION (n.)：分給一人食用的一份食物。例句：The portion was larger than expected.（那份餐點比預期大。）"
     },
     {
       "type": "choice",
@@ -4708,8 +4708,8 @@
       "desc": "【短文】A volunteer marks a flower on a map but does not pick it. Later, another visitor assumes that the absence of a specimen means no record exists. What has the visitor overlooked?",
       "options": [
         "A. A record counts only if the plant has been moved.",
-        "B. Every map must include a pressed flower.",
-        "C. The volunteer has explicitly denied seeing the flower.",
+        "B. The volunteer has explicitly denied seeing the flower.",
+        "C. Every map must include a pressed flower.",
         "D. An observation can be documented without removing the plant."
       ],
       "ans": "D",
@@ -4754,7 +4754,7 @@
       "ans": "UNDERGROWTH",
       "speak": "undergrowth",
       "vocabId": "R6:UNDERGROWTH",
-      "explain": "口說表達「UNDERGROWTH」(n.)：樹木下方密生的灌木與植物。例句：The bird disappeared into the undergrowth.（鳥消失在林下灌叢中。）"
+      "explain": "undergrowth (n.)：樹木下方密生的灌木與植物。例句：The bird disappeared into the undergrowth.（鳥消失在林下灌叢中。）"
     },
     {
       "type": "voice",
@@ -4765,7 +4765,7 @@
       "ans": "SIGHTING",
       "speak": "sighting",
       "vocabId": "R6:SIGHTING",
-      "explain": "口說表達「SIGHTING」(n.)：實際看見某物的紀錄或事件。例句：Please note the time of each sighting.（請記下每次目擊的時間。）"
+      "explain": "sighting (n.)：實際看見某物的紀錄或事件。例句：Please note the time of each sighting.（請記下每次目擊的時間。）"
     },
     {
       "type": "voice",
@@ -4776,7 +4776,7 @@
       "ans": "A SHELTERED CLEARING",
       "speak": "a sheltered clearing",
       "vocabId": "R6:A SHELTERED CLEARING",
-      "explain": "口說表達「A SHELTERED CLEARING」(phr.)：有遮蔽而較不受風侵襲的林間空地。例句：We rested in a sheltered clearing.（我們在避風林間空地休息。）"
+      "explain": "a sheltered clearing (phr.)：有遮蔽而較不受風侵襲的林間空地。例句：We rested in a sheltered clearing.（我們在避風林間空地休息。）"
     },
     {
       "type": "voice",
@@ -4787,7 +4787,7 @@
       "ans": "A FLEETING GLIMPSE",
       "speak": "a fleeting glimpse",
       "vocabId": "R6:A FLEETING GLIMPSE",
-      "explain": "口說表達「A FLEETING GLIMPSE」(phr.)：短暫而不清楚的一瞥。例句：We caught a fleeting glimpse of the animal.（我們短暫瞥見那動物。）"
+      "explain": "a fleeting glimpse (phr.)：短暫而不清楚的一瞥。例句：We caught a fleeting glimpse of the animal.（我們短暫瞥見那動物。）"
     },
     {
       "type": "voice",
@@ -4798,7 +4798,7 @@
       "ans": "A GUESS SHOULD BE KEPT SEPARATE FROM AN OBSERVATION",
       "speak": "a guess should be kept separate from an observation",
       "vocabId": "R6:A GUESS SHOULD BE KEPT SEPARATE FROM AN OBSERVATION",
-      "explain": "口說表達「A GUESS SHOULD BE KEPT SEPARATE FROM AN OBSERVATION」(phr.)：推測應與觀察分開。例句：A guess should be kept separate from an observation.（推測應與觀察分開。）"
+      "explain": "A guess should be kept separate from an observation (phr.)：推測應與觀察分開。"
     },
     {
       "type": "voice",
@@ -4809,7 +4809,7 @@
       "ans": "THE PATH FOLLOWS THE RIVER RATHER THAN A STRAIGHT LINE",
       "speak": "the path follows the river rather than a straight line",
       "vocabId": "R6:THE PATH FOLLOWS THE RIVER RATHER THAN A STRAIGHT LINE",
-      "explain": "口說表達「THE PATH FOLLOWS THE RIVER RATHER THAN A STRAIGHT LINE」(phr.)：步道沿河而非走直線。例句：The path follows the river rather than a straight line.（步道沿河而非走直線。）"
+      "explain": "The path follows the river rather than a straight line (phr.)：步道沿河而非走直線。"
     },
     {
       "type": "spell",
@@ -4849,7 +4849,7 @@
       "ans": "I",
       "speak": "habitat",
       "vocabId": "R6:HABITAT",
-      "explain": "HABITAT (n.)：某種生物自然生活的環境。填空答案為「I」。例句：The pond provides a habitat for many species.（池塘提供多種生物棲地。）"
+      "explain": "HABITAT (n.)：某種生物自然生活的環境。例句：The pond provides a habitat for many species.（池塘提供多種生物棲地。）"
     },
     {
       "type": "fill",
@@ -4859,7 +4859,7 @@
       "ans": "EI",
       "speak": "clearing",
       "vocabId": "R6:CLEARING",
-      "explain": "CLEARING (n.)：林間沒有樹木的空地。填空答案為「EI」。例句：The path leads to a clearing.（小路通往林間空地。）"
+      "explain": "CLEARING (n.)：林間沒有樹木的空地。例句：The path leads to a clearing.（小路通往林間空地。）"
     },
     {
       "type": "fill",
@@ -4869,7 +4869,7 @@
       "ans": "GAI",
       "speak": "migration",
       "vocabId": "R6:MIGRATION",
-      "explain": "MIGRATION (n.)：動物季節性或定期遷移的行為。填空答案為「GAI」。例句：They recorded the timing of the migration.（他們記錄遷徙時間。）"
+      "explain": "MIGRATION (n.)：動物季節性或定期遷移的行為。例句：They recorded the timing of the migration.（他們記錄遷徙時間。）"
     },
     {
       "type": "choice",
@@ -5038,8 +5038,8 @@
       "desc": "【條件句】You are taking the racket now and will hand it back later. You can borrow it as long as you ___ it before closing time.",
       "options": [
         "A. have been returned",
-        "B. were returning",
-        "C. had returned",
+        "B. had returned",
+        "C. were returning",
         "D. return"
       ],
       "ans": "D",
@@ -5159,7 +5159,7 @@
       "ans": "SPORTSMANSHIP",
       "speak": "sportsmanship",
       "vocabId": "R6:SPORTSMANSHIP",
-      "explain": "口說表達「SPORTSMANSHIP」(n.)：競賽中公平尊重他人的運動精神。例句：She showed sportsmanship after losing.（她輸後仍展現運動精神。）"
+      "explain": "sportsmanship (n.)：競賽中公平尊重他人的運動精神。例句：She showed sportsmanship after losing.（她輸後仍展現運動精神。）"
     },
     {
       "type": "voice",
@@ -5170,7 +5170,7 @@
       "ans": "STAMINA",
       "speak": "stamina",
       "vocabId": "R6:STAMINA",
-      "explain": "口說表達「STAMINA」(n.)：持續進行體力或心力活動的耐力。例句：The longer route requires stamina.（較長路線需要耐力。）"
+      "explain": "stamina (n.)：持續進行體力或心力活動的耐力。例句：The longer route requires stamina.（較長路線需要耐力。）"
     },
     {
       "type": "voice",
@@ -5181,7 +5181,7 @@
       "ans": "A FRIENDLY RIVALRY",
       "speak": "a friendly rivalry",
       "vocabId": "R6:A FRIENDLY RIVALRY",
-      "explain": "口說表達「A FRIENDLY RIVALRY」(phr.)：彼此友善但有競爭的關係。例句：The clubs share a friendly rivalry.（兩俱樂部保持友善競爭。）"
+      "explain": "a friendly rivalry (phr.)：彼此友善但有競爭的關係。例句：The clubs share a friendly rivalry.（兩俱樂部保持友善競爭。）"
     },
     {
       "type": "voice",
@@ -5192,7 +5192,7 @@
       "ans": "A FAIR COMPROMISE",
       "speak": "a fair compromise",
       "vocabId": "R6:A FAIR COMPROMISE",
-      "explain": "口說表達「A FAIR COMPROMISE」(phr.)：兼顧雙方的公平折衷。例句：A shorter game was a fair compromise.（縮短比賽是公平折衷。）"
+      "explain": "a fair compromise (phr.)：兼顧雙方的公平折衷。例句：A shorter game was a fair compromise.（縮短比賽是公平折衷。）"
     },
     {
       "type": "voice",
@@ -5203,7 +5203,7 @@
       "ans": "A FAIR RESULT NEED NOT BE AN EQUAL RESULT",
       "speak": "a fair result need not be an equal result",
       "vocabId": "R6:A FAIR RESULT NEED NOT BE AN EQUAL RESULT",
-      "explain": "口說表達「A FAIR RESULT NEED NOT BE AN EQUAL RESULT」(phr.)：公平結果不必是相等結果。例句：A fair result need not be an equal result.（公平結果不必是相等結果。）"
+      "explain": "A fair result need not be an equal result (phr.)：公平結果不必是相等結果。"
     },
     {
       "type": "voice",
@@ -5214,7 +5214,7 @@
       "ans": "REGULAR PRACTICE CAN MAKE A DIFFICULT SKILL LOOK EASY",
       "speak": "regular practice can make a difficult skill look easy",
       "vocabId": "R6:REGULAR PRACTICE CAN MAKE A DIFFICULT SKILL LOOK EASY",
-      "explain": "口說表達「REGULAR PRACTICE CAN MAKE A DIFFICULT SKILL LOOK EASY」(phr.)：定期練習能讓難技巧看似容易。例句：Regular practice can make a difficult skill look easy.（定期練習能讓難技巧看似容易。）"
+      "explain": "Regular practice can make a difficult skill look easy (phr.)：定期練習能讓難技巧看似容易。"
     },
     {
       "type": "spell",
@@ -5257,7 +5257,7 @@
       "ans": "I",
       "speak": "umpire",
       "vocabId": "R6:UMPIRE",
-      "explain": "UMPIRE (n.)：某些運動中執行規則的裁判。填空答案為「I」。例句：The umpire checked the score.（裁判核對分數。）"
+      "explain": "UMPIRE (n.)：某些運動中執行規則的裁判。例句：The umpire checked the score.（裁判核對分數。）"
     },
     {
       "type": "fill",
@@ -5267,7 +5267,7 @@
       "ans": "CT",
       "speak": "spectator",
       "vocabId": "R6:SPECTATOR",
-      "explain": "SPECTATOR (n.)：觀看活動或比賽的觀眾。填空答案為「CT」。例句：Each spectator received a programme.（每位觀眾收到節目表。）"
+      "explain": "SPECTATOR (n.)：觀看活動或比賽的觀眾。例句：Each spectator received a programme.（每位觀眾收到節目表。）"
     },
     {
       "type": "fill",
@@ -5277,7 +5277,7 @@
       "ans": "ITR",
       "speak": "fixture",
       "vocabId": "R6:FIXTURE",
-      "explain": "FIXTURE (n.)：預定舉行的一場體育賽事。填空答案為「ITR」。例句：The fixture was moved to Sunday.（賽事改到週日。）"
+      "explain": "FIXTURE (n.)：預定舉行的一場體育賽事。例句：The fixture was moved to Sunday.（賽事改到週日。）"
     },
     {
       "type": "choice",
@@ -5431,8 +5431,8 @@
       "desc": "【文法】The presenter said that the interview ___ the previous evening.",
       "options": [
         "A. is being recorded",
-        "B. would be recorded",
-        "C. has been recorded",
+        "B. has been recorded",
+        "C. would be recorded",
         "D. had been recorded"
       ],
       "ans": "D",
@@ -5535,9 +5535,9 @@
       "knowledgeType": "discourse",
       "desc": "【語用】I can see why you read it that way, though I am not sure that is what she intended. What is the speaker doing?",
       "options": [
-        "A. Asking the writer to use exactly the same words in a new message.",
-        "B. Accepting that the writer deliberately chose to offend the reader.",
-        "C. Denying that the reader could reasonably interpret the words that way.",
+        "A. Accepting that the writer deliberately chose to offend the reader.",
+        "B. Denying that the reader could reasonably interpret the words that way.",
+        "C. Asking the writer to use exactly the same words in a new message.",
         "D. Acknowledging a reading while questioning the intended meaning."
       ],
       "ans": "D",
@@ -5567,7 +5567,7 @@
       "ans": "CAPTION",
       "speak": "caption",
       "vocabId": "R6:CAPTION",
-      "explain": "口說表達「CAPTION」(n.)：為圖片提供說明的文字。例句：The caption identifies the place but not the date.（圖說交代地點但未交代日期。）"
+      "explain": "caption (n.)：為圖片提供說明的文字。例句：The caption identifies the place but not the date.（圖說交代地點但未交代日期。）"
     },
     {
       "type": "voice",
@@ -5578,7 +5578,7 @@
       "ans": "RETRACTION",
       "speak": "retraction",
       "vocabId": "R6:RETRACTION",
-      "explain": "口說表達「RETRACTION」(n.)：正式撤回先前聲明的行動。例句：The newsletter published a retraction.（通訊刊登撤回聲明。）"
+      "explain": "retraction (n.)：正式撤回先前聲明的行動。例句：The newsletter published a retraction.（通訊刊登撤回聲明。）"
     },
     {
       "type": "voice",
@@ -5589,7 +5589,7 @@
       "ans": "A MISLEADING HEADLINE",
       "speak": "a misleading headline",
       "vocabId": "R6:A MISLEADING HEADLINE",
-      "explain": "口說表達「A MISLEADING HEADLINE」(phr.)：容易使人誤解內容的標題。例句：The editor revised a misleading headline.（編輯修改誤導性標題。）"
+      "explain": "a misleading headline (phr.)：容易使人誤解內容的標題。例句：The editor revised a misleading headline.（編輯修改誤導性標題。）"
     },
     {
       "type": "voice",
@@ -5600,7 +5600,7 @@
       "ans": "THE FULL CONTEXT",
       "speak": "the full context",
       "vocabId": "R6:THE FULL CONTEXT",
-      "explain": "口說表達「THE FULL CONTEXT」(phr.)：理解內容所需的完整脈絡。例句：Please read the full context before replying.（回覆前請讀完整脈絡。）"
+      "explain": "the full context (phr.)：理解內容所需的完整脈絡。例句：Please read the full context before replying.（回覆前請讀完整脈絡。）"
     },
     {
       "type": "voice",
@@ -5611,7 +5611,7 @@
       "ans": "A POLITE REPLY DOES NOT NECESSARILY EXPRESS AGREEMENT",
       "speak": "a polite reply does not necessarily express agreement",
       "vocabId": "R6:A POLITE REPLY DOES NOT NECESSARILY EXPRESS AGREEMENT",
-      "explain": "口說表達「A POLITE REPLY DOES NOT NECESSARILY EXPRESS AGREEMENT」(phr.)：禮貌回覆不一定表示同意。例句：A polite reply does not necessarily express agreement.（禮貌回覆不一定表示同意。）"
+      "explain": "A polite reply does not necessarily express agreement (phr.)：禮貌回覆不一定表示同意。"
     },
     {
       "type": "voice",
@@ -5622,7 +5622,7 @@
       "ans": "THE SUMMARY SOUNDS MORE DEFINITE THAN THE ORIGINAL",
       "speak": "the summary sounds more definite than the original",
       "vocabId": "R6:THE SUMMARY SOUNDS MORE DEFINITE THAN THE ORIGINAL",
-      "explain": "口說表達「THE SUMMARY SOUNDS MORE DEFINITE THAN THE ORIGINAL」(phr.)：摘要聽起來比原文確定。例句：The summary sounds more definite than the original.（摘要聽起來比原文確定。）"
+      "explain": "The summary sounds more definite than the original (phr.)：摘要聽起來比原文確定。"
     },
     {
       "type": "spell",
@@ -5662,7 +5662,7 @@
       "ans": "O",
       "speak": "rumour",
       "vocabId": "R6:RUMOUR",
-      "explain": "RUMOUR (n.)：流傳但未獲證實的說法。填空答案為「O」。例句：The rumour spread before anyone checked it.（傳言在查核前就流傳。）"
+      "explain": "RUMOUR (n.)：流傳但未獲證實的說法。例句：The rumour spread before anyone checked it.（傳言在查核前就流傳。）"
     },
     {
       "type": "fill",
@@ -5672,7 +5672,7 @@
       "ans": "NR",
       "speak": "transcript",
       "vocabId": "R6:TRANSCRIPT",
-      "explain": "TRANSCRIPT (n.)：將口頭內容寫下的逐字紀錄。填空答案為「NR」。例句：The transcript includes the question as well as the answer.（逐字稿同時包含問題與回答。）"
+      "explain": "TRANSCRIPT (n.)：將口頭內容寫下的逐字紀錄。例句：The transcript includes the question as well as the answer.（逐字稿同時包含問題與回答。）"
     },
     {
       "type": "fill",
@@ -5682,7 +5682,7 @@
       "ans": "BII",
       "speak": "publicity",
       "vocabId": "R6:PUBLICITY",
-      "explain": "PUBLICITY (n.)：使人或事受到大眾注意的宣傳。填空答案為「BII」。例句：The event received little publicity.（活動宣傳不多。）"
+      "explain": "PUBLICITY (n.)：使人或事受到大眾注意的宣傳。例句：The event received little publicity.（活動宣傳不多。）"
     },
     {
       "type": "choice",
@@ -5895,9 +5895,9 @@
       "knowledgeType": "discourse",
       "desc": "【短文】A notice asks residents not to leave bicycles in the hallway, but provides a rack in the courtyard. A resident says bicycles have been banned from the building’s grounds. What is overstated?",
       "options": [
-        "A. A temporary closure has become a permanent repair.",
-        "B. An optional storage suggestion has become a required purchase.",
-        "C. A rule about bicycles has become a rule about cars.",
+        "A. An optional storage suggestion has become a required purchase.",
+        "B. A rule about bicycles has become a rule about cars.",
+        "C. A temporary closure has become a permanent repair.",
         "D. A location-specific restriction has become a general ban."
       ],
       "ans": "D",
@@ -5941,8 +5941,8 @@
       "desc": "【語用】I do not mind the music, just not at a volume that fills every room. What is being challenged?",
       "options": [
         "A. The use of speakers rather than headphones specifically.",
-        "B. The time it starts rather than the room it fills.",
-        "C. Its musical style rather than its loudness.",
+        "B. Its musical style rather than its loudness.",
+        "C. The time it starts rather than the room it fills.",
         "D. Its loudness rather than its presence."
       ],
       "ans": "D",
@@ -5972,7 +5972,7 @@
       "ans": "CLUTTER",
       "speak": "clutter",
       "vocabId": "R6:CLUTTER",
-      "explain": "口說表達「CLUTTER」(n.)：凌亂堆放而使空間擁擠的物品。例句：We cleared the clutter from the shelf.（我們清掉架上雜物。）"
+      "explain": "clutter (n.)：凌亂堆放而使空間擁擠的物品。例句：We cleared the clutter from the shelf.（我們清掉架上雜物。）"
     },
     {
       "type": "voice",
@@ -5983,7 +5983,7 @@
       "ans": "UPKEEP",
       "speak": "upkeep",
       "vocabId": "R6:UPKEEP",
-      "explain": "口說表達「UPKEEP」(n.)：使建物或物品維持良好狀態的保養。例句：The garden needs regular upkeep.（花園需要定期維護。）"
+      "explain": "upkeep (n.)：使建物或物品維持良好狀態的保養。例句：The garden needs regular upkeep.（花園需要定期維護。）"
     },
     {
       "type": "voice",
@@ -5994,7 +5994,7 @@
       "ans": "A SHARED RESPONSIBILITY",
       "speak": "a shared responsibility",
       "vocabId": "R6:A SHARED RESPONSIBILITY",
-      "explain": "口說表達「A SHARED RESPONSIBILITY」(phr.)：由多人共同承擔的責任。例句：Cleaning is a shared responsibility.（清潔是共同責任。）"
+      "explain": "a shared responsibility (phr.)：由多人共同承擔的責任。例句：Cleaning is a shared responsibility.（清潔是共同責任。）"
     },
     {
       "type": "voice",
@@ -6005,7 +6005,7 @@
       "ans": "A WELCOME CHANGE",
       "speak": "a welcome change",
       "vocabId": "R6:A WELCOME CHANGE",
-      "explain": "口說表達「A WELCOME CHANGE」(phr.)：令人高興的改變。例句：The extra light is a welcome change.（光線增加是可喜改變。）"
+      "explain": "a welcome change (phr.)：令人高興的改變。例句：The extra light is a welcome change.（光線增加是可喜改變。）"
     },
     {
       "type": "voice",
@@ -6016,7 +6016,7 @@
       "ans": "A TIDY APPEARANCE DOES NOT PROVE THE REPAIR WORKS",
       "speak": "a tidy appearance does not prove the repair works",
       "vocabId": "R6:A TIDY APPEARANCE DOES NOT PROVE THE REPAIR WORKS",
-      "explain": "口說表達「A TIDY APPEARANCE DOES NOT PROVE THE REPAIR WORKS」(phr.)：整齊外觀不證明修補有效。例句：A tidy appearance does not prove the repair works.（整齊外觀不證明修補有效。）"
+      "explain": "A tidy appearance does not prove the repair works (phr.)：整齊外觀不證明修補有效。"
     },
     {
       "type": "voice",
@@ -6027,7 +6027,7 @@
       "ans": "WE SHOULD AGREE ON CHANGES BEFORE MOVING THINGS",
       "speak": "we should agree on changes before moving things",
       "vocabId": "R6:WE SHOULD AGREE ON CHANGES BEFORE MOVING THINGS",
-      "explain": "口說表達「WE SHOULD AGREE ON CHANGES BEFORE MOVING THINGS」(phr.)：搬東西前應先同意改動。例句：We should agree on changes before moving things.（搬東西前應先同意改動。）"
+      "explain": "We should agree on changes before moving things (phr.)：搬東西前應先同意改動。"
     },
     {
       "type": "spell",
@@ -6037,7 +6037,7 @@
       "ans": "MAINTENANCE",
       "speak": "maintenance",
       "vocabId": "R6:MAINTENANCE",
-      "explain": "MAINTENANCE (n.)：維持設備建物良好狀態的保養。例句：The machine needs regular maintenance.（這台機器需要定期維護。）"
+      "explain": "MAINTENANCE (n.)：維持設備建物良好狀態的保養。例句：Routine maintenance keeps the room usable.（例行保養讓房間維持可用。）"
     },
     {
       "type": "spell",
@@ -6067,7 +6067,7 @@
       "ans": "S",
       "speak": "furnishing",
       "vocabId": "R6:FURNISHING",
-      "explain": "FURNISHING (n.)：家具或窗簾等室內擺設物。填空答案為「S」。例句：Each furnishing was chosen for the small room.（每件擺設都為小房間挑選。）"
+      "explain": "FURNISHING (n.)：家具或窗簾等室內擺設物。例句：Each furnishing was chosen for the small room.（每件擺設都為小房間挑選。）"
     },
     {
       "type": "fill",
@@ -6077,7 +6077,7 @@
       "ans": "EO",
       "speak": "threshold",
       "vocabId": "R6:THRESHOLD",
-      "explain": "THRESHOLD (n.)：門口下方跨過的門檻。填空答案為「EO」。例句：The box was left beside the threshold.（箱子留在門檻旁。）"
+      "explain": "THRESHOLD (n.)：門口下方跨過的門檻。例句：The box was left beside the threshold.（箱子留在門檻旁。）"
     },
     {
       "type": "fill",
@@ -6087,7 +6087,7 @@
       "ans": "OKO",
       "speak": "worktop",
       "vocabId": "R6:WORKTOP",
-      "explain": "WORKTOP (n.)：廚房等供作業使用的檯面。填空答案為「OKO」。例句：Keep the worktop clear while preparing food.（備餐時保持檯面淨空。）"
+      "explain": "WORKTOP (n.)：廚房等供作業使用的檯面。例句：Keep the worktop clear while preparing food.（備餐時保持檯面淨空。）"
     },
     {
       "type": "choice",
@@ -6331,8 +6331,8 @@
       "desc": "【短文】A volunteer offers to distribute leaflets, not design them. The organiser later criticises her for failing to produce a layout. What should be checked?",
       "options": [
         "A. Whether distribution must always follow the same route.",
-        "B. Whether more than one person may attend the event.",
-        "C. Whether leaflets are usually printed in colour.",
+        "B. Whether leaflets are usually printed in colour.",
+        "C. Whether more than one person may attend the event.",
         "D. Whether the expected task matches the task she accepted."
       ],
       "ans": "D",
@@ -6377,7 +6377,7 @@
       "ans": "ROSTER",
       "speak": "roster",
       "vocabId": "R6:ROSTER",
-      "explain": "口說表達「ROSTER」(n.)：列出人員與工作安排的名單。例句：Please check your shift on the roster.（請核對名單上的班次。）"
+      "explain": "roster (n.)：列出人員與工作安排的名單。例句：Please check your shift on the roster.（請核對名單上的班次。）"
     },
     {
       "type": "voice",
@@ -6388,7 +6388,7 @@
       "ans": "CONTINGENCY",
       "speak": "contingency",
       "vocabId": "R6:CONTINGENCY",
-      "explain": "口說表達「CONTINGENCY」(n.)：可能發生而需要預作準備的情況。例句：We discussed a contingency plan for heavy rain.（我們討論大雨備案。）"
+      "explain": "contingency (n.)：可能發生而需要預作準備的情況。例句：Rain is one contingency we should consider.（下雨是應考慮的可能情況。）"
     },
     {
       "type": "voice",
@@ -6399,7 +6399,7 @@
       "ans": "A MANAGEABLE WORKLOAD",
       "speak": "a manageable workload",
       "vocabId": "R6:A MANAGEABLE WORKLOAD",
-      "explain": "口說表達「A MANAGEABLE WORKLOAD」(phr.)：能力範圍內可應付的工作量。例句：Each volunteer needs a manageable workload.（每位志工需有可負擔工作量。）"
+      "explain": "a manageable workload (phr.)：能力範圍內可應付的工作量。例句：Each volunteer needs a manageable workload.（每位志工需有可負擔工作量。）"
     },
     {
       "type": "voice",
@@ -6410,7 +6410,7 @@
       "ans": "A PROVISIONAL TIMETABLE",
       "speak": "a provisional timetable",
       "vocabId": "R6:A PROVISIONAL TIMETABLE",
-      "explain": "口說表達「A PROVISIONAL TIMETABLE」(phr.)：仍可能調整的暫定時程。例句：We circulated a provisional timetable.（我們傳閱暫定時程。）"
+      "explain": "a provisional timetable (phr.)：仍可能調整的暫定時程。例句：We circulated a provisional timetable.（我們傳閱暫定時程。）"
     },
     {
       "type": "voice",
@@ -6421,7 +6421,7 @@
       "ans": "A WILLING VOLUNTEER HAS NOT AGREED TO EVERY TASK",
       "speak": "a willing volunteer has not agreed to every task",
       "vocabId": "R6:A WILLING VOLUNTEER HAS NOT AGREED TO EVERY TASK",
-      "explain": "口說表達「A WILLING VOLUNTEER HAS NOT AGREED TO EVERY TASK」(phr.)：願幫忙的志工未同意所有任務。例句：A willing volunteer has not agreed to every task.（願幫忙的志工未同意所有任務。）"
+      "explain": "A willing volunteer has not agreed to every task (phr.)：願幫忙的志工未同意所有任務。"
     },
     {
       "type": "voice",
@@ -6432,7 +6432,7 @@
       "ans": "THE BOOKING PERIOD INCLUDES THE TIME NEEDED FOR CLEARING UP",
       "speak": "the booking period includes the time needed for clearing up",
       "vocabId": "R6:THE BOOKING PERIOD INCLUDES THE TIME NEEDED FOR CLEARING UP",
-      "explain": "口說表達「THE BOOKING PERIOD INCLUDES THE TIME NEEDED FOR CLEARING UP」(phr.)：預訂時段包含所需清場時間。例句：The booking period includes the time needed for clearing up.（預訂時段包含所需清場時間。）"
+      "explain": "The booking period includes the time needed for clearing up (phr.)：預訂時段包含所需清場時間。"
     },
     {
       "type": "spell",
@@ -6472,7 +6472,7 @@
       "ans": "D",
       "speak": "badge",
       "vocabId": "R6:BADGE",
-      "explain": "BADGE (n.)：表示身份或角色的小牌子。填空答案為「D」。例句：The badge shows her role.（名牌顯示她的角色。）"
+      "explain": "BADGE (n.)：表示身份或角色的小牌子。例句：The badge shows her role.（名牌顯示她的角色。）"
     },
     {
       "type": "fill",
@@ -6482,7 +6482,7 @@
       "ans": "EU",
       "speak": "venue",
       "vocabId": "R6:VENUE",
-      "explain": "VENUE (n.)：活動舉行的場地。填空答案為「EU」。例句：The planner explained that they had booked the venue months in advance.（企劃人員解釋說，他們幾個月前就已經預訂了場地。）"
+      "explain": "VENUE (n.)：活動舉行的場地。例句：The venue closes at five.（場地五點關閉。）"
     },
     {
       "type": "fill",
@@ -6492,7 +6492,7 @@
       "ans": "IRI",
       "speak": "registration",
       "vocabId": "R6:REGISTRATION",
-      "explain": "REGISTRATION (n.)：登記參加的程序。填空答案為「IRI」。例句：Registration opens next week.（下週開放登記。）"
+      "explain": "REGISTRATION (n.)：登記參加的程序。例句：Registration opens next week.（下週開放登記。）"
     },
     {
       "type": "choice",
@@ -6630,9 +6630,9 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "The label says unknown maker, which is more honest than attaching the name of someone whose work merely looks similar.",
       "options": [
-        "A. 說話者建議選最有名的相似作者來吸引遊客。",
-        "B. 相似外觀已足以確認作者，因此不詳標籤不誠實。",
-        "C. 標籤承認作者不詳，表示物件沒有任何價值。",
+        "A. 相似外觀已足以確認作者，因此不詳標籤不誠實。",
+        "B. 標籤承認作者不詳，表示物件沒有任何價值。",
+        "C. 說話者建議選最有名的相似作者來吸引遊客。",
         "D. 標籤寫作者不詳，比只因相似就冠上某人姓名更誠實。"
       ],
       "ans": "D",
@@ -6645,9 +6645,9 @@
       "knowledgeType": "discourse",
       "desc": "【文法】The photograph shows the house ___ my grandparents used to live.",
       "options": [
-        "A. what",
-        "B. which in",
-        "C. whose",
+        "A. which in",
+        "B. whose",
+        "C. what",
         "D. where"
       ],
       "ans": "D",
@@ -6782,7 +6782,7 @@
       "ans": "KEEPSAKE",
       "speak": "keepsake",
       "vocabId": "R6:KEEPSAKE",
-      "explain": "口說表達「KEEPSAKE」(n.)：使人記起某人或某事的紀念物。例句：The ticket became a keepsake.（票成了紀念物。）"
+      "explain": "keepsake (n.)：使人記起某人或某事的紀念物。例句：The ticket became a keepsake.（票成了紀念物。）"
     },
     {
       "type": "voice",
@@ -6793,7 +6793,7 @@
       "ans": "REPLICA",
       "speak": "replica",
       "vocabId": "R6:REPLICA",
-      "explain": "口說表達「REPLICA」(n.)：仿照原物製作的複本。例句：Visitors can hold the replica.（遊客可拿取複本。）"
+      "explain": "replica (n.)：仿照原物製作的複本。例句：Visitors can hold the replica.（遊客可拿取複本。）"
     },
     {
       "type": "voice",
@@ -6804,7 +6804,7 @@
       "ans": "A FADED INSCRIPTION",
       "speak": "a faded inscription",
       "vocabId": "R6:A FADED INSCRIPTION",
-      "explain": "口說表達「A FADED INSCRIPTION」(phr.)：已褪色而不易看清的題字。例句：A faded inscription appears on the back.（背面有褪色題字。）"
+      "explain": "a faded inscription (phr.)：已褪色而不易看清的題字。例句：A faded inscription appears on the back.（背面有褪色題字。）"
     },
     {
       "type": "voice",
@@ -6815,7 +6815,7 @@
       "ans": "A VIVID RECOLLECTION",
       "speak": "a vivid recollection",
       "vocabId": "R6:A VIVID RECOLLECTION",
-      "explain": "口說表達「A VIVID RECOLLECTION」(phr.)：鮮明清楚的回憶。例句：She has a vivid recollection of the room.（她對房間有鮮明回憶。）"
+      "explain": "a vivid recollection (phr.)：鮮明清楚的回憶。例句：She has a vivid recollection of the room.（她對房間有鮮明回憶。）"
     },
     {
       "type": "voice",
@@ -6826,7 +6826,7 @@
       "ans": "THE GIFT DATE MAY DIFFER FROM THE DATE OF MANUFACTURE",
       "speak": "the gift date may differ from the date of manufacture",
       "vocabId": "R6:THE GIFT DATE MAY DIFFER FROM THE DATE OF MANUFACTURE",
-      "explain": "口說表達「THE GIFT DATE MAY DIFFER FROM THE DATE OF MANUFACTURE」(phr.)：贈送日期可能不同於製造日期。例句：The gift date may differ from the date of manufacture.（贈送日期可能不同於製造日期。）"
+      "explain": "The gift date may differ from the date of manufacture (phr.)：贈送日期可能不同於製造日期。"
     },
     {
       "type": "voice",
@@ -6837,7 +6837,7 @@
       "ans": "AN ORDINARY OBJECT CAN CARRY A PERSONAL HISTORY",
       "speak": "an ordinary object can carry a personal history",
       "vocabId": "R6:AN ORDINARY OBJECT CAN CARRY A PERSONAL HISTORY",
-      "explain": "口說表達「AN ORDINARY OBJECT CAN CARRY A PERSONAL HISTORY」(phr.)：普通物件可以承載個人歷史。例句：An ordinary object can carry a personal history.（普通物件可以承載個人歷史。）"
+      "explain": "An ordinary object can carry a personal history (phr.)：普通物件可以承載個人歷史。"
     },
     {
       "type": "spell",
@@ -6877,7 +6877,7 @@
       "ans": "P",
       "speak": "display",
       "vocabId": "R6:DISPLAY",
-      "explain": "DISPLAY (n.)：供人觀看的展品安排。填空答案為「P」。例句：The new phones are on display.（新手機正在展示中。）"
+      "explain": "DISPLAY (n.)：供人觀看的展品安排。例句：The display includes letters and photographs.（展覽安排包含信件與照片。）"
     },
     {
       "type": "fill",
@@ -6887,7 +6887,7 @@
       "ans": "NI",
       "speak": "donation",
       "vocabId": "R6:DONATION",
-      "explain": "DONATION (n.)：捐出的物品或金錢。填空答案為「NI」。例句：The donation included a box of postcards.（捐贈包括一箱明信片。）"
+      "explain": "DONATION (n.)：捐出的物品或金錢。例句：The donation included a box of postcards.（捐贈包括一箱明信片。）"
     },
     {
       "type": "fill",
@@ -6897,7 +6897,7 @@
       "ans": "ILO",
       "speak": "heirloom",
       "vocabId": "R6:HEIRLOOM",
-      "explain": "HEIRLOOM (n.)：家族世代相傳的物品。填空答案為「ILO」。例句：The watch is an heirloom rather than a recent purchase.（手錶是家傳物而非新購品。）"
+      "explain": "HEIRLOOM (n.)：家族世代相傳的物品。例句：The watch is an heirloom rather than a recent purchase.（手錶是家傳物而非新購品。）"
     },
     {
       "type": "choice",
@@ -7171,8 +7171,8 @@
       "desc": "【語意】The narrator says, The village was smaller than I remembered, or perhaps I had finally grown. What is left open?",
       "options": [
         "A. Whether growing older prevents people from recognising places.",
-        "B. Whether the village has become too small for any residents.",
-        "C. Whether the narrator had ever visited the village before.",
+        "B. Whether the narrator had ever visited the village before.",
+        "C. Whether the village has become too small for any residents.",
         "D. Whether the difference lies in the place or the observer’s perspective."
       ],
       "ans": "D",
@@ -7187,7 +7187,7 @@
       "ans": "GLANCE",
       "speak": "glance",
       "vocabId": "R6:GLANCE",
-      "explain": "口說表達「GLANCE」(n.)：短暫看一眼的動作。例句：One glance at the clock was enough.（看一眼時鐘就夠了。）"
+      "explain": "glance (n.)：短暫看一眼的動作。例句：One glance at the clock was enough.（看一眼時鐘就夠了。）"
     },
     {
       "type": "voice",
@@ -7198,7 +7198,7 @@
       "ans": "HESITATION",
       "speak": "hesitation",
       "vocabId": "R6:HESITATION",
-      "explain": "口說表達「HESITATION」(n.)：因不確定而短暫遲疑。例句：She answered after a moment’s hesitation.（她遲疑片刻後回答。）"
+      "explain": "hesitation (n.)：因不確定而短暫遲疑。例句：She answered after a moment’s hesitation.（她遲疑片刻後回答。）"
     },
     {
       "type": "voice",
@@ -7209,7 +7209,7 @@
       "ans": "AN AWKWARD PAUSE",
       "speak": "an awkward pause",
       "vocabId": "R6:AN AWKWARD PAUSE",
-      "explain": "口說表達「AN AWKWARD PAUSE」(phr.)：讓人不自在的停頓。例句：An awkward pause followed the question.（問題後接著尷尬停頓。）"
+      "explain": "an awkward pause (phr.)：讓人不自在的停頓。例句：An awkward pause followed the question.（問題後接著尷尬停頓。）"
     },
     {
       "type": "voice",
@@ -7220,7 +7220,7 @@
       "ans": "A FAMILIAR FIGURE",
       "speak": "a familiar figure",
       "vocabId": "R6:A FAMILIAR FIGURE",
-      "explain": "口說表達「A FAMILIAR FIGURE」(phr.)：看來熟悉的人影。例句：A familiar figure stood by the window.（窗邊站著熟悉人影。）"
+      "explain": "a familiar figure (phr.)：看來熟悉的人影。例句：A familiar figure stood by the window.（窗邊站著熟悉人影。）"
     },
     {
       "type": "voice",
@@ -7231,7 +7231,7 @@
       "ans": "SHE ACCEPTED THE OFFER WITHOUT ENTIRELY RELAXING HER GUARD",
       "speak": "she accepted the offer without entirely relaxing her guard",
       "vocabId": "R6:SHE ACCEPTED THE OFFER WITHOUT ENTIRELY RELAXING HER GUARD",
-      "explain": "口說表達「SHE ACCEPTED THE OFFER WITHOUT ENTIRELY RELAXING HER GUARD」(phr.)：她接受提議但未完全放下戒心。例句：She accepted the offer without entirely relaxing her guard.（她接受提議但未完全放下戒心。）"
+      "explain": "She accepted the offer without entirely relaxing her guard (phr.)：她接受提議但未完全放下戒心。"
     },
     {
       "type": "voice",
@@ -7242,7 +7242,7 @@
       "ans": "A QUIET PLACE CAN STILL HAVE AN EVENTFUL HISTORY",
       "speak": "a quiet place can still have an eventful history",
       "vocabId": "R6:A QUIET PLACE CAN STILL HAVE AN EVENTFUL HISTORY",
-      "explain": "口說表達「A QUIET PLACE CAN STILL HAVE AN EVENTFUL HISTORY」(phr.)：安靜地方仍可有多事的歷史。例句：A quiet place can still have an eventful history.（安靜地方仍可有多事的歷史。）"
+      "explain": "A quiet place can still have an eventful history (phr.)：安靜地方仍可有多事的歷史。"
     },
     {
       "type": "spell",
@@ -7282,7 +7282,7 @@
       "ans": "S",
       "speak": "doorstep",
       "vocabId": "R6:DOORSTEP",
-      "explain": "DOORSTEP (n.)：房門外的階梯或門前位置。填空答案為「S」。例句：The parcel waited on the doorstep.（包裹放在門前。）"
+      "explain": "DOORSTEP (n.)：房門外的階梯或門前位置。例句：The parcel waited on the doorstep.（包裹放在門前。）"
     },
     {
       "type": "fill",
@@ -7292,7 +7292,7 @@
       "ans": "TA",
       "speak": "strap",
       "vocabId": "R6:STRAP",
-      "explain": "STRAP (n.)：用來攜帶固定物品的帶子。填空答案為「TA」。例句：She held the bag by its strap.（她握住包包背帶。）"
+      "explain": "STRAP (n.)：用來攜帶固定物品的帶子。例句：She held the bag by its strap.（她握住包包背帶。）"
     },
     {
       "type": "fill",
@@ -7302,7 +7302,7 @@
       "ans": "UBL",
       "speak": "fumble",
       "vocabId": "R6:FUMBLE",
-      "explain": "FUMBLE (v.)：笨拙地摸索或操作物品。填空答案為「UBL」。例句：He began to fumble for his keys.（他開始笨拙摸索鑰匙。）"
+      "explain": "FUMBLE (v.)：笨拙地摸索或操作物品。例句：He began to fumble for his keys.（他開始笨拙摸索鑰匙。）"
     },
     {
       "type": "choice",
@@ -7344,9 +7344,9 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "a trial run",
       "options": [
-        "A. 完成後才撰寫的檢討",
-        "B. 為比賽名次進行的衝刺",
-        "C. 已被判定失敗的唯一嘗試",
+        "A. 為比賽名次進行的衝刺",
+        "B. 已被判定失敗的唯一嘗試",
+        "C. 完成後才撰寫的檢討",
         "D. 正式執行前的試做"
       ],
       "ans": "D",
@@ -7592,7 +7592,7 @@
       "ans": "TEMPLATE",
       "speak": "template",
       "vocabId": "R6:TEMPLATE",
-      "explain": "口說表達「TEMPLATE」(n.)：供照樣複製或定位的樣板。例句：Use the template to mark the outline.（用樣板標出輪廓。）"
+      "explain": "template (n.)：供照樣複製或定位的樣板。例句：Use the template to mark the outline.（用樣板標出輪廓。）"
     },
     {
       "type": "voice",
@@ -7603,7 +7603,7 @@
       "ans": "ALIGNMENT",
       "speak": "alignment",
       "vocabId": "R6:ALIGNMENT",
-      "explain": "口說表達「ALIGNMENT」(n.)：物件位置彼此對齊的狀態。例句：Check the alignment before attaching the label.（貼標前檢查對齊。）"
+      "explain": "alignment (n.)：物件位置彼此對齊的狀態。例句：Check the alignment before attaching the label.（貼標前檢查對齊。）"
     },
     {
       "type": "voice",
@@ -7614,7 +7614,7 @@
       "ans": "A SPARE COMPONENT",
       "speak": "a spare component",
       "vocabId": "R6:A SPARE COMPONENT",
-      "explain": "口說表達「A SPARE COMPONENT」(phr.)：額外備用的組件。例句：The kit includes a spare component.（套件含一個備件。）"
+      "explain": "a spare component (phr.)：額外備用的組件。例句：The kit includes a spare component.（套件含一個備件。）"
     },
     {
       "type": "voice",
@@ -7625,7 +7625,7 @@
       "ans": "A REVERSIBLE FIRST STEP",
       "speak": "a reversible first step",
       "vocabId": "R6:A REVERSIBLE FIRST STEP",
-      "explain": "口說表達「A REVERSIBLE FIRST STEP」(phr.)：能恢復原狀的第一步。例句：A trial arrangement is a reversible first step.（先試行這個安排，必要時還能恢復原狀。）"
+      "explain": "a reversible first step (phr.)：能恢復原狀的第一步。例句：A trial arrangement is a reversible first step.（先試行這個安排，必要時還能恢復原狀。）"
     },
     {
       "type": "voice",
@@ -7636,7 +7636,7 @@
       "ans": "THE BORDER IS INCLUDED IN THE TOTAL MEASUREMENT",
       "speak": "the border is included in the total measurement",
       "vocabId": "R6:THE BORDER IS INCLUDED IN THE TOTAL MEASUREMENT",
-      "explain": "口說表達「THE BORDER IS INCLUDED IN THE TOTAL MEASUREMENT」(phr.)：邊框包含在總尺寸內。例句：The border is included in the total measurement.（邊框包含在總尺寸內。）"
+      "explain": "The border is included in the total measurement (phr.)：邊框包含在總尺寸內。"
     },
     {
       "type": "voice",
@@ -7647,7 +7647,7 @@
       "ans": "THE EXAMPLE ILLUSTRATES ONE POSSIBLE COLOUR CHOICE",
       "speak": "the example illustrates one possible colour choice",
       "vocabId": "R6:THE EXAMPLE ILLUSTRATES ONE POSSIBLE COLOUR CHOICE",
-      "explain": "口說表達「THE EXAMPLE ILLUSTRATES ONE POSSIBLE COLOUR CHOICE」(phr.)：範例展示一種可能配色。例句：The example illustrates one possible colour choice.（範例展示一種可能配色。）"
+      "explain": "The example illustrates one possible colour choice (phr.)：範例展示一種可能配色。"
     },
     {
       "type": "spell",
@@ -7687,7 +7687,7 @@
       "ans": "D",
       "speak": "border",
       "vocabId": "R6:BORDER",
-      "explain": "BORDER (n.)：圍繞圖案或表面的邊框。填空答案為「D」。例句：They crossed the border safely.（他們安全地越過了邊界。）"
+      "explain": "BORDER (n.)：圍繞圖案或表面的邊框。例句：The border surrounds the picture.（邊框圍繞圖案。）"
     },
     {
       "type": "fill",
@@ -7697,7 +7697,7 @@
       "ans": "BO",
       "speak": "ribbon",
       "vocabId": "R6:RIBBON",
-      "explain": "RIBBON (n.)：用於裝飾繫結的緞帶。填空答案為「BO」。例句：Choose a ribbon narrow enough for the hole.（選能穿孔的窄緞帶。）"
+      "explain": "RIBBON (n.)：用於裝飾繫結的緞帶。例句：Choose a ribbon narrow enough for the hole.（選能穿孔的窄緞帶。）"
     },
     {
       "type": "fill",
@@ -7707,7 +7707,7 @@
       "ans": "PIA",
       "speak": "duplicate",
       "vocabId": "R6:DUPLICATE",
-      "explain": "DUPLICATE (n.)：與原件相同的另一份複本。填空答案為「PIA」。例句：Keep a duplicate of the design.（保留設計複本。）"
+      "explain": "DUPLICATE (n.)：與原件相同的另一份複本。例句：Keep a duplicate of the design.（保留設計複本。）"
     },
     {
       "type": "choice",
@@ -7951,8 +7951,8 @@
       "desc": "【短文】The booking page offers fifteen-minute arrival slots, but says visitors may stay for an hour after entering. A visitor thinks the visit lasts only fifteen minutes. What has been mistaken?",
       "options": [
         "A. The closing hour for a fixed departure slot.",
-        "B. The time spent inside for the waiting time outside.",
-        "C. The admission price for the time of arrival.",
+        "B. The admission price for the time of arrival.",
+        "C. The time spent inside for the waiting time outside.",
         "D. The arrival window for the permitted length of stay."
       ],
       "ans": "D",
@@ -7997,7 +7997,7 @@
       "ans": "WAYFINDING",
       "speak": "wayfinding",
       "vocabId": "R6:WAYFINDING",
-      "explain": "口說表達「WAYFINDING」(n.)：理解空間並找到路線的過程。例句：Clear signs improve wayfinding.（清楚標示改善尋路。）"
+      "explain": "wayfinding (n.)：理解空間並找到路線的過程。例句：Clear signs improve wayfinding.（清楚標示改善尋路。）"
     },
     {
       "type": "voice",
@@ -8008,7 +8008,7 @@
       "ans": "FORECOURT",
       "speak": "forecourt",
       "vocabId": "R6:FORECOURT",
-      "explain": "口說表達「FORECOURT」(n.)：建築前方的開放區域。例句：We met in the forecourt.（我們在建物前庭相會。）"
+      "explain": "forecourt (n.)：建築前方的開放區域。例句：We met in the forecourt.（我們在建物前庭相會。）"
     },
     {
       "type": "voice",
@@ -8019,7 +8019,7 @@
       "ans": "A CLEARLY MARKED ENTRANCE",
       "speak": "a clearly marked entrance",
       "vocabId": "R6:A CLEARLY MARKED ENTRANCE",
-      "explain": "口說表達「A CLEARLY MARKED ENTRANCE」(phr.)：標示清楚的入口。例句：The hall has a clearly marked entrance.（大廳入口標示清楚。）"
+      "explain": "a clearly marked entrance (phr.)：標示清楚的入口。例句：The hall has a clearly marked entrance.（大廳入口標示清楚。）"
     },
     {
       "type": "voice",
@@ -8030,7 +8030,7 @@
       "ans": "AN ADJACENT WAITING AREA",
       "speak": "an adjacent waiting area",
       "vocabId": "R6:AN ADJACENT WAITING AREA",
-      "explain": "口說表達「AN ADJACENT WAITING AREA」(phr.)：緊鄰的等候區。例句：Please use the adjacent waiting area.（請用旁邊等候區。）"
+      "explain": "an adjacent waiting area (phr.)：緊鄰的等候區。例句：Please use the adjacent waiting area.（請用旁邊等候區。）"
     },
     {
       "type": "voice",
@@ -8041,7 +8041,7 @@
       "ans": "THE ARRIVAL WINDOW DIFFERS FROM THE PERMITTED LENGTH OF STAY",
       "speak": "the arrival window differs from the permitted length of stay",
       "vocabId": "R6:THE ARRIVAL WINDOW DIFFERS FROM THE PERMITTED LENGTH OF STAY",
-      "explain": "口說表達「THE ARRIVAL WINDOW DIFFERS FROM THE PERMITTED LENGTH OF STAY」(phr.)：到場時段不同於允許停留長度。例句：The arrival window differs from the permitted length of stay.（到場時段不同於允許停留長度。）"
+      "explain": "The arrival window differs from the permitted length of stay (phr.)：到場時段不同於允許停留長度。"
     },
     {
       "type": "voice",
@@ -8052,7 +8052,7 @@
       "ans": "THE SHORTEST ROUTE NEED NOT GIVE THE SHORTEST WAITING TIME",
       "speak": "the shortest route need not give the shortest waiting time",
       "vocabId": "R6:THE SHORTEST ROUTE NEED NOT GIVE THE SHORTEST WAITING TIME",
-      "explain": "口說表達「THE SHORTEST ROUTE NEED NOT GIVE THE SHORTEST WAITING TIME」(phr.)：最短路線未必等候最短。例句：The shortest route need not give the shortest waiting time.（最短路線未必等候最短。）"
+      "explain": "The shortest route need not give the shortest waiting time (phr.)：最短路線未必等候最短。"
     },
     {
       "type": "spell",
@@ -8092,7 +8092,7 @@
       "ans": "R",
       "speak": "footbridge",
       "vocabId": "R6:FOOTBRIDGE",
-      "explain": "FOOTBRIDGE (n.)：供行人跨越障礙的橋。填空答案為「R」。例句：The footbridge links the two paths.（天橋連接兩步道。）"
+      "explain": "FOOTBRIDGE (n.)：供行人跨越障礙的橋。例句：The footbridge links the two paths.（天橋連接兩步道。）"
     },
     {
       "type": "fill",
@@ -8102,7 +8102,7 @@
       "ans": "GO",
       "speak": "signpost",
       "vocabId": "R6:SIGNPOST",
-      "explain": "SIGNPOST (n.)：標示方向或位置的路牌。填空答案為「GO」。例句：A signpost stands at the turning.（轉彎處有路牌。）"
+      "explain": "SIGNPOST (n.)：標示方向或位置的路牌。例句：A signpost stands at the turning.（轉彎處有路牌。）"
     },
     {
       "type": "fill",
@@ -8112,7 +8112,7 @@
       "ans": "SGW",
       "speak": "passageway",
       "vocabId": "R6:PASSAGEWAY",
-      "explain": "PASSAGEWAY (n.)：建物中供通行的狹長通道。填空答案為「SGW」。例句：The passageway leads to the courtyard.（通道通往庭院。）"
+      "explain": "PASSAGEWAY (n.)：建物中供通行的狹長通道。例句：The passageway leads to the courtyard.（通道通往庭院。）"
     },
     {
       "type": "choice",
@@ -8139,8 +8139,8 @@
       "speak": "steal the show",
       "options": [
         "A. 偷偷複製節目所有台詞",
-        "B. 在開演前取消整齣戲",
-        "C. 未經允許把道具帶走",
+        "B. 未經允許把道具帶走",
+        "C. 在開演前取消整齣戲",
         "D. 以精彩表現搶走全場注意"
       ],
       "ans": "D",
@@ -8250,9 +8250,9 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "The ending did not surprise me, but the way the actor reached it made it feel new.",
       "options": [
-        "A. 我認為熟悉的結局不可能帶來任何新感受。",
-        "B. 結局被完全改寫，所以我無法認出原故事。",
-        "C. 演員只因忘詞而使結局看來不同。",
+        "A. 結局被完全改寫，所以我無法認出原故事。",
+        "B. 演員只因忘詞而使結局看來不同。",
+        "C. 我認為熟悉的結局不可能帶來任何新感受。",
         "D. 結局不意外，但演員演到結局的方式帶來新鮮感。"
       ],
       "ans": "D",
@@ -8402,7 +8402,7 @@
       "ans": "UNDERSTUDY",
       "speak": "understudy",
       "vocabId": "R6:UNDERSTUDY",
-      "explain": "口說表達「UNDERSTUDY」(n.)：必要時可替另一演員上場的代演者。例句：The understudy knows the whole role.（代演者熟悉整個角色。）"
+      "explain": "understudy (n.)：必要時可替另一演員上場的代演者。例句：The understudy knows the whole role.（代演者熟悉整個角色。）"
     },
     {
       "type": "voice",
@@ -8413,7 +8413,7 @@
       "ans": "BACKDROP",
       "speak": "backdrop",
       "vocabId": "R6:BACKDROP",
-      "explain": "口說表達「BACKDROP」(n.)：舞台後方形成場景的背景。例句：The backdrop suggests a winter street.（背景暗示冬日街道。）"
+      "explain": "backdrop (n.)：舞台後方形成場景的背景。例句：The backdrop suggests a winter street.（背景暗示冬日街道。）"
     },
     {
       "type": "voice",
@@ -8424,7 +8424,7 @@
       "ans": "A WELL TIMED PAUSE",
       "speak": "a well timed pause",
       "vocabId": "R6:A WELL TIMED PAUSE",
-      "explain": "口說表達「A WELL TIMED PAUSE」(phr.)：時機掌握恰當的停頓。例句：A well-timed pause lets the joke land.（恰當停頓使笑點發揮。）"
+      "explain": "a well timed pause (phr.)：時機掌握恰當的停頓。例句：A well-timed pause lets the joke land.（恰當停頓使笑點發揮。）"
     },
     {
       "type": "voice",
@@ -8435,7 +8435,7 @@
       "ans": "AN IMPROVISED RESPONSE",
       "speak": "an improvised response",
       "vocabId": "R6:AN IMPROVISED RESPONSE",
-      "explain": "口說表達「AN IMPROVISED RESPONSE」(phr.)：臨場即興的回應。例句：The actor added an improvised response.（演員加了即興回應。）"
+      "explain": "an improvised response (phr.)：臨場即興的回應。例句：The actor added an improvised response.（演員加了即興回應。）"
     },
     {
       "type": "voice",
@@ -8446,7 +8446,7 @@
       "ans": "A FAMILIAR ENDING CAN STILL FEEL FRESH IN PERFORMANCE",
       "speak": "a familiar ending can still feel fresh in performance",
       "vocabId": "R6:A FAMILIAR ENDING CAN STILL FEEL FRESH IN PERFORMANCE",
-      "explain": "口說表達「A FAMILIAR ENDING CAN STILL FEEL FRESH IN PERFORMANCE」(phr.)：熟悉結局演出時仍可新鮮。例句：A familiar ending can still feel fresh in performance.（熟悉結局演出時仍可新鮮。）"
+      "explain": "A familiar ending can still feel fresh in performance (phr.)：熟悉結局演出時仍可新鮮。"
     },
     {
       "type": "voice",
@@ -8457,7 +8457,7 @@
       "ans": "THE MUSIC DROWNED OUT THE OPENING WORDS",
       "speak": "the music drowned out the opening words",
       "vocabId": "R6:THE MUSIC DROWNED OUT THE OPENING WORDS",
-      "explain": "口說表達「THE MUSIC DROWNED OUT THE OPENING WORDS」(phr.)：音樂蓋過開頭台詞。例句：The music drowned out the opening words.（音樂蓋過開頭台詞。）"
+      "explain": "The music drowned out the opening words (phr.)：音樂蓋過開頭台詞。"
     },
     {
       "type": "spell",
@@ -8497,7 +8497,7 @@
       "ans": "T",
       "speak": "curtain",
       "vocabId": "R6:CURTAIN",
-      "explain": "CURTAIN (n.)：舞台前可開合的布幕。填空答案為「T」。例句：The curtain remained closed.（布幕保持關閉。）"
+      "explain": "CURTAIN (n.)：舞台前可開合的布幕。例句：The curtain remained closed.（布幕保持關閉。）"
     },
     {
       "type": "fill",
@@ -8507,7 +8507,7 @@
       "ans": "RO",
       "speak": "prop",
       "vocabId": "R6:PROP",
-      "explain": "PROP (n.)：演出中使用的可移動道具。填空答案為「RO」。例句：The letter is an important prop.（信是重要道具。）"
+      "explain": "PROP (n.)：演出中使用的可移動道具。例句：The letter is an important prop.（信是重要道具。）"
     },
     {
       "type": "fill",
@@ -8517,7 +8517,7 @@
       "ans": "TRA",
       "speak": "interval",
       "vocabId": "R6:INTERVAL",
-      "explain": "INTERVAL (n.)：演出兩部分之間的休息時間。填空答案為「TRA」。例句：The talk takes place after the interval.（談話在中場後舉行。）"
+      "explain": "INTERVAL (n.)：演出兩部分之間的休息時間。例句：The talk takes place after the interval.（談話在中場後舉行。）"
     },
     {
       "type": "choice",
@@ -8639,9 +8639,9 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "I appreciate the reminder, though I would have preferred it before I had made the arrangements rather than afterwards.",
       "options": [
-        "A. 說話者認為提醒只在事情全部結束後才有用。",
-        "B. 提醒來得太早，所以我還無法開始安排。",
-        "C. 我已因這次提醒取消所有安排，也不感謝對方。",
+        "A. 提醒來得太早，所以我還無法開始安排。",
+        "B. 我已因這次提醒取消所有安排，也不感謝對方。",
+        "C. 說話者認為提醒只在事情全部結束後才有用。",
         "D. 謝謝提醒，但希望在我安排前而非之後告知。"
       ],
       "ans": "D",
@@ -8671,8 +8671,8 @@
       "desc": "【文法】Would you mind ___ me know if the date changes?",
       "options": [
         "A. having let to",
-        "B. let",
-        "C. to let",
+        "B. to let",
+        "C. let",
         "D. letting"
       ],
       "ans": "D",
@@ -8807,7 +8807,7 @@
       "ans": "ENCLOSURE",
       "speak": "enclosure",
       "vocabId": "R6:ENCLOSURE",
-      "explain": "口說表達「ENCLOSURE」(n.)：隨信附上的文件或物品。例句：The letter refers to an enclosure.（信提到一份附件。）"
+      "explain": "enclosure (n.)：隨信附上的文件或物品。例句：The letter refers to an enclosure.（信提到一份附件。）"
     },
     {
       "type": "voice",
@@ -8818,7 +8818,7 @@
       "ans": "RECIPIENT",
       "speak": "recipient",
       "vocabId": "R6:RECIPIENT",
-      "explain": "口說表達「RECIPIENT」(n.)：收到信件物品或資訊的人。例句：The system indicated that the recipient had already read the message.（系統顯示收件人已經閱讀了該訊息。）"
+      "explain": "recipient (n.)：收到信件物品或資訊的人。例句：The recipient has changed address.（收件人改地址了。）"
     },
     {
       "type": "voice",
@@ -8829,7 +8829,7 @@
       "ans": "A TENTATIVE INVITATION",
       "speak": "a tentative invitation",
       "vocabId": "R6:A TENTATIVE INVITATION",
-      "explain": "口說表達「A TENTATIVE INVITATION」(phr.)：仍有待確認的試探性邀請。例句：The note contains a tentative invitation.（便條帶著試探邀請。）"
+      "explain": "a tentative invitation (phr.)：仍有待確認的試探性邀請。例句：The note contains a tentative invitation.（便條帶著試探邀請。）"
     },
     {
       "type": "voice",
@@ -8840,7 +8840,7 @@
       "ans": "AN OVERDUE REPLY",
       "speak": "an overdue reply",
       "vocabId": "R6:AN OVERDUE REPLY",
-      "explain": "口說表達「AN OVERDUE REPLY」(phr.)：比應有時間更晚的回覆。例句：He apologised for an overdue reply.（他為遲來回覆致歉。）"
+      "explain": "an overdue reply (phr.)：比應有時間更晚的回覆。例句：He apologised for an overdue reply.（他為遲來回覆致歉。）"
     },
     {
       "type": "voice",
@@ -8851,7 +8851,7 @@
       "ans": "A CONDITIONAL OFFER SHOULD NOT BECOME AN UNCONDITIONAL PROMISE",
       "speak": "a conditional offer should not become an unconditional promise",
       "vocabId": "R6:A CONDITIONAL OFFER SHOULD NOT BECOME AN UNCONDITIONAL PROMISE",
-      "explain": "口說表達「A CONDITIONAL OFFER SHOULD NOT BECOME AN UNCONDITIONAL PROMISE」(phr.)：條件式提議不應變成無條件承諾。例句：A conditional offer should not become an unconditional promise.（條件式提議不應變成無條件承諾。）"
+      "explain": "A conditional offer should not become an unconditional promise (phr.)：條件式提議不應變成無條件承諾。"
     },
     {
       "type": "voice",
@@ -8862,7 +8862,7 @@
       "ans": "THE INVITATION LEAVES THE ARRIVAL DATE OPEN",
       "speak": "the invitation leaves the arrival date open",
       "vocabId": "R6:THE INVITATION LEAVES THE ARRIVAL DATE OPEN",
-      "explain": "口說表達「THE INVITATION LEAVES THE ARRIVAL DATE OPEN」(phr.)：邀請讓到訪日期保持開放。例句：The invitation leaves the arrival date open.（邀請讓到訪日期保持開放。）"
+      "explain": "The invitation leaves the arrival date open (phr.)：邀請讓到訪日期保持開放。"
     },
     {
       "type": "spell",
@@ -8872,7 +8872,7 @@
       "ans": "ACKNOWLEDGE",
       "speak": "acknowledge",
       "vocabId": "R6:ACKNOWLEDGE",
-      "explain": "ACKNOWLEDGE (v.)：確認已收到訊息或物品。例句：If they had acknowledged the problem earlier, we wouldn't have lost the client.（如果他們早點承認這個問題，我們就不會失去那位客戶了。）"
+      "explain": "ACKNOWLEDGE (v.)：確認已收到訊息或物品。例句：Please acknowledge receipt of the message.（請確認收到訊息。）"
     },
     {
       "type": "spell",
@@ -8882,7 +8882,7 @@
       "ans": "FORWARD",
       "speak": "forward",
       "vocabId": "R6:FORWARD",
-      "explain": "FORWARD (v.)：把收到的訊息轉寄他人。例句：The email was forwarded to the correct department.（這封電子郵件已被轉發到正確的部門。）"
+      "explain": "FORWARD (v.)：把收到的訊息轉寄他人。例句：Please forward the invitation to Sam.（請把邀請轉寄山姆。）"
     },
     {
       "type": "spell",
@@ -8902,7 +8902,7 @@
       "ans": "C",
       "speak": "postscript",
       "vocabId": "R6:POSTSCRIPT",
-      "explain": "POSTSCRIPT (n.)：信件結尾署名後補加的文字。填空答案為「C」。例句：The postscript changes the proposed date.（附言改了提議日期。）"
+      "explain": "POSTSCRIPT (n.)：信件結尾署名後補加的文字。例句：The postscript changes the proposed date.（附言改了提議日期。）"
     },
     {
       "type": "fill",
@@ -8912,7 +8912,7 @@
       "ans": "RS",
       "speak": "addressee",
       "vocabId": "R6:ADDRESSEE",
-      "explain": "ADDRESSEE (n.)：信封或訊息上被指定接收的人。填空答案為「RS」。例句：Check the addressee before sending.（寄出前核對受信人。）"
+      "explain": "ADDRESSEE (n.)：信封或訊息上被指定接收的人。例句：Check the addressee before sending.（寄出前核對受信人。）"
     },
     {
       "type": "fill",
@@ -8922,7 +8922,7 @@
       "ans": "SEU",
       "speak": "reschedule",
       "vocabId": "R6:RESCHEDULE",
-      "explain": "RESCHEDULE (v.)：把原訂事項另排時間。填空答案為「SEU」。例句：We need to reschedule the meeting for tomorrow.（我們需要將會議重新安排到明天。）"
+      "explain": "RESCHEDULE (v.)：把原訂事項另排時間。例句：We may need to reschedule the visit.（我們可能需改期到訪。）"
     },
     {
       "type": "choice",
@@ -8996,9 +8996,9 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "The light kept changing, so the same patch of hillside looked different every time I glanced back.",
       "options": [
-        "A. 說話者只看山坡一次，所以無法比較。",
-        "B. 山坡每次回看都已移到另一個位置。",
-        "C. 光線從未改變，只有山坡顏色真的變了。",
+        "A. 山坡每次回看都已移到另一個位置。",
+        "B. 光線從未改變，只有山坡顏色真的變了。",
+        "C. 說話者只看山坡一次，所以無法比較。",
         "D. 光一直變，每次回看同片山坡都不同。"
       ],
       "ans": "D",
@@ -9045,8 +9045,8 @@
       "speak": "The place was peaceful without feeling abandoned; someone had swept the step and left a mug beside the door.",
       "options": [
         "A. 說話者認為寧靜必定表示從未有人居住。",
-        "B. 階梯與杯子已被確認只是遊客中心的佈景。",
-        "C. 地方完全廢棄，因門邊杯子證明多年沒有人。",
+        "B. 地方完全廢棄，因門邊杯子證明多年沒有人。",
+        "C. 階梯與杯子已被確認只是遊客中心的佈景。",
         "D. 地方寧靜卻不像廢棄，掃過階梯和門邊杯子有生活痕跡。"
       ],
       "ans": "D",
@@ -9105,9 +9105,9 @@
       "knowledgeType": "discourse",
       "desc": "【空間】The path ran along the river, with the hill to our left and the water to our right. What was immediately to the walkers’ right?",
       "options": [
-        "A. The path behind them.",
-        "B. The top of the hill.",
-        "C. The opposite side of the hill.",
+        "A. The top of the hill.",
+        "B. The opposite side of the hill.",
+        "C. The path behind them.",
         "D. The river."
       ],
       "ans": "D",
@@ -9151,8 +9151,8 @@
       "desc": "【文法】The further we walked from the road, ___ we heard.",
       "options": [
         "A. so few traffic",
-        "B. the least of traffic",
-        "C. less than traffic",
+        "B. less than traffic",
+        "C. the least of traffic",
         "D. the less traffic"
       ],
       "ans": "D",
@@ -9181,8 +9181,8 @@
       "desc": "【氣氛】The road was familiar, but in the fading light every turning seemed to hesitate before revealing itself. What effect does the description create?",
       "options": [
         "A. Every turning is clearly marked by newly installed signs.",
-        "B. The narrator has forgotten that the walk took place in daylight.",
-        "C. The road is described as physically changing its route.",
+        "B. The road is described as physically changing its route.",
+        "C. The narrator has forgotten that the walk took place in daylight.",
         "D. A known place feels uncertain as visibility decreases."
       ],
       "ans": "D",
@@ -9212,7 +9212,7 @@
       "ans": "DRIZZLE",
       "speak": "drizzle",
       "vocabId": "R6:DRIZZLE",
-      "explain": "口說表達「DRIZZLE」(n.)：細小而綿密的毛毛雨。例句：A light drizzle softened the distant view.（毛毛雨使遠景柔化。）"
+      "explain": "drizzle (n.)：細小而綿密的毛毛雨。例句：A light drizzle softened the distant view.（毛毛雨使遠景柔化。）"
     },
     {
       "type": "voice",
@@ -9223,7 +9223,7 @@
       "ans": "GLIMMER",
       "speak": "glimmer",
       "vocabId": "R6:GLIMMER",
-      "explain": "口說表達「GLIMMER」(n.)：微弱或短暫的一點亮光。例句：A glimmer appeared beyond the trees.（樹外出現微光。）"
+      "explain": "glimmer (n.)：微弱或短暫的一點亮光。例句：A glimmer appeared beyond the trees.（樹外出現微光。）"
     },
     {
       "type": "voice",
@@ -9234,7 +9234,7 @@
       "ans": "A DISTANT RUMBLE",
       "speak": "a distant rumble",
       "vocabId": "R6:A DISTANT RUMBLE",
-      "explain": "口說表達「A DISTANT RUMBLE」(phr.)：遠處低沉持續的聲響。例句：We heard a distant rumble across the valley.（我們聽到山谷遠方隆隆聲。）"
+      "explain": "a distant rumble (phr.)：遠處低沉持續的聲響。例句：We heard a distant rumble across the valley.（我們聽到山谷遠方隆隆聲。）"
     },
     {
       "type": "voice",
@@ -9245,7 +9245,7 @@
       "ans": "A WINDING FOOTPATH",
       "speak": "a winding footpath",
       "vocabId": "R6:A WINDING FOOTPATH",
-      "explain": "口說表達「A WINDING FOOTPATH」(phr.)：蜿蜒曲折的人行小路。例句：A winding footpath led to the water.（曲折小路通往水邊。）"
+      "explain": "a winding footpath (phr.)：蜿蜒曲折的人行小路。例句：A winding footpath led to the water.（曲折小路通往水邊。）"
     },
     {
       "type": "voice",
@@ -9256,7 +9256,7 @@
       "ans": "THE CHANGING LIGHT MADE THE SAME HILLSIDE LOOK DIFFERENT",
       "speak": "the changing light made the same hillside look different",
       "vocabId": "R6:THE CHANGING LIGHT MADE THE SAME HILLSIDE LOOK DIFFERENT",
-      "explain": "口說表達「THE CHANGING LIGHT MADE THE SAME HILLSIDE LOOK DIFFERENT」(phr.)：光線變化使同片山坡看來不同。例句：The changing light made the same hillside look different.（光線變化使同片山坡看來不同。）"
+      "explain": "The changing light made the same hillside look different (phr.)：光線變化使同片山坡看來不同。"
     },
     {
       "type": "voice",
@@ -9267,7 +9267,7 @@
       "ans": "THE SOUND REACHED US BEFORE THE RIVER CAME INTO SIGHT",
       "speak": "the sound reached us before the river came into sight",
       "vocabId": "R6:THE SOUND REACHED US BEFORE THE RIVER CAME INTO SIGHT",
-      "explain": "口說表達「THE SOUND REACHED US BEFORE THE RIVER CAME INTO SIGHT」(phr.)：看見河之前聲音已傳到。例句：The sound reached us before the river came into sight.（看見河之前聲音已傳到。）"
+      "explain": "The sound reached us before the river came into sight (phr.)：看見河之前聲音已傳到。"
     },
     {
       "type": "spell",
@@ -9307,7 +9307,7 @@
       "ans": "D",
       "speak": "ridge",
       "vocabId": "R6:RIDGE",
-      "explain": "RIDGE (n.)：山脈或山丘頂部狹長的高線。填空答案為「D」。例句：The path follows the ridge.（小路沿山脊走。）"
+      "explain": "RIDGE (n.)：山脈或山丘頂部狹長的高線。例句：The path follows the ridge.（小路沿山脊走。）"
     },
     {
       "type": "fill",
@@ -9317,7 +9317,7 @@
       "ans": "PL",
       "speak": "ripple",
       "vocabId": "R6:RIPPLE",
-      "explain": "RIPPLE (n.)：水面細小的波紋。填空答案為「PL」。例句：A ripple crossed the pond.（一道漣漪掠過池面。）"
+      "explain": "RIPPLE (n.)：水面細小的波紋。例句：A ripple crossed the pond.（一道漣漪掠過池面。）"
     },
     {
       "type": "fill",
@@ -9327,7 +9327,7 @@
       "ans": "IIH",
       "speak": "twilight",
       "vocabId": "R6:TWILIGHT",
-      "explain": "TWILIGHT (n.)：日出前或日落後的微光時段。填空答案為「IIH」。例句：The village lights appeared in the twilight.（村燈在微光中出現。）"
+      "explain": "TWILIGHT (n.)：日出前或日落後的微光時段。例句：The village lights appeared in the twilight.（村燈在微光中出現。）"
     },
     {
       "type": "choice",
@@ -9525,9 +9525,9 @@
       "knowledgeType": "discourse",
       "desc": "【範圍】A sign says the offer applies to marked items only. Which condition matters?",
       "options": [
-        "A. The item must have the highest price in its category.",
-        "B. The customer must buy every item on the shelf.",
-        "C. The shop must close before the purchase is made.",
+        "A. The customer must buy every item on the shelf.",
+        "B. The shop must close before the purchase is made.",
+        "C. The item must have the highest price in its category.",
         "D. The item must carry the relevant mark."
       ],
       "ans": "D",
@@ -9617,7 +9617,7 @@
       "ans": "STOCKPILE",
       "speak": "stockpile",
       "vocabId": "R6:STOCKPILE",
-      "explain": "口說表達「STOCKPILE」(n.)：預留以備未來使用的一批物資。例句：The workshop keeps a small stockpile of paper.（工作坊留小批備紙。）"
+      "explain": "stockpile (n.)：預留以備未來使用的一批物資。例句：The workshop keeps a small stockpile of paper.（工作坊留小批備紙。）"
     },
     {
       "type": "voice",
@@ -9628,7 +9628,7 @@
       "ans": "SUBSTITUTE",
       "speak": "substitute",
       "vocabId": "R6:SUBSTITUTE",
-      "explain": "口說表達「SUBSTITUTE」(n.)：用來替代另一物的替代品。例句：She said they had found a substitute for the missing ingredient.（她說他們已經找到了缺少食材的替代品。）"
+      "explain": "substitute (n.)：用來替代另一物的替代品。例句：The substitute has a different handle.（替代品把手不同。）"
     },
     {
       "type": "voice",
@@ -9639,7 +9639,7 @@
       "ans": "A COSMETIC DIFFERENCE",
       "speak": "a cosmetic difference",
       "vocabId": "R6:A COSMETIC DIFFERENCE",
-      "explain": "口說表達「A COSMETIC DIFFERENCE」(phr.)：只涉及外觀的差異。例句：The scratch is a cosmetic difference.（刮痕屬外觀差異。）"
+      "explain": "a cosmetic difference (phr.)：只涉及外觀的差異。例句：The scratch is a cosmetic difference.（刮痕屬外觀差異。）"
     },
     {
       "type": "voice",
@@ -9650,7 +9650,7 @@
       "ans": "A COMPATIBLE REPLACEMENT",
       "speak": "a compatible replacement",
       "vocabId": "R6:A COMPATIBLE REPLACEMENT",
-      "explain": "口說表達「A COMPATIBLE REPLACEMENT」(phr.)：能配合原系統使用的替換品。例句：We need a compatible replacement.（我們需要相容替換品。）"
+      "explain": "a compatible replacement (phr.)：能配合原系統使用的替換品。例句：We need a compatible replacement.（我們需要相容替換品。）"
     },
     {
       "type": "voice",
@@ -9661,7 +9661,7 @@
       "ans": "A LOW PRICE DOES NOT ESTABLISH PERSONAL USEFULNESS",
       "speak": "a low price does not establish personal usefulness",
       "vocabId": "R6:A LOW PRICE DOES NOT ESTABLISH PERSONAL USEFULNESS",
-      "explain": "口說表達「A LOW PRICE DOES NOT ESTABLISH PERSONAL USEFULNESS」(phr.)：低價不證成對個人有用。例句：A low price does not establish personal usefulness.（低價不證成對個人有用。）"
+      "explain": "A low price does not establish personal usefulness (phr.)：低價不證成對個人有用。"
     },
     {
       "type": "voice",
@@ -9672,7 +9672,7 @@
       "ans": "THE HANDLE POSITION MATTERS FOR THE INTENDED USE",
       "speak": "the handle position matters for the intended use",
       "vocabId": "R6:THE HANDLE POSITION MATTERS FOR THE INTENDED USE",
-      "explain": "口說表達「THE HANDLE POSITION MATTERS FOR THE INTENDED USE」(phr.)：把手位置對預定用途重要。例句：The handle position matters for the intended use.（把手位置對預定用途重要。）"
+      "explain": "The handle position matters for the intended use (phr.)：把手位置對預定用途重要。"
     },
     {
       "type": "spell",
@@ -9712,7 +9712,7 @@
       "ans": "T",
       "speak": "batch",
       "vocabId": "R6:BATCH",
-      "explain": "BATCH (n.)：同次製作或處理的一批物品。填空答案為「T」。例句：The next batch will have a different label.（下一批標籤不同。）"
+      "explain": "BATCH (n.)：同次製作或處理的一批物品。例句：The next batch will have a different label.（下一批標籤不同。）"
     },
     {
       "type": "fill",
@@ -9722,7 +9722,7 @@
       "ans": "ML",
       "speak": "sample",
       "vocabId": "R6:SAMPLE",
-      "explain": "SAMPLE (n.)：供檢查品質或特徵的樣品。填空答案為「ML」。例句：Take the sample home to check the colour.（帶樣品回家核色。）"
+      "explain": "SAMPLE (n.)：供檢查品質或特徵的樣品。例句：Take the sample home to check the colour.（帶樣品回家核色。）"
     },
     {
       "type": "fill",
@@ -9732,7 +9732,7 @@
       "ans": "RII",
       "speak": "durability",
       "vocabId": "R6:DURABILITY",
-      "explain": "DURABILITY (n.)：物品長期使用仍維持良好的耐用性。填空答案為「RII」。例句：The review mentioned that the product's durability had exceeded expectations.（評論提到該產品的耐用度超出了預期。）"
+      "explain": "DURABILITY (n.)：物品長期使用仍維持良好的耐用性。例句：The review compares durability as well as appearance.（評估比較耐用性與外觀。）"
     },
     {
       "type": "choice",
@@ -9759,8 +9759,8 @@
       "speak": "jump to conclusions",
       "options": [
         "A. 以跳躍動作參加比賽",
-        "B. 因證據完整而結束查核",
-        "C. 將結論移到文章第一段",
+        "B. 將結論移到文章第一段",
+        "C. 因證據完整而結束查核",
         "D. 未充分考慮就急下結論"
       ],
       "ans": "D",
@@ -10022,7 +10022,7 @@
       "ans": "CLUE",
       "speak": "clue",
       "vocabId": "R6:CLUE",
-      "explain": "口說表達「CLUE」(n.)：協助理解或解開問題的線索。例句：The note provides a clue.（便條提供線索。）"
+      "explain": "clue (n.)：協助理解或解開問題的線索。例句：The note provides a clue.（便條提供線索。）"
     },
     {
       "type": "voice",
@@ -10033,7 +10033,7 @@
       "ans": "MISREADING",
       "speak": "misreading",
       "vocabId": "R6:MISREADING",
-      "explain": "口說表達「MISREADING」(n.)：錯誤理解文字或情況的解讀。例句：The confusion began with a misreading.（混亂始於誤讀。）"
+      "explain": "misreading (n.)：錯誤理解文字或情況的解讀。例句：The confusion began with a misreading.（混亂始於誤讀。）"
     },
     {
       "type": "voice",
@@ -10044,7 +10044,7 @@
       "ans": "A PLAUSIBLE EXPLANATION",
       "speak": "a plausible explanation",
       "vocabId": "R6:A PLAUSIBLE EXPLANATION",
-      "explain": "口說表達「A PLAUSIBLE EXPLANATION」(phr.)：與已知資訊相容而合理的解釋。例句：That is a plausible explanation of the sound.（那是聲音的合理解釋。）"
+      "explain": "a plausible explanation (phr.)：與已知資訊相容而合理的解釋。例句：That is a plausible explanation of the sound.（那是聲音的合理解釋。）"
     },
     {
       "type": "voice",
@@ -10055,7 +10055,7 @@
       "ans": "AN UNTESTED ASSUMPTION",
       "speak": "an untested assumption",
       "vocabId": "R6:AN UNTESTED ASSUMPTION",
-      "explain": "口說表達「AN UNTESTED ASSUMPTION」(phr.)：尚未查證的假設。例句：The conclusion rests on an untested assumption.（結論依未查證假設。）"
+      "explain": "an untested assumption (phr.)：尚未查證的假設。例句：The conclusion rests on an untested assumption.（結論依未查證假設。）"
     },
     {
       "type": "voice",
@@ -10066,7 +10066,7 @@
       "ans": "KNOWING THE OLD POSITION DOES NOT ESTABLISH THE PRESENT ONE",
       "speak": "knowing the old position does not establish the present one",
       "vocabId": "R6:KNOWING THE OLD POSITION DOES NOT ESTABLISH THE PRESENT ONE",
-      "explain": "口說表達「KNOWING THE OLD POSITION DOES NOT ESTABLISH THE PRESENT ONE」(phr.)：知道舊位置不確定現在位置。例句：Knowing the old position does not establish the present one.（知道舊位置不確定現在位置。）"
+      "explain": "Knowing the old position does not establish the present one (phr.)：知道舊位置不確定現在位置。"
     },
     {
       "type": "voice",
@@ -10077,7 +10077,7 @@
       "ans": "THE EXPLANATION LEAVES THE EXTRA CUP UNACCOUNTED FOR",
       "speak": "the explanation leaves the extra cup unaccounted for",
       "vocabId": "R6:THE EXPLANATION LEAVES THE EXTRA CUP UNACCOUNTED FOR",
-      "explain": "口說表達「THE EXPLANATION LEAVES THE EXTRA CUP UNACCOUNTED FOR」(phr.)：解釋仍未交代多出那杯。例句：The explanation leaves the extra cup unaccounted for.（解釋仍未交代多出那杯。）"
+      "explain": "The explanation leaves the extra cup unaccounted for (phr.)：解釋仍未交代多出那杯。"
     },
     {
       "type": "spell",
@@ -10097,7 +10097,7 @@
       "ans": "OVERHEAR",
       "speak": "overhear",
       "vocabId": "R6:OVERHEAR",
-      "explain": "OVERHEAR (v.)：無意或偶然聽到他人談話。例句：I did not mean to overhear your conversation.（我不是故意聽到你們談話的。）"
+      "explain": "OVERHEAR (v.)：無意或偶然聽到他人談話。例句：She happened to overhear the question.（她恰好聽見問題。）"
     },
     {
       "type": "spell",
@@ -10117,7 +10117,7 @@
       "ans": "H",
       "speak": "keyhole",
       "vocabId": "R6:KEYHOLE",
-      "explain": "KEYHOLE (n.)：供鑰匙插入的鎖孔。填空答案為「H」。例句：The red key fits the keyhole.（紅鑰匙合鎖孔。）"
+      "explain": "KEYHOLE (n.)：供鑰匙插入的鎖孔。例句：The red key fits the keyhole.（紅鑰匙合鎖孔。）"
     },
     {
       "type": "fill",
@@ -10127,7 +10127,7 @@
       "ans": "VO",
       "speak": "envelope",
       "vocabId": "R6:ENVELOPE",
-      "explain": "ENVELOPE (n.)：盛放信件文件的封套。填空答案為「VO」。例句：I put the signed contract inside a white envelope yesterday.（我昨天把簽好的合約放進了一個白色信封裡。）"
+      "explain": "ENVELOPE (n.)：盛放信件文件的封套。例句：The envelope contains a map.（信封裡有地圖。）"
     },
     {
       "type": "fill",
@@ -10137,7 +10137,7 @@
       "ans": "SON",
       "speak": "miscount",
       "vocabId": "R6:MISCOUNT",
-      "explain": "MISCOUNT (v.)：計算數量時出錯。填空答案為「SON」。例句：It is easy to miscount identical cups.（相同杯子易數錯。）"
+      "explain": "MISCOUNT (v.)：計算數量時出錯。例句：It is easy to miscount identical cups.（相同杯子易數錯。）"
     },
     {
       "type": "choice",
@@ -10259,8 +10259,8 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "We were cooperating until we realised the instructions said share information, not share the final score.",
       "options": [
-        "A. 兩人已證實合作無論何時都違反規則。",
-        "B. 規則已要求共享分數，資訊則禁止交流。",
+        "A. 規則已要求共享分數，資訊則禁止交流。",
+        "B. 兩人已證實合作無論何時都違反規則。",
         "C. 原本合作，後來發現規則是分享資訊不是共享最終分數。",
         "D. 說話者明說資訊與分數在遊戲中定義相同。"
       ],
@@ -10427,7 +10427,7 @@
       "ans": "WILDCARD",
       "speak": "wildcard",
       "vocabId": "R6:WILDCARD",
-      "explain": "口說表達「WILDCARD」(n.)：可依規則代表其他牌或角色的萬用牌。例句：The wildcard can stand for either colour.（萬用牌可代表任一色。）"
+      "explain": "wildcard (n.)：可依規則代表其他牌或角色的萬用牌。例句：The wildcard can stand for either colour.（萬用牌可代表任一色。）"
     },
     {
       "type": "voice",
@@ -10438,7 +10438,7 @@
       "ans": "SETBACK",
       "speak": "setback",
       "vocabId": "R6:SETBACK",
-      "explain": "口說表達「SETBACK」(n.)：使進展受阻或倒退的挫折。例句：The team experienced a major setback when the funding was cut.（當資金被削減時，該團隊遭遇了重大挫折。）"
+      "explain": "setback (n.)：使進展受阻或倒退的挫折。例句：The lost turn was a small setback.（失去回合是小挫折。）"
     },
     {
       "type": "voice",
@@ -10449,7 +10449,7 @@
       "ans": "AN OPTIONAL EXTRA MOVE",
       "speak": "an optional extra move",
       "vocabId": "R6:AN OPTIONAL EXTRA MOVE",
-      "explain": "口說表達「AN OPTIONAL EXTRA MOVE」(phr.)：可自行選擇的額外一步。例句：The card grants an optional extra move.（這張卡讓你可以選擇多走一步。）"
+      "explain": "an optional extra move (phr.)：可自行選擇的額外一步。例句：The card grants an optional extra move.（這張卡讓你可以選擇多走一步。）"
     },
     {
       "type": "voice",
@@ -10460,7 +10460,7 @@
       "ans": "A GUARDED ENTRANCE",
       "speak": "a guarded entrance",
       "vocabId": "R6:A GUARDED ENTRANCE",
-      "explain": "口說表達「A GUARDED ENTRANCE」(phr.)：有人或防禦物守住的入口。例句：The blue piece protects a guarded entrance.（藍棋子保護有防守入口。）"
+      "explain": "a guarded entrance (phr.)：有人或防禦物守住的入口。例句：The blue piece protects a guarded entrance.（藍棋子保護有防守入口。）"
     },
     {
       "type": "voice",
@@ -10471,7 +10471,7 @@
       "ans": "A LEGAL MOVE NEED NOT BE A USEFUL MOVE",
       "speak": "a legal move need not be a useful move",
       "vocabId": "R6:A LEGAL MOVE NEED NOT BE A USEFUL MOVE",
-      "explain": "口說表達「A LEGAL MOVE NEED NOT BE A USEFUL MOVE」(phr.)：合規一步未必有用。例句：A legal move need not be a useful move.（合規一步未必有用。）"
+      "explain": "A legal move need not be a useful move (phr.)：合規一步未必有用。"
     },
     {
       "type": "voice",
@@ -10482,7 +10482,7 @@
       "ans": "THE SHIELD BLOCKS ONE ATTACK BEFORE DISAPPEARING",
       "speak": "the shield blocks one attack before disappearing",
       "vocabId": "R6:THE SHIELD BLOCKS ONE ATTACK BEFORE DISAPPEARING",
-      "explain": "口說表達「THE SHIELD BLOCKS ONE ATTACK BEFORE DISAPPEARING」(phr.)：護盾消失前擋一次攻擊。例句：The shield blocks one attack before disappearing.（護盾消失前擋一次攻擊。）"
+      "explain": "The shield blocks one attack before disappearing (phr.)：護盾消失前擋一次攻擊。"
     },
     {
       "type": "spell",
@@ -10522,7 +10522,7 @@
       "ans": "K",
       "speak": "token",
       "vocabId": "R6:TOKEN",
-      "explain": "TOKEN (n.)：遊戲中表示資源位置等的代幣或棋片。填空答案為「K」。例句：Exchange two blue tokens for one red token.（兩藍代幣換一紅。）"
+      "explain": "TOKEN (n.)：遊戲中表示資源位置等的代幣或棋片。例句：Exchange two blue tokens for one red token.（兩藍代幣換一紅。）"
     },
     {
       "type": "fill",
@@ -10532,7 +10532,7 @@
       "ans": "EC",
       "speak": "deck",
       "vocabId": "R6:DECK",
-      "explain": "DECK (n.)：供遊戲使用的一副牌。填空答案為「EC」。例句：Return the card to the deck.（把牌放回牌堆。）"
+      "explain": "DECK (n.)：供遊戲使用的一副牌。例句：Return the card to the deck.（把牌放回牌堆。）"
     },
     {
       "type": "fill",
@@ -10542,7 +10542,7 @@
       "ans": "JCI",
       "speak": "objective",
       "vocabId": "R6:OBJECTIVE",
-      "explain": "OBJECTIVE (n.)：希望達成的目標。填空答案為「JCI」。例句：Our main objective is to satisfy our customers.（我們的主要目標是讓客戶滿意。）"
+      "explain": "OBJECTIVE (n.)：希望達成的目標。例句：The objective is stated before play begins.（開始前說明目標。）"
     },
     {
       "type": "choice",
@@ -10832,7 +10832,7 @@
       "ans": "INTERVIEW",
       "speak": "interview",
       "vocabId": "R6:INTERVIEW",
-      "explain": "口說表達「INTERVIEW」(n.)：透過提問蒐集想法或經驗的訪談。例句：The interview includes a discussion of the journey.（訪談含旅程討論。）"
+      "explain": "interview (n.)：透過提問蒐集想法或經驗的訪談。例句：The interview includes a discussion of the journey.（訪談含旅程討論。）"
     },
     {
       "type": "voice",
@@ -10843,7 +10843,7 @@
       "ans": "RETELLING",
       "speak": "retelling",
       "vocabId": "R6:RETELLING",
-      "explain": "口說表達「RETELLING」(n.)：再次敘述同一事件的版本或行為。例句：The story changes emphasis in retelling.（故事重述時重點改變。）"
+      "explain": "retelling (n.)：再次敘述同一事件的版本或行為。例句：The story changes emphasis in retelling.（故事重述時重點改變。）"
     },
     {
       "type": "voice",
@@ -10854,7 +10854,7 @@
       "ans": "A SPONTANEOUS CORRECTION",
       "speak": "a spontaneous correction",
       "vocabId": "R6:A SPONTANEOUS CORRECTION",
-      "explain": "口說表達「A SPONTANEOUS CORRECTION」(phr.)：未經提醒的自發修正。例句：The recording captures a spontaneous correction.（錄音捕捉自發修正。）"
+      "explain": "a spontaneous correction (phr.)：未經提醒的自發修正。例句：The recording captures a spontaneous correction.（錄音捕捉自發修正。）"
     },
     {
       "type": "voice",
@@ -10865,7 +10865,7 @@
       "ans": "A RESPECTFUL FOLLOW UP",
       "speak": "a respectful follow up",
       "vocabId": "R6:A RESPECTFUL FOLLOW UP",
-      "explain": "口說表達「A RESPECTFUL FOLLOW UP」(phr.)：尊重對方的接續追問。例句：A respectful follow-up invited more detail.（尊重的追問引出細節。）"
+      "explain": "a respectful follow up (phr.)：尊重對方的接續追問。例句：A respectful follow-up invited more detail.（尊重的追問引出細節。）"
     },
     {
       "type": "voice",
@@ -10876,7 +10876,7 @@
       "ans": "A PAUSE MAY REFLECT A CHOICE ABOUT WHAT TO REVEAL",
       "speak": "a pause may reflect a choice about what to reveal",
       "vocabId": "R6:A PAUSE MAY REFLECT A CHOICE ABOUT WHAT TO REVEAL",
-      "explain": "口說表達「A PAUSE MAY REFLECT A CHOICE ABOUT WHAT TO REVEAL」(phr.)：停頓可能反映選擇透露什麼。例句：A pause may reflect a choice about what to reveal.（停頓可能反映選擇透露什麼。）"
+      "explain": "A pause may reflect a choice about what to reveal (phr.)：停頓可能反映選擇透露什麼。"
     },
     {
       "type": "voice",
@@ -10887,7 +10887,7 @@
       "ans": "THE PRESENT TELLING DIFFERS FROM THE ORIGINAL EXPERIENCE",
       "speak": "the present telling differs from the original experience",
       "vocabId": "R6:THE PRESENT TELLING DIFFERS FROM THE ORIGINAL EXPERIENCE",
-      "explain": "口說表達「THE PRESENT TELLING DIFFERS FROM THE ORIGINAL EXPERIENCE」(phr.)：現在敘述不同於原始體驗。例句：The present telling differs from the original experience.（現在敘述不同於原始體驗。）"
+      "explain": "The present telling differs from the original experience (phr.)：現在敘述不同於原始體驗。"
     },
     {
       "type": "spell",
@@ -10927,7 +10927,7 @@
       "ans": "M",
       "speak": "prompt",
       "vocabId": "R6:PROMPT",
-      "explain": "PROMPT (n.)：引出回答或行動的提示。填空答案為「M」。例句：The photograph served as a prompt.（照片作提示。）"
+      "explain": "PROMPT (n.)：引出回答或行動的提示。例句：The photograph served as a prompt.（照片作提示。）"
     },
     {
       "type": "fill",
@@ -10937,7 +10937,7 @@
       "ans": "RA",
       "speak": "narrate",
       "vocabId": "R6:NARRATE",
-      "explain": "NARRATE (v.)：以連貫方式講述事件。填空答案為「RA」。例句：He will narrate the journey in order.（他會依序講旅程。）"
+      "explain": "NARRATE (v.)：以連貫方式講述事件。例句：He will narrate the journey in order.（他會依序講旅程。）"
     },
     {
       "type": "fill",
@@ -10947,7 +10947,7 @@
       "ans": "SOS",
       "speak": "response",
       "vocabId": "R6:RESPONSE",
-      "explain": "RESPONSE (n.)：對問題或刺激作出的回應。填空答案為「SOS」。例句：We haven't received a response yet.（我們還沒有收到回覆。）"
+      "explain": "RESPONSE (n.)：對問題或刺激作出的回應。例句：The response challenged the question’s assumption.（回應挑戰問題假設。）"
     },
     {
       "type": "choice",
@@ -11005,9 +11005,9 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "The music is fine; it is the conversation at the next table that I cannot ignore.",
       "options": [
-        "A. 說話者認為餐廳需要更多音樂。",
-        "B. 音樂太大，蓋住鄰桌所有談話。",
-        "C. 說話者想加入鄰桌的討論。",
+        "A. 音樂太大，蓋住鄰桌所有談話。",
+        "B. 說話者想加入鄰桌的討論。",
+        "C. 說話者認為餐廳需要更多音樂。",
         "D. 困擾的是鄰桌談話，不是音樂。"
       ],
       "ans": "D",
@@ -11237,7 +11237,7 @@
       "ans": "AUDIBLE",
       "speak": "audible",
       "vocabId": "R6:AUDIBLE",
-      "explain": "口說表達「AUDIBLE」(adj.)：能夠被聽見的。例句：The announcement was barely audible.（廣播幾乎聽不見。）"
+      "explain": "audible (adj.)：能夠被聽見的。例句：The announcement was barely audible.（廣播幾乎聽不見。）"
     },
     {
       "type": "voice",
@@ -11248,7 +11248,7 @@
       "ans": "RUSTLING",
       "speak": "rustling",
       "vocabId": "R6:RUSTLING",
-      "explain": "口說表達「RUSTLING」(n.)：紙張或樹葉摩擦的窸窣聲。例句：The rustling interrupted the interview.（窸窣聲打斷訪談。）"
+      "explain": "rustling (n.)：紙張或樹葉摩擦的窸窣聲。例句：The rustling interrupted the interview.（窸窣聲打斷訪談。）"
     },
     {
       "type": "voice",
@@ -11259,7 +11259,7 @@
       "ans": "AN UNEXPECTED INTERRUPTION",
       "speak": "an unexpected interruption",
       "vocabId": "R6:AN UNEXPECTED INTERRUPTION",
-      "explain": "口說表達「AN UNEXPECTED INTERRUPTION」(phr.)：出乎意料的打斷。例句：An unexpected interruption broke her concentration.（意外打斷使她分心。）"
+      "explain": "an unexpected interruption (phr.)：出乎意料的打斷。例句：An unexpected interruption broke her concentration.（意外打斷使她分心。）"
     },
     {
       "type": "voice",
@@ -11270,7 +11270,7 @@
       "ans": "A BARELY AUDIBLE REPLY",
       "speak": "a barely audible reply",
       "vocabId": "R6:A BARELY AUDIBLE REPLY",
-      "explain": "口說表達「A BARELY AUDIBLE REPLY」(phr.)：幾乎聽不見的回答。例句：He gave a barely audible reply.（他輕聲作答，幾乎聽不見。）"
+      "explain": "a barely audible reply (phr.)：幾乎聽不見的回答。例句：He gave a barely audible reply.（他輕聲作答，幾乎聽不見。）"
     },
     {
       "type": "voice",
@@ -11281,7 +11281,7 @@
       "ans": "THE SOUND WAS CLEAR BUT THE WORDS WERE UNFAMILIAR",
       "speak": "the sound was clear but the words were unfamiliar",
       "vocabId": "R6:THE SOUND WAS CLEAR BUT THE WORDS WERE UNFAMILIAR",
-      "explain": "口說表達「THE SOUND WAS CLEAR BUT THE WORDS WERE UNFAMILIAR」(phr.)：聲音清楚但字詞不熟悉。例句：The sound was clear but the words were unfamiliar.（聲音清楚但字詞不熟悉。）"
+      "explain": "The sound was clear but the words were unfamiliar (phr.)：聲音清楚但字詞不熟悉。"
     },
     {
       "type": "voice",
@@ -11292,7 +11292,7 @@
       "ans": "A QUIET ROOM IS NOT NECESSARILY A SILENT ROOM",
       "speak": "a quiet room is not necessarily a silent room",
       "vocabId": "R6:A QUIET ROOM IS NOT NECESSARILY A SILENT ROOM",
-      "explain": "口說表達「A QUIET ROOM IS NOT NECESSARILY A SILENT ROOM」(phr.)：安靜房間不一定完全無聲。例句：A quiet room is not necessarily a silent room.（安靜房間不一定完全無聲。）"
+      "explain": "A quiet room is not necessarily a silent room (phr.)：安靜房間不一定完全無聲。"
     },
     {
       "type": "spell",
@@ -11332,7 +11332,7 @@
       "ans": "S",
       "speak": "whisper",
       "vocabId": "R6:WHISPER",
-      "explain": "WHISPER (v.)：刻意用很小的氣聲說話。填空答案為「S」。例句：Please whisper while the baby is sleeping.（嬰兒睡覺時請小聲說話。）"
+      "explain": "WHISPER (v.)：刻意用很小的氣聲說話。例句：Please whisper while the baby is sleeping.（嬰兒睡覺時請小聲說話。）"
     },
     {
       "type": "fill",
@@ -11342,7 +11342,7 @@
       "ans": "RI",
       "speak": "vibration",
       "vocabId": "R6:VIBRATION",
-      "explain": "VIBRATION (n.)：物體來回快速移動的振動。填空答案為「RI」。例句：I felt a vibration through the floor.（我感到地板傳來振動。）"
+      "explain": "VIBRATION (n.)：物體來回快速移動的振動。例句：I felt a vibration through the floor.（我感到地板傳來振動。）"
     },
     {
       "type": "fill",
@@ -11352,7 +11352,7 @@
       "ans": "CON",
       "speak": "echoing",
       "vocabId": "R6:ECHOING",
-      "explain": "ECHOING (adj.)：充滿聲音反射回響的。填空答案為「CON」。例句：Footsteps filled the echoing corridor.（腳步聲在走廊回響。）"
+      "explain": "ECHOING (adj.)：充滿聲音反射回響的。例句：Footsteps filled the echoing corridor.（腳步聲在走廊回響。）"
     },
     {
       "type": "choice",
@@ -11551,8 +11551,8 @@
       "desc": "【指涉】We could use the hall or meet outside. The latter depends on the weather. Which option depends on the weather?",
       "options": [
         "A. Choosing an appointment time.",
-        "B. Cancelling both options.",
-        "C. Using the hall.",
+        "B. Using the hall.",
+        "C. Cancelling both options.",
         "D. Meeting outside."
       ],
       "ans": "D",
@@ -11642,7 +11642,7 @@
       "ans": "MAKESHIFT",
       "speak": "makeshift",
       "vocabId": "R6:MAKESHIFT",
-      "explain": "口說表達「MAKESHIFT」(adj.)：用現有材料權宜搭成的。例句：They built a makeshift table from two boxes.（他們用兩個箱子搭成臨時桌子。）"
+      "explain": "makeshift (adj.)：用現有材料權宜搭成的。例句：They built a makeshift table from two boxes.（他們用兩個箱子搭成臨時桌子。）"
     },
     {
       "type": "voice",
@@ -11653,7 +11653,7 @@
       "ans": "RESCHEDULE",
       "speak": "reschedule",
       "vocabId": "R6:RESCHEDULE",
-      "explain": "口說表達「RESCHEDULE」(v.)：重新安排原定的時間。例句：We need to reschedule the meeting for tomorrow.（我們需要將會議重新安排到明天。）"
+      "explain": "reschedule (v.)：重新安排原定的時間。例句：We need to reschedule the rehearsal.（我們需要重排彩排時間。）"
     },
     {
       "type": "voice",
@@ -11664,7 +11664,7 @@
       "ans": "A WORKABLE ALTERNATIVE",
       "speak": "a workable alternative",
       "vocabId": "R6:A WORKABLE ALTERNATIVE",
-      "explain": "口說表達「A WORKABLE ALTERNATIVE」(phr.)：實際可行的替代方案。例句：The smaller room offers a workable alternative.（小房間提供可行替代方案。）"
+      "explain": "a workable alternative (phr.)：實際可行的替代方案。例句：The smaller room offers a workable alternative.（小房間提供可行替代方案。）"
     },
     {
       "type": "voice",
@@ -11675,7 +11675,7 @@
       "ans": "AN UNEXPECTED CHANGE OF VENUE",
       "speak": "an unexpected change of venue",
       "vocabId": "R6:AN UNEXPECTED CHANGE OF VENUE",
-      "explain": "口說表達「AN UNEXPECTED CHANGE OF VENUE」(phr.)：出乎意料的場地變更。例句：We announced an unexpected change of venue.（我們宣布意外的場地變更。）"
+      "explain": "an unexpected change of venue (phr.)：出乎意料的場地變更。例句：We announced an unexpected change of venue.（我們宣布意外的場地變更。）"
     },
     {
       "type": "voice",
@@ -11686,7 +11686,7 @@
       "ans": "WE SHOULD CONFIRM THE ALTERNATIVE BEFORE CANCELLING THE BOOKING",
       "speak": "we should confirm the alternative before cancelling the booking",
       "vocabId": "R6:WE SHOULD CONFIRM THE ALTERNATIVE BEFORE CANCELLING THE BOOKING",
-      "explain": "口說表達「WE SHOULD CONFIRM THE ALTERNATIVE BEFORE CANCELLING THE BOOKING」(phr.)：應先確認備選再取消原預約。例句：We should confirm the alternative before cancelling the booking.（應先確認備選再取消原預約。）"
+      "explain": "We should confirm the alternative before cancelling the booking (phr.)：應先確認備選再取消原預約。"
     },
     {
       "type": "voice",
@@ -11697,7 +11697,7 @@
       "ans": "BEING WILLING TO TRY IS DIFFERENT FROM MAKING A REGULAR COMMITMENT",
       "speak": "being willing to try is different from making a regular commitment",
       "vocabId": "R6:BEING WILLING TO TRY IS DIFFERENT FROM MAKING A REGULAR COMMITMENT",
-      "explain": "口說表達「BEING WILLING TO TRY IS DIFFERENT FROM MAKING A REGULAR COMMITMENT」(phr.)：願意試試與作固定承諾不同。例句：Being willing to try is different from making a regular commitment.（願意試試與作固定承諾不同。）"
+      "explain": "Being willing to try is different from making a regular commitment (phr.)：願意試試與作固定承諾不同。"
     },
     {
       "type": "spell",
@@ -11737,7 +11737,7 @@
       "ans": "B",
       "speak": "flexibility",
       "vocabId": "R6:FLEXIBILITY",
-      "explain": "FLEXIBILITY (n.)：因情況不同而能調整的彈性。填空答案為「B」。例句：The timetable allows some flexibility.（時間表容許一些彈性。）"
+      "explain": "FLEXIBILITY (n.)：因情況不同而能調整的彈性。例句：The timetable allows some flexibility.（時間表容許一些彈性。）"
     },
     {
       "type": "fill",
@@ -11747,7 +11747,7 @@
       "ans": "TG",
       "speak": "contingent",
       "vocabId": "R6:CONTINGENT",
-      "explain": "CONTINGENT (adj.)：取決於另一條件是否成立的。填空答案為「TG」。例句：The visit is contingent on the room being available.（參訪取決於房間是否可用。）"
+      "explain": "CONTINGENT (adj.)：取決於另一條件是否成立的。例句：The visit is contingent on the room being available.（參訪取決於房間是否可用。）"
     },
     {
       "type": "fill",
@@ -11757,7 +11757,7 @@
       "ans": "AJS",
       "speak": "readjust",
       "vocabId": "R6:READJUST",
-      "explain": "READJUST (v.)：因新情況再次作調整。填空答案為「AJS」。例句：We can readjust the schedule tomorrow.（我們明天可再次調整行程。）"
+      "explain": "READJUST (v.)：因新情況再次作調整。例句：We can readjust the schedule tomorrow.（我們明天可再次調整行程。）"
     },
     {
       "type": "choice",
@@ -11847,9 +11847,9 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "I would keep the original buttons. They are part of what makes the coat recognisable in the old photographs.",
       "options": [
-        "A. 鈕扣已全部遺失，只能根據照片重買。",
-        "B. 想把鈕扣全換掉，讓外套更像照片原貌。",
-        "C. 舊照片看不到外套，所以沒有可保留的特徵。",
+        "A. 想把鈕扣全換掉，讓外套更像照片原貌。",
+        "B. 舊照片看不到外套，所以沒有可保留的特徵。",
+        "C. 鈕扣已全部遺失，只能根據照片重買。",
         "D. 想保留原鈕扣，因是舊照片中辨識外套的特徵。"
       ],
       "ans": "D",
@@ -11911,8 +11911,8 @@
       "desc": "【語意】The jacket fits across the shoulders, but the sleeves need shortening. What is the problem?",
       "options": [
         "A. The fabric has lost its colour.",
-        "B. The jacket cannot be fastened.",
-        "C. The shoulders are too narrow.",
+        "B. The shoulders are too narrow.",
+        "C. The jacket cannot be fastened.",
         "D. The sleeves are too long."
       ],
       "ans": "D",
@@ -12047,7 +12047,7 @@
       "ans": "REVERSIBLE",
       "speak": "reversible",
       "vocabId": "R6:REVERSIBLE",
-      "explain": "口說表達「REVERSIBLE」(adj.)：正反兩面皆可使用或穿著的。例句：The jacket is reversible.（這件外套正反兩面都可穿。）"
+      "explain": "reversible (adj.)：正反兩面皆可使用或穿著的。例句：The jacket is reversible.（這件外套正反兩面都可穿。）"
     },
     {
       "type": "voice",
@@ -12058,7 +12058,7 @@
       "ans": "ALTERATIONS",
       "speak": "alterations",
       "vocabId": "R6:ALTERATIONS",
-      "explain": "口說表達「ALTERATIONS」(n.)：對衣物尺寸或樣式所作的修改。例句：The trousers need minor alterations.（這件長褲需稍作修改。）"
+      "explain": "alterations (n.)：對衣物尺寸或樣式所作的修改。例句：The trousers need minor alterations.（這件長褲需稍作修改。）"
     },
     {
       "type": "voice",
@@ -12069,7 +12069,7 @@
       "ans": "A DELIBERATELY LOOSE FIT",
       "speak": "a deliberately loose fit",
       "vocabId": "R6:A DELIBERATELY LOOSE FIT",
-      "explain": "口說表達「A DELIBERATELY LOOSE FIT」(phr.)：刻意設計的寬鬆版型。例句：The coat has a deliberately loose fit.（外套刻意設計成寬鬆版型。）"
+      "explain": "a deliberately loose fit (phr.)：刻意設計的寬鬆版型。例句：The coat has a deliberately loose fit.（外套刻意設計成寬鬆版型。）"
     },
     {
       "type": "voice",
@@ -12080,7 +12080,7 @@
       "ans": "A PRACTICAL CHANGE OF CLOTHES",
       "speak": "a practical change of clothes",
       "vocabId": "R6:A PRACTICAL CHANGE OF CLOTHES",
-      "explain": "口說表達「A PRACTICAL CHANGE OF CLOTHES」(phr.)：適合實際活動的替換衣物。例句：Bring a practical change of clothes for the workshop.（請帶一套適合工作坊活動的替換衣物。）"
+      "explain": "a practical change of clothes (phr.)：適合實際活動的替換衣物。例句：Bring a practical change of clothes for the workshop.（請帶一套適合工作坊活動的替換衣物。）"
     },
     {
       "type": "voice",
@@ -12091,7 +12091,7 @@
       "ans": "THE REPAIR CAN BECOME PART OF THE DESIGN",
       "speak": "the repair can become part of the design",
       "vocabId": "R6:THE REPAIR CAN BECOME PART OF THE DESIGN",
-      "explain": "口說表達「THE REPAIR CAN BECOME PART OF THE DESIGN」(phr.)：修補可以成為設計的一部分。例句：The repair can become part of the design.（修補可以成為設計的一部分。）"
+      "explain": "The repair can become part of the design (phr.)：修補可以成為設計的一部分。"
     },
     {
       "type": "voice",
@@ -12102,7 +12102,7 @@
       "ans": "LOOKING OLDER IS NOT THE SAME AS BEING OLDER",
       "speak": "looking older is not the same as being older",
       "vocabId": "R6:LOOKING OLDER IS NOT THE SAME AS BEING OLDER",
-      "explain": "口說表達「LOOKING OLDER IS NOT THE SAME AS BEING OLDER」(phr.)：看起來較老不等於實際年齡較大。例句：Looking older is not the same as being older.（看起來較老不等於實際年齡較大。）"
+      "explain": "Looking older is not the same as being older (phr.)：看起來較老不等於實際年齡較大。"
     },
     {
       "type": "spell",
@@ -12142,7 +12142,7 @@
       "ans": "E",
       "speak": "fastening",
       "vocabId": "R6:FASTENING",
-      "explain": "FASTENING (n.)：把衣物或物品扣合的扣件。填空答案為「E」。例句：The fastening at the collar had broken.（領口扣件壞了。）"
+      "explain": "FASTENING (n.)：把衣物或物品扣合的扣件。例句：The fastening at the collar had broken.（領口扣件壞了。）"
     },
     {
       "type": "fill",
@@ -12152,7 +12152,7 @@
       "ans": "RD",
       "speak": "embroidery",
       "vocabId": "R6:EMBROIDERY",
-      "explain": "EMBROIDERY (n.)：在布料上用針線繡出的圖樣。填空答案為「RD」。例句：The embroidery was done by hand.（刺繡是手工完成的。）"
+      "explain": "EMBROIDERY (n.)：在布料上用針線繡出的圖樣。例句：The embroidery was done by hand.（刺繡是手工完成的。）"
     },
     {
       "type": "fill",
@@ -12162,7 +12162,7 @@
       "ans": "STB",
       "speak": "unsuitable",
       "vocabId": "R6:UNSUITABLE",
-      "explain": "UNSUITABLE (adj.)：不適合某用途或場合的。填空答案為「STB」。例句：The shoes are unsuitable for a muddy path.（這雙鞋不適合泥濘小徑。）"
+      "explain": "UNSUITABLE (adj.)：不適合某用途或場合的。例句：The shoes are unsuitable for a muddy path.（這雙鞋不適合泥濘小徑。）"
     },
     {
       "type": "choice",
@@ -12285,8 +12285,8 @@
       "speak": "The map is not wrong about the distance. It just does not tell you that most of it is uphill.",
       "options": [
         "A. 地圖的坡度標對了，距離卻仍待測量。",
-        "B. 地圖只畫上坡路段，所以漏掉其他距離。",
-        "C. 距離標示有誤，因上坡會讓實際路程增加。",
+        "B. 距離標示有誤，因上坡會讓實際路程增加。",
+        "C. 地圖只畫上坡路段，所以漏掉其他距離。",
         "D. 距離本身沒錯，只是沒標大部分路段都上坡。"
       ],
       "ans": "D",
@@ -12345,9 +12345,9 @@
       "knowledgeType": "discourse",
       "desc": "【文法】By the time we reached the junction, the guide ___ the route twice already.",
       "options": [
-        "A. is checking",
-        "B. has checked",
-        "C. will have checked",
+        "A. has checked",
+        "B. will have checked",
+        "C. is checking",
         "D. had checked"
       ],
       "ans": "D",
@@ -12452,7 +12452,7 @@
       "ans": "LANDMARK",
       "speak": "landmark",
       "vocabId": "R6:LANDMARK",
-      "explain": "口說表達「LANDMARK」(n.)：用來辨識位置的地標。例句：The chimney is a useful landmark when you return from the beach.（從海灘回來時，煙囪是實用的地標。）"
+      "explain": "landmark (n.)：用來辨識位置的地標。例句：The chimney is a useful landmark when you return from the beach.（從海灘回來時，煙囪是實用的地標。）"
     },
     {
       "type": "voice",
@@ -12463,7 +12463,7 @@
       "ans": "JUNCTION",
       "speak": "junction",
       "vocabId": "R6:JUNCTION",
-      "explain": "口說表達「JUNCTION」(n.)：道路交會的路口。例句：Turn left at the junction beyond the bridge.（過橋後在交會路口左轉。）"
+      "explain": "junction (n.)：道路交會的路口。例句：Turn left at the junction beyond the bridge.（過橋後在交會路口左轉。）"
     },
     {
       "type": "voice",
@@ -12474,7 +12474,7 @@
       "ans": "DESTINATION",
       "speak": "destination",
       "vocabId": "R6:DESTINATION",
-      "explain": "口說表達「DESTINATION」(n.)：行程的目的地。例句：Tainan was our favorite travel destination last summer.（台南是我們去年夏天最喜歡的旅遊目的地。）"
+      "explain": "destination (n.)：行程的目的地。例句：Our destination is visible, but the path winds around the hill.（目的地看得見，但小路繞著山丘走。）"
     },
     {
       "type": "voice",
@@ -12485,7 +12485,7 @@
       "ans": "RETRACE YOUR STEPS",
       "speak": "retrace your steps",
       "vocabId": "R6:RETRACE YOUR STEPS",
-      "explain": "口說表達「RETRACE YOUR STEPS」(phr.)：循原路回走。例句：If the lane ends here, we should retrace our steps.（若巷道到這裡就沒了，我們應循原路回走。）"
+      "explain": "retrace your steps (phr.)：循原路回走。例句：If the lane ends here, we should retrace our steps.（若巷道到這裡就沒了，我們應循原路回走。）"
     },
     {
       "type": "voice",
@@ -12496,7 +12496,7 @@
       "ans": "THE ENTRANCE IS ACROSS THE COURTYARD",
       "speak": "the entrance is across the courtyard",
       "vocabId": "R6:THE ENTRANCE IS ACROSS THE COURTYARD",
-      "explain": "口說表達「THE ENTRANCE IS ACROSS THE COURTYARD」(phr.)：入口在庭院另一側。。例句：The entrance is across the courtyard.（入口在庭院另一側。。）"
+      "explain": "The entrance is across the courtyard (phr.)：入口在庭院另一側。。"
     },
     {
       "type": "voice",
@@ -12507,7 +12507,7 @@
       "ans": "VISIBLE DOES NOT MEAN DIRECTLY ACCESSIBLE",
       "speak": "visible does not mean directly accessible",
       "vocabId": "R6:VISIBLE DOES NOT MEAN DIRECTLY ACCESSIBLE",
-      "explain": "口說表達「VISIBLE DOES NOT MEAN DIRECTLY ACCESSIBLE」(phr.)：看得見，不代表能直接到達。。例句：Visible does not mean directly accessible.（看得見，不代表能直接到達。。）"
+      "explain": "Visible does not mean directly accessible (phr.)：看得見，不代表能直接到達。。"
     },
     {
       "type": "spell",
@@ -12547,7 +12547,7 @@
       "ans": "G",
       "speak": "thoroughfare",
       "vocabId": "R6:THOROUGHFARE",
-      "explain": "THOROUGHFARE (n.)：供車輛或行人穿行的主要道路。填空答案為「G」。例句：The narrow lane leads onto a busy thoroughfare.（這條窄巷通向一條繁忙的主要道路。）"
+      "explain": "THOROUGHFARE (n.)：供車輛或行人穿行的主要道路。例句：The narrow lane leads onto a busy thoroughfare.（這條窄巷通向一條繁忙的主要道路。）"
     },
     {
       "type": "fill",
@@ -12557,7 +12557,7 @@
       "ans": "AN",
       "speak": "bearings",
       "vocabId": "R6:BEARINGS",
-      "explain": "BEARINGS (n. pl.)：位置與方向感（常用複數）。填空答案為「AN」。例句：She paused at the crossing to get her bearings.（她在交叉口停下來，確認自己的位置與方向。）"
+      "explain": "BEARINGS (n. pl.)：位置與方向感（常用複數）。例句：She paused at the crossing to get her bearings.（她在交叉口停下來，確認自己的位置與方向。）"
     },
     {
       "type": "fill",
@@ -12567,7 +12567,7 @@
       "ans": "VGT",
       "speak": "navigate",
       "vocabId": "R6:NAVIGATE",
-      "explain": "NAVIGATE (v.)：辨認方向並找路前進。填空答案為「VGT」。例句：She uses street names to navigate through the old town.（她利用街名在老城區辨認方向前進。）"
+      "explain": "NAVIGATE (v.)：辨認方向並找路前進。例句：She uses street names to navigate through the old town.（她利用街名在老城區辨認方向前進。）"
     },
     {
       "type": "choice",
@@ -28923,7 +28923,7 @@
       "ans": "ON CLOSER INSPECTION",
       "speak": "on closer inspection",
       "vocabId": "R6:ON CLOSER INSPECTION",
-      "explain": "口說表達「ON CLOSER INSPECTION」(phr.)：仔細檢視後。例句：On closer inspection, the seal was damaged.（仔細檢視後，發現封條已破損。）"
+      "explain": "on closer inspection (phr.)：仔細檢視後。例句：On closer inspection, the seal was damaged.（仔細檢視後，發現封條已破損。）"
     },
     {
       "type": "voice",
@@ -28934,7 +28934,7 @@
       "ans": "THERE IS CONSIDERABLE ROOM FOR IMPROVEMENT",
       "speak": "there is considerable room for improvement",
       "vocabId": "R6:THERE IS CONSIDERABLE ROOM FOR IMPROVEMENT",
-      "explain": "口說表達「THERE IS CONSIDERABLE ROOM FOR IMPROVEMENT」(phr.)：仍有很大的改善空間。例句：There is considerable room for improvement.（仍有很大的改善空間。）"
+      "explain": "There is considerable room for improvement (phr.)：仍有很大的改善空間。"
     },
     {
       "type": "fill",
@@ -28944,7 +28944,7 @@
       "ans": "N",
       "speak": "contingency",
       "vocabId": "R6:CONTINGENCY",
-      "explain": "CONTINGENCY (n.)：可能發生而須預作準備的意外情況。填空答案為「N」。例句：We discussed a contingency plan for heavy rain.（我們討論大雨備案。）"
+      "explain": "CONTINGENCY (n.)：可能發生而須預作準備的意外情況。例句：We have a contingency plan for a power failure.（我們有停電時的應變計畫。）"
     },
     {
       "type": "fill",
@@ -28954,7 +28954,7 @@
       "ans": "EUI",
       "speak": "repercussion",
       "vocabId": "R6:REPERCUSSION",
-      "explain": "REPERCUSSION (n.)：事件帶來的間接負面後果。填空答案為「EUI」。例句：One unforeseen repercussion was a loss of trust.（一個未預見的負面後果是信任流失。）"
+      "explain": "REPERCUSSION (n.)：事件帶來的間接負面後果。例句：One unforeseen repercussion was a loss of trust.（一個未預見的負面後果是信任流失。）"
     },
     {
       "type": "choice",
@@ -28981,8 +28981,8 @@
       "speak": "I had been looking forward to the concert, so finding out it had been cancelled was a real letdown.",
       "options": [
         "A. 演唱會只是延期，日期已經確定。",
-        "B. 說話者直到演出結束才知道有演唱會。",
-        "C. 說話者原本就不想參加，因此很高興取消。",
+        "B. 說話者原本就不想參加，因此很高興取消。",
+        "C. 說話者直到演出結束才知道有演唱會。",
         "D. 因原本很期待演唱會，得知取消令說話者失望。"
       ],
       "ans": "D",
@@ -29027,8 +29027,8 @@
       "desc": "【文法】The museum opened ten years ago. By the time it closes for renovation next June, it ___ visitors for eleven years.",
       "options": [
         "A. would have welcoming",
-        "B. has been welcomed",
-        "C. will welcome",
+        "B. will welcome",
+        "C. has been welcomed",
         "D. will have welcomed"
       ],
       "ans": "D",
@@ -29058,7 +29058,7 @@
       "ans": "AT YOUR EARLIEST CONVENIENCE",
       "speak": "at your earliest convenience",
       "vocabId": "R6:AT YOUR EARLIEST CONVENIENCE",
-      "explain": "口說表達「AT YOUR EARLIEST CONVENIENCE」(phr.)：在你方便時儘早。例句：Please return the form at your earliest convenience.（請在方便時儘早交回表格。）"
+      "explain": "at your earliest convenience (phr.)：在你方便時儘早。例句：Please return the form at your earliest convenience.（請在方便時儘早交回表格。）"
     },
     {
       "type": "voice",
@@ -29069,7 +29069,7 @@
       "ans": "PRESERVING THE BUILDING REMAINS OUR OVERRIDING PRIORITY",
       "speak": "preserving the building remains our overriding priority",
       "vocabId": "R6:PRESERVING THE BUILDING REMAINS OUR OVERRIDING PRIORITY",
-      "explain": "口說表達「PRESERVING THE BUILDING REMAINS OUR OVERRIDING PRIORITY」(phr.)：保存這棟建物仍是我們最優先的事。例句：Preserving the building remains our overriding priority.（保存這棟建物仍是我們最優先的事。）"
+      "explain": "Preserving the building remains our overriding priority (phr.)：保存這棟建物仍是我們最優先的事。"
     },
     {
       "type": "fill",
@@ -29079,7 +29079,7 @@
       "ans": "R",
       "speak": "reciprocity",
       "vocabId": "R6:RECIPROCITY",
-      "explain": "RECIPROCITY (n.)：相互給予或回應的互惠原則。填空答案為「R」。例句：The exchange programme operates on the principle of reciprocity.（這項交流計畫依互惠原則運作。）"
+      "explain": "RECIPROCITY (n.)：相互給予或回應的互惠原則。例句：The exchange programme operates on the principle of reciprocity.（這項交流計畫依互惠原則運作。）"
     },
     {
       "type": "fill",
@@ -29089,7 +29089,7 @@
       "ans": "UIM",
       "speak": "refurbishment",
       "vocabId": "R6:REFURBISHMENT",
-      "explain": "REFURBISHMENT (n.)：建築或設備的翻新整修。填空答案為「UIM」。例句：The theatre closed temporarily for refurbishment.（劇院因翻新整修而暫時關閉。）"
+      "explain": "REFURBISHMENT (n.)：建築或設備的翻新整修。例句：The theatre closed temporarily for refurbishment.（劇院因翻新整修而暫時關閉。）"
     },
     {
       "type": "choice",
@@ -29147,8 +29147,8 @@
       "desc": "【搭配詞】Please ___ your sources before sharing a claim that could affect other people’s decisions.",
       "options": [
         "A. amplify",
-        "B. satisfy",
-        "C. notify",
+        "B. notify",
+        "C. satisfy",
         "D. verify"
       ],
       "ans": "D",
@@ -29193,7 +29193,7 @@
       "ans": "WITH CERTAIN RESERVATIONS",
       "speak": "with certain reservations",
       "vocabId": "R6:WITH CERTAIN RESERVATIONS",
-      "explain": "口說表達「WITH CERTAIN RESERVATIONS」(phr.)：帶有若干保留地。例句：I recommend the service with certain reservations.（我帶著若干保留推薦這項服務。）"
+      "explain": "with certain reservations (phr.)：帶有若干保留地。例句：I recommend the service with certain reservations.（我帶著若干保留推薦這項服務。）"
     },
     {
       "type": "voice",
@@ -29204,7 +29204,7 @@
       "ans": "THE RECOMMENDATION DEPENDS ON YOUR PARTICULAR REQUIREMENTS",
       "speak": "the recommendation depends on your particular requirements",
       "vocabId": "R6:THE RECOMMENDATION DEPENDS ON YOUR PARTICULAR REQUIREMENTS",
-      "explain": "口說表達「THE RECOMMENDATION DEPENDS ON YOUR PARTICULAR REQUIREMENTS」(phr.)：這項建議取決於你的具體需求。例句：The recommendation depends on your particular requirements.（這項建議取決於你的具體需求。）"
+      "explain": "The recommendation depends on your particular requirements (phr.)：這項建議取決於你的具體需求。"
     },
     {
       "type": "spell",
@@ -29224,7 +29224,7 @@
       "ans": "ICI",
       "speak": "verification",
       "vocabId": "R6:VERIFICATION",
-      "explain": "VERIFICATION (n.)：核對說法或資料是否正確的過程。填空答案為「ICI」。例句：Independent verification is needed before publication.（發表前需要獨立查證。）"
+      "explain": "VERIFICATION (n.)：核對說法或資料是否正確的過程。例句：Independent verification is needed before publication.（發表前需要獨立查證。）"
     },
     {
       "type": "choice",
@@ -29266,9 +29266,9 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "I would welcome the improvement, but only if the households most affected by the work have a genuine say in how it is carried out.",
       "options": [
-        "A. 說話者願意支持工程，條件是受影響住戶對任何施作決定都擁有最終裁決權。",
-        "B. 只要最大受影響的住戶在工程前得知確切時程，說話者就願意支持原定做法。",
-        "C. 說話者願意支持改善，但希望所有住戶等工程完工後再評估執行方式。",
+        "A. 只要最大受影響的住戶在工程前得知確切時程，說話者就願意支持原定做法。",
+        "B. 說話者願意支持改善，但希望所有住戶等工程完工後再評估執行方式。",
+        "C. 說話者願意支持工程，條件是受影響住戶對任何施作決定都擁有最終裁決權。",
         "D. 我願支持改善，但條件是受影響最大的住戶能實際參與執行方式的決定。"
       ],
       "ans": "D",
@@ -29328,7 +29328,7 @@
       "ans": "A FINITE RESOURCE",
       "speak": "a finite resource",
       "vocabId": "R6:A FINITE RESOURCE",
-      "explain": "口說表達「A FINITE RESOURCE」(phr.)：數量有限的資源。例句：Clean water is a finite resource in this region.（在這個地區，乾淨用水是有限資源。）"
+      "explain": "a finite resource (phr.)：數量有限的資源。例句：Clean water is a finite resource in this region.（在這個地區，乾淨用水是有限資源。）"
     },
     {
       "type": "voice",
@@ -29339,7 +29339,7 @@
       "ans": "SHORT TERM SAVINGS MAY CREATE LASTING PROBLEMS",
       "speak": "short term savings may create lasting problems",
       "vocabId": "R6:SHORT TERM SAVINGS MAY CREATE LASTING PROBLEMS",
-      "explain": "口說表達「SHORT TERM SAVINGS MAY CREATE LASTING PROBLEMS」(phr.)：短期節省可能造成長期問題。例句：Short term savings may create lasting problems.（短期節省可能造成長期問題。）"
+      "explain": "Short term savings may create lasting problems (phr.)：短期節省可能造成長期問題。"
     },
     {
       "type": "spell",
@@ -29359,7 +29359,7 @@
       "ans": "RRT",
       "speak": "infrastructure",
       "vocabId": "R6:INFRASTRUCTURE",
-      "explain": "INFRASTRUCTURE (n.)：交通供水等支撐社會運作的基礎設施。填空答案為「RRT」。例句：The town needs more resilient infrastructure.（城鎮需要更能承受衝擊的基礎設施。）"
+      "explain": "INFRASTRUCTURE (n.)：交通供水等支撐社會運作的基礎設施。例句：The town needs more resilient infrastructure.（城鎮需要更能承受衝擊的基礎設施。）"
     },
     {
       "type": "choice",
@@ -29447,8 +29447,8 @@
       "desc": "【短文】A school compares this year’s average score with last year’s, but this year’s test used shorter texts and allowed more time. What should be considered before attributing the rise to improved teaching?",
       "options": [
         "A. A higher average guarantees that each student improved.",
-        "B. More time proves that students studied less.",
-        "C. Shorter texts always test a more advanced skill.",
+        "B. Shorter texts always test a more advanced skill.",
+        "C. More time proves that students studied less.",
         "D. The changes to the assessment may have affected the scores."
       ],
       "ans": "D",
@@ -29463,7 +29463,7 @@
       "ans": "A STEEP LEARNING CURVE",
       "speak": "a steep learning curve",
       "vocabId": "R6:A STEEP LEARNING CURVE",
-      "explain": "口說表達「A STEEP LEARNING CURVE」(phr.)：短期內需要學習很多內容的過程。例句：The new role involves a steep learning curve.（新職務需要在短期內學會很多內容。）"
+      "explain": "a steep learning curve (phr.)：短期內需要學習很多內容的過程。例句：The new role involves a steep learning curve.（新職務需要在短期內學會很多內容。）"
     },
     {
       "type": "voice",
@@ -29474,7 +29474,7 @@
       "ans": "FAMILIARITY SHOULD NOT BE MISTAKEN FOR MASTERY",
       "speak": "familiarity should not be mistaken for mastery",
       "vocabId": "R6:FAMILIARITY SHOULD NOT BE MISTAKEN FOR MASTERY",
-      "explain": "口說表達「FAMILIARITY SHOULD NOT BE MISTAKEN FOR MASTERY」(phr.)：熟悉不應被誤當成精熟。例句：Familiarity should not be mistaken for mastery.（熟悉不應被誤當成精熟。）"
+      "explain": "Familiarity should not be mistaken for mastery (phr.)：熟悉不應被誤當成精熟。"
     },
     {
       "type": "spell",
@@ -29494,7 +29494,7 @@
       "ans": "CCT",
       "speak": "misconception",
       "vocabId": "R6:MISCONCEPTION",
-      "explain": "MISCONCEPTION (n.)：對某事形成的錯誤理解。填空答案為「CCT」。例句：The discussion revealed a common misconception.（討論揭露了一項常見誤解。）"
+      "explain": "MISCONCEPTION (n.)：對某事形成的錯誤理解。例句：The discussion revealed a common misconception.（討論揭露了一項常見誤解。）"
     },
     {
       "type": "choice",
@@ -29598,7 +29598,7 @@
       "ans": "A RECURRING IMAGE",
       "speak": "a recurring image",
       "vocabId": "R6:A RECURRING IMAGE",
-      "explain": "口說表達「A RECURRING IMAGE」(phr.)：反覆出現的意象。例句：The empty chair is a recurring image in the film.（空椅子是電影反覆出現的意象。）"
+      "explain": "a recurring image (phr.)：反覆出現的意象。例句：The empty chair is a recurring image in the film.（空椅子是電影反覆出現的意象。）"
     },
     {
       "type": "voice",
@@ -29609,7 +29609,7 @@
       "ans": "THE QUOTATION NEEDS TO BE READ IN CONTEXT",
       "speak": "the quotation needs to be read in context",
       "vocabId": "R6:THE QUOTATION NEEDS TO BE READ IN CONTEXT",
-      "explain": "口說表達「THE QUOTATION NEEDS TO BE READ IN CONTEXT」(phr.)：引文需要放回前後文中閱讀。例句：The quotation needs to be read in context.（引文需要放回前後文中閱讀。）"
+      "explain": "The quotation needs to be read in context (phr.)：引文需要放回前後文中閱讀。"
     },
     {
       "type": "spell",
@@ -29629,7 +29629,7 @@
       "ans": "RAI",
       "speak": "narrative",
       "vocabId": "R6:NARRATIVE",
-      "explain": "NARRATIVE (n.)：將事件組織成故事的敘述。填空答案為「RAI」。例句：The narrative moves between past and present.（敘事在過去與現在之間移動。）"
+      "explain": "NARRATIVE (n.)：將事件組織成故事的敘述。例句：The narrative moves between past and present.（敘事在過去與現在之間移動。）"
     },
     {
       "type": "choice",
@@ -29639,10 +29639,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "I can take that on, as long as we agree which of my current tasks can wait.",
       "options": [
-        "A. 我只在要求把新工作永久取消。",
+        "A. 說話者其實希望先把這項新任務擱置到下個季度。",
         "B. 只要先說定哪些現有工作能延後，我就能接下來。",
-        "C. 我已無條件答應同時完成所有工作。",
-        "D. 我拒絕討論任何現有工作的安排。"
+        "C. 我已經排開手邊業務，準備直接接手這項新工作。",
+        "D. 我不太願意在此時重新討論現有專案的執行次序。"
       ],
       "ans": "B",
       "explain": "接新任務以重新安排優先順序為條件。"
@@ -29687,8 +29687,8 @@
       "desc": "【語域】Which reply asks for clarification without rejecting the request?",
       "options": [
         "A. You should not have asked me in the first place.",
-        "B. There is nothing to clarify, and I have already finished.",
-        "C. I am refusing to do any part of this task.",
+        "B. I am refusing to do any part of this task.",
+        "C. There is nothing to clarify, and I have already finished.",
         "D. Could you clarify which part you would like me to prioritise?"
       ],
       "ans": "D",
@@ -29716,9 +29716,9 @@
       "knowledgeType": "discourse",
       "desc": "【短文】Two suppliers offer the same price. One promises delivery in three days; the other gives a seven-day deadline with compensation if it is missed. The buyer values an enforceable commitment. What distinction matters?",
       "options": [
-        "A. The cheaper supplier has necessarily offered the stronger guarantee.",
-        "B. The three-day promise proves delivery will happen sooner.",
-        "C. Compensation removes every possible consequence of delay.",
+        "A. The supplier with the shorter delivery estimate offers stronger legal cover.",
+        "B. The three-day delivery estimate provides firmer assurance against delay.",
+        "C. A financial penalty removes logistical obstacles that cause delivery delays.",
         "D. A target delivery time is different from a deadline backed by a stated remedy."
       ],
       "ans": "D",
@@ -29733,7 +29733,7 @@
       "ans": "WITHIN THE AGREED SCOPE",
       "speak": "within the agreed scope",
       "vocabId": "R6:WITHIN THE AGREED SCOPE",
-      "explain": "口說表達「WITHIN THE AGREED SCOPE」(phr.)：在約定範圍之內。例句：The revision remains within the agreed scope.（修訂仍在約定範圍之內。）"
+      "explain": "within the agreed scope (phr.)：在約定範圍之內。例句：The revision remains within the agreed scope.（修訂仍在約定範圍之內。）"
     },
     {
       "type": "voice",
@@ -29744,7 +29744,7 @@
       "ans": "FLEXIBILITY DOES NOT REMOVE THE NEED FOR ACCOUNTABILITY",
       "speak": "flexibility does not remove the need for accountability",
       "vocabId": "R6:FLEXIBILITY DOES NOT REMOVE THE NEED FOR ACCOUNTABILITY",
-      "explain": "口說表達「FLEXIBILITY DOES NOT REMOVE THE NEED FOR ACCOUNTABILITY」(phr.)：彈性不會取消負責的必要。例句：Flexibility does not remove the need for accountability.（彈性不會取消負責的必要。）"
+      "explain": "Flexibility does not remove the need for accountability (phr.)：彈性不會取消負責的必要。"
     },
     {
       "type": "spell",
@@ -29754,7 +29754,7 @@
       "ans": "COORDINATION",
       "speak": "coordination",
       "vocabId": "R6:COORDINATION",
-      "explain": "COORDINATION (n.)：使不同人或活動互相配合的協調。例句：The game develops coordination.（遊戲培養協調能力。）"
+      "explain": "COORDINATION (n.)：使不同人或活動互相配合的協調。例句：The project requires coordination across departments.（計畫需要跨部門協調。）"
     },
     {
       "type": "fill",
@@ -29764,7 +29764,7 @@
       "ans": "MTE",
       "speak": "commitment",
       "vocabId": "R6:COMMITMENT",
-      "explain": "COMMITMENT (n.)：願意履行的承諾或投入。填空答案為「MTE」。例句：They noticed that his commitment to the team had increased significantly.（他們注意到他對團隊的投入顯著增加了。）"
+      "explain": "COMMITMENT (n.)：願意履行的承諾或投入。例句：The letter sets out the extent of our commitment.（信中列明我們承諾的範圍。）"
     },
     {
       "type": "choice",
@@ -29790,9 +29790,9 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "She may have sounded abrupt, but I do not think she intended to be unkind.",
       "options": [
-        "A. 她已承認故意冒犯所有人。",
-        "B. 只要語氣生硬就能確定惡意。",
-        "C. 說話者沒有注意到任何語氣差異。",
+        "A. 她在會議結束後已親口為語氣冒犯向同事致歉。",
+        "B. 講話語氣較急促直接，通常就是心懷不滿的展現。",
+        "C. 說話者當時只顧紀錄內容，未留意她的語氣變化。",
         "D. 她聽來可能生硬，但我不認為她有意不友善。"
       ],
       "ans": "D",
@@ -29807,9 +29807,9 @@
       "speak": "What I need is not another assurance that you meant well, but a clearer agreement about what will happen differently next time.",
       "options": [
         "A. 我需要的不是再次保證出於好意，而是說清楚下次會怎樣改變。",
-        "B. 我只想知道你是否有好意，不在乎後續做法。",
-        "C. 我已拒絕討論任何下一次安排。",
-        "D. 我認為說清楚具體做法就能保證永不出錯。"
+        "B. 我只關心對方當時出於好意，後續具體怎麼改進尚無須細談。",
+        "C. 我已決定往後不再與對方安排同類活動，以免再度產生誤會。",
+        "D. 只要彼此先對行事方法取得默契，便足以確保未來不再出錯。"
       ],
       "ans": "A",
       "explain": "要求由動機保證移向具體行動安排，未保證零失誤。"
@@ -29837,8 +29837,8 @@
       "desc": "【短文】A neighbour says visitors are welcome, but asks that shared doors not be left open. Which action meets both parts of the message?",
       "options": [
         "A. Host indoor gatherings while leaving shared stairwell doors ajar for convenience.",
-        "B. Let late arrivals prop lobby entrances open during short weekend visits.",
-        "C. Turn away invited callers at the main entrance regardless of who is waiting.",
+        "B. Turn away invited callers at the main entrance regardless of who is waiting.",
+        "C. Let late arrivals prop lobby entrances open during short weekend visits.",
         "D. Invite visitors while keeping the shared doors closed when unattended."
       ],
       "ans": "D",
@@ -29868,7 +29868,7 @@
       "ans": "A PRIOR COMMITMENT",
       "speak": "a prior commitment",
       "vocabId": "R6:A PRIOR COMMITMENT",
-      "explain": "口說表達「A PRIOR COMMITMENT」(phr.)：事先已有的承諾或安排。例句：I cannot attend because of a prior commitment.（我因先前安排無法出席。）"
+      "explain": "a prior commitment (phr.)：事先已有的承諾或安排。例句：I cannot attend because of a prior commitment.（我因先前安排無法出席。）"
     },
     {
       "type": "voice",
@@ -29879,7 +29879,7 @@
       "ans": "A CLEAR REFUSAL IS KINDER THAN UNRELIABLE REASSURANCE",
       "speak": "a clear refusal is kinder than unreliable reassurance",
       "vocabId": "R6:A CLEAR REFUSAL IS KINDER THAN UNRELIABLE REASSURANCE",
-      "explain": "口說表達「A CLEAR REFUSAL IS KINDER THAN UNRELIABLE REASSURANCE」(phr.)：清楚拒絕比不可靠的安慰更體貼。例句：A clear refusal is kinder than unreliable reassurance.（清楚拒絕比不可靠的安慰更體貼。）"
+      "explain": "A clear refusal is kinder than unreliable reassurance (phr.)：清楚拒絕比不可靠的安慰更體貼。"
     },
     {
       "type": "spell",
@@ -29899,7 +29899,7 @@
       "ans": "CNI",
       "speak": "reconcile",
       "vocabId": "R6:RECONCILE",
-      "explain": "RECONCILE (v.)：使衝突的人事或觀點重新相容。填空答案為「CNI」。例句：They tried to reconcile their different expectations.（他們試著調和不同期待。）"
+      "explain": "RECONCILE (v.)：使衝突的人事或觀點重新相容。例句：They tried to reconcile their different expectations.（他們試著調和不同期待。）"
     },
     {
       "type": "choice",
@@ -29987,8 +29987,8 @@
       "desc": "【短文】A route planner selects the quickest journey by adding scheduled travel times. It ignores the ten-minute walk between two different stations with similar names. What is missing?",
       "options": [
         "A. A reason why scheduled travel time can never be useful.",
-        "B. Proof that all station names refer to one building.",
-        "C. The distinction between morning and evening fares.",
+        "B. The distinction between morning and evening fares.",
+        "C. Proof that all station names refer to one building.",
         "D. A practical transfer requirement not included in the time calculation."
       ],
       "ans": "D",
@@ -30003,7 +30003,7 @@
       "ans": "AN ALTERNATIVE ROUTE",
       "speak": "an alternative route",
       "vocabId": "R6:AN ALTERNATIVE ROUTE",
-      "explain": "口說表達「AN ALTERNATIVE ROUTE」(phr.)：另一條可採用的路線。例句：An alternative route avoids the closed bridge.（替代路線避開了封閉橋梁。）"
+      "explain": "an alternative route (phr.)：另一條可採用的路線。例句：An alternative route avoids the closed bridge.（替代路線避開了封閉橋梁。）"
     },
     {
       "type": "voice",
@@ -30014,7 +30014,7 @@
       "ans": "THE STATED GUARANTEE HAS A LIMITED SCOPE",
       "speak": "the stated guarantee has a limited scope",
       "vocabId": "R6:THE STATED GUARANTEE HAS A LIMITED SCOPE",
-      "explain": "口說表達「THE STATED GUARANTEE HAS A LIMITED SCOPE」(phr.)：已說明的保證有範圍限制。例句：The stated guarantee has a limited scope.（已說明的保證有範圍限制。）"
+      "explain": "The stated guarantee has a limited scope (phr.)：已說明的保證有範圍限制。"
     },
     {
       "type": "spell",
@@ -30024,7 +30024,7 @@
       "ans": "CONTINGENT",
       "speak": "contingent",
       "vocabId": "R6:CONTINGENT",
-      "explain": "CONTINGENT (adj.)：是否發生取決於某項條件的。例句：The visit is contingent on the room being available.（參訪取決於房間是否可用。）"
+      "explain": "CONTINGENT (adj.)：是否發生取決於某項條件的。例句：The departure is contingent on favourable conditions.（是否出發取決於有利條件。）"
     },
     {
       "type": "fill",
@@ -30034,7 +30034,7 @@
       "ans": "CSB",
       "speak": "accessible",
       "vocabId": "R6:ACCESSIBLE",
-      "explain": "ACCESSIBLE (adj.)：容易到達或適合不同需求者使用的。填空答案為「CSB」。例句：The station has an accessible route to every platform.（車站有通往各月台的無障礙動線。）"
+      "explain": "ACCESSIBLE (adj.)：容易到達或適合不同需求者使用的。例句：The station has an accessible route to every platform.（車站有通往各月台的無障礙動線。）"
     },
     {
       "type": "choice",
@@ -30107,8 +30107,8 @@
       "desc": "【短文】The map marks a passage as hidden, not blocked. The group has not found its entrance. What conclusion is warranted?",
       "options": [
         "A. A hidden passage must have an entrance visible from every direction.",
-        "B. The group has already proved the route impassable.",
-        "C. The map explicitly states that no passage exists.",
+        "B. The map explicitly states that no passage exists.",
+        "C. The group has already proved the route impassable.",
         "D. The passage may exist even though its entrance has not been located."
       ],
       "ans": "D",
@@ -30138,7 +30138,7 @@
       "ans": "A HIDDEN PASSAGE",
       "speak": "a hidden passage",
       "vocabId": "R6:A HIDDEN PASSAGE",
-      "explain": "口說表達「A HIDDEN PASSAGE」(phr.)：不易被發現的通道。例句：The map suggests a hidden passage beneath the tower.（地圖暗示塔下有隱藏通道。）"
+      "explain": "a hidden passage (phr.)：不易被發現的通道。例句：The map suggests a hidden passage beneath the tower.（地圖暗示塔下有隱藏通道。）"
     },
     {
       "type": "voice",
@@ -30149,7 +30149,7 @@
       "ans": "WE SHOULD DISTINGUISH A WARNING FROM AN EXPLANATION",
       "speak": "we should distinguish a warning from an explanation",
       "vocabId": "R6:WE SHOULD DISTINGUISH A WARNING FROM AN EXPLANATION",
-      "explain": "口說表達「WE SHOULD DISTINGUISH A WARNING FROM AN EXPLANATION」(phr.)：我們應區分警告與解釋。例句：We should distinguish a warning from an explanation.（我們應區分警告與解釋。）"
+      "explain": "We should distinguish a warning from an explanation (phr.)：我們應區分警告與解釋。"
     },
     {
       "type": "spell",
@@ -30169,7 +30169,7 @@
       "ans": "GLN",
       "speak": "vigilance",
       "vocabId": "R6:VIGILANCE",
-      "explain": "VIGILANCE (n.)：持續留意可能危險的警覺。填空答案為「GLN」。例句：The quiet night did not remove the need for vigilance.（安靜夜晚沒有取消警覺的必要。）"
+      "explain": "VIGILANCE (n.)：持續留意可能危險的警覺。例句：The quiet night did not remove the need for vigilance.（安靜夜晚沒有取消警覺的必要。）"
     },
     {
       "type": "choice",
@@ -30273,7 +30273,7 @@
       "ans": "A MATTER OF TASTE",
       "speak": "a matter of taste",
       "vocabId": "R6:A MATTER OF TASTE",
-      "explain": "口說表達「A MATTER OF TASTE」(phr.)：取決於個人喜好的事。例句：The choice of sauce is a matter of taste.（醬料的選擇取決於個人喜好。）"
+      "explain": "a matter of taste (phr.)：取決於個人喜好的事。例句：The choice of sauce is a matter of taste.（醬料的選擇取決於個人喜好。）"
     },
     {
       "type": "voice",
@@ -30284,7 +30284,7 @@
       "ans": "THE SERVICE WAS SLOW BUT THE STAFF WERE FRIENDLY",
       "speak": "the service was slow but the staff were friendly",
       "vocabId": "R6:THE SERVICE WAS SLOW BUT THE STAFF WERE FRIENDLY",
-      "explain": "口說表達「THE SERVICE WAS SLOW BUT THE STAFF WERE FRIENDLY」(phr.)：服務慢但員工很友善。例句：The service was slow but the staff were friendly.（服務慢但員工很友善。）"
+      "explain": "The service was slow but the staff were friendly (phr.)：服務慢但員工很友善。"
     },
     {
       "type": "spell",
@@ -30304,7 +30304,7 @@
       "ans": "MMD",
       "speak": "homemade",
       "vocabId": "R6:HOMEMADE",
-      "explain": "HOMEMADE (adj.)：在家製作或依家庭方式製作的。填空答案為「MMD」。例句：They served homemade bread.（他們供應自製麵包。）"
+      "explain": "HOMEMADE (adj.)：在家製作或依家庭方式製作的。例句：They served homemade bread.（他們供應自製麵包。）"
     },
     {
       "type": "choice",
@@ -30346,9 +30346,9 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "The guide described the walk as gentle, but that was before she knew how much of the path had been washed away.",
       "options": [
-        "A. 導遊之所以使用輕鬆這個詞，只是形容大家沿途交談時氣氛緩和。",
-        "B. 導遊確認過沿途沖毀路段後，依然向團員保證路況輕鬆好走。",
-        "C. 現場確認步道沖毀區域不大，幾乎不會影響既定登山行程的節奏。",
+        "A. 導遊確認過沿途沖毀路段後，依然向團員保證路況輕鬆好走。",
+        "B. 現場確認步道沖毀區域不大，幾乎不會影響既定登山行程的節奏。",
+        "C. 導遊之所以使用輕鬆這個詞，只是形容大家沿途交談時氣氛緩和。",
         "D. 導遊先說路程輕鬆，當時還不知道步道有多少被沖毀。"
       ],
       "ans": "D",
@@ -30408,7 +30408,7 @@
       "ans": "A RELIABLE FIELD GUIDE",
       "speak": "a reliable field guide",
       "vocabId": "R6:A RELIABLE FIELD GUIDE",
-      "explain": "口說表達「A RELIABLE FIELD GUIDE」(phr.)：可供信賴的野外辨識手冊。例句：A reliable field guide helps us check the markings.（可靠的野外手冊幫我們核對斑紋。）"
+      "explain": "a reliable field guide (phr.)：可供信賴的野外辨識手冊。例句：A reliable field guide helps us check the markings.（可靠的野外手冊幫我們核對斑紋。）"
     },
     {
       "type": "voice",
@@ -30419,7 +30419,7 @@
       "ans": "NOT SEEING AN ANIMAL DOES NOT PROVE ITS ABSENCE",
       "speak": "not seeing an animal does not prove its absence",
       "vocabId": "R6:NOT SEEING AN ANIMAL DOES NOT PROVE ITS ABSENCE",
-      "explain": "口說表達「NOT SEEING AN ANIMAL DOES NOT PROVE ITS ABSENCE」(phr.)：沒看見動物不證明牠不存在。例句：Not seeing an animal does not prove its absence.（沒看見動物不證明牠不存在。）"
+      "explain": "Not seeing an animal does not prove its absence (phr.)：沒看見動物不證明牠不存在。"
     },
     {
       "type": "spell",
@@ -30439,7 +30439,7 @@
       "ans": "TPO",
       "speak": "waterproof",
       "vocabId": "R6:WATERPROOF",
-      "explain": "WATERPROOF (adj.)：能防止水穿透的。填空答案為「TPO」。例句：He wore a waterproof jacket in the rain.（他在雨中穿防水外套。）"
+      "explain": "WATERPROOF (adj.)：能防止水穿透的。例句：Keep the notes in a waterproof bag.（把筆記放防水袋。）"
     },
     {
       "type": "choice",
@@ -30527,8 +30527,8 @@
       "desc": "【短文】A player wins a match after her opponent slips. She says the result was welcome but not a fair measure of their usual abilities. What distinction does she make?",
       "options": [
         "A. Her opponent’s footwear versus the condition of her own equipment.",
-        "B. Following the rules versus receiving permission to enter the event.",
-        "C. Being pleased with a win versus wanting to play the match again.",
+        "B. Being pleased with a win versus wanting to play the match again.",
+        "C. Following the rules versus receiving permission to enter the event.",
         "D. Winning this match versus demonstrating greater skill overall."
       ],
       "ans": "D",
@@ -30543,7 +30543,7 @@
       "ans": "A STEADY IMPROVEMENT",
       "speak": "a steady improvement",
       "vocabId": "R6:A STEADY IMPROVEMENT",
-      "explain": "口說表達「A STEADY IMPROVEMENT」(phr.)：穩定逐步的進步。例句：Practice brought a steady improvement.（練習帶來穩定進步。）"
+      "explain": "a steady improvement (phr.)：穩定逐步的進步。例句：Practice brought a steady improvement.（練習帶來穩定進步。）"
     },
     {
       "type": "voice",
@@ -30554,7 +30554,7 @@
       "ans": "I VALUE THE RESULT WITHOUT LETTING IT SPOIL THE DAY",
       "speak": "i value the result without letting it spoil the day",
       "vocabId": "R6:I VALUE THE RESULT WITHOUT LETTING IT SPOIL THE DAY",
-      "explain": "口說表達「I VALUE THE RESULT WITHOUT LETTING IT SPOIL THE DAY」(phr.)：我重視結果但不讓它毀掉一天。例句：I value the result without letting it spoil the day.（我重視結果但不讓它毀掉一天。）"
+      "explain": "I value the result without letting it spoil the day (phr.)：我重視結果但不讓它毀掉一天。"
     },
     {
       "type": "spell",
@@ -30574,7 +30574,7 @@
       "ans": "RAW",
       "speak": "draw",
       "vocabId": "R6:DRAW",
-      "explain": "DRAW (n.)：雙方得分相同的平手結果。填空答案為「RAW」。例句：The match ended in a draw.（比賽以平手結束。）"
+      "explain": "DRAW (n.)：雙方得分相同的平手結果。例句：The match ended in a draw.（比賽以平手結束。）"
     },
     {
       "type": "choice",
@@ -30678,7 +30678,7 @@
       "ans": "AN UNCONFIRMED REPORT",
       "speak": "an unconfirmed report",
       "vocabId": "R6:AN UNCONFIRMED REPORT",
-      "explain": "口說表達「AN UNCONFIRMED REPORT」(phr.)：尚未獲證實的報導。例句：The message repeats an unconfirmed report.（訊息重述未證實報導。）"
+      "explain": "an unconfirmed report (phr.)：尚未獲證實的報導。例句：The message repeats an unconfirmed report.（訊息重述未證實報導。）"
     },
     {
       "type": "voice",
@@ -30689,7 +30689,7 @@
       "ans": "AN ACCURATE QUOTATION CAN STILL OMIT IMPORTANT CONTEXT",
       "speak": "an accurate quotation can still omit important context",
       "vocabId": "R6:AN ACCURATE QUOTATION CAN STILL OMIT IMPORTANT CONTEXT",
-      "explain": "口說表達「AN ACCURATE QUOTATION CAN STILL OMIT IMPORTANT CONTEXT」(phr.)：正確引文仍可能漏掉重要脈絡。例句：An accurate quotation can still omit important context.（正確引文仍可能漏掉重要脈絡。）"
+      "explain": "An accurate quotation can still omit important context (phr.)：正確引文仍可能漏掉重要脈絡。"
     },
     {
       "type": "spell",
@@ -30709,7 +30709,7 @@
       "ans": "TBI",
       "speak": "attribution",
       "vocabId": "R6:ATTRIBUTION",
-      "explain": "ATTRIBUTION (n.)：交代言論或作品來源的做法。填空答案為「TBI」。例句：The quotation needs clear attribution.（引文需要清楚交代來源。）"
+      "explain": "ATTRIBUTION (n.)：交代言論或作品來源的做法。例句：The quotation needs clear attribution.（引文需要清楚交代來源。）"
     },
     {
       "type": "choice",
@@ -30813,7 +30813,7 @@
       "ans": "A PRACTICAL ARRANGEMENT",
       "speak": "a practical arrangement",
       "vocabId": "R6:A PRACTICAL ARRANGEMENT",
-      "explain": "口說表達「A PRACTICAL ARRANGEMENT」(phr.)：實際可行的安排。例句：The rota is a practical arrangement.（輪值表是可行安排。）"
+      "explain": "a practical arrangement (phr.)：實際可行的安排。例句：The rota is a practical arrangement.（輪值表是可行安排。）"
     },
     {
       "type": "voice",
@@ -30824,7 +30824,7 @@
       "ans": "THE ROOM FEELS LARGER WITHOUT ANY EXTRA FLOOR SPACE",
       "speak": "the room feels larger without any extra floor space",
       "vocabId": "R6:THE ROOM FEELS LARGER WITHOUT ANY EXTRA FLOOR SPACE",
-      "explain": "口說表達「THE ROOM FEELS LARGER WITHOUT ANY EXTRA FLOOR SPACE」(phr.)：地板面積未增但房間感覺更大。例句：The room feels larger without any extra floor space.（地板面積未增但房間感覺更大。）"
+      "explain": "The room feels larger without any extra floor space (phr.)：地板面積未增但房間感覺更大。"
     },
     {
       "type": "spell",
@@ -30844,7 +30844,7 @@
       "ans": "UPO",
       "speak": "soundproof",
       "vocabId": "R6:SOUNDPROOF",
-      "explain": "SOUNDPROOF (adj.)：能阻隔聲音傳入或傳出的。填空答案為「UPO」。例句：The studio is not completely soundproof.（工作室並非完全隔音。）"
+      "explain": "SOUNDPROOF (adj.)：能阻隔聲音傳入或傳出的。例句：The studio is not completely soundproof.（工作室並非完全隔音。）"
     },
     {
       "type": "choice",
@@ -30948,7 +30948,7 @@
       "ans": "A CLEAR HANDOVER",
       "speak": "a clear handover",
       "vocabId": "R6:A CLEAR HANDOVER",
-      "explain": "口說表達「A CLEAR HANDOVER」(phr.)：交代清楚的工作交接。例句：A clear handover prevents confusion.（清楚交接可免混亂。）"
+      "explain": "a clear handover (phr.)：交代清楚的工作交接。例句：A clear handover prevents confusion.（清楚交接可免混亂。）"
     },
     {
       "type": "voice",
@@ -30959,7 +30959,7 @@
       "ans": "PLEASE KEEP THE REPLY COUNT SEPARATE FROM THE ATTENDANCE COUNT",
       "speak": "please keep the reply count separate from the attendance count",
       "vocabId": "R6:PLEASE KEEP THE REPLY COUNT SEPARATE FROM THE ATTENDANCE COUNT",
-      "explain": "口說表達「PLEASE KEEP THE REPLY COUNT SEPARATE FROM THE ATTENDANCE COUNT」(phr.)：請把回覆數與出席人數分開。例句：Please keep the reply count separate from the attendance count.（請把回覆數與出席人數分開。）"
+      "explain": "Please keep the reply count separate from the attendance count (phr.)：請把回覆數與出席人數分開。"
     },
     {
       "type": "spell",
@@ -30979,7 +30979,7 @@
       "ans": "ESG",
       "speak": "oversight",
       "vocabId": "R6:OVERSIGHT",
-      "explain": "OVERSIGHT (n.)：因疏忽而遺漏或犯下的錯誤。填空答案為「ESG」。例句：If there hadn't been that serious oversight, we would have won the contract long ago.（如果沒有那個嚴重的疏忽，我們早就贏得合約了。）"
+      "explain": "OVERSIGHT (n.)：因疏忽而遺漏或犯下的錯誤。例句：Leaving her name off the list was an oversight.（名單漏她姓名是疏忽。）"
     },
     {
       "type": "choice",
@@ -31083,7 +31083,7 @@
       "ans": "A FAMILY HEIRLOOM",
       "speak": "a family heirloom",
       "vocabId": "R6:A FAMILY HEIRLOOM",
-      "explain": "口說表達「A FAMILY HEIRLOOM」(phr.)：家族代代相傳的物品。例句：The bowl is a family heirloom.（碗是家傳物。）"
+      "explain": "a family heirloom (phr.)：家族代代相傳的物品。例句：The bowl is a family heirloom.（碗是家傳物。）"
     },
     {
       "type": "voice",
@@ -31094,7 +31094,7 @@
       "ans": "THE ORIGINAL REMAINS UPSTAIRS WHILE VISITORS HANDLE THE COPY",
       "speak": "the original remains upstairs while visitors handle the copy",
       "vocabId": "R6:THE ORIGINAL REMAINS UPSTAIRS WHILE VISITORS HANDLE THE COPY",
-      "explain": "口說表達「THE ORIGINAL REMAINS UPSTAIRS WHILE VISITORS HANDLE THE COPY」(phr.)：原件留樓上而遊客觸摸複本。例句：The original remains upstairs while visitors handle the copy.（原件留樓上而遊客觸摸複本。）"
+      "explain": "The original remains upstairs while visitors handle the copy (phr.)：原件留樓上而遊客觸摸複本。"
     },
     {
       "type": "spell",
@@ -31114,7 +31114,7 @@
       "ans": "RGL",
       "speak": "fragile",
       "vocabId": "R6:FRAGILE",
-      "explain": "FRAGILE (adj.)：容易破損而需小心處理的。填空答案為「RGL」。例句：The paper is fragile after years in storage.（紙存放多年後脆弱易損。）"
+      "explain": "FRAGILE (adj.)：容易破損而需小心處理的。例句：The paper is fragile after years in storage.（紙存放多年後脆弱易損。）"
     },
     {
       "type": "choice",
@@ -31187,8 +31187,8 @@
       "desc": "【語氣】You might have mentioned the stairs, said the visitor, looking at the suitcase she had carried up four floors. What is conveyed?",
       "options": [
         "A. Gratitude for a detailed description of the stairs.",
-        "B. A request to remove the suitcase from the building.",
-        "C. Certainty that the stairs have just been installed.",
+        "B. Certainty that the stairs have just been installed.",
+        "C. A request to remove the suitcase from the building.",
         "D. Mild reproach for not being warned."
       ],
       "ans": "D",
@@ -31218,7 +31218,7 @@
       "ans": "A REASSURING SMILE",
       "speak": "a reassuring smile",
       "vocabId": "R6:A REASSURING SMILE",
-      "explain": "口說表達「A REASSURING SMILE」(phr.)：使人較安心的微笑。例句：The stranger gave a reassuring smile.（陌生人露出安心微笑。）"
+      "explain": "a reassuring smile (phr.)：使人較安心的微笑。例句：The stranger gave a reassuring smile.（陌生人露出安心微笑。）"
     },
     {
       "type": "voice",
@@ -31229,7 +31229,7 @@
       "ans": "THE MISSING NOTE LAY BENEATH THE BOOK ALL ALONG",
       "speak": "the missing note lay beneath the book all along",
       "vocabId": "R6:THE MISSING NOTE LAY BENEATH THE BOOK ALL ALONG",
-      "explain": "口說表達「THE MISSING NOTE LAY BENEATH THE BOOK ALL ALONG」(phr.)：不見的便條一直在書下。例句：The missing note lay beneath the book all along.（不見的便條一直在書下。）"
+      "explain": "The missing note lay beneath the book all along (phr.)：不見的便條一直在書下。"
     },
     {
       "type": "spell",
@@ -31249,7 +31249,7 @@
       "ans": "WDR",
       "speak": "bewildered",
       "vocabId": "R6:BEWILDERED",
-      "explain": "BEWILDERED (adj.)：因不理解發生何事而困惑的。填空答案為「WDR」。例句：He looked bewildered by the sudden silence.（他對突然沉默顯得困惑。）"
+      "explain": "BEWILDERED (adj.)：因不理解發生何事而困惑的。例句：He looked bewildered by the sudden silence.（他對突然沉默顯得困惑。）"
     },
     {
       "type": "choice",
@@ -31353,7 +31353,7 @@
       "ans": "A SNUG FIT",
       "speak": "a snug fit",
       "vocabId": "R6:A SNUG FIT",
-      "explain": "口說表達「A SNUG FIT」(phr.)：緊密合適而不鬆動的配合。例句：The cover should be a snug fit.（蓋子應緊密合適。）"
+      "explain": "a snug fit (phr.)：緊密合適而不鬆動的配合。例句：The cover should be a snug fit.（蓋子應緊密合適。）"
     },
     {
       "type": "voice",
@@ -31364,7 +31364,7 @@
       "ans": "A SPARE PIECE DOES NOT IMPLY A MISSING STEP",
       "speak": "a spare piece does not imply a missing step",
       "vocabId": "R6:A SPARE PIECE DOES NOT IMPLY A MISSING STEP",
-      "explain": "口說表達「A SPARE PIECE DOES NOT IMPLY A MISSING STEP」(phr.)：備件不表示漏做步驟。例句：A spare piece does not imply a missing step.（備件不表示漏做步驟。）"
+      "explain": "A spare piece does not imply a missing step (phr.)：備件不表示漏做步驟。"
     },
     {
       "type": "spell",
@@ -31384,7 +31384,7 @@
       "ans": "MNI",
       "speak": "dimension",
       "vocabId": "R6:DIMENSION",
-      "explain": "DIMENSION (n.)：長寬高等可測量的尺寸方向。填空答案為「MNI」。例句：Width is one dimension of the card.（寬是卡片的一個尺寸方向。）"
+      "explain": "DIMENSION (n.)：長寬高等可測量的尺寸方向。例句：Width is one dimension of the card.（寬是卡片的一個尺寸方向。）"
     },
     {
       "type": "choice",
@@ -31488,7 +31488,7 @@
       "ans": "A TEMPORARY DIVERSION",
       "speak": "a temporary diversion",
       "vocabId": "R6:A TEMPORARY DIVERSION",
-      "explain": "口說表達「A TEMPORARY DIVERSION」(phr.)：暫時改行的路線安排。例句：Follow the temporary diversion today.（今天依暫時改道走。）"
+      "explain": "a temporary diversion (phr.)：暫時改行的路線安排。例句：Follow the temporary diversion today.（今天依暫時改道走。）"
     },
     {
       "type": "voice",
@@ -31499,7 +31499,7 @@
       "ans": "DIRECTIONS SHOULD BE VISIBLE BEFORE A CHOICE IS MADE",
       "speak": "directions should be visible before a choice is made",
       "vocabId": "R6:DIRECTIONS SHOULD BE VISIBLE BEFORE A CHOICE IS MADE",
-      "explain": "口說表達「DIRECTIONS SHOULD BE VISIBLE BEFORE A CHOICE IS MADE」(phr.)：作選擇前應能看見指引。例句：Directions should be visible before a choice is made.（作選擇前應能看見指引。）"
+      "explain": "Directions should be visible before a choice is made (phr.)：作選擇前應能看見指引。"
     },
     {
       "type": "spell",
@@ -31519,7 +31519,7 @@
       "ans": "OLR",
       "speak": "bollard",
       "vocabId": "R6:BOLLARD",
-      "explain": "BOLLARD (n.)：路旁用以限制車輛通行的矮柱。填空答案為「OLR」。例句：A bollard marks the edge of the vehicle route.（矮柱標示車輛路線邊緣。）"
+      "explain": "BOLLARD (n.)：路旁用以限制車輛通行的矮柱。例句：A bollard marks the edge of the vehicle route.（矮柱標示車輛路線邊緣。）"
     },
     {
       "type": "choice",
@@ -31623,7 +31623,7 @@
       "ans": "A CONVINCING PERFORMANCE",
       "speak": "a convincing performance",
       "vocabId": "R6:A CONVINCING PERFORMANCE",
-      "explain": "口說表達「A CONVINCING PERFORMANCE」(phr.)：令人信服的表演。例句：She gave a convincing performance.（她作出令人信服的表演。）"
+      "explain": "a convincing performance (phr.)：令人信服的表演。例句：She gave a convincing performance.（她作出令人信服的表演。）"
     },
     {
       "type": "voice",
@@ -31634,7 +31634,7 @@
       "ans": "THE PAUSE SHOULD ALLOW A LAUGH WITHOUT DEMANDING ONE",
       "speak": "the pause should allow a laugh without demanding one",
       "vocabId": "R6:THE PAUSE SHOULD ALLOW A LAUGH WITHOUT DEMANDING ONE",
-      "explain": "口說表達「THE PAUSE SHOULD ALLOW A LAUGH WITHOUT DEMANDING ONE」(phr.)：停頓應容納笑聲而非強求它。例句：The pause should allow a laugh without demanding one.（停頓應容納笑聲而非強求它。）"
+      "explain": "The pause should allow a laugh without demanding one (phr.)：停頓應容納笑聲而非強求它。"
     },
     {
       "type": "spell",
@@ -31654,7 +31654,7 @@
       "ans": "RGP",
       "speak": "choreography",
       "vocabId": "R6:CHOREOGRAPHY",
-      "explain": "CHOREOGRAPHY (n.)：舞蹈動作與順序的編排。填空答案為「RGP」。例句：The choreography gives each dancer room to move.（舞蹈編排讓每位舞者有活動空間。）"
+      "explain": "CHOREOGRAPHY (n.)：舞蹈動作與順序的編排。例句：The choreography gives each dancer room to move.（舞蹈編排讓每位舞者有活動空間。）"
     },
     {
       "type": "choice",
@@ -31758,7 +31758,7 @@
       "ans": "A COURTEOUS REFUSAL",
       "speak": "a courteous refusal",
       "vocabId": "R6:A COURTEOUS REFUSAL",
-      "explain": "口說表達「A COURTEOUS REFUSAL」(phr.)：有禮貌的婉拒。例句：She sent a courteous refusal.（她寄出禮貌婉拒。）"
+      "explain": "a courteous refusal (phr.)：有禮貌的婉拒。例句：She sent a courteous refusal.（她寄出禮貌婉拒。）"
     },
     {
       "type": "voice",
@@ -31769,7 +31769,7 @@
       "ans": "A SHORT REPLY MAY REFLECT LIMITED TIME RATHER THAN ANNOYANCE",
       "speak": "a short reply may reflect limited time rather than annoyance",
       "vocabId": "R6:A SHORT REPLY MAY REFLECT LIMITED TIME RATHER THAN ANNOYANCE",
-      "explain": "口說表達「A SHORT REPLY MAY REFLECT LIMITED TIME RATHER THAN ANNOYANCE」(phr.)：短回覆可能反映時間不足而非惱怒。例句：A short reply may reflect limited time rather than annoyance.（短回覆可能反映時間不足而非惱怒。）"
+      "explain": "A short reply may reflect limited time rather than annoyance (phr.)：短回覆可能反映時間不足而非惱怒。"
     },
     {
       "type": "spell",
@@ -31779,7 +31779,7 @@
       "ans": "ENCLOSE",
       "speak": "enclose",
       "vocabId": "R6:ENCLOSE",
-      "explain": "ENCLOSE (v.)：把某物放入同一信封或包裝。例句：He said he had enclosed the receipt in the package.（他說他已經將收據隨信附在包裹裡了。）"
+      "explain": "ENCLOSE (v.)：把某物放入同一信封或包裝。例句：Please enclose a copy of the form.（請隨信附上表格副本。）"
     },
     {
       "type": "fill",
@@ -31789,7 +31789,7 @@
       "ans": "RMP",
       "speak": "prompt",
       "vocabId": "R6:PROMPT",
-      "explain": "PROMPT (n.)：不拖延而及時的。填空答案為「RMP」。例句：The photograph served as a prompt.（照片作提示。）"
+      "explain": "PROMPT (adj.)：不拖延而及時的。例句：Thank you for your prompt reply.（謝謝及時回覆。）"
     },
     {
       "type": "choice",
@@ -31893,7 +31893,7 @@
       "ans": "A PATCH OF SUNLIGHT",
       "speak": "a patch of sunlight",
       "vocabId": "R6:A PATCH OF SUNLIGHT",
-      "explain": "口說表達「A PATCH OF SUNLIGHT」(phr.)：一小片陽光照亮的地方。例句：The bench stood in a patch of sunlight.（長椅在一片陽光中。）"
+      "explain": "a patch of sunlight (phr.)：一小片陽光照亮的地方。例句：The bench stood in a patch of sunlight.（長椅在一片陽光中。）"
     },
     {
       "type": "voice",
@@ -31904,7 +31904,7 @@
       "ans": "A SMALL SIGN OF CARE MADE THE PLACE FEEL INHABITED",
       "speak": "a small sign of care made the place feel inhabited",
       "vocabId": "R6:A SMALL SIGN OF CARE MADE THE PLACE FEEL INHABITED",
-      "explain": "口說表達「A SMALL SIGN OF CARE MADE THE PLACE FEEL INHABITED」(phr.)：微小照料痕跡使地方顯得有人住。例句：A small sign of care made the place feel inhabited.（微小照料痕跡使地方顯得有人住。）"
+      "explain": "A small sign of care made the place feel inhabited (phr.)：微小照料痕跡使地方顯得有人住。"
     },
     {
       "type": "spell",
@@ -31924,7 +31924,7 @@
       "ans": "ILE",
       "speak": "stillness",
       "vocabId": "R6:STILLNESS",
-      "explain": "STILLNESS (n.)：沒有明顯移動或聲響的寂靜狀態。填空答案為「ILE」。例句：The gate’s tapping emphasised the stillness.（門輕敲聲反襯寂靜。）"
+      "explain": "STILLNESS (n.)：沒有明顯移動或聲響的寂靜狀態。例句：The gate’s tapping emphasised the stillness.（門輕敲聲反襯寂靜。）"
     },
     {
       "type": "choice",
@@ -32028,7 +32028,7 @@
       "ans": "A MODEST SURPLUS",
       "speak": "a modest surplus",
       "vocabId": "R6:A MODEST SURPLUS",
-      "explain": "口說表達「A MODEST SURPLUS」(phr.)：略多於所需的小量剩餘。例句：The exchange left a modest surplus.（交換後有少量剩餘。）"
+      "explain": "a modest surplus (phr.)：略多於所需的小量剩餘。例句：The exchange left a modest surplus.（交換後有少量剩餘。）"
     },
     {
       "type": "voice",
@@ -32039,7 +32039,7 @@
       "ans": "VERY LITTLE WEAR IS DIFFERENT FROM NO WEAR",
       "speak": "very little wear is different from no wear",
       "vocabId": "R6:VERY LITTLE WEAR IS DIFFERENT FROM NO WEAR",
-      "explain": "口說表達「VERY LITTLE WEAR IS DIFFERENT FROM NO WEAR」(phr.)：極少磨損不同於毫無磨損。例句：Very little wear is different from no wear.（極少磨損不同於毫無磨損。）"
+      "explain": "Very little wear is different from no wear (phr.)：極少磨損不同於毫無磨損。"
     },
     {
       "type": "spell",
@@ -32059,7 +32059,7 @@
       "ans": "FLB",
       "speak": "refillable",
       "vocabId": "R6:REFILLABLE",
-      "explain": "REFILLABLE (adj.)：內容用完後可再填充的。填空答案為「FLB」。例句：The container is refillable.（容器可再填充。）"
+      "explain": "REFILLABLE (adj.)：內容用完後可再填充的。例句：The container is refillable.（容器可再填充。）"
     },
     {
       "type": "choice",
@@ -32102,8 +32102,8 @@
       "speak": "I am not saying the story is wrong; I am saying the detail you have just added was not in the story we were given.",
       "options": [
         "A. 說話者要求只因新細節有趣就當既定事實。",
-        "B. 我確認故事每項資訊都假，因此所有細節都刪。",
-        "C. 原故事已逐字包含新細節，所以不需區分。",
+        "B. 原故事已逐字包含新細節，所以不需區分。",
+        "C. 我確認故事每項資訊都假，因此所有細節都刪。",
         "D. 我沒說故事錯，只說你新加細節不在原故事。"
       ],
       "ans": "D",
@@ -32163,7 +32163,7 @@
       "ans": "A MISSING DETAIL",
       "speak": "a missing detail",
       "vocabId": "R6:A MISSING DETAIL",
-      "explain": "口說表達「A MISSING DETAIL」(phr.)：未被提供或未被注意的細節。例句：One missing detail changes the sequence.（一個遺漏細節改變順序。）"
+      "explain": "a missing detail (phr.)：未被提供或未被注意的細節。例句：One missing detail changes the sequence.（一個遺漏細節改變順序。）"
     },
     {
       "type": "voice",
@@ -32174,7 +32174,7 @@
       "ans": "WE SHOULD DISTINGUISH A SUPPLIED FACT FROM AN ADDED GUESS",
       "speak": "we should distinguish a supplied fact from an added guess",
       "vocabId": "R6:WE SHOULD DISTINGUISH A SUPPLIED FACT FROM AN ADDED GUESS",
-      "explain": "口說表達「WE SHOULD DISTINGUISH A SUPPLIED FACT FROM AN ADDED GUESS」(phr.)：應區分既給事實與新增猜測。例句：We should distinguish a supplied fact from an added guess.（應區分既給事實與新增猜測。）"
+      "explain": "We should distinguish a supplied fact from an added guess (phr.)：應區分既給事實與新增猜測。"
     },
     {
       "type": "spell",
@@ -32194,7 +32194,7 @@
       "ans": "NTC",
       "speak": "unnoticed",
       "vocabId": "R6:UNNOTICED",
-      "explain": "UNNOTICED (adj.)：沒有被察覺的。填空答案為「NTC」。例句：The extra cup remained unnoticed.（多出杯子仍未被注意。）"
+      "explain": "UNNOTICED (adj.)：沒有被察覺的。例句：The extra cup remained unnoticed.（多出杯子仍未被注意。）"
     },
     {
       "type": "choice",
@@ -32298,7 +32298,7 @@
       "ans": "A SHARED OBJECTIVE",
       "speak": "a shared objective",
       "vocabId": "R6:A SHARED OBJECTIVE",
-      "explain": "口說表達「A SHARED OBJECTIVE」(phr.)：大家共同要達成的目標。例句：The team pursues a shared objective.（隊伍追共同目標。）"
+      "explain": "a shared objective (phr.)：大家共同要達成的目標。例句：The team pursues a shared objective.（隊伍追共同目標。）"
     },
     {
       "type": "voice",
@@ -32309,7 +32309,7 @@
       "ans": "THE FINAL SCORE MATTERS MORE THAN THE NUMBER OF ROUNDS WON",
       "speak": "the final score matters more than the number of rounds won",
       "vocabId": "R6:THE FINAL SCORE MATTERS MORE THAN THE NUMBER OF ROUNDS WON",
-      "explain": "口說表達「THE FINAL SCORE MATTERS MORE THAN THE NUMBER OF ROUNDS WON」(phr.)：總分比贏輪數重要。例句：The final score matters more than the number of rounds won.（總分比贏輪數重要。）"
+      "explain": "The final score matters more than the number of rounds won (phr.)：總分比贏輪數重要。"
     },
     {
       "type": "spell",
@@ -32329,7 +32329,7 @@
       "ans": "ORI",
       "speak": "cooperative",
       "vocabId": "R6:COOPERATIVE",
-      "explain": "COOPERATIVE (adj.)：由各方互相協助達成共同目標的。填空答案為「ORI」。例句：The game is cooperative rather than competitive.（遊戲屬合作而非競爭。）"
+      "explain": "COOPERATIVE (adj.)：由各方互相協助達成共同目標的。例句：The game is cooperative rather than competitive.（遊戲屬合作而非競爭。）"
     },
     {
       "type": "choice",
@@ -32433,7 +32433,7 @@
       "ans": "A VIVID PERSONAL ACCOUNT",
       "speak": "a vivid personal account",
       "vocabId": "R6:A VIVID PERSONAL ACCOUNT",
-      "explain": "口說表達「A VIVID PERSONAL ACCOUNT」(phr.)：鮮明的個人經驗敘述。例句：She gave a vivid personal account.（她給出鮮明個人敘述。）"
+      "explain": "a vivid personal account (phr.)：鮮明的個人經驗敘述。例句：She gave a vivid personal account.（她給出鮮明個人敘述。）"
     },
     {
       "type": "voice",
@@ -32444,7 +32444,7 @@
       "ans": "A SPECIFIC EXAMPLE CAN CLARIFY A GENERAL DESCRIPTION",
       "speak": "a specific example can clarify a general description",
       "vocabId": "R6:A SPECIFIC EXAMPLE CAN CLARIFY A GENERAL DESCRIPTION",
-      "explain": "口說表達「A SPECIFIC EXAMPLE CAN CLARIFY A GENERAL DESCRIPTION」(phr.)：具體例子可說清概括描述。例句：A specific example can clarify a general description.（具體例子可說清概括描述。）"
+      "explain": "A specific example can clarify a general description (phr.)：具體例子可說清概括描述。"
     },
     {
       "type": "spell",
@@ -32464,7 +32464,7 @@
       "ans": "CRI",
       "speak": "recording",
       "vocabId": "R6:RECORDING",
-      "explain": "RECORDING (n.)：把聲音影像保留下來的紀錄。填空答案為「CRI」。例句：The recording includes laughter.（錄音包含笑聲。）"
+      "explain": "RECORDING (n.)：把聲音影像保留下來的紀錄。例句：The recording includes laughter.（錄音包含笑聲。）"
     },
     {
       "type": "choice",
@@ -32568,7 +32568,7 @@
       "ans": "A COMFORTABLE SILENCE",
       "speak": "a comfortable silence",
       "vocabId": "R6:A COMFORTABLE SILENCE",
-      "explain": "口說表達「A COMFORTABLE SILENCE」(phr.)：彼此不感尷尬的一段沉默。例句：They sat together in a comfortable silence.（他們自在而安靜地坐在一起。）"
+      "explain": "a comfortable silence (phr.)：彼此不感尷尬的一段沉默。例句：They sat together in a comfortable silence.（他們自在而安靜地坐在一起。）"
     },
     {
       "type": "voice",
@@ -32579,7 +32579,7 @@
       "ans": "SHE WAITED UNTIL THE APPLAUSE HAD DIED DOWN",
       "speak": "she waited until the applause had died down",
       "vocabId": "R6:SHE WAITED UNTIL THE APPLAUSE HAD DIED DOWN",
-      "explain": "口說表達「SHE WAITED UNTIL THE APPLAUSE HAD DIED DOWN」(phr.)：她等到掌聲漸漸平息。例句：She waited until the applause had died down.（她等到掌聲漸漸平息。）"
+      "explain": "She waited until the applause had died down (phr.)：她等到掌聲漸漸平息。"
     },
     {
       "type": "spell",
@@ -32599,7 +32599,7 @@
       "ans": "EUI",
       "speak": "interruption",
       "vocabId": "R6:INTERRUPTION",
-      "explain": "INTERRUPTION (n.)：使原活動暫時中斷的事件。填空答案為「EUI」。例句：The interruption made her lose her place.（這次打斷使她忘了讀到哪裡。）"
+      "explain": "INTERRUPTION (n.)：使原活動暫時中斷的事件。例句：The interruption made her lose her place.（這次打斷使她忘了讀到哪裡。）"
     },
     {
       "type": "choice",
@@ -32703,7 +32703,7 @@
       "ans": "A PROVISIONAL ARRANGEMENT",
       "speak": "a provisional arrangement",
       "vocabId": "R6:A PROVISIONAL ARRANGEMENT",
-      "explain": "口說表達「A PROVISIONAL ARRANGEMENT」(phr.)：還可能調整的暫定安排。例句：This is a provisional arrangement for the first week.（這是第一週暫定安排。）"
+      "explain": "a provisional arrangement (phr.)：還可能調整的暫定安排。例句：This is a provisional arrangement for the first week.（這是第一週暫定安排。）"
     },
     {
       "type": "voice",
@@ -32714,7 +32714,7 @@
       "ans": "WE CAN ADAPT THE ACTIVITY WITHOUT ABANDONING ITS PURPOSE",
       "speak": "we can adapt the activity without abandoning its purpose",
       "vocabId": "R6:WE CAN ADAPT THE ACTIVITY WITHOUT ABANDONING ITS PURPOSE",
-      "explain": "口說表達「WE CAN ADAPT THE ACTIVITY WITHOUT ABANDONING ITS PURPOSE」(phr.)：可以調整活動而不放棄目的。例句：We can adapt the activity without abandoning its purpose.（可以調整活動而不放棄目的。）"
+      "explain": "We can adapt the activity without abandoning its purpose (phr.)：可以調整活動而不放棄目的。"
     },
     {
       "type": "spell",
@@ -32734,7 +32734,7 @@
       "ans": "FEE",
       "speak": "unforeseen",
       "vocabId": "R6:UNFORESEEN",
-      "explain": "UNFORESEEN (adj.)：事前沒有預料到的。填空答案為「FEE」。例句：Due to unforeseen circumstances, the event has been canceled.（由於無法預料的情況，活動已被取消。）"
+      "explain": "UNFORESEEN (adj.)：事前沒有預料到的。例句：An unforeseen delay changed our plans.（未料到的延誤改變我們的計畫。）"
     },
     {
       "type": "choice",
@@ -32744,8 +32744,8 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "Do I need a tie? No, just something reasonably smart.",
       "options": [
-        "A. 完全沒有衣著要求，任何穿著都可以。",
-        "B. 一定要領帶，而且只能選黑色。",
+        "A. 一定要領帶，而且只能選黑色。",
+        "B. 完全沒有衣著要求，任何穿著都可以。",
         "C. 不必領帶，穿得適度整齊即可。",
         "D. 只有領帶需要整齊，其他衣服不重要。"
       ],
@@ -32838,7 +32838,7 @@
       "ans": "A DISTINCTIVE PIECE OF CLOTHING",
       "speak": "a distinctive piece of clothing",
       "vocabId": "R6:A DISTINCTIVE PIECE OF CLOTHING",
-      "explain": "口說表達「A DISTINCTIVE PIECE OF CLOTHING」(phr.)：具有鮮明辨識特徵的衣物。例句：A distinctive piece of clothing helped identify the character.（有鮮明特徵的衣物幫助辨識角色。）"
+      "explain": "a distinctive piece of clothing (phr.)：具有鮮明辨識特徵的衣物。例句：A distinctive piece of clothing helped identify the character.（有鮮明特徵的衣物幫助辨識角色。）"
     },
     {
       "type": "voice",
@@ -32849,7 +32849,7 @@
       "ans": "THE COSTUME SHOULD HELP THE AUDIENCE RECOGNISE THE CHARACTER",
       "speak": "the costume should help the audience recognise the character",
       "vocabId": "R6:THE COSTUME SHOULD HELP THE AUDIENCE RECOGNISE THE CHARACTER",
-      "explain": "口說表達「THE COSTUME SHOULD HELP THE AUDIENCE RECOGNISE THE CHARACTER」(phr.)：戲服應幫助觀眾辨識角色。例句：The costume should help the audience recognise the character.（戲服應幫助觀眾辨識角色。）"
+      "explain": "The costume should help the audience recognise the character (phr.)：戲服應幫助觀眾辨識角色。"
     },
     {
       "type": "spell",
@@ -32869,7 +32869,7 @@
       "ans": "SNI",
       "speak": "distinctive",
       "vocabId": "R6:DISTINCTIVE",
-      "explain": "DISTINCTIVE (adj.)：特徵鮮明而容易辨認的。填空答案為「SNI」。例句：The distinctive collar appears in every portrait.（每幅肖像都能看到那個特別的衣領。）"
+      "explain": "DISTINCTIVE (adj.)：特徵鮮明而容易辨認的。例句：The distinctive collar appears in every portrait.（每幅肖像都能看到那個特別的衣領。）"
     },
     {
       "type": "choice",
@@ -32880,8 +32880,8 @@
       "speak": "The arrow points to the car park, not to the building entrance.",
       "options": [
         "A. 箭頭表示停車場和建築入口都在前方。",
-        "B. 箭頭指停車場內的建築入口。",
-        "C. 箭頭指建築入口，停車場在旁邊。",
+        "B. 箭頭指建築入口，停車場在旁邊。",
+        "C. 箭頭指停車場內的建築入口。",
         "D. 箭頭指停車場，不是建築入口。"
       ],
       "ans": "D",
@@ -32973,7 +32973,7 @@
       "ans": "UPHILL",
       "speak": "uphill",
       "vocabId": "R6:UPHILL",
-      "explain": "口說表達「UPHILL」(adj.)：朝上坡方向的。例句：The uphill section starts just beyond the cottages.（上坡路段從小屋再過去一點開始。）"
+      "explain": "uphill (adj.)：朝上坡方向的。例句：The uphill section starts just beyond the cottages.（上坡路段從小屋再過去一點開始。）"
     },
     {
       "type": "voice",
@@ -32984,7 +32984,7 @@
       "ans": "LET US RETURN TO THAT FAMILIAR JUNCTION",
       "speak": "let us return to that familiar junction",
       "vocabId": "R6:LET US RETURN TO THAT FAMILIAR JUNCTION",
-      "explain": "口說表達「LET US RETURN TO THAT FAMILIAR JUNCTION」(phr.)：我們先回到那個熟悉的路口。。例句：Let us return to that familiar junction.（我們先回到那個熟悉的路口。。）"
+      "explain": "Let us return to that familiar junction (phr.)：我們先回到那個熟悉的路口。。"
     },
     {
       "type": "spell",
@@ -33004,7 +33004,7 @@
       "ans": "SII",
       "speak": "visibility",
       "vocabId": "R6:VISIBILITY",
-      "explain": "VISIBILITY (n.)：能見度；可看清的程度。填空答案為「SII」。例句：Poor visibility made the distant tower hard to recognise.（能見度差，遠處的塔不容易辨認。）"
+      "explain": "VISIBILITY (n.)：能見度；可看清的程度。例句：Poor visibility made the distant tower hard to recognise.（能見度差，遠處的塔不容易辨認。）"
     },
     {
       "type": "choice",

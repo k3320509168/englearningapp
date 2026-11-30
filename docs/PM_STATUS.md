@@ -1,6 +1,6 @@
 # PM_STATUS.md — 目前進度、已定案決策、未解決問題（接任大腦：Antigravity）
 
-最後更新：2026-11-30 01:20。**開工必讀**（順序：`AGENTS.md` → `docs/TEAM.md` → 本文件 → `docs/COLLAB.md`）。
+最後更新：2026-11-30 15:28。**開工必讀**（順序：`AGENTS.md` → `docs/TEAM.md` → 本文件 → `docs/COLLAB.md`）。
 本文件取代零散的「下一步」：決策寫第 2 節，未解決的都在第 4、5 節，做完就打勾並在 COLLAB 留言。
 
 ## 2026-11-28 製作人最新分工
@@ -15,7 +15,8 @@
      - `SAVE_VERSION = 29`；[saveStore.ts](../src/store/saveStore.ts) 追蹤底層 `localStorage.setItem` 寫入狀態（`didLastSavePersist`），[TransferModal.tsx](../src/components/TransferModal.tsx) 與 [LearningGrowthPanel.tsx](../src/components/LearningGrowthPanel.tsx) 依 `reopenedFlag` 排除曝光題面重開題目不計入首次陌生檢核分數並保留原子寫入保護（[transferModal.test.tsx](../src/game/transferModal.test.tsx)）。
      - **LE-04 全九區（A1～C2）擴充**：於 A2～B2 新增 5 個 `core:false` 非守門文法標籤與 15 題雙維（`family`＋`context`）相異題組，[reviewContexts.ts](../src/game/reviewContexts.ts) 現覆蓋全九區 **27 題組**（[reviewContexts.test.ts](../src/store/reviewContexts.test.ts) 全數驗證）。
      - **LE-06**：[openTasks.ts](../src/game/openTasks.ts) 雙件任務（`caravan-negotiation`、`archive-dispatch`）採保守三態評估與結構驗證，[OpenWritingTaskPanel.tsx](../src/components/OpenWritingTaskPanel.tsx) 具備 ASR 代次防護；並已於 [e2e/caravan.spec.ts](../e2e/caravan.spec.ts) 完成 375×812／1366×768／1920×1080 真 Chrome 完整互動與 Growth 分頁呈現回歸。
-  - **驗收狀態**：`npx tsc -b`、`npm run lint`（情境題 7 題、正式複習情境 27 題、15,003 題結構檢查、405 題選項長度檢查、`build.mjs --check`）、`npm run validate:questions`（15,865 題 0 誤）、`npx vitest run`（**70 檔／589 測試全過**）、`BASE_PATH=/englearningapp/ npm run build` 與涵蓋 R7／R8 專題題池之 `skill-boss`、`gate-trial`、`mode-entrances` 均通過（另全 14 支主線／副本於 `191d92e` 通過 169+2、`bd36ea5` 通過 82+2）。仍待實機環境／後續階段：實機手機觸控與 Safari、真人收音、真實 Supabase 跨裝置帳號、LE-07 真人前後測樣本，以及其餘檔案剩餘 `292` 筆掃描訊號（R7／R8 尚餘 202 筆，`043～058` 已歸 **0**）分批續審。
+  4. **真實 Chrome 互動實測與介面排版微調（commit `79d64ff`）**：直接透過 Google Chrome 針對建置預覽進行桌機 `1366×768` 與手機 `375×812` 全互動流程實測（創角→序幕→十連召喚→圖鑑搜尋→商隊→程度測驗→`P-1` 戰前情報→答題→錯題複習重試→擊敗結算），修復發現的 5 項體驗細節：(a) [Modal.tsx](../src/components/Modal.tsx)／[CharacterModal.tsx](../src/components/CharacterModal.tsx) 新增固定 `.modal-foot` 操作列並修正 `.creator-preview` sticky `top: 0`；(b) [SummonModal.tsx](../src/components/SummonModal.tsx) 移除重複 `scrollIntoView` 並微調結果卡片間距，消除十連成果頂部錢包列裁半；(c) [index.css](../src/index.css) 精簡手機版 `.is-battle .lesson` 間距使底部勾選框完整納入 `812px` 視窗；(d) 圖鑑搜尋框 `.codex-search-input` 改用 `--font-body`、放大清除鈕／機率詳情／程度測驗晶片高度；(e) [MainScene.ts](../src/game/MainScene.ts) 微調戰鬥關卡標題為 `18px`（`y=92`）。
+  - **驗收狀態**：`npx tsc -b`、`npm run lint`（情境題 7 題、正式複習情境 27 題、15,003 題結構檢查、405 題選項長度檢查、`build.mjs --check`）、`npm run validate:questions`（15,865 題 0 誤）、`npx vitest run`（**70 檔／589 測試全過**）、`BASE_PATH=/englearningapp/ npm run build`（`2.04s`）、Playwright UI／模式／效能回歸（`caravan` 3/3、`lazy-recovery` 2/2、`mode-entrances` 36/36、`placement-review` 3/3、`performance` 2/2；受控手機弱網預覽樣本 FCP `1284 ms`、商隊首題 `2410.7 ms`、傳輸 `758,122` bytes；桌面 `fcpMs: 204 ms`、`1,112,727` bytes，見 [performance.json](question-bank-qa/learning-20261122/performance.json)）全數通過（另有 `191d92e` 全 14 支 169+2 與 `bd36ea5` 82+2 完整紀錄；`79d64ff` 後 `mainline.spec.ts` 抽跑 `Pre-A1 375x812` 1/1 通過）。仍待實機環境／後續階段：實機手機觸控與 Safari、真人收音、真實 Supabase 跨裝置帳號、LE-07 真人前後測樣本，以及其餘檔案剩餘 `292` 筆掃描訊號（R7／R8 尚餘 202 筆，`043～058` 維持 **0**）分批續審。
 
 下方日期條目保留歷史分工與測試紀錄。
 

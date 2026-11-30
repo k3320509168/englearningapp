@@ -44,3 +44,67 @@ it('normalizes typographic apostrophes consistently for speech answers and vocab
   expect(vocab[q.vocabId].word).toBe(q.speak);
  } finally {rmSync(dir,{recursive:true,force:true});}
 });
+
+it('merges source updates into a >500KB existing r6.json while keeping external items and vocab', () => {
+ const dir = mkdtempSync(join(tmpdir(), 'enggame-bank-r6merge-'));
+ try {
+  mkdirSync(join(dir, 'scripts/question-bank/sources'), { recursive: true });
+  mkdirSync(join(dir, 'src/game/questions/bank'), { recursive: true });
+  const data = {
+   6: {
+    reading: [[2, 'Updated source reading prompt', 'Updated right|Updated wrong 1|Updated wrong 2|Updated wrong 3', 'updated explain']],
+   },
+  };
+  writeFileSync(join(dir, 'scripts/question-bank/sources/001-fixture.mjs'), `export const data=${JSON.stringify(data)};`);
+  const existing = {
+   normal: [
+    {
+     type: 'choice', skill: 'reading', difficulty: 1, knowledgeType: 'discourse',
+     desc: 'Updated source reading prompt',
+     options: ['A. Old wrong 1', 'B. Old wrong 2', 'C. Old wrong 3', 'D. Old right'],
+     ans: 'D', explain: 'old explain',
+    },
+    {
+     type: 'choice', skill: 'reading', difficulty: 1, knowledgeType: 'discourse',
+     desc: 'External preserved question',
+     options: ['A. Keep', 'B. Other 1', 'C. Other 2', 'D. Other 3'],
+     ans: 'A', explain: 'x'.repeat(520000),
+    },
+   ],
+   boss: [],
+  };
+  writeFileSync(join(dir, 'src/game/questions/bank/r6.json'), JSON.stringify(existing, null, 2));
+  writeFileSync(join(dir, 'src/game/questions/bank/vocab-r6.json'), '{"KEEP":true}');
+  const result = spawnSync(process.execPath, [builder], { cwd: dir, encoding: 'utf8' });
+  expect(result.status, result.stderr).toBe(0);
+  const merged = JSON.parse(readFileSync(join(dir, 'src/game/questions/bank/r6.json'), 'utf8'));
+  expect(merged.normal).toHaveLength(2);
+  expect(merged.normal[0].ans).toBe('D');
+  expect(merged.normal[0].options[3]).toBe('D. Updated right');
+  expect(merged.normal[0].explain).toBe('updated explain');
+  expect(merged.normal[1].desc).toBe('External preserved question');
+  expect(readFileSync(join(dir, 'src/game/questions/bank/vocab-r6.json'), 'utf8')).toBe('{"KEEP":true}');
+ } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+it('aborts cleanly before overwriting when an existing >500KB r6.json has invalid JSON', () => {
+ const dir = mkdtempSync(join(tmpdir(), 'enggame-bank-r6corrupt-'));
+ try {
+  mkdirSync(join(dir, 'scripts/question-bank/sources'), { recursive: true });
+  mkdirSync(join(dir, 'src/game/questions/bank'), { recursive: true });
+  const data = {
+   6: {
+    reading: [[1, 'Source reading prompt', 'Right|Wrong 1|Wrong 2|Wrong 3', 'explain']],
+   },
+  };
+  writeFileSync(join(dir, 'scripts/question-bank/sources/001-fixture.mjs'), `export const data=${JSON.stringify(data)};`);
+  const brokenR6 = '{"normal":[' + ' '.repeat(520000);
+  writeFileSync(join(dir, 'src/game/questions/bank/r6.json'), brokenR6);
+  writeFileSync(join(dir, 'src/game/questions/bank/vocab-r6.json'), '{"KEEP":true}');
+  const result = spawnSync(process.execPath, [builder], { cwd: dir, encoding: 'utf8' });
+  expect(result.status).not.toBe(0);
+  expect(result.stderr).toContain('r6: invalid existing');
+  expect(readFileSync(join(dir, 'src/game/questions/bank/r6.json'), 'utf8')).toBe(brokenR6);
+  expect(readFileSync(join(dir, 'src/game/questions/bank/vocab-r6.json'), 'utf8')).toBe('{"KEEP":true}');
+ } finally { rmSync(dir, { recursive: true, force: true }); }
+});

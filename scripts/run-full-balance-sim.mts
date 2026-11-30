@@ -63,7 +63,7 @@ for (const growth of GROWTHS) {
   }
 }
 
-report += `\n本輪僅抽樣A1、B1+、C2，不是全九區驗收。主角/英雄同資源對照與大BOSS勝率未測，不作結論。\n`;
+report += `\n抽樣參數：REGIONS='0,4,8'（A1／B1+／C2，每區一般關 6 次地圖抽樣＝96 場、終王 12 次抽樣，預設單一種子），不是全九區或多隨機種子驗收；其中 bare 模型仍含推薦等級、轉職、隊伍與技能操作。主角/英雄同資源對照與大BOSS勝率未測，不作結論。\n`;
 
 fs.writeFileSync('docs/FULL_BALANCE_SIMULATION_REPORT.md', report, 'utf8');
 console.log('模擬報告已輸出至: docs/FULL_BALANCE_SIMULATION_REPORT.md');

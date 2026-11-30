@@ -474,6 +474,8 @@ button { font: inherit; color: inherit; }
   justify-content: center;
   animation: slide-up 0.18s ease-out;
 }
+.lesson-card .btn-small,
+.lesson-head .btn-small { min-height: 44px; }
 .lesson-card p { margin: 0; }
 .lesson-word { font-family: var(--font-word); font-size: clamp(30px, 6vw, 40px); font-weight: 700; }
 .lesson-meaning { font-size: 20px; color: var(--accent); font-weight: 700; }
@@ -526,6 +528,7 @@ button { font: inherit; color: inherit; }
   border-bottom: var(--px) solid var(--ink);
 }
 .modal-head h2 { margin: 0; font-family: var(--font-ui); font-size: 20px; color: var(--accent); }
+.modal-head .btn-small { min-width: 44px; min-height: 44px; }
 .modal-body {
   flex: 1 1 auto;
   overflow-y: auto;
@@ -1924,6 +1927,7 @@ html[data-reduce-motion] .member-hp.is-low::after { animation: none; }
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 44px;
   padding: 6px 10px;
   border: 2px solid var(--ink);
   border-radius: 6px;
@@ -2242,7 +2246,7 @@ html[data-reduce-motion] .confetti, html[data-reduce-motion] .celebrate-rays { d
 .voice-test-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px; }
 .voice-test-title { font-size: 13px; font-weight: 700; color: #ffd15c; }
 .voice-note { margin: 2px 0 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
-.inline-say { min-height: 32px; padding: 2px 8px; margin-left: 4px; vertical-align: middle; font-size: 13px; }
+.inline-say { min-width: 44px; min-height: 44px; padding: 6px 10px; margin-left: 4px; vertical-align: middle; font-size: 13px; }
 .submit-row { display: flex; align-items: center; justify-content: center; gap: 10px; }
 .submit-row .kbd-hint { flex: 1; }
 .vkbd-enter { background: var(--panel-3); }
@@ -2989,7 +2993,7 @@ html[data-reduce-motion] .wheel-bulbs i { animation: none !important; }
 /* 地圖下方操作按鈕（加大且質感提升） */
 .quick-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 6px 0; }
 .today-chip {
-  display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 14px;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 14px;
   border: 2px solid #2f3663; border-radius: 8px; background: linear-gradient(180deg, #262c54 0%, #1a1e3d 100%);
   color: #f0f3ff; font-family: var(--font-body); font-size: 14px; font-weight: 600;
   box-shadow: 0 3px 0 #0d1024, 0 4px 10px rgba(0, 0, 0, 0.4);
@@ -3006,7 +3010,7 @@ html[data-reduce-motion] .wheel-bulbs i { animation: none !important; }
 .today-chip.is-placement { border-color: #38bdf8; color: #bae6fd; }
 .today-chip.is-wheel { border-color: #ff5af0; color: #ffd1f8; box-shadow: 0 3px 0 #831843, 0 0 12px rgba(255, 90, 240, 0.35); }
 @media (max-width: 560px) {
-  .quick-row .today-chip { flex: 1 1 45%; justify-content: center; min-height: 42px; font-size: 13.5px; }
+  .quick-row .today-chip { flex: 1 1 45%; justify-content: center; min-height: 44px; font-size: 13.5px; }
 }
 
 /* 鍛造坊分類與重點說明 */

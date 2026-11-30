@@ -9,6 +9,8 @@ import { PROLOGUE, REGIONS } from './regions';
 import { PROLOGUE_CLEAR_STORY } from './story';
 import { continueTarget } from './notices';
 import { loadBank } from './questions/bank/loader';
+import { getQuestionRevisions, hasSavedQuestionRecords } from './questionRevisionRegistry';
+import { syncSavedQuestionRevisions } from './syncQuestionRevisions';
 
 // 從地圖（Phaser 圓點或 React 按鈕）開始關卡的共用入口。
 // 場景切換由 MapScene 訂閱 battleStore.active 處理，React 與 Phaser 不必互相呼叫。
@@ -33,7 +35,9 @@ export function beginLevel(levelKey: string, fromStage?: number) {
 
   const start = () => useBattleStore.getState().startLevel(levelKey, voiceTransform(), fromStage);
   const region = Math.max(0, LEVELS.indexOf(levelKey));
-  if (levelKey === PROLOGUE.id || isBankLoaded(region)) {
+  const needsBank = levelKey !== PROLOGUE.id && !isBankLoaded(region);
+  const needsRevisions = !getQuestionRevisions() && hasSavedQuestionRecords(useSaveStore.getState());
+  if (!needsBank && !needsRevisions) {
     start();
     return;
   }
@@ -55,7 +59,10 @@ export function beginLevel(levelKey: string, fromStage?: number) {
   });
   cancelPendingLevel = finish;
   setLoading(true);
-  void loadBank(region).then(() => {
+  void Promise.all([
+    needsBank ? loadBank(region) : Promise.resolve(),
+    needsRevisions ? syncSavedQuestionRevisions().catch(() => {}) : Promise.resolve(),
+  ]).then(() => {
     if (cancelled) return;
     finish();
     start();

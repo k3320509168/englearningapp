@@ -3,6 +3,7 @@ import type { SupabaseClient, User } from '@supabase/supabase-js';
 import { create } from 'zustand';
 import { applyDailyEvent, refreshDaily, refreshWeekly } from '../game/daily';
 import { SAVE_VERSION, initialSave, migrateSave, useSaveStore } from '../store/saveStore';
+import { getQuestionRevisions, hasSavedQuestionRecords } from '../game/questionRevisionRegistry';
 
 // 雲端存檔（Supabase）：登入是選擇性的，不登入照常玩、存檔只在這個瀏覽器。
 // 登入後存檔自動上傳；換裝置登入時下載。兩邊都有新進度時，讓玩家選要留哪一份。
@@ -161,9 +162,16 @@ export async function uploadNow(expectedCloudTime?: string | null): Promise<void
 }
 
 // 用雲端的存檔取代這台裝置的存檔（舊版存檔會自動轉換）
-export async function applyCloud(snapshot: CloudSnapshot): Promise<void> {
+export async function applyCloud(snapshot: CloudSnapshot, expectedLocal = localStorage.getItem(SAVE_KEY)): Promise<void> {
   const user = useCloudStore.getState().user;
   const generation = authGeneration;
+  if (!getQuestionRevisions() && snapshot.data && typeof snapshot.data === 'object' && hasSavedQuestionRecords(snapshot.data.state)) {
+    await import('../game/questionRevisions');
+    if (generation !== authGeneration || useCloudStore.getState().user?.id !== user?.id) return;
+  }
+  if (localStorage.getItem(SAVE_KEY) !== expectedLocal) {
+    return showConflict(snapshot, '這台裝置已有更新，請重新比較兩份存檔。');
+  }
   const data = parseSaveCode(JSON.stringify(snapshot.data));
   if (!data) {
     setCloud({ status: 'error', error: unreadableSave });
@@ -201,7 +209,7 @@ export async function resolveConflict(keep: 'local' | 'cloud'): Promise<void> {
     if (localStorage.getItem(SAVE_KEY) !== localBefore) {
       return showConflict(latest, '這台裝置已有更新，請重新比較兩份存檔。');
     }
-    await applyCloud(latest);
+    await applyCloud(latest, localBefore);
   } catch (e) {
     if (current()) setCloud({ status: 'error', error: e instanceof Error ? e.message : String(e) });
   }
@@ -379,6 +387,7 @@ export function parseSaveCode(code: string): { state: Record<string, unknown>; v
 }
 
 export async function importSave(data: { state: Record<string, unknown>; version: number }) {
+  if (!getQuestionRevisions() && hasSavedQuestionRecords(data.state)) await import('../game/questionRevisions');
   localStorage.setItem(SAVE_KEY, JSON.stringify(data));
   await useSaveStore.persist.rehydrate();
   useSaveStore.getState().ensureDaily();

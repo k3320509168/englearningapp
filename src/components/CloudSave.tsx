@@ -119,7 +119,7 @@ export function BackupSection() {
     setMsg('');
     setRestoreError(false);
     if (!file) return;
-    void file.text().then(text => {
+    void Promise.all([file.text(), import('../game/questionRevisions')]).then(([text]) => {
       if (request === selection.current) setLoaded(parseSaveCode(text));
     }, () => {
       if (request === selection.current) setLoaded(null);

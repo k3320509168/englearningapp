@@ -1,4 +1,5 @@
 import revisions from './questions/revisions-v25.json';
+import { registerQuestionRevisions } from './questionRevisionRegistry';
 import type { Question } from './types';
 const patches = revisions as Record<string, Question>;
 
@@ -15,3 +16,5 @@ export const revisedLexicalKeys = Object.entries(patches).flatMap(([old, questio
     ? [[`w:${previous.toLowerCase()}`, `w:${question.speak.toLowerCase()}`] as const]
     : [];
 });
+
+registerQuestionRevisions({ revisedQuestion, revisedLexicalKeys });

@@ -25,8 +25,9 @@ export default function ReviewModal() {
   const total = Object.keys(mistakes).length;
   const sweepTickets = useSaveStore(s => s.sweepTickets);
   const [, setVocabTick] = useState(0);
-  // 開啟複習視窗時才按需載入全域詞庫，確保跨區錯題可顯示「打開單字字典」按鈕
+  // 開啟複習視窗時才按需載入全域詞庫，確保跨區錯題可顯示「打開單字字典」按鈕；同時就地修訂可能剛從他處讀入的舊題鍵
   useEffect(() => {
+    useSaveStore.getState().reconcileRevisions();
     let cancelled = false;
     void loadGeneratedVocab().then(() => {
       if (!cancelled) setVocabTick(v => v + 1);

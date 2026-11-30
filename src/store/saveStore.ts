@@ -2,7 +2,8 @@ import { appendLearningEvidenceList, sanitizeLearningEvidence } from '../game/le
 import type { LearningEvidence } from '../game/learningEvidence';
 import { appendOpenAssessmentList, sanitizeOpenAssessments } from '../game/openTasks';
 import type { OpenAssessment } from '../game/openTasks';
-import { revisedLexicalKeys, revisedQuestion } from '../game/questionRevisions';
+import { getQuestionRevisions } from '../game/questionRevisionRegistry';
+import type { QuestionRevisionPatcher } from '../game/questionRevisionRegistry';
 import { allowance, allowanceCap, catchupXp, frontierRecommendedLevel, isCatchupSource } from '../game/xpCatchup';
 import { firstClearXp, learningXp } from '../game/experiencePool';
 import { emptyMapMastery, masteryReady, recordMastery, MASTERY_PACKS } from '../game/mapMastery';
@@ -311,6 +312,8 @@ interface SaveActions {
   appendLearningEvidence: (entry: LearningEvidence) => void;
   recordTransferProgress: (flags: readonly string[], evidence?: LearningEvidence) => void;
   recordOpenAssessment: (entry: OpenAssessment) => void;
+  /** 當題庫修訂補丁在首屏之後才背景載入完成時，就地修補已保存的知識點、圖鑑與錯題紀錄。 */
+  reconcileRevisions: () => void;
   resetProgress: () => void; // 全部歸零，從建立主角重新開始
 }
 
@@ -466,6 +469,67 @@ export const SHARD_QUIZ_COUNT = 5;
 export const SHARD_QUIZ_PER = 2;
 export const SHARD_QUIZ_MAX = 10;
 
+/**
+ * 套用題庫修訂補丁至知識點、圖鑑與錯題紀錄；若完全無需變更則回傳 null，避免多餘寫入與重繪。
+ */
+function applyQuestionRevisions(
+  sourceKnowledge: SaveData['knowledge'],
+  sourceCodex: SaveData['codex'],
+  sourceMistakes: SaveData['mistakes'],
+  patcher: QuestionRevisionPatcher,
+): Pick<SaveData, 'knowledge' | 'codex' | 'mistakes'> | null {
+  let changed = false;
+  let knowledge = sourceKnowledge;
+  for (const [previous, current] of patcher.revisedLexicalKeys) {
+    const record = knowledge[previous];
+    if (!record) continue;
+    if (!changed && knowledge === sourceKnowledge) knowledge = { ...sourceKnowledge };
+    knowledge[current] ??= record;
+    delete knowledge[previous];
+    changed = true;
+  }
+
+  let codexChanged = false;
+  const codex: SaveData['codex'] = {};
+  for (const [originalKey, record] of Object.entries(sourceCodex)) {
+    const question = patcher.revisedQuestion(record.question);
+    const key = question === record.question ? originalKey : questionKey(question);
+    const previous = codex[key];
+    if (question !== record.question || previous) codexChanged = true;
+    codex[key] = previous ? {
+      ...record,
+      question,
+      correct: previous.correct + record.correct,
+      wrong: previous.wrong + record.wrong,
+      firstSeenAt: Math.min(previous.firstSeenAt, record.firstSeenAt),
+    } : { ...record, question };
+  }
+
+  let mistakesChanged = false;
+  const mistakes: SaveData['mistakes'] = {};
+  for (const [originalKey, record] of Object.entries(sourceMistakes)) {
+    const question = patcher.revisedQuestion(record.question);
+    const key = question === record.question ? originalKey : questionKey(question);
+    const previous = mistakes[key];
+    if (question !== record.question || previous) mistakesChanged = true;
+    mistakes[key] = previous ? {
+      ...record,
+      question,
+      wrongCount: previous.wrongCount + record.wrongCount,
+      lastWrongAt: Math.max(previous.lastWrongAt, record.lastWrongAt),
+      box: Math.min(previous.box, record.box),
+      dueAt: Math.min(previous.dueAt, record.dueAt),
+    } : { ...record, question };
+  }
+
+  if (!changed && !codexChanged && !mistakesChanged) return null;
+  return {
+    knowledge,
+    codex: codexChanged ? codex : sourceCodex,
+    mistakes: mistakesChanged ? mistakes : sourceMistakes,
+  };
+}
+
 export function migrateSave(persisted: unknown, version: number): SaveData {
   const data = (isPlainObject(persisted) ? persisted : {}) as Partial<SaveData> & { hero?: HeroId };
   // 每次升級都只「新增欄位」，所以用預設值補齊即可。
@@ -602,28 +666,16 @@ export function migrateSave(persisted: unknown, version: number): SaveData {
   migrated.knowledge = Object.fromEntries(Object.entries(migrated.knowledge)
     .filter(([, r]) => isPlainObject(r) && Array.isArray(r.wins) && r.wins.every(Number.isFinite) && Number.isFinite(r.dueAt)
       && (r.items === undefined || (Array.isArray(r.items) && r.items.every(i => typeof i === 'string')))));
-  // 保留修訂詞彙的學習進度；已有新紀錄時以新紀錄為準，避免誤算跨日熟練。
-  for (const [previous, current] of revisedLexicalKeys) {
-    const record = migrated.knowledge[previous];
-    if (!record) continue;
-    migrated.knowledge[current] ??= record;
-    delete migrated.knowledge[previous];
+  // 保留修訂詞彙的學習進度與已保存的錯題／圖鑑；若補丁尚未在首屏載入，改由背景載入後呼叫 reconcileRevisions 就地套用。
+  const patcher = getQuestionRevisions();
+  if (patcher) {
+    const patched = applyQuestionRevisions(migrated.knowledge, migrated.codex, migrated.mistakes, patcher);
+    if (patched) {
+      migrated.knowledge = patched.knowledge;
+      migrated.codex = patched.codex;
+      migrated.mistakes = patched.mistakes;
+    }
   }
-  // v25：題目修訂也更新已保存的錯題／圖鑑；保留累計成績，不讓舊題繼續誤導。
-  const codex: SaveData['codex'] = {};
-  for (const [originalKey, record] of Object.entries(migrated.codex)) {
-    const question = revisedQuestion(record.question), key = question === record.question ? originalKey : questionKey(question), previous = codex[key];
-    codex[key] = previous ? { ...record, question, correct: previous.correct + record.correct, wrong: previous.wrong + record.wrong,
-      firstSeenAt: Math.min(previous.firstSeenAt, record.firstSeenAt) } : { ...record, question };
-  }
-  migrated.codex = codex;
-  const mistakes: SaveData['mistakes'] = {};
-  for (const [originalKey, record] of Object.entries(migrated.mistakes)) {
-    const question = revisedQuestion(record.question), key = question === record.question ? originalKey : questionKey(question), previous = mistakes[key];
-    mistakes[key] = previous ? { ...record, question, wrongCount: previous.wrongCount + record.wrongCount,
-      lastWrongAt: Math.max(previous.lastWrongAt, record.lastWrongAt), box: Math.min(previous.box, record.box), dueAt: Math.min(previous.dueAt, record.dueAt) } : { ...record, question };
-  }
-  migrated.mistakes = mistakes;
   // v17 之前沒有知識點：圖鑑裡答對過的都算「已學」（第一次見到的時間算一次成功）；已開放的區域視為打倒過魔王
   if (version >= 1 && version < 17) {
     for (const c of Object.values(migrated.codex)) {
@@ -755,10 +807,11 @@ export const useSaveStore = create<SaveData & SaveActions>()(
         setMicAsked: () => set({ micAsked: true }),
 
         recordMapLearning: (map, q, fallback) => set(s => {
-          const day = localDate(), key = knowledgeKey(q), item = `${q.type}|${q.desc}|${q.speak ?? ''}`;
+          const question = getQuestionRevisions()?.revisedQuestion(q) ?? q;
+          const day = localDate(), key = knowledgeKey(question), item = `${question.type}|${question.desc}|${question.speak ?? ''}`;
           const today = Object.values(s.mapMastery).filter(m => m.day === day);
-          if (today.reduce((n, m) => n + (m.dailyKnowledge[key] ?? 0), 0) >= 2 || today.some(m => m.dailyItems.includes(item))) return {};
-          return { mapMastery: { ...s.mapMastery, [map]: recordMastery(s.mapMastery[map], q, day, fallback) } };
+          if (today.reduce((n, m) => n + (m.dailyKnowledge[key] ?? 0), 0) >= 2 || today.some(m => m.dailyItems.includes(item))) return s;
+          return { mapMastery: { ...s.mapMastery, [map]: recordMastery(s.mapMastery[map], question, day, fallback) } };
         }),
         recordMapStage: (map, stageInMap) => set(s => {
           if (!Number.isInteger(stageInMap) || stageInMap < 0 || stageInMap >= 20) return {};
@@ -779,13 +832,14 @@ export const useSaveStore = create<SaveData & SaveActions>()(
           let reviewed = false;
           let crossDay = false;
           set(s => {
-          const key = questionKey(q);
+          const question = getQuestionRevisions()?.revisedQuestion(q) ?? q;
+          const key = questionKey(question);
           const now = Date.now();
           const prevCodex = s.codex[key];
           const codex = {
             ...s.codex,
             [key]: {
-              question: q,
+              question,
               correct: (prevCodex?.correct ?? 0) + (correct ? 1 : 0),
               wrong: (prevCodex?.wrong ?? 0) + (correct ? 0 : 1),
               firstSeenAt: prevCodex?.firstSeenAt ?? now,
@@ -795,7 +849,7 @@ export const useSaveStore = create<SaveData & SaveActions>()(
           const mistakes = { ...s.mistakes };
           const prev = mistakes[key];
           if (!correct) {
-            mistakes[key] = { question: q, wrongCount: (prev?.wrongCount ?? 0) + 1, lastWrongAt: now, box: 0, dueAt: now };
+            mistakes[key] = { question, wrongCount: (prev?.wrongCount ?? 0) + 1, lastWrongAt: now, box: 0, dueAt: now };
           } else if (prev && review && prev.dueAt <= now) {
             reviewed = true;
             // 答錯的同一天就答對：是很好的立即複習，但還不算記住，明天再考一次
@@ -804,7 +858,7 @@ export const useSaveStore = create<SaveData & SaveActions>()(
             if (box >= SRS_MASTERED_BOX) delete mistakes[key];
             else mistakes[key] = { ...prev, box, dueAt: now + SRS_INTERVALS[box + 1] };
           }
-          const kKey = knowledgeKey(q);
+          const kKey = knowledgeKey(question);
           const k = updateKnowledge(s.knowledge[kKey], correct, counted, now, kKey.startsWith('g:') ? key : undefined);
           crossDay = !!k?.crossDay;
           return { codex, mistakes, ...(k ? { knowledge: { ...s.knowledge, [kKey]: k.rec } } : {}) };
@@ -1535,6 +1589,14 @@ export const useSaveStore = create<SaveData & SaveActions>()(
           const next = appendOpenAssessmentList(s.openAssessments, entry);
           return next === s.openAssessments ? {} : { openAssessments: next };
         }),
+
+        reconcileRevisions: () => {
+          const patcher = getQuestionRevisions();
+          if (!patcher) return;
+          const s = get();
+          const patched = applyQuestionRevisions(s.knowledge, s.codex, s.mistakes, patcher);
+          if (patched) set(patched);
+        },
 
         // 只保留設定、新手引導進度與主角
         // 重置：全部歸零（主角、劇情、提示、設定都清掉），回到建立主角

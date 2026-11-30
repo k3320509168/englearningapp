@@ -181,4 +181,18 @@ it('C1 凌日測光法舊題更新為正式題庫版本並保留錯題進度', a
   const newKnowledge = { wins: [20, 30], dueAt: 300 };
   const both = migrateSave({ ...saved, knowledge: { [oldKnowledgeKey]: previousKnowledge, [newKnowledgeKey]: newKnowledge } }, SAVE_VERSION);
   expect(both.knowledge).toEqual({ [newKnowledgeKey]: newKnowledge });
+
+  useSaveStore.setState({
+    ...initialSave,
+    codex: { [key]: { question: old, correct: 3, wrong: 2, firstSeenAt: 10 } },
+    mistakes: { [key]: { question: old, wrongCount: 2, box: 1, dueAt: 100, lastWrongAt: 50 } },
+    knowledge: { [oldKnowledgeKey]: previousKnowledge },
+  });
+  useSaveStore.getState().reconcileRevisions();
+  expect(useSaveStore.getState().codex[questionKey(fixed)]).toMatchObject({ question: fixed, correct: 3, wrong: 2 });
+  expect(useSaveStore.getState().mistakes[questionKey(fixed)]).toMatchObject({ question: fixed, box: 1, dueAt: 100 });
+  expect(useSaveStore.getState().knowledge).toEqual({ [newKnowledgeKey]: previousKnowledge });
+  const snapCodex = useSaveStore.getState().codex;
+  useSaveStore.getState().reconcileRevisions();
+  expect(useSaveStore.getState().codex).toBe(snapCodex);
 });

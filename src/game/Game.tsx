@@ -4,6 +4,7 @@ import { useBattleStore } from '../store/battleStore';
 import MapToolbar from '../components/MapToolbar';
 import MapLevelBar from '../components/MapLevelBar';
 import { loadBank } from './questions/bank/loader';
+import { syncSavedQuestionRevisions } from './syncQuestionRevisions';
 import CelebrationOverlay from '../components/CelebrationOverlay';
 import TicketWheel from '../components/TicketWheel';
 import { CloudConflict } from '../components/CloudSave';
@@ -104,11 +105,15 @@ export default function Game() {
   useEffect(() => {
     const loginFailed = initCloud();
     // 同時開好幾個分頁：別的分頁存檔時，這裡跟著讀取最新的存檔，避免互相覆蓋（英雄消失、召喚券被刷回來）
-    const onStorage = (e: StorageEvent) => { if (e.key === 'english-rpg-save') void useSaveStore.persist.rehydrate(); };
+    const onStorage = (e: StorageEvent) => {
+      if (e.key !== 'english-rpg-save') return;
+      void Promise.resolve(useSaveStore.persist.rehydrate()).then(() => syncSavedQuestionRevisions()).catch(() => {});
+    };
     window.addEventListener('storage', onStorage);
     backfillMainTitle();
     useSaveStore.getState().ensureDaily();
     const { character, tutorialDone } = useSaveStore.getState();
+    void syncSavedQuestionRevisions().catch(() => {});
     if (!character) useUiStore.getState().openModal('character');
     // 從失敗的登入連結回來：直接打開設定，顯示原因與重新寄送
     else if (loginFailed) useUiStore.getState().openModal('settings');

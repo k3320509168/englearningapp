@@ -1,4 +1,5 @@
 import { preferReviewContext } from '../game/reviewContexts';
+import { getQuestionRevisions } from '../game/questionRevisionRegistry';
 import { retryAid } from '../game/retryAid';
 import { create } from 'zustand';
 import type { Question, QuestionSkill, Stage } from '../game/types';
@@ -303,12 +304,14 @@ const REVIVE_TEXT = '✨ 女神的祝福：全隊復活！';
 const COUNTER_GAUGE_CAP = 0.6;
 const reviveAll = (party: Member[], ratio: number) => party.map(m => ({ ...m, hp: Math.max(1, Math.round(m.maxHp * ratio)) }));
 
+const reviseQuestion = (q: Question): Question => getQuestionRevisions()?.revisedQuestion(q) ?? q;
+
 // 每張三星關卡的第 15 關（小 BOSS）：如果有到期的錯題，換成「復仇魔王」
 function withRevenge(stage: Stage, stageIdx: number, levelIdx: number): Stage {
   if (!stage.bossMode || stageRole(levelIdx, stageIdx) !== 'gate') return stage;
   const due = dueMistakes(save().mistakes, Date.now(), REVENGE_MAX_QUESTIONS);
   if (due.length === 0) return stage;
-  return { name: '復仇魔王', bossMode: true, revenge: true, questions: due.map(m => m.question) };
+  return { name: '復仇魔王', bossMode: true, revenge: true, questions: due.map(m => reviseQuestion(m.question)) };
 }
 
 // 這一關的怪物強度（決定等級、攻擊與行動條速度）：菁英、小 BOSS（第 15 關）、大 BOSS（第 20 關）、區域魔王，一般怪是 undefined
@@ -330,7 +333,7 @@ function pickBossQuestion(exclude: Question | null, levelIdx: number, stageIdx?:
   if (pool.length > 0) {
     const least = Math.min(...pool.map(m => m.box));
     const weakest = pool.filter(m => m.box === least);
-    return weakest[Math.floor(random() * weakest.length)].question;
+    return reviseQuestion(weakest[Math.floor(random() * weakest.length)].question);
   }
   return decks!.boss(stageIdx);
 }
@@ -349,7 +352,10 @@ function buildReviewIndex(levelIdx: number) {
   };
   for (let i = 0; i <= levelIdx; i++) for (const list of regionIndex(i).values()) list.forEach(add);
   // 舊題庫或其他模式學過的字：從圖鑑找題目
-  for (const c of Object.values(save().codex)) if (!index.has(knowledgeKey(c.question))) add(c.question);
+  for (const c of Object.values(save().codex)) {
+    const q = reviseQuestion(c.question);
+    if (!index.has(knowledgeKey(q))) add(q);
+  }
   reviewIndex = index;
 }
 function pickDueReview(exclude: Question | null, types: string[] | null): Question | null {

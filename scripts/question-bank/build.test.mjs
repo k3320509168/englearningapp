@@ -108,3 +108,26 @@ it('aborts cleanly before overwriting when an existing >500KB r6.json has invali
   expect(readFileSync(join(dir, 'src/game/questions/bank/vocab-r6.json'), 'utf8')).toBe('{"KEEP":true}');
  } finally { rmSync(dir, { recursive: true, force: true }); }
 });
+
+it('aborts cleanly before overwriting when a <=500KB truncated or invalid r6.json exists', () => {
+ for (const brokenSmallR6 of ['{"normal":[', '{"wrong":true}']) {
+  const dir = mkdtempSync(join(tmpdir(), 'enggame-bank-r6smallcorrupt-'));
+  try {
+   mkdirSync(join(dir, 'scripts/question-bank/sources'), { recursive: true });
+   mkdirSync(join(dir, 'src/game/questions/bank'), { recursive: true });
+   const data = {
+    6: {
+     reading: [[1, 'Source reading prompt', 'Right|Wrong 1|Wrong 2|Wrong 3', 'explain']],
+    },
+   };
+   writeFileSync(join(dir, 'scripts/question-bank/sources/001-fixture.mjs'), `export const data=${JSON.stringify(data)};`);
+   writeFileSync(join(dir, 'src/game/questions/bank/r6.json'), brokenSmallR6);
+   writeFileSync(join(dir, 'src/game/questions/bank/vocab-r6.json'), '{"KEEP":true}');
+   const result = spawnSync(process.execPath, [builder], { cwd: dir, encoding: 'utf8' });
+   expect(result.status).not.toBe(0);
+   expect(result.stderr).toContain('r6: invalid existing');
+   expect(readFileSync(join(dir, 'src/game/questions/bank/r6.json'), 'utf8')).toBe(brokenSmallR6);
+   expect(readFileSync(join(dir, 'src/game/questions/bank/vocab-r6.json'), 'utf8')).toBe('{"KEEP":true}');
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+ }
+});

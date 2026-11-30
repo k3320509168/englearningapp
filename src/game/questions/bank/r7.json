@@ -1227,9 +1227,9 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "externality",
       "options": [
-        "A. 某產品外殼的材料組成",
-        "B. 某機構自行支付的內部薪資",
-        "C. 某行程最後一站的名稱",
+        "A. 某項產品外殼所採用的表面塗裝材料",
+        "B. 某機構依編制自行負擔的內部人員薪資",
+        "C. 某跨區旅運路線最後停靠的終點站名",
         "D. 某行為對交易或決策以外者造成的影響"
       ],
       "ans": "D",
@@ -1291,10 +1291,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "A gain in efficiency will not necessarily reduce overall consumption if the cheaper service is used more often.",
       "options": [
-        "A. 便宜的服務已被確定不會增加使用。",
+        "A. 費用降幅通常能抑制多數用戶額外增加使用次數。",
         "B. 若便宜後使用更頻繁，效率提升未必降低總消耗。",
-        "C. 效率提高必定使總消耗歸零。",
-        "D. 使用頻率與總消耗永遠無關。"
+        "C. 單位效率提升後，總體資源消耗自然會隨之縮減。",
+        "D. 單次使用頻率起伏與長期總體耗能關係相當微弱。"
       ],
       "ans": "B",
       "explain": "單次效率與使用總量相互影響，not necessarily 保留結果的不確定性。"
@@ -1355,9 +1355,9 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "The pilot’s success is encouraging, though scaling it up would require conditions that the pilot itself did not have to secure.",
       "options": [
-        "A. 試辦成功已保證全市擴大必定成功。",
-        "B. 擴大實施所需條件已全部由試辦證明不重要。",
-        "C. 說話者否認試辦曾產生任何好結果。",
+        "A. 試辦成果相當正面，預期在全市推廣後能延續接近水準。",
+        "B. 擴大推動時所需條件多半已經在試辦階段同步解決。",
+        "C. 說話者認為早期試辦成果過於有限，缺乏參考價值。",
         "D. 試辦成功值得鼓勵，但擴大需要試辦時不必自行確保的條件。"
       ],
       "ans": "D",
@@ -1445,10 +1445,10 @@
       "knowledgeType": "discourse",
       "desc": "【立場】Calling the consultation extensive tells us little about whether it was consequential. What distinction is made?",
       "options": [
-        "A. Short consultations are always more influential.",
-        "B. The consultation’s existence is being denied.",
+        "A. Brief stakeholder hearings carry greater authority in public reviews.",
+        "B. The comment disputes whether public meetings took place at the site.",
         "C. The amount of consultation differs from its influence on decisions.",
-        "D. A long consultation necessarily produces extensive changes."
+        "D. Longer consultation phases tend to produce proportionate policy shifts."
       ],
       "ans": "C",
       "explain": "extensive 指規模，consequential 指有實際影響，兩者不等同。"
@@ -1680,10 +1680,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "The confidence of the delivery should not be confused with the strength of the reasoning.",
       "options": [
-        "A. 說話者主張完全不應評量推理。",
+        "A. 說話者建議評審現場主要針對台風與口條給分。",
         "B. 表達自信不應與推理有力混為一談。",
-        "C. 只要表達自信，推理就必定正確。",
-        "D. 所有有力推理都必須用遲疑語氣說明。"
+        "C. 只要講者表達得夠自信，論點結構就通常相當嚴謹。",
+        "D. 紮實的推理在口頭發表時多半會採用保留的語氣。"
       ],
       "ans": "B",
       "explain": "delivery style 與 reasoning quality 是不同構面。"
@@ -1696,10 +1696,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "A learner may recognise the explanation when it is presented without being able to reconstruct it independently.",
       "options": [
-        "A. 不能重建就表示完全沒有理解任何部分。",
-        "B. 只有看不懂解釋的人才可能自行推理。",
+        "A. 若無法自行重述步驟，便代表學習者還沒有吸收觀念。",
+        "B. 凡是能看懂範例步驟的學生，往往可節省自行重述練習。",
         "C. 學習者可能看得懂現成解釋，卻無法獨立重新說明。",
-        "D. 能看懂解釋就必然能在任何情境重建。"
+        "D. 只要看懂示範解法，通常就能在其他情境獨立重述。"
       ],
       "ans": "C",
       "explain": "recognition 與 independent reconstruction 不等同，也不互斥。"
@@ -1728,10 +1728,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "The example is deliberately atypical because a routine case would allow the misconception to remain unnoticed.",
       "options": [
-        "A. 只要用常規案例就能自動揭露所有誤解。",
-        "B. 說話者認為例子完全不需要和概念相關。",
+        "A. 反覆練習標準常規範例，往往就足夠顯現常見迷思。",
+        "B. 說話者覺得教學舉例主要吸引注意力，不必貼近核心概念。",
         "C. 例子刻意不典型，以免常規案例讓誤解繼續被忽略。",
-        "D. 例子不典型是教師無意間選錯。"
+        "D. 舉例之所以偏離常規，只是講者備課時一時挑選疏忽。"
       ],
       "ans": "C",
       "explain": "非典型案例的目的在揭露原有理解中的問題。"
@@ -1761,9 +1761,9 @@
       "speak": "The feedback is useful to the extent that it changes what the learner can notice, not merely what appears in the next submitted draft.",
       "options": [
         "A. 回饋的價值在於改變學習者能察覺的問題，而不只修好下一份交件。",
-        "B. 只要交件看起來較好，就足以證明所有察覺能力已改變。",
-        "C. 回饋完全不應影響下一份草稿。",
-        "D. 察覺問題與任何寫作表現永遠無關。"
+        "B. 只要下一份修訂稿顯得更流暢，就代表學習者已能自主診斷。",
+        "C. 導師給出的修改回饋主要供後續練習參考，不必急著動到草稿。",
+        "D. 自我覺察與後續文稿品質屬於各自獨立的能力，關聯不高。"
       ],
       "ans": "A",
       "explain": "重點是可自主察覺的改變，並非否定作品修正的價值。"
@@ -1790,10 +1790,10 @@
       "knowledgeType": "discourse",
       "desc": "【語意】The lecturer invites dissent without abandoning standards of evidence. What is encouraged?",
       "options": [
-        "A. Acceptance of all claims as equally well supported.",
+        "A. Equal weight granted to competing intuitive assertions.",
         "B. Disagreement supported by defensible reasons.",
-        "C. Agreement regardless of the available evidence.",
-        "D. Rejection of every shared criterion."
+        "C. Consensus reached ahead of weighing empirical support.",
+        "D. Scepticism directed against common analytic criteria."
       ],
       "ans": "B",
       "explain": "dissent 是異議，但仍保留證據標準，不等於所有說法等值。"
@@ -1850,9 +1850,9 @@
       "knowledgeType": "discourse",
       "desc": "【立場】The assessment is demanding in ways that are not always germane to the skill it claims to measure. What is the criticism?",
       "options": [
-        "A. The skill being assessed can never be measured.",
-        "B. Any demanding assessment is inherently invalid.",
-        "C. The assessment is too easy for its stated purpose.",
+        "A. The targeted analytical competence resists formal testing.",
+        "B. High cognitive difficulty undermines test reliability overall.",
+        "C. The evaluation sets too modest a threshold for core skills.",
         "D. Some difficulty may come from factors outside the intended skill."
       ],
       "ans": "D",
@@ -1880,9 +1880,9 @@
       "knowledgeType": "discourse",
       "desc": "【短文】A debate rubric rewards confident delivery. Participants from one group tend to hedge claims more carefully, even when their evidence is stronger. The same rubric is used for everyone. Why might uniform use still be problematic?",
       "options": [
-        "A. The rubric necessarily assigns different maximum scores to different groups.",
-        "B. Hedging establishes that every speaker lacks confidence in every claim.",
-        "C. Using any common rubric makes comparison logically impossible.",
+        "A. The grading template allocates distinct score ceilings across debate groups.",
+        "B. Cautious hedging usually signals weak factual preparation during live debates.",
+        "C. Adopting standardized rubrics prevents judges from comparing arguments fairly.",
         "D. A shared criterion may reward a style that is not equivalent to stronger reasoning."
       ],
       "ans": "D",
@@ -26242,10 +26242,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "The headline figure conceals considerable variation between neighbourhoods.",
       "options": [
-        "A. 數字因不能列出地名而無法計算。",
-        "B. 每個街區都已分別公布同一個結論。",
+        "A. 由於行政區界重新劃分，彙整報表暫未公布細目。",
+        "B. 各處受訪社區的匯報趨勢大致吻合原本預估結論。",
         "C. 標題上的總體數字掩蓋了各街區相當大的差異。",
-        "D. 所有街區的數據都已被證明相同。"
+        "D. 統計報告顯示多數鄰近街區的實測數值相當接近。"
       ],
       "ans": "C",
       "explain": "headline figure 是最受強調的數字，conceals variation 指總體表現遮住內部差異。"
@@ -26454,10 +26454,10 @@
       "knowledgeType": "discourse",
       "desc": "【短文】A course advertises personalised learning because every student receives a different sequence of exercises. The sequence varies only with the speed of clicking, not with errors or understanding. What is the limitation?",
       "options": [
-        "A. The course has established that speed is unrelated to any behaviour.",
+        "A. The platform confirmed that response pacing mirrors conceptual mastery.",
         "B. Variation in sequence does not necessarily amount to adaptation to learning needs.",
-        "C. Different exercise orders can never help any learner.",
-        "D. Personalisation requires every learner to receive identical tasks."
+        "C. Shuffling task sequences rarely benefits students reviewing core topics.",
+        "D. Adaptive coursework relies on giving cohorts identical practice modules."
       ],
       "ans": "B",
       "explain": "有差異的排序不自動等於回應學習需求；沒有否定所有排序差異的價值。"

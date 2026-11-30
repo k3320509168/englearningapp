@@ -72,10 +72,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "I am not opposed to the idea; I just doubt whether we can afford it.",
       "options": [
-        "A. 說話者保證經費完全沒有問題。",
-        "B. 說話者已經批准所有支出。",
+        "A. 說話者有信心這項提案所需的經費尚在預算內。",
+        "B. 說話者昨天已經把該部門的核准簽呈送出。",
         "C. 說話者不反對構想，但質疑預算是否足夠。",
-        "D. 說話者認為構想本身毫無價值。"
+        "D. 說話者認為這套構想本身在方向上欠缺可行性。"
       ],
       "ans": "C",
       "explain": "not opposed 與 doubt whether we can afford it 分別交代態度及財務顧慮。"
@@ -152,12 +152,12 @@
       "desc": "【推測】The laboratory was locked all night, but the window was open this morning. Someone ___ left it open before locking up.",
       "options": [
         "A. must have",
-        "B. must",
-        "C. has to",
-        "D. is to"
+        "B. had better",
+        "C. used to",
+        "D. has to"
       ],
       "ans": "A",
-      "explain": "must have＋過去分詞表示根據線索推測過去；其餘結構無法接 left 表達這個意思。"
+      "explain": "must have＋過去分詞表示根據線索推測過去；其餘結構後方需接原形動詞，無法接 left 表達這個意思。"
     },
     {
       "type": "choice",
@@ -166,13 +166,13 @@
       "knowledgeType": "discourse",
       "desc": "【被動】The bridge is thought ___ during the storm last week.",
       "options": [
-        "A. to damaging",
+        "A. to be damaging",
         "B. to have been damaged",
-        "C. to have damaged",
-        "D. having damaged"
+        "C. having been damaged",
+        "D. having damaged it"
       ],
       "ans": "B",
-      "explain": "is thought to have been damaged 表示「被認為先前已受損」；橋是受損者，需完成式被動。"
+      "explain": "is thought to have been damaged 表示「被認為先前已受損」；thought 後需接不定詞，且橋是受損者，需完成式被動。"
     },
     {
       "type": "choice",
@@ -215,10 +215,10 @@
       "knowledgeType": "discourse",
       "desc": "【短文】The hotel advertises free parking. However, its underground garage is reserved for guests who book directly; other guests must use a paid public car park. What is the limitation?",
       "options": [
-        "A. Only guests without cars can book directly.",
-        "B. The public car park is free for every guest.",
+        "A. Only guests travelling without luggage book directly.",
+        "B. Nearby garages offer vouchers for indirect bookings.",
         "C. Free parking depends on how the booking is made.",
-        "D. All hotel guests must pay for parking."
+        "D. Standard overnight guests pay extra for garage parking."
       ],
       "ans": "C",
       "explain": "限制是訂房管道；直接向飯店訂房才可用免費車庫。不是所有人都付費，也未說公共停車場免費。"
@@ -3661,10 +3661,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "a fragile truce",
       "options": [
-        "A. 尚未有人提出的假設",
+        "A. 尚未由長老正式起草的提議",
         "B. 很容易破裂的休戰",
-        "C. 已永久化解所有敵意的協議",
-        "D. 一場完全沒有停火的戰鬥"
+        "C. 徹底化解雙方多年積怨的條約",
+        "D. 未曾停止交火的持續對峙"
       ],
       "ans": "B",
       "explain": "fragile 指不穩固，truce 是休戰而非永久和平。"
@@ -3677,10 +3677,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "under the protection of",
       "options": [
-        "A. 完全不受任何人影響",
-        "B. 為了躲避所有承諾",
+        "A. 保持中立而未受他人影響",
+        "B. 刻意避開先前立下的約定",
         "C. 在某人的保護之下",
-        "D. 因某人的命令而受處罰"
+        "D. 因領主的裁示而遭放逐"
       ],
       "ans": "C",
       "explain": "under the protection of 表受保護的關係。"
@@ -3741,9 +3741,9 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "I would rather lose an hour checking the bridge than save an hour and risk everyone’s lives.",
       "options": [
-        "A. 我建議不檢查以最快速度通過。",
-        "B. 橋已被確定不能通行，所以沒有選擇。",
-        "C. 說話者認為檢查能保證永遠不會有意外。",
+        "A. 為了趕在天黑前到營地，我偏向簡略檢查後便直接通行。",
+        "B. 先遣哨兵回報橋體已局部坍塌，眼前只剩繞遠路可選擇。",
+        "C. 說話者有把握只要徹底巡視橋樑結構就能排除往後的意外。",
         "D. 我寧願花一小時檢查橋，也不願省時間卻冒全隊生命危險。"
       ],
       "ans": "D",
@@ -3757,9 +3757,9 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "The spell can reveal a hidden door, but it cannot tell us what lies beyond it.",
       "options": [
-        "A. 看見門就已知道門後完全安全。",
-        "B. 法術完全無法發現任何入口。",
-        "C. 法術已提供所有地下路線的完整地圖。",
+        "A. 找到這道門便大致代表門後的房間目前處於安全。",
+        "B. 道法術在石牆深處其實不太容易辨識隱藏出口。",
+        "C. 該法術已替我們勾勒出整座地城相連密道的輪廓。",
         "D. 法術能顯示隱藏門，卻不能告訴我們門後有什麼。"
       ],
       "ans": "D",
@@ -3910,9 +3910,9 @@
       "desc": "【短文】A ruler promises that no village will be abandoned. His plan assigns a single guard to each village, regardless of size or risk. Why might residents question whether the promise is fulfilled in substance?",
       "options": [
         "A. A token presence may not provide the meaningful protection the promise suggests.",
-        "B. The plan necessarily assigns no guard to any village.",
-        "C. Equal numbers prove that every village faces equal danger.",
-        "D. The promise explicitly guaranteed a different number to every village."
+        "B. The plan omits isolated settlements along the northern border.",
+        "C. Equal guard numbers imply that villages already share low risk.",
+        "D. The promise committed officials to build watchtowers outside towns."
       ],
       "ans": "A",
       "explain": "名義上有人駐守不一定等於有足夠保護，未說完全無守衛。"
@@ -4254,9 +4254,9 @@
       "knowledgeType": "discourse",
       "desc": "【範圍】The menu says that most dishes can be made without nuts. Which question remains unanswered?",
       "options": [
-        "A. Whether any dish can be made without nuts.",
-        "B. Whether every dish normally contains nuts, as explicitly stated.",
-        "C. Whether the menu offers food at all.",
+        "A. Whether some courses can be prepared nut-free.",
+        "B. Whether ordinary recipes on the menu exclude nuts cleanly.",
+        "C. Whether guests can order dishes without notifying staff.",
         "D. Which dishes cannot be adapted in that way?"
       ],
       "ans": "D",
@@ -4270,9 +4270,9 @@
       "desc": "【語意】The meal was filling without being heavy. What does the reviewer mean?",
       "options": [
         "A. It satisfied hunger without leaving an unpleasant feeling of fullness.",
-        "B. Its weight was measured but nobody ate it.",
-        "C. It provided little food and left the reviewer hungry.",
-        "D. It was difficult to carry from the kitchen."
+        "B. The portions were weighed carefully before kitchen staff plated the food.",
+        "C. The meal felt fairly light yet left the reviewer wanting extra courses.",
+        "D. The heavy dishes were awkward for servers to carry through the room."
       ],
       "ans": "A",
       "explain": "filling 指有飽足感，heavy 在餐食語境指吃後負擔重。"
@@ -5955,10 +5955,10 @@
       "knowledgeType": "discourse",
       "desc": "【短文】A flat is described as newly decorated. The visitor notices freshly painted walls but worn plumbing fittings. Which conclusion is warranted?",
       "options": [
-        "A. The worn fittings establish that none of the walls has been repainted.",
-        "B. The visitor has proved that the flat has never undergone any maintenance.",
+        "A. The worn fittings show that only the front hallway has been painted.",
+        "B. The visitor found evidence that routine upkeep stopped years ago.",
         "C. The description does not by itself establish that every fitting has been replaced.",
-        "D. The description guarantees that all hidden systems have been renewed."
+        "D. The description confirms that major behind-the-wall piping was renewed."
       ],
       "ans": "C",
       "explain": "裝飾翻新不等於所有設備更換；不推論隱藏系統狀態。"
@@ -28906,10 +28906,10 @@
       "knowledgeType": "discourse",
       "desc": "【短文】An online course reports that its graduates earn more than non-graduates. Yet applicants already had above-average salaries before enrolling. Which concern most directly challenges the implied benefit?",
       "options": [
-        "A. Graduates necessarily worked fewer hours.",
+        "A. Graduates generally chose roles with shorter shifts.",
         "B. The salary difference may predate participation in the course.",
-        "C. The course must have lowered every graduate’s salary.",
-        "D. Non-graduates cannot learn online."
+        "C. The programme likely reduced entry salaries for trainees.",
+        "D. Non-graduates rarely complete similar courses online."
       ],
       "ans": "B",
       "explain": "入學前薪資差異可能造成結果，不能直接把較高薪資歸因於課程；其他敘述都沒有證據。"

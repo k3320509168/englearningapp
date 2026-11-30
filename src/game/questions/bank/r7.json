@@ -56,10 +56,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "We must distinguish a plausible explanation from a demonstrated cause.",
       "options": [
-        "A. 所有看似合理的解釋都不可能成立。",
+        "A. 聽來合理的說法多半難以通過事後驗證。",
         "B. 我們必須區分看似合理的解釋和已證實的原因。",
-        "C. 合理解釋必定等於已證實的原因。",
-        "D. 只要有原因，就完全不需要證據。"
+        "C. 只要解釋聽來合理，就能直接當成確鑿成因。",
+        "D. 既然有了推測方向，就無須再補上實證依據。"
       ],
       "ans": "B",
       "explain": "plausible 不等於 demonstrated，重點是證據強度的差別。"
@@ -104,10 +104,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "Her account is broadly consistent with the records, save for one significant discrepancy.",
       "options": [
-        "A. 她的說法沒有任何出入。",
-        "B. 她已刪除所有重要紀錄。",
+        "A. 她的說法在重要項目上與檔案紀錄彼此相符。",
+        "B. 她在紀錄整理之前先刪除了多筆重要資料。",
         "C. 她的說法大致符合紀錄，但有一項重要出入。",
-        "D. 她的說法與所有紀錄完全相反。"
+        "D. 她的說法與檔案紀錄在多數細節上互相矛盾。"
       ],
       "ans": "C",
       "explain": "save for 表示除了；broadly consistent 不等於完全一致。"
@@ -120,9 +120,9 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "If the recommendation sounds measured, that is because the evidence is suggestive rather than definitive.",
       "options": [
-        "A. 建議措辭強硬，因為證據已完全確定。",
-        "B. 研究者認為所有證據毫無價值。",
-        "C. 建議的重點是測量儀器的尺寸。",
+        "A. 建議語氣相當果斷，因為現有證據已經足以定案。",
+        "B. 研究團隊認為既有證據過於零散，難以提供參考。",
+        "C. 建議刻意採取折衷口吻，藉以避開關鍵數據缺口。",
         "D. 建議措辭審慎，因為證據只提供線索，尚未定論。"
       ],
       "ans": "D",
@@ -137,9 +137,9 @@
       "speak": "The apparent consensus masks substantial disagreement about how the policy should be implemented.",
       "options": [
         "A. 表面的共識掩蓋了執行方式上的重大分歧。",
-        "B. 大家連政策是否存在都完全不知情。",
-        "C. 所有人已就執行細節完全一致。",
-        "D. 政策因沒有任何共識而已被撤回。"
+        "B. 與會人員連政策草案是否提出都尚無頭緒。",
+        "C. 各方代表在執行細節上早已達成明確一致。",
+        "D. 該政策因遲遲未能取得支持而已正式撤回。"
       ],
       "ans": "A",
       "explain": "apparent consensus 與 masks disagreement 形成表面一致、實質仍有歧見的對照。"
@@ -215,10 +215,10 @@
       "knowledgeType": "discourse",
       "desc": "【語意】The minister’s statement was conspicuous for what it omitted. What is the writer suggesting?",
       "options": [
-        "A. The omissions made the statement impossible to hear.",
-        "B. The minister explicitly identified each omission.",
+        "A. The omissions caused listeners to mishear several terms.",
+        "B. The minister highlighted the missing details explicitly.",
         "C. The missing information was especially noticeable.",
-        "D. The statement listed every relevant fact."
+        "D. The statement covered the relevant background in full."
       ],
       "ans": "C",
       "explain": "conspicuous for what it omitted 強調未提到的部分特別引人注意，不是內容完整。"
@@ -230,9 +230,9 @@
       "knowledgeType": "discourse",
       "desc": "【短文】A company calls its new packaging recyclable. The material can be processed, but only by a facility that does not operate in most customers’ areas. What distinction matters?",
       "options": [
-        "A. The packaging cannot be processed by any facility.",
-        "B. Most customers already use the required facility.",
-        "C. Recyclable packaging never needs to be collected.",
+        "A. The packaging material cannot be processed by existing plants.",
+        "B. Most regional customers already use the specialized facility.",
+        "C. Recyclable materials rarely depend on local collection routes.",
         "D. Technical recyclability differs from practical access to recycling."
       ],
       "ans": "D",
@@ -276,9 +276,9 @@
       "desc": "【立場】The policy is less a break with the past than a repackaging of familiar priorities. What is the writer’s position?",
       "options": [
         "A. The presentation is new, but the underlying priorities largely persist.",
-        "B. The policy abandons every earlier priority.",
-        "C. The policy has no identifiable priorities at all.",
-        "D. The writer welcomes a complete reversal of direction."
+        "B. The policy replaces earlier priorities with fresh objectives.",
+        "C. The proposal lacks a clear focus on measurable policy outcomes.",
+        "D. The writer welcomes a decisive break from prior policy goals."
       ],
       "ans": "A",
       "explain": "less A than B 是與其說 A 不如說 B；作者認為是舊優先事項的新包裝。"
@@ -902,10 +902,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "The interface makes refusal possible in theory, but considerably more cumbersome than acceptance in practice.",
       "options": [
-        "A. 接受必須經過比拒絕更繁瑣的程序。",
+        "A. 用戶點選同意前必須經過比拒絕更繁瑣的確認程序。",
         "B. 介面理論上可拒絕，實際操作卻比接受麻煩得多。",
-        "C. 介面完全沒有拒絕選項。",
-        "D. 拒絕和接受的操作步驟完全相同。"
+        "C. 介面上只有同意按鈕，並沒有提供拒絕設定選項。",
+        "D. 按下拒絕與按下接受所需經過的操作步驟同樣簡便。"
       ],
       "ans": "B",
       "explain": "possible in theory 與 cumbersome in practice 區分名義選擇與操作阻力。"
@@ -919,9 +919,9 @@
       "speak": "What looks like a change in behaviour may partly reflect a change in what the software records.",
       "options": [
         "A. 看似行為改變，可能有部分只是軟體記錄方式改了。",
-        "B. 軟體記錄方式改變足以證明行為完全沒變。",
-        "C. 所有行為變化都能直接由單一數字確定。",
-        "D. 軟體已停止記錄所有使用者行為。"
+        "B. 記錄方式調整後，就足以證明真實行為並未改變。",
+        "C. 使用者行為的各種轉變都可透過單一數據來定論。",
+        "D. 系統團隊已在最新版本中關閉行為追蹤記錄功能。"
       ],
       "ans": "A",
       "explain": "may partly 保留多重成因，不否定真實行為也可能改變。"
@@ -950,10 +950,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "We should be sceptical of an account that treats the technology as inevitable while leaving the choices behind its design unexamined.",
       "options": [
-        "A. 懷疑某種說法等於證明所有技術都有害。",
-        "B. 設計選擇既已充分檢視，就必須接受必然性。",
+        "A. 對特定論述抱持懷疑態度，等同於否定該項技術價值。",
+        "B. 既然團隊已反覆權衡設計細節，現行路線相當穩健。",
         "C. 若把技術說成必然卻不檢視設計選擇，就應保持懷疑。",
-        "D. 所有技術設計都不包含任何人為選擇。"
+        "D. 技術演進大多由客觀規格主導，鮮少牽涉設計選擇。"
       ],
       "ans": "C",
       "explain": "批評敘事忽略人為選擇，不是全面拒絕技術。"
@@ -1026,9 +1026,9 @@
       "desc": "【短文】A search tool ranks results partly by popularity. A researcher notes that frequently repeated claims may therefore appear authoritative even when they share a single unsupported source. What is the concern?",
       "options": [
         "A. Repetition may be mistaken for independent corroboration.",
-        "B. Every popular result must be factually incorrect.",
-        "C. The ranking system excludes all unsupported material.",
-        "D. Independent sources necessarily use different vocabulary."
+        "B. Popular search entries rarely cite earlier empirical data.",
+        "C. The ranking model filters out duplicate syndicated stories.",
+        "D. Distinct sources typically adopt diverging technical phrasing."
       ],
       "ans": "A",
       "explain": "多次重複可能都來自同一未證實來源，不等於獨立佐證。"
@@ -1040,10 +1040,10 @@
       "knowledgeType": "discourse",
       "desc": "【推論】A company reports fewer security incidents after redefining which events count as incidents. What complicates comparison with earlier years?",
       "options": [
-        "A. A lower count always indicates a lower underlying risk.",
+        "A. Declining incident figures usually reflect lower underlying risk.",
         "B. The measurement criterion has changed alongside the reported count.",
-        "C. The company has established that security is now perfect.",
-        "D. Every earlier incident has been retrospectively investigated."
+        "C. The security team upgraded core firewall detection hardware.",
+        "D. Prior incident logs have undergone uniform external auditing."
       ],
       "ans": "B",
       "explain": "定義改變會影響計數，可比性受限；下降不直接證明風險降低。"
@@ -1070,10 +1070,10 @@
       "knowledgeType": "discourse",
       "desc": "【短文】An app displays a precise score for well-being. The score combines self-reports, movement data and assumptions about what counts as a good day. The interface does not disclose the weighting. What is the key limitation?",
       "options": [
-        "A. A disclosed weighting would guarantee universal agreement about well-being.",
+        "A. Publishing the scoring weights would resolve disputes over well-being.",
         "B. Numerical precision may obscure value judgements embedded in the score.",
-        "C. The use of numbers proves that all underlying observations are false.",
-        "D. Self-reports can never contribute to any useful assessment."
+        "C. Quantitative indices leave little room for subjective self-assessment.",
+        "D. Personal mood reports fail to capture meaningful behavioural patterns."
       ],
       "ans": "B",
       "explain": "精確外觀可能掩蓋指標選擇與權重中的價值判斷；公開也不保證人人同意。"
@@ -25837,9 +25837,9 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "That assurance rings rather hollow in light of recent events.",
       "options": [
-        "A. 最近的事件讓保證更可信。",
-        "B. 那個保證是由空心物體發出的聲音。",
-        "C. 說話者沒有對保證作出評價。",
+        "A. 最近的事件使這份保證顯得更加可靠。",
+        "B. 這份保證讓與會者察覺執行團隊內部意見分歧。",
+        "C. 說話者對這份保證並未提出具體評價。",
         "D. 考量最近發生的事，那個保證顯得缺乏說服力。"
       ],
       "ans": "D",
@@ -26107,10 +26107,10 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "The apparent precision of the estimate should not distract us from the uncertainty of its assumptions.",
       "options": [
-        "A. 我們應停止檢查估值，因為數字已經出現。",
+        "A. 估值報告已經列出具體數字，無須再回頭覆核。",
         "B. 估值看似精確，不應讓我們忽略假設的不確定性。",
-        "C. 估值精確已證明所有假設確定無疑。",
-        "D. 只要有假設，就不可能進行任何估算。"
+        "C. 數字精確度高，代表前置假設已通過完整驗證。",
+        "D. 一旦存在假設條件，估算結果便失去參考意義。"
       ],
       "ans": "B",
       "explain": "精確的數字形式與基礎假設的可靠程度不同。"
@@ -26139,9 +26139,9 @@
       "desc": "🎧 聽一聽，選出最符合說話者意思的解讀",
       "speak": "The safeguards are reassuring as far as they go; the difficulty is that they apply only after the information has already been collected.",
       "options": [
-        "A. 保護措施在收集前就已涵蓋所有風險。",
-        "B. 資料從未被收集，所以保護措施毫無用處。",
-        "C. 說話者已證明資料收集後不可能提供任何保護。",
+        "A. 這些保護規範在資料進入系統前就已先行攔截多數風險。",
+        "B. 系統端先前並未真正蒐集這批資料，防護機制因而閒置。",
+        "C. 說話者認為資料一旦進入系統，後續幾乎無法再做管控。",
         "D. 保護措施在適用範圍內令人安心，但限制是資料收集後才生效。"
       ],
       "ans": "D",
@@ -26184,9 +26184,9 @@
       "knowledgeType": "discourse",
       "desc": "【語意】The question is not whether automation can assist judgement, but which judgements we are content to delegate. What is the focus?",
       "options": [
-        "A. Whether assistance from automation is technically possible at all.",
-        "B. Whether every human decision should be automated immediately.",
-        "C. Whether delegation eliminates responsibility in every case.",
+        "A. Whether automated tools can technically assist analysts.",
+        "B. Whether routine human tasks ought to be phased out soon.",
+        "C. Whether delegating judgement shifts legal accountability.",
         "D. The acceptable boundaries of delegating decisions."
       ],
       "ans": "D",

@@ -5,6 +5,7 @@ import { useUiStore } from '../store/uiStore';
 import { VOCAB, loadGeneratedVocab, vocabKey } from '../game/vocab';
 import { answerLabel } from '../game/answerLabel';
 import { questionKey } from '../game/battle';
+import { revisedQuestion } from '../game/questionRevisions';
 import { continueJourney } from '../game/startLevel';
 import { useSpeak } from './useSpeak';
 import QuizRunner from './QuizRunner';
@@ -50,7 +51,7 @@ export default function ReviewModal() {
       setTraining(null);
       return;
     }
-    setTraining(list.map(m => m.question));
+    setTraining(list.map(m => revisedQuestion(m.question)));
     setStreak(0);
     setBestStreak(0);
     setRound(n => n + 1);
@@ -141,8 +142,8 @@ export default function ReviewModal() {
           </div>
           <ul className="mistake-list">
             {due.map(m => {
-              const l = answerLabel(m.question);
-              const q = m.question;
+              const q = revisedQuestion(m.question);
+              const l = answerLabel(q);
               const displayText = q.desc || l.text;
               const displayExplain = q.explain || l.meaning;
               const audioTarget = l.audio || q.speak || l.text;

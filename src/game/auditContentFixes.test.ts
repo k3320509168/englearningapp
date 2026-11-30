@@ -6,11 +6,13 @@ import r8 from './questions/bank/r8.json';
 import v7 from './questions/bank/vocab-r7.json';
 import v8 from './questions/bank/vocab-r8.json';
 import { quickSpellingExtra } from './questionHelp';
-import { voiceFallback } from './battle';
+import { questionKey, voiceFallback } from './battle';
 import { rushReward } from './modes';
 import { codexItems } from './codex';
 import { addBankVocab } from './vocab';
 import { getPool, LEVELS } from './QuestionData';
+import { SAVE_VERSION, initialSave, migrateSave } from '../store/saveStore';
+import { revisedQuestion } from './questionRevisions';
 
 it('同中文提示的名詞與動詞都有可區分字數與詞性', () => {
   const noun = voiceFallback({ type: 'voice', desc: '請唸出：補償', ans: 'COMPENSATION', explain: 'compensation (n.)：補償' });
@@ -73,4 +75,28 @@ it('兩道本批C1改寫題含選項不超過60個英文詞，避免修語意時
     const text = [q.desc, ...(q.options ?? []).map(o => o.replace(/^[A-D]\.\s*/, ''))].join(' ');
     expect((text.match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g) ?? []).length).toBeLessThanOrEqual(60);
   }
+});
+
+it('017 文法題排除可辯護的 having not been 雙解，035 關稅題錯項皆屬進口鋼合金且存檔修訂保留 SRS', () => {
+  const q17 = [...r8.normal, ...r8.boss].find(q => q.desc.includes('The letter is all the more revealing'));
+  expect(q17).toBeTruthy();
+  expect(q17!.options!.join('|')).not.toContain('having not been');
+
+  const q35 = [...r7.normal, ...r7.boss].find(q => q.desc.includes('imported steel alloys, exempting'));
+  expect(q35).toBeTruthy();
+  const distractors35 = q35!.options!.filter((_, i) => i !== q35!.ans.charCodeAt(0) - 65);
+  expect(distractors35.every(o => /steel alloy|alloyed steel/i.test(o))).toBe(true);
+
+  const stale = { ...q35!, options: ['A. Unprocessed iron ore and finished machinery.', 'B. All steel products regardless of origin.', 'C. Imports originating from treaty partner nations.', 'D. Every category of mineral raw materials.'] };
+  const key = questionKey(stale);
+  expect(revisedQuestion(stale).options).toEqual(q35!.options);
+  const migrated = migrateSave({
+    ...initialSave,
+    mistakes: { [key]: { question: stale, wrongCount: 4, lastWrongAt: 500, box: 2, dueAt: 9999 } },
+    codex: { [key]: { question: stale, correct: 3, wrong: 4, firstSeenAt: 100 } },
+  }, SAVE_VERSION);
+  expect(migrated.mistakes[key].question.options).toEqual(q35!.options);
+  expect(migrated.mistakes[key]).toMatchObject({ wrongCount: 4, box: 2, dueAt: 9999 });
+  expect(migrated.codex[key].question.options).toEqual(q35!.options);
+  expect(migrated.codex[key]).toMatchObject({ correct: 3, wrong: 4, firstSeenAt: 100 });
 });

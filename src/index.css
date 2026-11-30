@@ -1259,9 +1259,9 @@ html[data-reduce-motion] .member-hp.is-low::after { animation: none; }
   text-align: left;
 }
 .summon-rate-btn {
-  min-height: 32px;
+  min-height: 44px;
   font-size: 12px;
-  padding: 4px 10px;
+  padding: 6px 14px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.18);
@@ -2805,7 +2805,7 @@ html[data-reduce-motion] .wheel-bulbs i { animation: none !important; }
 
 /* 程度測驗：自評起點 */
 .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
-.pill-row .pill { min-height: 36px; padding: 6px 14px; }
+.pill-row .pill { min-height: 44px; padding: 8px 14px; }
 
 /* 劇情回顧：依章節分組 */
 .story-chapter { margin-bottom: 14px; }
@@ -4228,7 +4228,7 @@ html[data-text-scale="large"] .game-shell.is-battle > .game-canvas { max-width: 
 }
 .codex-search-input {
   width: 100%;
-  padding: 8px 36px 8px 12px;
+  padding: 10px 48px 10px 12px;
   background: var(--panel-2, #181528);
   border: 2px solid var(--border, #3a335a);
   border-radius: 8px;
@@ -4244,9 +4244,12 @@ html[data-text-scale="large"] .game-shell.is-battle > .game-canvas { max-width: 
 }
 .codex-search-clear {
   position: absolute;
-  right: 8px;
-  min-width: 32px;
-  min-height: 32px;
+  right: 4px;
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: none;
   border: none;
   color: #797194;

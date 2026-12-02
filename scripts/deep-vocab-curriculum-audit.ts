@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { BANK_COUNT, bankFile, bankVocabFile } from '../src/game/questions/bank';
+import { bankFile, bankVocabFile } from '../src/game/questions/bank';
 import { questionSkill } from '../src/game/QuestionData';
 import type { Question } from '../src/game/types';
 

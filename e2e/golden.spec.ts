@@ -9,7 +9,7 @@ const viewports = [[375, 812], [1366, 768], [1920, 1080]];
 const readSave = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('english-rpg-save')!).state);
 
 async function answer(page: Page, correct: boolean) {
-  const q = await page.evaluate(() => (window as GameWindow).__battle.getState().question);
+  const q = await page.evaluate(() => (window as unknown as GameWindow).__battle.getState().question);
   if (!q) throw Error('黃金之路應出現一題');
   if (q.type === 'choice') {
     const letter = correct ? q.ans : q.ans === 'A' ? 'B' : 'A';
@@ -68,7 +68,7 @@ for (const [width, height] of viewports) {
       return isBankLoaded(8);
     });
     await expect(page.getByRole('dialog', { name: /冒險副本與地下城挑戰/ })).toBeVisible();
-    expect(await page.evaluate(() => (window as GameWindow).__battle.getState().active)).toBe(false);
+    expect(await page.evaluate(() => (window as unknown as GameWindow).__battle.getState().active)).toBe(false);
 
     await page.getByRole('button', { name: /踏上黃金之路/ }).click();
     await begin();
@@ -87,7 +87,7 @@ for (const [width, height] of viewports) {
     expect(await readSave(page)).toMatchObject({ goldenBest: 1, gold: stageGold, tickets: 2, player: { xp: 0 } });
     await page.getByRole('button', { name: '重新挑戰', exact: true }).click();
     await expect(page.locator('.answer-panel')).toBeVisible();
-    expect(await page.evaluate(() => (window as GameWindow).__battle.getState().stageIdx)).toBe(0);
+    expect(await page.evaluate(() => (window as unknown as GameWindow).__battle.getState().stageIdx)).toBe(0);
     await page.getByRole('button', { name: '撤退回地圖' }).click();
     await page.getByRole('dialog', { name: '確定撤退' }).getByRole('button', { name: /撤退/ }).click();
     await page.reload();
@@ -117,7 +117,7 @@ for (const [width, height] of viewports) {
 
     for (let step = 0; step < 300; step++) {
       const reached = await page.waitForFunction(() => {
-        const state = (window as GameWindow).__battle?.getState();
+        const state = (window as unknown as GameWindow).__battle?.getState();
         if (!state?.active || state.mode !== 'golden') return null;
         if (!['answering', 'monsterDown', 'levelClear', 'gameOver'].includes(state.phase)) return null;
         return {
@@ -126,6 +126,7 @@ for (const [width, height] of viewports) {
         };
       });
       const current = await reached.jsonValue();
+      if (!current) throw Error('黃金之路狀態讀取失敗');
       if (current.phase === 'levelClear') { visited.push(current.stage); break; }
       if (current.phase === 'gameOver') throw Error(`黃金之路第 ${current.stage} 關提前結束`);
       if (current.phase === 'monsterDown') {

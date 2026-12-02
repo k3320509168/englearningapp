@@ -104,7 +104,10 @@ export default function CodexModal() {
     return () => clearTimeout(timer);
   }, [searchQuery]);
 
-  const items = useMemo(() => codexItems(regionKey, codex, mistakes), [regionKey, codex, mistakes, loadedVersion]);
+  const items = useMemo(() => {
+    void loadedVersion;
+    return codexItems(regionKey, codex, mistakes);
+  }, [regionKey, codex, mistakes, loadedVersion]);
 
   // 類型數量即時統計
   const kindCounts = useMemo(() => ({

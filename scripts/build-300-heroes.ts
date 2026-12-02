@@ -1,5 +1,3 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import { EXPANSION_150_VALID } from './expand-to-300-heroes';
 
 // 檢查重複

@@ -1,8 +1,7 @@
-import { readFileSync, writeFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+type AdditionTuple = [number, string, string, string];
 
 // 擴充內容定義表 (043 ~ 051)
-const additions: Record<string, any> = {
+export const additions: Record<string, Record<number, Record<string, AdditionTuple[]>>> = {
   '043-ai-and-neural-architectures.mjs': {
     7: {
       reading: [

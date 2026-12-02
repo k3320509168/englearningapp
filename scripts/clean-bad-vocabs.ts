@@ -19,14 +19,14 @@ const DICTIONARY_FIXES: Record<string, { pos: string; meaning: string }> = {
   'EXECUTED': { pos: 'v.', meaning: '執行、處決' },
 };
 
-function cleanVocabMap(data: Record<string, VocabEntry>, regionName: string): { cleaned: Record<string, VocabEntry>; removed: number; fixed: number } {
+function cleanVocabMap(data: Record<string, VocabEntry>): { cleaned: Record<string, VocabEntry>; removed: number; fixed: number } {
   const result: Record<string, VocabEntry> = {};
   let removed = 0;
   let fixed = 0;
 
   for (const [key, entry] of Object.entries(data)) {
     const rawWord = (entry.word || key).trim();
-    const cleanWord = rawWord.replace(/^[\$#\d\.\s]+/, '').trim().toLowerCase();
+    const cleanWord = rawWord.replace(/^[$#\d.\s]+/, '').trim().toLowerCase();
     const meaning = (entry.meaning || '').trim();
 
     // 1. 垃圾資料過濾：純數字、金額 ($170.)、純符號、長整句作為單字
@@ -88,7 +88,7 @@ for (let r = 0; r <= 8; r++) {
   const p = resolve(process.cwd(), `src/game/questions/bank/vocab-r${r}.json`);
   if (!existsSync(p)) continue;
   const original = JSON.parse(readFileSync(p, 'utf8'));
-  const { cleaned, removed, fixed } = cleanVocabMap(original, `R${r}`);
+  const { cleaned, removed, fixed } = cleanVocabMap(original);
   writeFileSync(p, JSON.stringify(cleaned, null, 2) + '\n', 'utf8');
   console.log(`R${r}: 移除垃圾條目 ${removed} 筆，修復中文釋義 ${fixed} 筆，保留純淨條目 ${Object.keys(cleaned).length} 筆`);
 }
@@ -97,7 +97,7 @@ for (let r = 0; r <= 8; r++) {
 const gPath = resolve(process.cwd(), 'src/game/questions/generated-vocab.json');
 if (existsSync(gPath)) {
   const genOriginal = JSON.parse(readFileSync(gPath, 'utf8'));
-  const { cleaned, removed, fixed } = cleanVocabMap(genOriginal, 'generated-vocab');
+  const { cleaned, removed, fixed } = cleanVocabMap(genOriginal);
   writeFileSync(gPath, JSON.stringify(cleaned, null, 2) + '\n', 'utf8');
   console.log(`generated-vocab: 移除垃圾條目 ${removed} 筆，修復中文釋義 ${fixed} 筆，保留純淨條目 ${Object.keys(cleaned).length} 筆`);
 }

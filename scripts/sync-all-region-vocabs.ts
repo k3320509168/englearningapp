@@ -44,7 +44,7 @@ function extractMeaning(q: Question, word: string): string {
   }
 
   // 3. 抓取括號內的中文釋義
-  const parenMatch = desc.match(/[\(（]([\u4e00-\u9fa5\s；，、]+)[\)）]/) || explain.match(/[\(（]([\u4e00-\u9fa5\s；，、]+)[\)）]/);
+  const parenMatch = desc.match(/[(（]([\u4e00-\u9fa5\s；，、]+)[)）]/) || explain.match(/[(（]([\u4e00-\u9fa5\s；，、]+)[)）]/);
   if (parenMatch && parenMatch[1] && parenMatch[1].trim().length <= 20) {
     return parenMatch[1].trim();
   }

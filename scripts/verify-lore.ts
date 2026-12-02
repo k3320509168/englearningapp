@@ -11,7 +11,7 @@ for (const [id] of EXPANSION_150_VALID) {
   if (!row) {
     throw new Error(`Missing lore entry for hero: ${id}`);
   }
-  const [usageEn, usageZh, formQ, formA, w1, w2, w3, loreType, loreQ, loreA] = row;
+  const [usageEn, , , formA, w1, w2, w3, loreType, loreQ, loreA] = row;
   if (!usageEn.includes('___')) {
     throw new Error(`usageEn does not contain '___' for ${id}`);
   }

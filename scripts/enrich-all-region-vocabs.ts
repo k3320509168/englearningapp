@@ -2,9 +2,11 @@ import fs from 'fs';
 import path from 'path';
 import type { VocabEntry } from '../src/game/types';
 
+type RawVocabRecord = Partial<VocabEntry>;
+
 // 1. 讀取全域詞庫
 const gvPath = path.resolve(process.cwd(), 'src/game/questions/generated-vocab.json');
-const gv: Record<string, any> = JSON.parse(fs.readFileSync(gvPath, 'utf8'));
+const gv = JSON.parse(fs.readFileSync(gvPath, 'utf8')) as Record<string, RawVocabRecord>;
 
 // 建立高品質標準單字字典 (大寫 Lemma -> VocabEntry)
 const masterDict = new Map<string, VocabEntry>();
@@ -101,8 +103,7 @@ for (const [k, v] of Object.entries(CORE_CLEAN_WORDS)) {
 }
 
 // 注入全域詞庫合格條目
-for (const [k, v] of Object.entries(gv)) {
-  const val = v as any;
+for (const [k, val] of Object.entries(gv)) {
   let cleanKey = k.replace(/^R\d+:/, '').replace(/_/g, ' ').trim().toUpperCase();
   cleanKey = cleanKey.replace(/[^A-Z]/g, '').trim();
   if (cleanKey && cleanKey.length >= 2 && val.meaning && val.example) {

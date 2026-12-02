@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "eslint src e2e playwright.config.ts vite.config.ts scripts/sw-precache.ts scripts/sw-precache.test.ts scripts/lint-transfer-content.ts scripts/lint-review-contexts.ts scripts/lint-placement-review.ts scripts/lint-reviewed-distractors.ts scripts/deep-question-audit.ts scripts/deep-question-audit.test.ts scripts/lint-invariants.ts scripts/lint-invariants.test.ts --quiet && npm run lint:content",
+    "lint": "eslint . --max-warnings=0 && npm run lint:content",
     "preview": "vite preview",
     "validate:questions": "tsx scripts/validate-questions.ts",
     "vocab:audit": "tsx scripts/vocab-audit.ts",

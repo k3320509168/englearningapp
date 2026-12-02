@@ -84,7 +84,7 @@ function repairSpecificReadingQuestions(q: Question): Question | null {
   return null;
 }
 
-function repairQuestion(q: Question, idx: number, prefix: string): { question: Question; fixed: boolean } {
+function repairQuestion(q: Question, idx: number): { question: Question; fixed: boolean } {
   if (q.type !== 'choice') return { question: q, fixed: false };
 
   const specific = repairSpecificReadingQuestions(q);
@@ -144,15 +144,11 @@ function repairQuestion(q: Question, idx: number, prefix: string): { question: Q
   const quoteMatch = explain.match(/「([^」]+)」/);
   if (quoteMatch) {
     const quote = quoteMatch[1].trim();
-    let promptStem = '';
-    if (quote.includes('___')) {
-      promptStem = `${tag}「${quote}」空格中應填入：`;
-    } else {
-      // 提取被測試的單字或語意主旨，避免重名
-      const targetWord = q.desc.match(/含有\s*([A-Za-z]+)/)?.[1] || '';
-      const uniqueSuffix = targetWord ? ` (${targetWord})` : ` #${idx + 1}`;
-      promptStem = `${tag}「${quote}」選出適當的英文單字填入${uniqueSuffix}：`;
-    }
+    const targetWord = q.desc.match(/含有\s*([A-Za-z]+)/)?.[1] || '';
+    const uniqueSuffix = targetWord ? ` (${targetWord})` : ` #${idx + 1}`;
+    const promptStem = quote.includes('___')
+      ? `${tag}「${quote}」空格中應填入：`
+      : `${tag}「${quote}」選出適當的英文單字填入${uniqueSuffix}：`;
     return {
       question: {
         ...q,
@@ -204,12 +200,12 @@ for (let regionIdx = 1; regionIdx <= 3; regionIdx++) {
 
   let countInFile = 0;
   data.normal = data.normal.map((q, idx) => {
-    const res = repairQuestion(q, idx, `r${regionIdx}-n`);
+    const res = repairQuestion(q, idx);
     if (res.fixed) countInFile++;
     return res.question;
   });
   data.boss = data.boss.map((q, idx) => {
-    const res = repairQuestion(q, idx, `r${regionIdx}-b`);
+    const res = repairQuestion(q, idx);
     if (res.fixed) countInFile++;
     return res.question;
   });

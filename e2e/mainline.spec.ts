@@ -27,7 +27,7 @@ async function seedPlayer(page: Page, region: number, showIntro = false) {
 }
 
 async function answerCurrentQuestion(page: Page, wrong = false) {
-  const question = await page.evaluate(() => (window as GameWindow).__battle.getState().question);
+  const question = await page.evaluate(() => (window as unknown as GameWindow).__battle.getState().question);
   if (!question) throw Error('戰鬥沒有提供題目');
   if (question.type === 'choice') {
     const letter = wrong ? (question.ans === 'A' ? 'B' : 'A') : question.ans;
@@ -42,8 +42,8 @@ async function answerCurrentQuestion(page: Page, wrong = false) {
 async function fightUntilResult(page: Page, result: 'levelClear' | 'summary' | 'monsterDown', leaveResultStoryOpen = false) {
   for (let i = 0; i < 180; i++) {
     const ready = await page.waitForFunction(({ target, leaveResultStoryOpen }) => {
-      const state = (window as GameWindow).__battle?.getState();
-      const ui = (window as GameWindow).__ui?.getState();
+      const state = (window as unknown as GameWindow).__battle?.getState();
+      const ui = (window as unknown as GameWindow).__ui?.getState();
       if (leaveResultStoryOpen && state?.phase === target) return target;
       if (document.querySelector('[role="dialog"][aria-label="故事"]')) return 'story';
       if (ui?.modal === 'story') return null;
@@ -74,7 +74,7 @@ async function fightUntilResult(page: Page, result: 'levelClear' | 'summary' | '
 async function fightFirstStage(page: Page) {
   for (let i = 0; i < 35; i++) {
     const ready = await page.waitForFunction(() => {
-      const state = (window as GameWindow).__battle?.getState();
+      const state = (window as unknown as GameWindow).__battle?.getState();
       return state?.active && ['answering', 'monsterDown', 'gameOver'].includes(state.phase) ? state.phase : null;
     });
     const phase = await ready.jsonValue();
@@ -95,7 +95,7 @@ for (const [width, height] of viewports) {
       await journey(page).click();
       if (region < 0) await page.getByRole('button', { name: /略過整段/ }).click();
       await expect(page.locator('.answer-panel')).toBeVisible();
-      const levelKey = await page.evaluate(() => (window as GameWindow).__battle.getState().levelKey);
+      const levelKey = await page.evaluate(() => (window as unknown as GameWindow).__battle.getState().levelKey);
       if (region < 0) expect(levelKey).toBe('PRE');
       else expect(levelKey.split(' ')[0]).toBe(level);
       await fightFirstStage(page);
@@ -113,7 +113,7 @@ for (const [width, height] of viewports) {
       await journey(page).click();
       await expect(page.locator('.answer-panel')).toBeVisible();
       const resumed = await page.evaluate(() => {
-        const s = (window as GameWindow).__battle.getState();
+        const s = (window as unknown as GameWindow).__battle.getState();
         return { level: s.levelKey, stage: s.stageIdx, mode: s.mode };
       });
       expect(resumed).toEqual({ level: levelKey, stage: 1, mode: 'normal' });
@@ -142,7 +142,7 @@ test('主線題庫遲到時，已開啟的副本介面保留控制權', async ({
     const { loadBank } = await import(path);
     await loadBank(8);
   });
-  expect(await page.evaluate(() => (window as GameWindow).__battle.getState().active)).toBe(false);
+  expect(await page.evaluate(() => (window as unknown as GameWindow).__battle.getState().active)).toBe(false);
   await expect(adventures).toBeVisible();
   await adventures.getByRole('button', { name: '關閉' }).click();
   await journey(page).click();
@@ -160,7 +160,7 @@ test('關閉區域地圖會取消尚未完成的行走開戰', async ({ page }) 
   await region.getByRole('button', { name: '關閉', exact: true }).click();
   await page.clock.fastForward(1000);
   await expect(journey(page)).toBeVisible();
-  expect(await page.evaluate(() => (window as GameWindow).__battle.getState().active)).toBe(false);
+  expect(await page.evaluate(() => (window as unknown as GameWindow).__battle.getState().active)).toBe(false);
 });
 
 test('Pre-A1 內建題庫不需等待 A1 下載', async ({ page }) => {
@@ -176,7 +176,7 @@ test('Pre-A1 內建題庫不需等待 A1 下載', async ({ page }) => {
     await journey(page).click();
     await page.getByRole('button', { name: /略過整段/ }).click();
     await expect(page.locator('.answer-panel')).toBeVisible();
-    expect(await page.evaluate(() => (window as GameWindow).__battle.getState().levelKey)).toBe('PRE');
+    expect(await page.evaluate(() => (window as unknown as GameWindow).__battle.getState().levelKey)).toBe('PRE');
   } finally {
     releaseBank();
   }
@@ -243,7 +243,7 @@ for (const [region, levelKey] of bossLevelKeys.entries()) {
   });
 }
 
-const activeStage = (page: Page) => page.evaluate(() => (window as GameWindow).__battle.getState().stageIdx);
+const activeStage = (page: Page) => page.evaluate(() => (window as unknown as GameWindow).__battle.getState().stageIdx);
 const wheelDialog = (page: Page) => page.getByRole('dialog', { name: '獎勵轉盤' });
 const deferWheel = (page: Page) => wheelDialog(page).getByRole('button', { name: /稍後再轉/ }).click();
 
@@ -332,7 +332,7 @@ for (const [viewport, region] of [0, 5, 8].entries()) {
     for (let stage = 4; stage <= 9; stage++) {
       await expect.poll(() => activeStage(page)).toBe(stage);
       if (stage === 4 || stage === 9) {
-        const shield = () => page.evaluate(() => (window as GameWindow).__battle.getState().monsterShield);
+        const shield = () => page.evaluate(() => (window as unknown as GameWindow).__battle.getState().monsterShield);
         const layers = await shield();
         expect(layers).toBeGreaterThan(0);
         await answerCurrentQuestion(page);

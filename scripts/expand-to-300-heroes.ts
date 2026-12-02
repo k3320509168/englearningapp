@@ -1,5 +1,3 @@
-import fs from 'node:fs';
-
 export const EXPANSION_150_VALID: [string, string, 'N' | 'R' | 'SR' | 'SSR', string, string, string][] = [
   // N 48位 (A1~A2)
   ['clay', '黏土', 'N', 'warrior', 'earth', 'male'],

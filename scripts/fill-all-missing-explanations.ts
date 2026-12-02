@@ -1,29 +1,39 @@
 import { readFileSync, writeFileSync } from 'node:fs';
+import type { Question, VocabEntry } from '../src/game/types';
+
+type BankData = { normal?: Question[]; boss?: Question[] };
 
 // 收集全專案字彙庫
-const globalVocab = new Map<string, any>();
+const globalVocab = new Map<string, VocabEntry>();
 
-// 1. 讀取 generated-vocab.json
-try {
-  const gv = JSON.parse(readFileSync('src/game/questions/generated-vocab.json', 'utf-8'));
-  for (const item of gv) {
-    if (item.word) {
-      globalVocab.set(item.word.toUpperCase(), item);
-    }
+function readJsonIfExists<T>(filePath: string): T | null {
+  try {
+    return JSON.parse(readFileSync(filePath, 'utf-8')) as T;
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException)?.code === 'ENOENT') return null;
+    throw err;
   }
-} catch {}
+}
+
+// 1. 讀取 generated-vocab.json（鍵值對物件格式）
+const gv = readJsonIfExists<Record<string, VocabEntry>>('src/game/questions/generated-vocab.json');
+if (gv) {
+  for (const [key, item] of Object.entries(gv)) {
+    const canonical = (item.word || key).replace(/^R\d+:/, '').toUpperCase();
+    globalVocab.set(canonical, item);
+  }
+}
 
 // 2. 讀取 vocab-r0 ~ vocab-r8
 for (let r = 0; r <= 8; r++) {
-  try {
-    const vr = JSON.parse(readFileSync(`src/game/questions/bank/vocab-r${r}.json`, 'utf-8'));
-    for (const [key, item] of Object.entries<any>(vr)) {
-      const canonical = key.replace(/^R\d+:/, '').toUpperCase();
-      if (!globalVocab.has(canonical)) {
-        globalVocab.set(canonical, item);
-      }
+  const vr = readJsonIfExists<Record<string, VocabEntry>>(`src/game/questions/bank/vocab-r${r}.json`);
+  if (!vr) continue;
+  for (const [key, item] of Object.entries(vr)) {
+    const canonical = key.replace(/^R\d+:/, '').toUpperCase();
+    if (!globalVocab.has(canonical)) {
+      globalVocab.set(canonical, item);
     }
-  } catch {}
+  }
 }
 
 console.log(`Global vocabulary indexed: ${globalVocab.size} entries.`);
@@ -32,25 +42,19 @@ let totalEnriched = 0;
 
 for (let r = 0; r <= 8; r++) {
   const path = `src/game/questions/bank/r${r}.json`;
-  let data: any;
-  try {
-    data = JSON.parse(readFileSync(path, 'utf-8'));
-  } catch {
-    continue;
-  }
+  const data = readJsonIfExists<BankData>(path);
+  if (!data) continue;
 
   let enrichedInRegion = 0;
-  for (const group of ['normal', 'boss']) {
+  for (const group of ['normal', 'boss'] as const) {
     for (const q of data[group] || []) {
       if (q.explain && q.explain.trim() !== '') continue;
 
       if (q.type === 'spell') {
         const word = (q.ans || '').trim().toUpperCase();
         const v = globalVocab.get(word);
-        let meaning = '';
         const match = q.desc?.match(/請拼出[：:](.+?)[（(]/);
-        if (match) meaning = match[1].trim();
-        else meaning = v?.meaning || q.desc;
+        const meaning = match ? match[1].trim() : (v?.meaning || q.desc);
 
         const pos = v?.pos || 'n.';
         const ex = v?.example || v?.senses?.[0]?.examples?.[0]?.en;
@@ -65,10 +69,8 @@ for (let r = 0; r <= 8; r++) {
       } else if (q.type === 'fill') {
         const fullWord = (q.speak || '').trim().toUpperCase();
         const v = globalVocab.get(fullWord);
-        let meaning = '';
         const match = q.desc?.match(/[(（](.+?)[)）]$/);
-        if (match) meaning = match[1].trim();
-        else meaning = v?.meaning || q.desc;
+        const meaning = match ? match[1].trim() : (v?.meaning || q.desc);
 
         const pos = v?.pos || 'n.';
         const ex = v?.example || v?.senses?.[0]?.examples?.[0]?.en;
@@ -83,10 +85,8 @@ for (let r = 0; r <= 8; r++) {
       } else if (q.type === 'voice') {
         const phrase = (q.ans || q.speak || '').trim().toUpperCase();
         const v = globalVocab.get(phrase);
-        let meaning = '';
         const match = q.desc?.match(/請唸出(?:單字)?[：:](.+)$/);
-        if (match) meaning = match[1].trim();
-        else meaning = v?.meaning || q.desc;
+        const meaning = match ? match[1].trim() : (v?.meaning || q.desc);
 
         const pos = v?.pos || (phrase.includes(' ') ? 'phr.' : 'n.');
         const ex = v?.example || v?.senses?.[0]?.examples?.[0]?.en;

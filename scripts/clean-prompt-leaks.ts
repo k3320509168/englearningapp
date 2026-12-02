@@ -1,5 +1,8 @@
 import fs from 'fs';
 import path from 'path';
+import type { VocabEntry } from '../src/game/types';
+
+type RawVocabRecord = Partial<VocabEntry> & Record<string, unknown>;
 
 // 標準單字詞性與繁體中文修復對照表
 const WORD_FIXES: Record<string, { pos: string; meaning: string }> = {
@@ -59,10 +62,10 @@ function main() {
     const file = path.join(bankDir, `vocab-r${r}.json`);
     if (!fs.existsSync(file)) continue;
 
-    const data = JSON.parse(fs.readFileSync(file, 'utf8'));
-    const newData: Record<string, any> = {};
+    const data = JSON.parse(fs.readFileSync(file, 'utf8')) as Record<string, RawVocabRecord>;
+    const newData: Record<string, RawVocabRecord> = {};
 
-    for (const [k, item] of Object.entries<any>(data)) {
+    for (const [k, item] of Object.entries(data)) {
       // 1. 移除純數字、時間、金額或非字母開頭之題幹片段
       if (!/^[A-Za-z]/.test(k) || /^\$?[0-9]/.test(item.word || '')) {
         totalRemoved++;

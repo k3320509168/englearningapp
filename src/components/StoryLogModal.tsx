@@ -13,7 +13,7 @@ export default function StoryLogModal() {
   const closeModal = useUiStore(s => s.closeModal);
   const openStory = useUiStore(s => s.openStory);
   const storySeen = useSaveStore(s => s.storySeen);
-  const storyRewardClaimed = useSaveStore(s => s.storyRewardClaimed) ?? [];
+  const storyRewardClaimed = useSaveStore(s => s.storyRewardClaimed);
   const claimStoryReward = useSaveStore(s => s.claimStoryReward);
 
   const [activeTab, setActiveTab] = useState<number | 'all'>('all');
@@ -22,7 +22,7 @@ export default function StoryLogModal() {
   // 取得所有劇情 ID
   const allIds = useMemo(() => Object.keys(STORIES), []);
   const seenSet = useMemo(() => new Set(storySeen), [storySeen]);
-  const claimedSet = useMemo(() => new Set(storyRewardClaimed), [storyRewardClaimed]);
+  const claimedSet = useMemo(() => new Set(storyRewardClaimed ?? []), [storyRewardClaimed]);
 
   const groupName = (r: number) => (r === -1 ? `序章・${PROLOGUE.name}` : r === 99 ? '黃金之路' : (REGIONS[r]?.name ?? `第 ${r + 1} 區`));
 

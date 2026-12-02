@@ -179,8 +179,8 @@ function GateKeeper({ regionIdx }: { regionIdx: number }) {
 
 // 推薦等級與戰力：和目前隊伍比較，讓玩家知道要強化到什麼程度
 function PowerHint({ regionIdx, stageIdx }: { regionIdx: number; stageIdx: number }) {
-  const save = useSaveStore();
-  const mine = useMemo(() => teamPower(previewParty()), [save.party, save.player, save.heroLevel, save.heroTier, save.equipped, save.upgrades, save.trueName]);
+  useSaveStore();
+  const mine = teamPower(previewParty());
   const lvFrom = recommendedLevel(regionIdx, 0);
   const lvTo = recommendedLevel(regionIdx, regionStageCount(regionIdx) - 1);
   const rec = recommendedPower(regionIdx, stageIdx);

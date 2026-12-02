@@ -202,7 +202,7 @@ it('套用存檔等待完成時登出，完成回呼不能恢復舊帳號同步�
   const { initialSave, SAVE_VERSION } = await import('../src/store/saveStore');
   const wait = deferred<void>();
   vi.spyOn(c.useSaveStore.persist, 'rehydrate').mockReturnValueOnce(wait.promise);
-  const applying = c.applyCloud({ data: { state: structuredClone(initialSave), version: SAVE_VERSION }, updatedAt: 'late' });
+  const applying = c.applyCloud({ data: { state: structuredClone(initialSave) as unknown as Record<string, unknown>, version: SAVE_VERSION }, updatedAt: 'late' });
   mock.listener!('SIGNED_OUT', null);
   wait.resolve();
   await applying;

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import React, { act, StrictMode } from 'react';
+import { act, StrictMode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { useSaveStore, initialSave } from '../src/store/saveStore';
@@ -120,7 +120,7 @@ it('高標準試煉途中封印完成，40/40仍按開局規則解鎖', async ()
   const knowledge = Object.fromEntries([...words.filter(k => k !== target).slice(0, count), ...keys.filter(k => k.startsWith('g:'))].map(k => [k, { wins: [1, 100000000, 200000000], dueAt: 0, items: ['x', 'y'] }]));
   useSaveStore.setState({ bossDown: [0, 1], unlockedIndex: 1, player: { level: 30, xp: 0, classPath: [] }, knowledge, settings: { ...useSaveStore.getState().settings, voiceAsSpelling: true } });
   useUiStore.setState({ regionIdx: 1 });
-  expect(K.regionMastery(1, knowledge).sealMet).toBe(false);
+  expect(K.regionMastery(1, knowledge, Date.now()).sealMet).toBe(false);
   await act(async () => root.render(<Gate />));
   const rng = vi.spyOn(Math, 'random').mockImplementation(seeded());
   await click('開始試煉'); rng.mockRestore();
@@ -132,7 +132,7 @@ it('高標準試煉途中封印完成，40/40仍按開局規則解鎖', async ()
     } else await typeAndSubmit(q.ans);
     await act(async () => document.querySelector<HTMLButtonElement>('.trial-result button')!.click());
   }
-  expect(K.regionMastery(1, useSaveStore.getState().knowledge).sealMet).toBe(true);
+  expect(K.regionMastery(1, useSaveStore.getState().knowledge, Date.now()).sealMet).toBe(true);
   expect(useSaveStore.getState().unlockedIndex).toBe(2);
   expect(document.body.textContent).toContain('試煉通過');
   expect(Object.keys(useSaveStore.getState().codex).length).toBeGreaterThan(0);
@@ -145,7 +145,7 @@ it('學習卡在mount後新載入詞彙，導航與choice統計正常', async ()
   VOCAB.ZZZAUDIT = { ...VOCAB.BREAD, word: 'zzzaudit' };
   const question = { type: 'choice' as const, desc: '詞彙統計回歸', ans: 'A', vocabId: 'ZZZAUDIT', speak: 'zzzaudit', options: ['A. bread', 'B. milk'] };
   await act(async () => {
-    useSaveStore.getState().recordAnswer(question, false);
+    useSaveStore.getState().recordAnswer(question, false, false);
     useUiStore.getState().openStudy('ZZZAUDIT');
   });
   expect(document.body.textContent).toContain('答錯 1 次');
@@ -154,7 +154,7 @@ it('學習卡在mount後新載入詞彙，導航與choice統計正常', async ()
   delete VOCAB.ZZZAUDIT;
 });
 it('後期角色仍可進程度測驗，到期時標示七天回顧', async () => {
-  useSaveStore.setState({ unlockedIndex: 7, prologueDone: true, placement: { level: 8, region: 7, at: 1, verified: true, verifiedAt: 1 } });
+  useSaveStore.setState({ unlockedIndex: 7, prologueDone: true, placement: { level: 8, region: 7, at: 1, speakingVerified: true, confidence: 'ok', weak: [], verified: true, verifiedAt: 1 } });
   await act(async () => root.render(<MapLevelBar />));
   await click('7 天回顧到期');
   expect(useUiStore.getState().modal).toBe('placement');

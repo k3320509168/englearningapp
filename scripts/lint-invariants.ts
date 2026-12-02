@@ -1558,6 +1558,156 @@ export function checkSpeakingInvariants(input: {
   return errors;
 }
 
+export interface ToolingInvariantContext {
+  basePath?: string;
+  configHost?: ts.ParseConfigHost;
+  requiredFiles?: string[];
+}
+
+const REQUIRED_LINT_CONTENT_STEPS = [
+  'node --import tsx scripts/lint-transfer-content.ts',
+  'node --import tsx scripts/lint-review-contexts.ts',
+  'node --import tsx scripts/lint-placement-review.ts',
+  'node --import tsx scripts/deep-question-audit.ts',
+  'node --import tsx scripts/lint-reviewed-distractors.ts',
+  'node --import tsx scripts/lint-invariants.ts',
+  'node scripts/question-bank/build.mjs --check',
+] as const;
+
+export function checkToolingInvariants(
+  packageJsonRaw: string,
+  tsconfigRaw: string,
+  tsconfigTestsRaw: string,
+  context: ToolingInvariantContext = {},
+): string[] {
+  const errors: string[] = [];
+  let pkg: { scripts?: Record<string, string> };
+  try {
+    pkg = JSON.parse(packageJsonRaw) as { scripts?: Record<string, string> };
+  } catch {
+    return ['package.json: JSON 解析失敗'];
+  }
+  const splitCmds = (cmd: string) => cmd.split('&&').map(s => s.trim()).filter(Boolean);
+  const SHELL_BYPASS_RE = /[;|\r\n<>`$]/;
+  const lintCmd = pkg.scripts?.lint ?? '';
+  if (SHELL_BYPASS_RE.test(lintCmd)) {
+    errors.push('package.json: scripts.lint 不可包含額外 shell 控制符（; | < > ` $ 或換行）');
+  }
+  const lintSegs = splitCmds(lintCmd);
+  const eslintSegs = lintSegs.filter(seg => /^eslint(?:\s|$)/.test(seg));
+  if (eslintSegs.length !== 1) {
+    errors.push('package.json: scripts.lint 必須且僅能包含一段獨立的 eslint 指令');
+  } else {
+    const tokens = eslintSegs[0].split(/\s+/);
+    let hasDotTarget = false;
+    let hasMaxZero = false;
+    for (let i = 1; i < tokens.length; i++) {
+      const tok = tokens[i];
+      if (tok === '.') {
+        hasDotTarget = true;
+      } else if (tok === '--max-warnings=0') {
+        hasMaxZero = true;
+      } else if (tok === '--max-warnings' && tokens[i + 1] === '0') {
+        hasMaxZero = true;
+        i++;
+      } else if (tok === '--quiet' || tok === '--cache') {
+        continue;
+      } else {
+        errors.push(`package.json: eslint 指令包含不允許或可能削弱檢查的參數 "${tok}"`);
+      }
+    }
+    if (!hasDotTarget) errors.push('package.json: eslint 必須掃描整個專案 (".")');
+    if (!hasMaxZero) errors.push('package.json: eslint 必須設定 "--max-warnings=0"');
+  }
+  for (const seg of lintSegs) {
+    if (!/^eslint(?:\s|$)/.test(seg) && seg !== 'npm run lint:content') {
+      errors.push(`package.json: scripts.lint 包含未授權或可跳過檢查的片段 "${seg}"`);
+    }
+  }
+  if (!lintSegs.includes('npm run lint:content')) {
+    errors.push('package.json: scripts.lint 必須串接 "npm run lint:content"');
+  }
+
+  const contentCmd = pkg.scripts?.['lint:content'] ?? '';
+  if (SHELL_BYPASS_RE.test(contentCmd)) {
+    errors.push('package.json: scripts["lint:content"] 不可包含額外 shell 控制符（; | < > ` $ 或換行）');
+  }
+  const contentList = splitCmds(contentCmd);
+  const allowedContentSet = new Set<string>(REQUIRED_LINT_CONTENT_STEPS);
+  for (const seg of contentList) {
+    if (!allowedContentSet.has(seg)) {
+      errors.push(`package.json: scripts["lint:content"] 包含未授權或可跳過檢查的片段 "${seg}"`);
+    }
+  }
+  const contentSegs = new Set(contentList);
+  for (const step of REQUIRED_LINT_CONTENT_STEPS) {
+    if (!contentSegs.has(step)) {
+      errors.push(`package.json: scripts["lint:content"] 缺少必要檢查步驟 "${step}"`);
+    }
+  }
+
+  const parsedTsconfig = ts.parseConfigFileTextToJson('tsconfig.json', tsconfigRaw);
+  if (parsedTsconfig.error || !parsedTsconfig.config || typeof parsedTsconfig.config !== 'object') {
+    return [...errors, 'tsconfig.json: JSON 解析失敗'];
+  }
+  const tsconfig = parsedTsconfig.config as { references?: Array<{ path?: string }> };
+  const hasTestsRef = (tsconfig.references ?? []).some(
+    ref => ref.path === './tsconfig.tests.json' || ref.path === 'tsconfig.tests.json',
+  );
+  if (!hasTestsRef) {
+    errors.push('tsconfig.json: references 必須包含 ./tsconfig.tests.json，確保 npx tsc -b 檢查測試與 E2E');
+  }
+
+  const parsedTsconfigTests = ts.parseConfigFileTextToJson('tsconfig.tests.json', tsconfigTestsRaw);
+  if (parsedTsconfigTests.error || !parsedTsconfigTests.config || typeof parsedTsconfigTests.config !== 'object') {
+    return [...errors, 'tsconfig.tests.json: JSON 解析失敗'];
+  }
+
+  const host = context.configHost ?? ts.sys;
+  const basePath = context.basePath ?? process.cwd();
+  const parsedContent = ts.parseJsonConfigFileContent(parsedTsconfigTests.config, host, basePath);
+  for (const diag of parsedContent.errors) {
+    // TS18003 occurs only if no inputs matched at all, report all config errors
+    const msg = ts.flattenDiagnosticMessageText(diag.messageText, ' ');
+    errors.push(`tsconfig.tests.json: 設定解析錯誤 (${msg})`);
+  }
+
+  const opts = parsedContent.options;
+  if (opts.noEmit !== true) errors.push('tsconfig.tests.json: 必須維持 noEmit: true');
+  if ((opts as Record<string, unknown>).noCheck === true) {
+    errors.push('tsconfig.tests.json: 不可設定 noCheck: true 跳過型別檢查');
+  }
+  if (opts.strict !== true) errors.push('tsconfig.tests.json: 必須維持 strict: true');
+  const strictSubFlags = [
+    'strictNullChecks',
+    'noImplicitAny',
+    'strictFunctionTypes',
+    'strictBindCallApply',
+    'strictPropertyInitialization',
+    'strictBuiltinIteratorReturn',
+    'noImplicitThis',
+    'useUnknownInCatchVariables',
+    'alwaysStrict',
+  ] as const;
+  for (const flag of strictSubFlags) {
+    if ((opts as Record<string, unknown>)[flag] === false) {
+      errors.push(`tsconfig.tests.json: 不可單獨關閉嚴格子選項 ${flag}`);
+    }
+  }
+  if (opts.noUnusedLocals !== true) errors.push('tsconfig.tests.json: 必須維持 noUnusedLocals: true');
+  if (opts.noUnusedParameters !== true) errors.push('tsconfig.tests.json: 必須維持 noUnusedParameters: true');
+
+  const resolvedSet = new Set(parsedContent.fileNames.map(f => resolve(f)));
+  const required = context.requiredFiles ?? [];
+  for (const file of required) {
+    const abs = resolve(basePath, file);
+    if (!resolvedSet.has(abs)) {
+      errors.push(`tsconfig.tests.json: 解析後實際檔案清單未涵蓋 ${file}（檢查 include/exclude 設定）`);
+    }
+  }
+  return errors;
+}
+
 function loadAllSpeakingSets(root: string): Record<string, Question[]> {
   const out: Record<string, Question[]> = {};
   const bankNames = ['r-pre.json', ...Array.from({ length: 9 }, (_, i) => `r${i}.json`)];
@@ -1606,7 +1756,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   const root = process.cwd();
   const errors: string[] = [];
 
-  const scanTargets = ['AGENTS.md', 'GEMINI.md', 'package.json', 'index.html', 'vite.config.ts', 'public', 'src', 'scripts', 'e2e', 'docs'];
+  const scanTargets = ['AGENTS.md', 'GEMINI.md', 'package.json', 'tsconfig.json', 'tsconfig.tests.json', 'index.html', 'vite.config.ts', 'public', 'src', 'scripts', 'tests', 'e2e', 'docs'];
   for (const rel of collectFiles(root, scanTargets)) {
     const content = readFileSync(join(root, rel), 'utf8');
     errors.push(...checkConflictMarkers(rel, content));
@@ -1663,6 +1813,18 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   const modalTsx = readFileSync(join(root, 'src/components/Modal.tsx'), 'utf8');
   errors.push(...checkModalFocusContract(modalTsx));
   errors.push(...checkIconOnlyButtonA11y(uiButtonTargets));
+  const requiredTsFiles = [
+    'playwright.config.ts',
+    ...collectFiles(root, ['tests', 'e2e']).filter(rel => rel.endsWith('.ts') || rel.endsWith('.tsx')),
+  ];
+  errors.push(
+    ...checkToolingInvariants(
+      readFileSync(join(root, 'package.json'), 'utf8'),
+      readFileSync(join(root, 'tsconfig.json'), 'utf8'),
+      readFileSync(join(root, 'tsconfig.tests.json'), 'utf8'),
+      { basePath: root, configHost: ts.sys, requiredFiles: requiredTsFiles },
+    ),
+  );
   errors.push(
     ...checkSpeakingInvariants({
       questionSets: loadAllSpeakingSets(root),

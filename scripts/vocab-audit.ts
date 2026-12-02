@@ -3,7 +3,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { BANK_COUNT, bankFile, bankVocabFile } from '../src/game/questions/bank';
-import { LEVELS, questionDifficulty, questionSkill } from '../src/game/QuestionData';
+import { questionSkill } from '../src/game/QuestionData';
 import type { Question } from '../src/game/types';
 
 // CEFR 國際課綱核心目標（引自 docs/design/VOCAB_CURRICULUM.md）

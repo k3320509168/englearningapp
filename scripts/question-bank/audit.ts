@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import '../loadBanks';
 import type { Question, VocabEntry } from '../../src/game/types';
-import { LEVELS, QUESTION_POOL, createDecks, questionDifficulty, questionSkill } from '../../src/game/QuestionData';
+import { LEVELS, createDecks, questionDifficulty, questionSkill } from '../../src/game/QuestionData';
 import { checkChoice, checkTypedAnswer, checkVoice, shuffleChoice, voiceFallback } from '../../src/game/battle';
 import { validateQuestion, questionKey } from '../../src/game/validateQuestions';
 import { knowledgeKey, trialQuestions, completeTrial, TRIAL_SKILLS } from '../../src/game/knowledge';

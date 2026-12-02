@@ -103,6 +103,11 @@ export default function WorldBossModal() {
 
   useEffect(() => () => { raid.current.active = false; }, []);
 
+  const chantRef = useRef({ spell: currentSpell, onSuccess: handleChantSuccess });
+  useEffect(() => {
+    chantRef.current = { spell: currentSpell, onSuccess: handleChantSuccess };
+  });
+
   // 語音辨識綁定與 Enter 快捷開麥
   useEffect(() => {
     if (battleState !== 'active' || !allowVoice) return;
@@ -113,11 +118,11 @@ export default function WorldBossModal() {
         setListening(true);
         setStatusText('🎙️ 正在聆聽您的詠唱聲……請朗讀當前古咒！');
       },
-      accept: (transcripts) => checkChant(currentSpell, transcripts),
+      accept: (transcripts) => checkChant(chantRef.current.spell, transcripts),
       onResult: (transcripts) => {
         if (!current) return;
-        if (checkChant(currentSpell, transcripts)) {
-          handleChantSuccess(Date.now());
+        if (checkChant(chantRef.current.spell, transcripts)) {
+          chantRef.current.onSuccess(Date.now());
         } else {
           setStatusText(`聽到「${transcripts[0] ?? ''}」，與古咒未完全吻合，請繼續朗讀！`);
         }

@@ -142,7 +142,7 @@ function cleanMeaning(raw: string, key: string, word: string): string {
   }
 
   // 抓取括號內的中文
-  const parenMatch = m.match(/[\(（]([\u4e00-\u9fa5\s；，、]+?)[\)）]/);
+  const parenMatch = m.match(/[(（]([\u4e00-\u9fa5\s；，、]+?)[)）]/);
   if (parenMatch && parenMatch[1] && parenMatch[1].trim().length <= 35) {
     return parenMatch[1].trim();
   }
@@ -190,7 +190,7 @@ for (const [key, entry] of Object.entries(rawVocab)) {
     }
   }
 
-  let example = entry.example || `${word.charAt(0).toUpperCase() + word.slice(1)}.`;
+  const example = entry.example || `${word.charAt(0).toUpperCase() + word.slice(1)}.`;
   let exampleZh = entry.exampleZh || `${cleanM}。`;
 
   if (exampleZh.includes('Q:') || exampleZh.includes('Question:') || exampleZh.includes('___')) {
@@ -266,8 +266,8 @@ for (const [, pool] of Object.entries(QUESTION_POOL)) {
     const spk = q.speak.trim();
 
     // 聽力題：朗讀英文片語/句子，中文選項為正確意思
-    if (/[\u4e00-\u9fa5]/.test(optText) && /^[A-Za-z0-9\s,'\.\?\!\-]+$/.test(spk)) {
-      const cleanSpk = spk.replace(/[\.\?\!]+$/, '').trim();
+    if (/[\u4e00-\u9fa5]/.test(optText) && /^[A-Za-z0-9\s,'.?!-]+$/.test(spk)) {
+      const cleanSpk = spk.replace(/[.?!]+$/, '').trim();
       if (cleanSpk.length >= 2 && cleanSpk.length <= 50 && !cleanSpk.includes('\n')) {
         const canonicalKey = cleanSpk.toUpperCase().replace(/_/g, ' ').replace(/\s+/g, ' ');
         if (!cleanedVocab[canonicalKey]) {

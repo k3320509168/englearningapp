@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
 import {
   checkConflictMarkers,
@@ -10,6 +12,7 @@ import {
   checkRuntimeAndTestInvariants,
   checkSpeakingInvariants,
   checkSwAndBuildInvariants,
+  checkToolingInvariants,
   checkZeroPhaserUiLeak,
 } from './lint-invariants';
 
@@ -565,5 +568,64 @@ describe('lint-invariants', () => {
         `,
       }),
     ).toHaveLength(1);
+  });
+
+  it('guards full-repo eslint max-warnings=0, lint:content completeness, and resolved tsconfig.tests coverage', () => {
+    const validPkg = readFileSync('package.json', 'utf8');
+    const validTsconfig = readFileSync('tsconfig.json', 'utf8');
+    const validTsconfigTests = readFileSync('tsconfig.tests.json', 'utf8');
+    const realContext = {
+      basePath: process.cwd(),
+      configHost: ts.sys,
+      requiredFiles: ['playwright.config.ts', 'tests/audit-ui.test.tsx', 'e2e/mainline.spec.ts'],
+    };
+    expect(checkToolingInvariants(validPkg, validTsconfig, validTsconfigTests, realContext)).toEqual([]);
+
+    // 1) Codex P2 繞過反例：eslint 加 --ignore-pattern / --no-warn-ignored、前方加 exit 0 &&、或 lint:content 改為 echo skipped / 前加 exit 0 &&
+    const pkgBypassIgnore = JSON.stringify({
+      scripts: {
+        lint: 'eslint . --max-warnings=0 --ignore-pattern "**/*" --no-warn-ignored && npm run lint:content',
+        'lint:content': 'echo skipped',
+      },
+    });
+    expect(
+      checkToolingInvariants(pkgBypassIgnore, validTsconfig, validTsconfigTests, realContext).length,
+    ).toBeGreaterThanOrEqual(9);
+
+    const parsedValidPkg = JSON.parse(validPkg) as { scripts: Record<string, string> };
+    const pkgExitBypass = JSON.stringify({
+      scripts: {
+        lint: `exit 0 && ${parsedValidPkg.scripts.lint}`,
+        'lint:content': `exit 0 && ${parsedValidPkg.scripts['lint:content']}`,
+      },
+    });
+    const exitBypassErrors = checkToolingInvariants(pkgExitBypass, validTsconfig, validTsconfigTests, realContext);
+    expect(exitBypassErrors.some(e => e.includes('scripts.lint') && e.includes('exit 0'))).toBe(true);
+    expect(exitBypassErrors.some(e => e.includes('lint:content') && e.includes('exit 0'))).toBe(true);
+
+    // 2) Codex P2 退化反例：保留 include 但加 exclude: ["tests/**", "e2e/**"]、或設 noCheck: true / 關閉 strict 子選項
+    const degradedTsconfigTests = JSON.stringify({
+      compilerOptions: {
+        noEmit: true,
+        noCheck: true,
+        strict: true,
+        strictNullChecks: false,
+        noImplicitAny: false,
+        strictPropertyInitialization: false,
+        strictBuiltinIteratorReturn: false,
+        noUnusedLocals: true,
+        noUnusedParameters: true,
+      },
+      include: ['playwright.config.ts', 'e2e/**/*.ts', 'tests/**/*.ts', 'tests/**/*.tsx'],
+      exclude: ['tests/**', 'e2e/**'],
+    });
+    const tsErrors = checkToolingInvariants(validPkg, validTsconfig, degradedTsconfigTests, realContext);
+    expect(tsErrors.some(e => e.includes('noCheck'))).toBe(true);
+    expect(tsErrors.some(e => e.includes('strictNullChecks'))).toBe(true);
+    expect(tsErrors.some(e => e.includes('noImplicitAny'))).toBe(true);
+    expect(tsErrors.some(e => e.includes('strictPropertyInitialization'))).toBe(true);
+    expect(tsErrors.some(e => e.includes('strictBuiltinIteratorReturn'))).toBe(true);
+    expect(tsErrors.some(e => e.includes('tests/audit-ui.test.tsx'))).toBe(true);
+    expect(tsErrors.some(e => e.includes('e2e/mainline.spec.ts'))).toBe(true);
   });
 });

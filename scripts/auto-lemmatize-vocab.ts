@@ -16,7 +16,7 @@ function extractMeaning(desc: string): string {
   let m = desc;
   m = m.replace(/^請唸出(?:單字|短句|數字|片語|句子|問句|日常對話)?：/, '');
   m = m.replace(/^請拼出(?:單字|數字|片語)?：/, '');
-  const paren = m.match(/[\(（](.+?)[\)）]/);
+  const paren = m.match(/[(（](.+?)[)）]/);
   if (paren && paren[1]) return paren[1].trim();
   m = m.replace(/^[「『"']+|[」』"']+$/g, '');
   return m.trim();
@@ -43,7 +43,7 @@ function extractMeaningFromExplain(explain: string | undefined, word: string): s
   }
 
   // 4. 抓取括號內的中文釋義
-  const paren = explain.match(/[\(（]([\u4e00-\u9fa5\s；，、]+)[\)）]/);
+  const paren = explain.match(/[(（]([\u4e00-\u9fa5\s；，、]+)[)）]/);
   if (paren && paren[1] && paren[1].length <= 20) return paren[1].trim();
 
   // 5. 取第一句純中文
@@ -85,8 +85,8 @@ const newEntries: Record<string, VocabEntry> = { ...currentGenVocab };
 for (let r = 0; r <= 8; r++) {
   try {
     const vrPath = resolve(process.cwd(), `src/game/questions/bank/vocab-r${r}.json`);
-    const vr = JSON.parse(readFileSync(vrPath, 'utf-8'));
-    for (const [rawKey, entry] of Object.entries<any>(vr)) {
+    const vr = JSON.parse(readFileSync(vrPath, 'utf-8')) as Record<string, Partial<VocabEntry>>;
+    for (const [rawKey, entry] of Object.entries(vr)) {
       const canonical = rawKey.replace(/^R\d+:/, '').toUpperCase().replace(/\s+/g, '_');
       if (!newEntries[canonical]) {
         newEntries[canonical] = {
@@ -100,7 +100,9 @@ for (let r = 0; r <= 8; r++) {
         addedCount++;
       }
     }
-  } catch {}
+  } catch {
+    /* ignore missing region vocab file */
+  }
 }
 
 // 2. 深度掃描全題庫：包含拼寫、填空、語音、以及所有選擇題中的單字與片語
@@ -120,7 +122,7 @@ for (const [, pool] of Object.entries(QUESTION_POOL)) {
       if (optStr) {
         // 清理選項文字：去除前綴 A. 與後續括號或標點
         let candidate = optStr.replace(/^[A-D]\.\s*/i, '').trim();
-        candidate = candidate.replace(/[\(\[（].*?[\)\]）]/g, '').trim();
+        candidate = candidate.replace(/[([（].*?[\])）]/g, '').trim();
 
         // 單字或 2-4 字的高頻短片語
         if (/^[A-Za-z]+(\s+[A-Za-z]+){0,3}$/.test(candidate) && candidate.length >= 2) {
@@ -137,13 +139,14 @@ for (const [, pool] of Object.entries(QUESTION_POOL)) {
 
     // 若尚未建檔，則自動建立精緻字典卡片
     if (!newEntries[canonicalKey]) {
-      let word = rawWord.toLowerCase();
-      let meaning = '';
-      let pos = 'n.';
-      let example = '';
-      let exampleZh = '';
+      let word: string;
+      let meaning: string;
+      let pos: string;
+      let example: string;
+      let exampleZh: string;
 
       if (q.type === 'choice') {
+        word = rawWord.toLowerCase();
         meaning = extractMeaningFromExplain(q.explain, rawWord);
         pos = determinePos(rawWord);
 

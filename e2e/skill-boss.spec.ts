@@ -5,7 +5,7 @@ import type { useBattleStore } from '../src/store/battleStore';
 type GameWindow = Window & { __battle: typeof useBattleStore };
 
 const readQuestion = (page: Page) =>
-  page.evaluate(() => (window as GameWindow).__battle.getState().question);
+  page.evaluate(() => (window as unknown as GameWindow).__battle.getState().question);
 const readSave = (page: Page) =>
   page.evaluate(() => JSON.parse(localStorage.getItem('english-rpg-save')!).state);
 const bossCard = (page: Page, name: string) => page.locator('.skill-boss').filter({ hasText: name });
@@ -24,7 +24,7 @@ async function setupPlayer(page: Page, voiceAsSpelling: boolean, unlockedIndex =
         onresult?: (event: { resultIndex: number; results: { transcript: string }[][] }) => void;
         onend?: () => void;
         start() {
-          const transcript = (window as GameWindow).__battle.getState().question?.ans ?? '';
+          const transcript = (window as unknown as GameWindow).__battle.getState().question?.ans ?? '';
           queueMicrotask(() => {
             this.onstart?.();
             this.onresult?.({ resultIndex: 0, results: [[{ transcript }]] });
@@ -47,7 +47,7 @@ async function defeatBoss(page: Page, name: string, type: 'choice' | 'spell' | '
   const title = page.getByText(`⚔️ 擊敗${name}！`, { exact: true });
   for (let i = 0; i < 30; i++) {
     await page.waitForFunction(() => {
-      const state = (window as GameWindow).__battle?.getState();
+      const state = (window as unknown as GameWindow).__battle?.getState();
       return state && ['answering', 'levelClear'].includes(state.phase);
     });
     if (await title.isVisible()) return;
@@ -262,7 +262,7 @@ test('鬼嘴魔王全程可用鍵盤 Enter 啟動口說並正確辨識過關 136
   const title = page.getByText('⚔️ 擊敗鬼嘴魔王！', { exact: true });
   for (let i = 0; i < 30; i++) {
     await page.waitForFunction(() => {
-      const state = (window as GameWindow).__battle?.getState();
+      const state = (window as unknown as GameWindow).__battle?.getState();
       return state && ['answering', 'levelClear'].includes(state.phase);
     });
     if (await title.isVisible()) break;

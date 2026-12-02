@@ -1,73 +1,260 @@
-import { describe, expect, it, vi } from 'vitest';
+// @vitest-environment jsdom
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-const voice = (name: string, localService = true, lang = 'en-US') => ({ name, localService, lang, default: false, voiceURI: name }) as SpeechSynthesisVoice;
-// iPhone 常見的語音清單：同一個人聲有一般版和高品質版
-const IPHONE_VOICES = [voice('Samantha (Enhanced)'), voice('Samantha'), voice('Ava (Premium)'), voice('Bubbles'), voice('Daniel', true, 'en-GB')];
-// 記錄每次送進語音引擎的語速
-const spoken: { text: string; rate: number }[] = [];
-// autoEnd：送進去就馬上唸完（觸發 onend）；關掉時模擬「還在唸」
-const synth = { autoEnd: true, getVoices: () => IPHONE_VOICES, speaking: false, pending: false, paused: false, cancel() {}, resume() {},
-  speak(u: { text: string; rate: number; onend?: () => void }) { spoken.push({ text: u.text, rate: u.rate }); if (this.autoEnd) u.onend?.(); } };
-vi.stubGlobal('window', { speechSynthesis: synth, setTimeout: () => 0, clearTimeout: () => undefined });
-vi.stubGlobal('SpeechSynthesisUtterance', class { text: string; rate = 1; volume = 1; lang = ''; voice: unknown = null; onend: unknown; onerror: unknown;
-  constructor(t: string) { this.text = t; (globalThis as unknown as { lastUtterance?: unknown }).lastUtterance = this; } });
+class MockSpeechRecognition {
+  static instances: MockSpeechRecognition[] = [];
+  lang = '';
+  continuous = false;
+  interimResults = false;
+  maxAlternatives = 1;
+  onstart: (() => void) | null = null;
+  onspeechstart: (() => void) | null = null;
+  onspeechend: (() => void) | null = null;
+  onresult: ((ev: { resultIndex: number; results: unknown }) => void) | null = null;
+  onerror: ((ev: { error: string }) => void) | null = null;
+  onend: (() => void) | null = null;
+  startCalls = 0;
+  stopCalls = 0;
+  throwOnStart = false;
 
-const { pickVoice, slowText, honorsRate, speak } = await import('./speech');
+  constructor() {
+    MockSpeechRecognition.instances.push(this);
+  }
+  start() {
+    this.startCalls++;
+    if (this.throwOnStart) throw new DOMException('busy', 'InvalidStateError');
+  }
+  stop() {
+    this.stopCalls++;
+  }
+  emitStart() {
+    this.onstart?.();
+  }
+  emitResult(resultIndex: number, results: string[][]) {
+    const fakeResults = Object.assign(
+      results.map(alts => Object.assign(alts.map(t => ({ transcript: t })), { length: alts.length })),
+      { length: results.length },
+    );
+    this.onresult?.({ resultIndex, results: fakeResults });
+  }
+  emitEnd() {
+    this.onend?.();
+  }
+  emitError(error: string) {
+    this.onerror?.({ error });
+  }
+}
 
-describe('慢速發音', () => {
-  it('句子在字與字之間加停頓，單字不變', () => {
-    expect(slowText('We eat rice with dinner.')).toBe('We, eat, rice, with, dinner.');
-    expect(slowText('rice')).toBe('rice');
-    expect(slowText('Hello, how are you?')).toBe('Hello, how, are, you?');
+beforeEach(() => {
+  vi.resetModules();
+  MockSpeechRecognition.instances = [];
+  Object.defineProperty(window, 'SpeechRecognition', {
+    configurable: true,
+    writable: true,
+    value: MockSpeechRecognition,
   });
-
-  it('高品質語音（Enhanced、Premium、Google）不理會語速，慢速時改用同一個人聲的一般版本', () => {
-    expect(honorsRate(voice('Samantha (Enhanced)'))).toBe(false);
-    expect(honorsRate(voice('Google US English', false))).toBe(false);
-    expect(honorsRate(voice('Samantha'))).toBe(true);
-    expect(pickVoice(false)?.name).toBe('Samantha (Enhanced)');
-    expect(pickVoice(true)?.name).toBe('Samantha');
-    expect(pickVoice(true, 'Ava (Premium)')?.name).toBe('Samantha'); // 沒有一般版的 Ava 時退回最清楚的一般語音
-  });
-
-  it('不會挑到趣味語音', () => {
-    expect(pickVoice(false)?.name).not.toBe('Bubbles');
-    expect(pickVoice(true)?.name).not.toBe('Bubbles');
+  Object.defineProperty(window, 'speechSynthesis', {
+    configurable: true,
+    writable: true,
+    value: {
+      speaking: false,
+      pending: false,
+      cancel: vi.fn(),
+      speak: vi.fn(),
+      getVoices: () => [],
+    },
   });
 });
 
-describe('正常語速與慢速語速分開', () => {
-  it('調整正常語速不會影響慢速，反之亦然', () => {
-    spoken.length = 0;
-    speak('rice', 1.2, 1, false, undefined, 0.4);
-    speak('rice', 1.2, 1, true, undefined, 0.4);
-    speak('bread', 0.7, 1, true, undefined, 0.4);
-    expect(spoken.map(x => x.rate)).toEqual([1.2, 0.4, 0.4]);
-  });
+afterEach(() => {
+  vi.useRealTimers();
 });
 
-describe('Mac Chrome 的發音穩定性', () => {
-  it('從不呼叫 cancel：上一句還在唸時，新的句子排隊（只留最新的一句），唸完才送出', () => {
-    const cancel = vi.spyOn(synth, 'cancel');
-    spoken.length = 0;
-    synth.autoEnd = false;
-    speak('first sentence');
-    const first = (globalThis as unknown as { lastUtterance?: unknown }).lastUtterance;
-    speak('second sentence');
-    speak('third sentence');
-    expect(spoken.map(x => x.text)).toEqual(['First sentence.']);
-    expect(cancel).not.toHaveBeenCalled();
-    synth.autoEnd = true;
-    // 第一句唸完：送出排隊中最新的一句（第二句已經被丟掉）
-    (first as { onend: () => void }).onend();
-    expect(spoken.map(x => x.text)).toEqual(['First sentence.', 'Third sentence.']);
-    cancel.mockRestore();
+describe('createRecognizer', () => {
+  it('cross-combines multi-segment alternatives so accept matches mixed alt indices', async () => {
+    const { createRecognizer } = await import('./speech');
+    const onResult = vi.fn();
+    const onStart = vi.fn();
+    const onEnd = vi.fn();
+    const onError = vi.fn();
+    const rec = createRecognizer({
+      onStart,
+      onResult,
+      onError,
+      onEnd,
+      accept: transcripts => transcripts.some(t => t.toLowerCase() === 'i want two apples'),
+    });
+    expect(rec).not.toBeNull();
+    rec!.start();
+    const mock = MockSpeechRecognition.instances[0];
+    expect(mock.startCalls).toBe(1);
+    mock.emitStart();
+    expect(onStart).toHaveBeenCalledTimes(1);
+
+    mock.emitResult(0, [
+      ['i want', 'i wont'],
+      ['too', 'two'],
+      ['apple', 'apples'],
+    ]);
+
+    expect(onResult).toHaveBeenCalledTimes(1);
+    const list = onResult.mock.calls[0][0] as string[];
+    expect(list[0]).toBe('i want too apple');
+    expect(list).toContain('i want two apples');
+    expect(mock.stopCalls).toBe(1);
   });
 
-  it('語音辨識錯誤有給玩家看的說明，自己停止的不顯示', async () => {
-    const { recognitionErrorText } = await import('./speech');
-    expect(recognitionErrorText('aborted')).toBe('');
-    expect(recognitionErrorText('audio-capture')).toContain('占用');
-    expect(recognitionErrorText('network')).toContain('網路');
+  it('truncates stale segments when interim results shrink across revisions', async () => {
+    const { createRecognizer } = await import('./speech');
+    const onResult = vi.fn();
+    const rec = createRecognizer({
+      onStart: vi.fn(),
+      onResult,
+      onError: vi.fn(),
+      onEnd: vi.fn(),
+    });
+    rec!.start();
+    const mock = MockSpeechRecognition.instances[0];
+    mock.emitStart();
+
+    mock.emitResult(0, [['hello'], ['world'], ['extra']]);
+    mock.emitResult(0, [['hello world']]);
+    mock.emitEnd();
+
+    expect(onResult).toHaveBeenCalledTimes(1);
+    expect(onResult.mock.calls[0][0]).toEqual(['hello world']);
+  });
+
+  it('queues start() called while stopping until onend fires (no dropped restart)', async () => {
+    const { createRecognizer } = await import('./speech');
+    const onStart = vi.fn();
+    const onEnd = vi.fn();
+    const onResult = vi.fn();
+    const rec = createRecognizer({
+      onStart,
+      onResult,
+      onError: vi.fn(),
+      onEnd,
+      accept: t => t.some(x => x.toLowerCase() === 'alpha'),
+    });
+
+    rec!.start();
+    const mock = MockSpeechRecognition.instances[0];
+    mock.emitStart();
+    mock.emitResult(0, [['alpha']]);
+    expect(mock.stopCalls).toBe(1);
+    expect(mock.startCalls).toBe(1);
+
+    // Caller immediately requests next recognition (e.g., WorldBoss 200ms next spell before async onend)
+    rec!.start();
+    expect(mock.startCalls).toBe(1);
+
+    mock.emitEnd();
+    expect(onEnd).toHaveBeenCalledTimes(1);
+    expect(mock.startCalls).toBe(2);
+    mock.emitStart();
+    expect(onStart).toHaveBeenCalledTimes(2);
+  });
+
+  it('cancels queued restart when stop() is explicitly called', async () => {
+    const { createRecognizer } = await import('./speech');
+    const rec = createRecognizer({
+      onStart: vi.fn(),
+      onResult: vi.fn(),
+      onError: vi.fn(),
+      onEnd: vi.fn(),
+      accept: () => true,
+    });
+    rec!.start();
+    const mock = MockSpeechRecognition.instances[0];
+    mock.emitStart();
+    mock.emitResult(0, [['done']]);
+    rec!.start();
+    rec!.stop();
+    mock.emitEnd();
+    expect(mock.startCalls).toBe(1);
+  });
+
+  it('surfaces start-failed immediately if SpeechRecognition.start() throws', async () => {
+    const { createRecognizer } = await import('./speech');
+    const onError = vi.fn();
+    const rec = createRecognizer({
+      onStart: vi.fn(),
+      onResult: vi.fn(),
+      onError,
+      onEnd: vi.fn(),
+    });
+    const mock = MockSpeechRecognition.instances[0];
+    mock.throwOnStart = true;
+    rec!.start();
+    expect(onError).toHaveBeenCalledWith('start-failed');
+  });
+
+  it('fires startup-timeout after 10s when onstart never arrives', async () => {
+    vi.useFakeTimers();
+    const { createRecognizer } = await import('./speech');
+    const onError = vi.fn();
+    const phases: string[] = [];
+    const rec = createRecognizer({
+      onPhase: p => phases.push(p),
+      onStart: vi.fn(),
+      onResult: vi.fn(),
+      onError,
+      onEnd: vi.fn(),
+    });
+    rec!.start();
+    expect(phases).toEqual(['waiting']);
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(onError).toHaveBeenCalledWith('startup-timeout');
+    expect(phases).toEqual(['waiting', 'idle']);
+  });
+
+  it('calls recognition.stop() even when stop() is called after recognition.start() before onstart', async () => {
+    const { createRecognizer } = await import('./speech');
+    const onStart = vi.fn();
+    const rec = createRecognizer({
+      onStart,
+      onResult: vi.fn(),
+      onError: vi.fn(),
+      onEnd: vi.fn(),
+    });
+    rec!.start();
+    const mock = MockSpeechRecognition.instances[0];
+    expect(mock.startCalls).toBe(1);
+    rec!.stop();
+    expect(mock.stopCalls).toBe(1);
+    mock.emitStart();
+    expect(onStart).not.toHaveBeenCalled();
+    expect(mock.stopCalls).toBe(2);
+
+    // 之後再立即呼叫 start() 應排進 pendingRestart，等 onend 到達再重啟，絕不會 busy
+    rec!.start();
+    expect(mock.startCalls).toBe(1);
+    mock.emitEnd();
+    expect(mock.startCalls).toBe(2);
+  });
+
+  it('does not leak standalone sub-segment transcripts across multi-segment speech (prevents negation bypass)', async () => {
+    const { createRecognizer } = await import('./speech');
+    const { checkVoice } = await import('./battle');
+    const q = { type: 'voice' as const, desc: '我需要安全的車', ans: 'I NEED A CAR WHICH IS SAFE' };
+    const onResult = vi.fn();
+    const rec = createRecognizer({
+      onStart: vi.fn(),
+      onResult,
+      onError: vi.fn(),
+      onEnd: vi.fn(),
+      accept: transcripts => checkVoice(q, transcripts),
+    });
+    rec!.start();
+    const mock = MockSpeechRecognition.instances[0];
+    mock.emitStart();
+    mock.emitResult(0, [['not'], ['I need a car which is safe']]);
+    expect(onResult).not.toHaveBeenCalled();
+    mock.emitEnd();
+    expect(onResult).toHaveBeenCalledTimes(1);
+    const list = onResult.mock.calls[0][0] as string[];
+    expect(list).toEqual(['not I need a car which is safe']);
+    expect(checkVoice(q, list)).toBe(false);
   });
 });

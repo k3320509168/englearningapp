@@ -240,3 +240,34 @@ for (const [region, level] of progressBands.entries()) {
     await page.screenshot({ path: testInfo.outputPath('skill-boss-first-clears.png'), animations: 'disabled', timeout: 3000 });
   });
 }
+
+test('鬼嘴魔王全程可用鍵盤 Enter 啟動口說並正確辨識過關 1366x768', async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+      value: async () => new MediaStream(),
+    });
+  });
+  await setupPlayer(page, false, 8);
+  await openBosses(page);
+  const speaking = bossCard(page, '鬼嘴魔王');
+  await expect(speaking).toContainText(/題目 [1-9]\d* 題/);
+  await speaking.getByRole('button', { name: '挑戰', exact: true }).click();
+  const permission = page.getByRole('dialog', { name: /開啟麥克風/ });
+  await permission.getByRole('button', { name: /允許麥克風/ }).click();
+  await expect(permission).toContainText('麥克風已開啟');
+  await permission.getByRole('button', { name: '繼續冒險' }).click();
+
+  const title = page.getByText('⚔️ 擊敗鬼嘴魔王！', { exact: true });
+  for (let i = 0; i < 30; i++) {
+    await page.waitForFunction(() => {
+      const state = (window as GameWindow).__battle?.getState();
+      return state && ['answering', 'levelClear'].includes(state.phase);
+    });
+    if (await title.isVisible()) break;
+    await expect(page.locator('.mic-btn')).toBeVisible();
+    await page.keyboard.press('Enter');
+  }
+  await expect(title).toBeVisible();
+});

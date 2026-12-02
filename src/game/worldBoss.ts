@@ -1,4 +1,4 @@
-import { sentenceMatchRatio } from './battle';
+import { normalizeWords, sentenceMatchRatio } from './battle';
 
 // 世界王突襲（語音詠唱破盾模式）
 // 玩家在限時 60 秒內面對世界王「天穹暴君・法夫納」，必須連續成功朗讀神聖古咒打破其 1,000,000 HP 核心護盾！
@@ -105,14 +105,14 @@ export const CHANT_SPELLS: ChantSpell[] = [
 
 export function checkChant(target: ChantSpell, heard: string | string[]): boolean {
   const heardList = Array.isArray(heard) ? heard : [heard];
-  const targetWords = target.en.toUpperCase().replace(/[^A-Z\s]/g, '').trim();
+  const keywordNorm = normalizeWords(target.keyword)[0] ?? target.keyword.toUpperCase();
   for (const h of heardList) {
-    const heardClean = h.toUpperCase().replace(/[^A-Z\s]/g, '').trim();
-    if (!heardClean) continue;
-    // 句子比對：達到 75% 相似度即算成功朗讀
-    if (sentenceMatchRatio(targetWords, heardClean) >= 0.75) return true;
-    // 備援比對：如果說出了關鍵詞或整句的一半以上關鍵部分
-    if (heardClean.includes(target.keyword) && heardClean.split(/\s+/).length >= 3) return true;
+    const heardWords = normalizeWords(h);
+    if (heardWords.length === 0) continue;
+    // 句子比對：達到 75% 相似度即算成功朗讀（保留數字、縮寫、英美拼寫等正規化）
+    if (sentenceMatchRatio(target.en, h) >= 0.75) return true;
+    // 備援比對：如果說出了關鍵詞且字數達標
+    if (heardWords.length >= 3 && heardWords.some(w => w === keywordNorm || w.includes(keywordNorm))) return true;
   }
   return false;
 }

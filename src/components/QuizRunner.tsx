@@ -11,6 +11,7 @@ import { useSaveStore } from '../store/saveStore';
 import { sfx } from '../game/sfx';
 import { useSpeak } from './useSpeak';
 import { keepFocus } from './keepFocus';
+import { canStartSpeakingByEnter } from './speakingHotkey';
 import { evidenceContextFor, evidenceItemId, newEvidenceRunId, recordLearningEvidence } from '../game/learningEvidence';
 import type { LearningEvidence } from '../game/learningEvidence';
 
@@ -41,6 +42,7 @@ export default function QuizRunner({ questions, label, onAnswer, lastLabel = '�
   const canVoice = isSpeechRecognitionSupported() && !forceSpelling && !voiceAsSpelling && typed !== idx;
   const q = raw && raw.type === 'voice' && !canVoice ? voiceFallback(raw) : raw;
   const listeningQ = !!q && q.type === 'choice' && !!q.speak && questionSkill(q) === 'listening';
+  const quizRef = useRef<HTMLElement>(null);
   const recognizer = useRef<Recognizer | null>(null);
   const runId = useRef(newEvidenceRunId());
   const submitted = useRef(new Set<number>());
@@ -136,9 +138,16 @@ export default function QuizRunner({ questions, label, onAnswer, lastLabel = '�
   const keyRef = useRef<(e: KeyboardEvent) => void>(() => undefined);
   useEffect(() => {
     keyRef.current = (e: KeyboardEvent) => {
-      if (!q || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (!q || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.isComposing || e.keyCode === 229) return;
+      const el = quizRef.current;
+      if (el && (!el.isConnected || el.closest('[inert], [aria-hidden="true"]'))) return;
+      const activeEl = document.activeElement;
+      const inField = activeEl instanceof HTMLInputElement || activeEl instanceof HTMLTextAreaElement || activeEl instanceof HTMLSelectElement;
       // 焦點在按鈕上時，Enter 由按鈕自己處理（避免按一次跳兩題）
-      if (result && e.key === 'Enter' && document.activeElement?.tagName !== 'BUTTON') { e.preventDefault(); next(); return; }
+      if (result && e.key === 'Enter' && activeEl?.tagName !== 'BUTTON') { e.preventDefault(); next(); return; }
+      if (!result && q.type === 'voice' && canStartSpeakingByEnter(e, quizRef.current)) { e.preventDefault(); recognizer.current?.start(); return; }
+      if (!result && q.speak && (q.type !== 'choice' || listeningQ) && e.key === ' ' && !inField && activeEl?.tagName !== 'BUTTON') { e.preventDefault(); requestAudio(); return; }
       if (!result && q.type === 'choice' && /^[a-dA-D]$/.test(e.key)) { e.preventDefault(); judge(e.key.toUpperCase()); }
     };
   });
@@ -154,7 +163,7 @@ export default function QuizRunner({ questions, label, onAnswer, lastLabel = '�
     : answerLabel(q).text;
 
   return (
-    <section className="quiz" data-skill={questionSkill(raw)}>
+    <section ref={quizRef} className="quiz" data-skill={questionSkill(raw)}>
       <p className="quiz-count">{label(idx)}</p>
       <div className="question-card">
         <p className="q-desc">{q.desc.replace(/^【[^】]*試煉】/, '')}{spellingExtra(q) && <small className="q-extra">（{spellingExtra(q)}）</small>}</p>
@@ -179,6 +188,7 @@ export default function QuizRunner({ questions, label, onAnswer, lastLabel = '�
           <button className={`mic-btn ${listening ? 'is-listening' : ''}`} onMouseDown={keepFocus} disabled={!!result || listening} onClick={() => recognizer.current?.start()}>
             {listening ? '🎤 聆聽中…' : '🎤 點我開始說'}
           </button>
+          {!result && <p className="kbd-hint">也可以按 Enter 開始錄音</p>}
           {!result && (blind
             // 程度測驗：口說題不改拼寫（題目會露出答案），直接跳過、記成口說未驗證
             ? <button className="btn btn-ghost btn-small" onMouseDown={keepFocus} onClick={() => { if (!recordEvidence(false, true)) return; sfx.click(); setIdx(i => i + 1); onAnswer(false, true); }}>麥克風不方便？跳過口說</button>

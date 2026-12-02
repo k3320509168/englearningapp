@@ -2,6 +2,9 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import ts from 'typescript';
+import type { Question } from '../src/game/types';
+import { checkVoice, normalizeWords, voiceFallback } from '../src/game/battle';
+import { CHANT_SPELLS, checkChant, type ChantSpell } from '../src/game/worldBoss';
 
 const CONFLICT_LINE_RE = /^(?:<{7}\s|={7}\r?$|>{7}\s)/;
 const SCAN_EXTS = new Set(['.ts', '.tsx', '.js', '.mjs', '.cjs', '.json', '.css', '.html', '.md']);
@@ -1126,6 +1129,461 @@ export function checkCssArchitecture(indexCss: string, styleFiles: Record<string
   return errors;
 }
 
+function isTriviallyFalseExpr(expr: ts.Expression): boolean {
+  if (ts.isParenthesizedExpression(expr)) return isTriviallyFalseExpr(expr.expression);
+  if (expr.kind === ts.SyntaxKind.FalseKeyword) return true;
+  if (ts.isNumericLiteral(expr) && expr.text === '0') return true;
+  if (ts.isPrefixUnaryExpression(expr) && expr.operator === ts.SyntaxKind.ExclamationToken) {
+    const inner = ts.isParenthesizedExpression(expr.operand) ? expr.operand.expression : expr.operand;
+    return inner.kind === ts.SyntaxKind.TrueKeyword || (ts.isNumericLiteral(inner) && inner.text === '1');
+  }
+  if (ts.isBinaryExpression(expr) && expr.operatorToken.kind === ts.SyntaxKind.AmpersandAmpersandToken) {
+    return isTriviallyFalseExpr(expr.left) || isTriviallyFalseExpr(expr.right);
+  }
+  return false;
+}
+
+function statementAlwaysTerminates(stmt: ts.Statement): boolean {
+  if (ts.isReturnStatement(stmt) || ts.isThrowStatement(stmt) || ts.isBreakStatement(stmt) || ts.isContinueStatement(stmt)) {
+    return true;
+  }
+  if (ts.isBlock(stmt)) {
+    return stmt.statements.some(s => !ts.isFunctionDeclaration(s) && statementAlwaysTerminates(s));
+  }
+  if (ts.isIfStatement(stmt)) {
+    if (isTriviallyFalseExpr(stmt.expression)) {
+      return stmt.elseStatement ? statementAlwaysTerminates(stmt.elseStatement) : false;
+    }
+    return !!stmt.elseStatement && statementAlwaysTerminates(stmt.thenStatement) && statementAlwaysTerminates(stmt.elseStatement);
+  }
+  return false;
+}
+
+function walkReachableAst(node: ts.Node, visit: (n: ts.Node) => void): void {
+  visit(node);
+  if (ts.isBlock(node) || ts.isSourceFile(node)) {
+    let terminated = false;
+    for (const stmt of node.statements) {
+      if (terminated) {
+        if (ts.isFunctionDeclaration(stmt)) walkReachableAst(stmt, visit);
+        continue;
+      }
+      walkReachableAst(stmt, visit);
+      if (!ts.isFunctionDeclaration(stmt) && statementAlwaysTerminates(stmt)) terminated = true;
+    }
+    return;
+  }
+  if (ts.isIfStatement(node) && isTriviallyFalseExpr(node.expression)) {
+    if (node.elseStatement) walkReachableAst(node.elseStatement, visit);
+    return;
+  }
+  ts.forEachChild(node, child => walkReachableAst(child, visit));
+}
+
+const isRecognizerStartCall = (c: ts.CallExpression, sf: ts.SourceFile) =>
+  ts.isPropertyAccessExpression(c.expression) &&
+  c.expression.name.text === 'start' &&
+  c.expression.expression.getText(sf).includes('recognizer');
+
+const isSpeakingHotkeyCall = (c: ts.CallExpression) =>
+  ts.isIdentifier(c.expression) &&
+  c.expression.text === 'canStartSpeakingByEnter' &&
+  c.arguments.length >= 2 &&
+  ts.isPropertyAccessExpression(c.arguments[1]) &&
+  c.arguments[1].name.text === 'current';
+
+function exprIsPositiveGuard(expr: ts.Expression): boolean {
+  if (ts.isParenthesizedExpression(expr)) return exprIsPositiveGuard(expr.expression);
+  if (ts.isCallExpression(expr)) return isSpeakingHotkeyCall(expr);
+  if (ts.isBinaryExpression(expr) && expr.operatorToken.kind === ts.SyntaxKind.AmpersandAmpersandToken) {
+    return exprIsPositiveGuard(expr.left) || exprIsPositiveGuard(expr.right);
+  }
+  return false;
+}
+
+function exprIsNegatedGuard(expr: ts.Expression): boolean {
+  if (ts.isParenthesizedExpression(expr)) return exprIsNegatedGuard(expr.expression);
+  if (ts.isPrefixUnaryExpression(expr) && expr.operator === ts.SyntaxKind.ExclamationToken) {
+    return exprIsPositiveGuard(expr.operand);
+  }
+  if (ts.isBinaryExpression(expr) && expr.operatorToken.kind === ts.SyntaxKind.BarBarToken) {
+    return exprIsNegatedGuard(expr.left) || exprIsNegatedGuard(expr.right);
+  }
+  return false;
+}
+
+function isCallGatedBySpeakingGuard(callNode: ts.CallExpression, handlerRoot: ts.Node): boolean {
+  let cur: ts.Node | undefined = callNode;
+  while (cur && cur !== handlerRoot) {
+    const parent: ts.Node | undefined = cur.parent;
+    if (!parent) break;
+    // 1. 直接放在 if (... && canStartSpeakingByEnter(e, ref.current)) { ... start() } 之內
+    if (ts.isIfStatement(parent) && parent.thenStatement === cur && exprIsPositiveGuard(parent.expression)) {
+      return true;
+    }
+    // 2. 在同一程式區塊前面有早退門檻 if (!canStartSpeakingByEnter(e, ref.current)) return;
+    if (ts.isBlock(parent)) {
+      const idx = parent.statements.indexOf(cur as ts.Statement);
+      if (idx > 0) {
+        for (let i = 0; i < idx; i++) {
+          const prior = parent.statements[i];
+          if (ts.isIfStatement(prior) && exprIsNegatedGuard(prior.expression) && statementAlwaysTerminates(prior.thenStatement)) {
+            return true;
+          }
+        }
+      }
+    }
+    cur = parent;
+  }
+  return false;
+}
+
+const isDeferredExecutableBoundary = (node: ts.Node) => ts.isFunctionLike(node) || ts.isClassLike(node);
+
+function walkDirectControlFlow(node: ts.Node, visit: (n: ts.Node) => void): void {
+  visit(node);
+  if (ts.isBlock(node) || ts.isSourceFile(node)) {
+    let terminated = false;
+    for (const stmt of node.statements) {
+      if (terminated || isDeferredExecutableBoundary(stmt)) continue;
+      walkDirectControlFlow(stmt, visit);
+      if (statementAlwaysTerminates(stmt)) terminated = true;
+    }
+    return;
+  }
+  if (ts.isIfStatement(node) && isTriviallyFalseExpr(node.expression)) {
+    if (node.elseStatement) walkDirectControlFlow(node.elseStatement, visit);
+    return;
+  }
+  ts.forEachChild(node, child => {
+    if (isDeferredExecutableBoundary(child)) return;
+    walkDirectControlFlow(child, visit);
+  });
+}
+
+function functionBodyNode(fn: ts.Node): ts.Node {
+  if (ts.isArrowFunction(fn) || ts.isFunctionExpression(fn) || ts.isFunctionDeclaration(fn)) {
+    return fn.body ?? fn;
+  }
+  return fn;
+}
+
+function hasGatedRecognizerStart(handler: ts.Node, sf: ts.SourceFile): boolean {
+  const body = functionBodyNode(handler);
+  const starts: ts.CallExpression[] = [];
+  walkDirectControlFlow(body, n => {
+    if (ts.isCallExpression(n) && isRecognizerStartCall(n, sf)) starts.push(n);
+  });
+  return starts.length > 0 && starts.every(callNode => isCallGatedBySpeakingGuard(callNode, handler));
+}
+
+function resolveRegisteredKeydownHandlers(root: ts.Node, sf: ts.SourceFile): ts.Node[] {
+  const fnDecls = new Map<string, ts.Node>();
+  const keyRefTargets: ts.Node[] = [];
+  const registeredNames: string[] = [];
+  const inlineHandlers: ts.Node[] = [];
+  let invokesKeyRefInKeydown = false;
+
+  walkReachableAst(root, n => {
+    if (ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && n.initializer && (ts.isArrowFunction(n.initializer) || ts.isFunctionExpression(n.initializer))) {
+      fnDecls.set(n.name.text, n.initializer);
+    } else if (ts.isFunctionDeclaration(n) && n.name && n.body) {
+      fnDecls.set(n.name.text, n);
+    } else if (
+      ts.isBinaryExpression(n) &&
+      n.operatorToken.kind === ts.SyntaxKind.EqualsToken &&
+      ts.isPropertyAccessExpression(n.left) &&
+      n.left.expression.getText(sf) === 'keyRef' &&
+      n.left.name.text === 'current'
+    ) {
+      keyRefTargets.push(n.right);
+    }
+  });
+
+  walkReachableAst(root, n => {
+    if (
+      ts.isCallExpression(n) &&
+      ((ts.isIdentifier(n.expression) && n.expression.text === 'useEffect') ||
+        (ts.isPropertyAccessExpression(n.expression) && n.expression.name.text === 'useEffect')) &&
+      n.arguments[0] &&
+      (ts.isArrowFunction(n.arguments[0]) || ts.isFunctionExpression(n.arguments[0]))
+    ) {
+      walkReachableAst(n.arguments[0], effNode => {
+        if (
+          ts.isCallExpression(effNode) &&
+          ts.isPropertyAccessExpression(effNode.expression) &&
+          effNode.expression.name.text === 'addEventListener' &&
+          ts.isStringLiteral(effNode.arguments[0]) &&
+          effNode.arguments[0].text === 'keydown' &&
+          effNode.arguments[1]
+        ) {
+          const arg = effNode.arguments[1];
+          if (ts.isIdentifier(arg)) {
+            registeredNames.push(arg.text);
+          } else if (ts.isArrowFunction(arg) || ts.isFunctionExpression(arg)) {
+            inlineHandlers.push(arg);
+            if (arg.getText(sf).includes('keyRef.current')) invokesKeyRefInKeydown = true;
+          }
+        }
+      });
+    }
+  });
+
+  const out: ts.Node[] = [...inlineHandlers];
+  for (const name of registeredNames) {
+    const resolved = fnDecls.get(name);
+    if (resolved) {
+      out.push(resolved);
+      if (resolved.getText(sf).includes('keyRef.current')) invokesKeyRefInKeydown = true;
+    }
+  }
+  if (invokesKeyRefInKeydown) out.push(...keyRefTargets);
+  return out;
+}
+
+function hasRegisteredEnterSpeakingTrigger(source: string, fileName: string): boolean {
+  const sf = ts.createSourceFile(fileName, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  return resolveRegisteredKeydownHandlers(sf, sf).some(handler => hasGatedRecognizerStart(handler, sf));
+}
+
+export function checkSpeakingInvariants(input: {
+  questionSets: Record<string, Question[]>;
+  chantSpells?: ChantSpell[];
+  speechTs: string;
+  speakingHotkeyTs: string;
+  battleHudTsx: string;
+  quizRunnerTsx: string;
+  trueNameModalTsx: string;
+  worldBossModalTsx: string;
+  modalTsx: string;
+}): string[] {
+  const errors: string[] = [];
+
+  // 1. 每個題庫檔的口說題都要可正規化、可通過 checkVoice，並保有合法拼寫備援
+  for (const [label, questions] of Object.entries(input.questionSets)) {
+    const voiceQs = questions.filter(q => q.type === 'voice');
+    if (voiceQs.length === 0) {
+      errors.push(`${label}: 找不到任何口說題（type === 'voice'）`);
+      continue;
+    }
+    for (const q of voiceQs) {
+      if (normalizeWords(q.ans).length === 0 || !checkVoice(q, q.ans) || !checkVoice(q, q.ans.toLowerCase())) {
+        errors.push(`${label}: 口說題 ans 無法通過 checkVoice 自我辨識 -> ${q.ans}`);
+      }
+      if (q.speak && (normalizeWords(q.speak).length === 0 || !checkVoice(q, q.speak))) {
+        errors.push(`${label}: 口說題 speak 無法通過 checkVoice 辨識 -> ${q.speak}`);
+      }
+      const fb = voiceFallback(q);
+      if (!/^[A-Z]+$/.test(fb.ans) || (fb.type !== 'spell' && fb.type !== 'fill')) {
+        errors.push(`${label}: 口說題備援 voiceFallback 格式異常 -> ${q.ans}`);
+      }
+    }
+  }
+
+  // 2. 世界王古咒皆可通過 checkChant（含數字表現）
+  for (const spell of input.chantSpells ?? []) {
+    if (!checkChant(spell, spell.en.toLowerCase()) || !checkChant(spell, spell.speak)) {
+      errors.push(`src/game/worldBoss.ts: 古咒 ${spell.id} 無法通過 checkChant 自我辨識`);
+    }
+    if (/\bten thousand\b/i.test(spell.en) && !checkChant(spell, spell.en.replace(/\bten thousand\b/gi, '10,000'))) {
+      errors.push(`src/game/worldBoss.ts: 古咒 ${spell.id} 無法辨識數字形式 10,000`);
+    }
+  }
+
+  // 3. speakingHotkey.ts：AST 驗證真實屬性／DOM inert／組字期早退（非字串或未呼叫函式假過）
+  const hotkeySf = ts.createSourceFile('src/components/speakingHotkey.ts', input.speakingHotkeyTs, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
+  let hotkeyGuardOk = false;
+  walkReachableAst(hotkeySf, node => {
+    if (!ts.isFunctionDeclaration(node) || node.name?.text !== 'canStartSpeakingByEnter' || !node.body) return;
+    const props = new Set<string>();
+    let checksInertClosest = false;
+    let hasFalseReturn = false;
+    walkDirectControlFlow(node.body, inner => {
+      if (ts.isPropertyAccessExpression(inner)) props.add(inner.name.text);
+      if (
+        ts.isCallExpression(inner) &&
+        ts.isPropertyAccessExpression(inner.expression) &&
+        inner.expression.name.text === 'closest' &&
+        ts.isStringLiteral(inner.arguments[0]) &&
+        inner.arguments[0].text.includes('inert')
+      ) {
+        checksInertClosest = true;
+      }
+      if (ts.isReturnStatement(inner) && inner.expression?.kind === ts.SyntaxKind.FalseKeyword) {
+        hasFalseReturn = true;
+      }
+    });
+    if (
+      hasFalseReturn &&
+      checksInertClosest &&
+      ['defaultPrevented', 'isComposing', 'studyWord', 'hintOpen', 'retreatAsk', 'blocking'].every(p => props.has(p))
+    ) {
+      hotkeyGuardOk = true;
+    }
+  });
+  if (!hotkeyGuardOk) {
+    errors.push('src/components/speakingHotkey.ts: canStartSpeakingByEnter 必須實際檢查 defaultPrevented、isComposing、closest(inert) 與 studyWord/hintOpen/retreatAsk/blocking');
+  }
+
+  // 4. speech.ts：onresult 必須截斷 segments.length、candidates 不可殘留單段 flat、onend 必須處理 shouldRestart、stop 必須涵蓋 engineStarted
+  const speechSf = ts.createSourceFile('src/game/speech.ts', input.speechTs, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
+  let hasOnResultTrim = false;
+  let hasCleanSegsFlatBypass = false;
+  let hasOnEndRestart = false;
+  let hasEngineStopOnStop = false;
+  walkReachableAst(speechSf, node => {
+    if (!ts.isFunctionDeclaration(node) || node.name?.text !== 'createRecognizer' || !node.body) return;
+    walkReachableAst(node.body, inner => {
+      if (
+        ts.isBinaryExpression(inner) &&
+        inner.operatorToken.kind === ts.SyntaxKind.EqualsToken &&
+        ts.isPropertyAccessExpression(inner.left) &&
+        inner.left.expression.getText(speechSf) === 'recognition'
+      ) {
+        if (inner.left.name.text === 'onresult') {
+          walkDirectControlFlow(functionBodyNode(inner.right), resNode => {
+            if (
+              ts.isBinaryExpression(resNode) &&
+              resNode.operatorToken.kind === ts.SyntaxKind.EqualsToken &&
+              resNode.left.getText(speechSf) === 'segments.length'
+            ) {
+              hasOnResultTrim = true;
+            }
+          });
+        } else if (inner.left.name.text === 'onend') {
+          let checksRestart = false;
+          let callsBeginStart = false;
+          walkDirectControlFlow(functionBodyNode(inner.right), endNode => {
+            if (ts.isIdentifier(endNode) && endNode.text === 'shouldRestart') checksRestart = true;
+            if (ts.isCallExpression(endNode) && endNode.expression.getText(speechSf) === 'beginStart') callsBeginStart = true;
+          });
+          if (checksRestart && callsBeginStart) hasOnEndRestart = true;
+        }
+      }
+      if (
+        ts.isCallExpression(inner) &&
+        ts.isPropertyAccessExpression(inner.expression) &&
+        inner.expression.expression.getText(speechSf) === 'cleanSegs' &&
+        inner.expression.name.text === 'flat'
+      ) {
+        hasCleanSegsFlatBypass = true;
+      }
+      if (ts.isPropertyAssignment(inner) && ts.isIdentifier(inner.name) && inner.name.text === 'stop') {
+        let readsEngineStarted = false;
+        let stopsEngine = false;
+        walkDirectControlFlow(functionBodyNode(inner.initializer), stopNode => {
+          if (ts.isIdentifier(stopNode) && stopNode.text === 'engineStarted') readsEngineStarted = true;
+          if (ts.isCallExpression(stopNode) && stopNode.expression.getText(speechSf) === 'recognition.stop') stopsEngine = true;
+        });
+        if (readsEngineStarted && stopsEngine) hasEngineStopOnStop = true;
+      }
+    });
+  });
+  if (!hasOnResultTrim || hasCleanSegsFlatBypass || !hasOnEndRestart || !hasEngineStopOnStop) {
+    errors.push('src/game/speech.ts: createRecognizer 必須在 onresult 截斷 segments.length、禁止 cleanSegs.flat() 拆段繞過、在 onend 處理 shouldRestart 並在 stop() 中斷已送出的 engineStarted');
+  }
+
+  // 5. BattleHUD VoiceAnswer：已註冊 keydown 必須同時在條件控制流內檢查 modal / phase 與 canStartSpeakingByEnter(e, ref.current) 再呼叫 start()
+  const hudSf = ts.createSourceFile('src/components/BattleHUD.tsx', input.battleHudTsx, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  let hasVoiceAnswerGuard = false;
+  walkReachableAst(hudSf, node => {
+    if (!ts.isFunctionDeclaration(node) || node.name?.text !== 'VoiceAnswer' || !node.body) return;
+    for (const handler of resolveRegisteredKeydownHandlers(node.body, hudSf)) {
+      if (!hasGatedRecognizerStart(handler, hudSf)) continue;
+      let hasModalAndPhaseGate = false;
+      walkDirectControlFlow(functionBodyNode(handler), inner => {
+        if (!ts.isIfStatement(inner) || !statementAlwaysTerminates(inner.thenStatement)) return;
+        const condProps = new Set<string>();
+        walkDirectControlFlow(inner.expression, c => {
+          if (ts.isPropertyAccessExpression(c)) condProps.add(c.name.text);
+        });
+        if (condProps.has('modal') && condProps.has('phase')) hasModalAndPhaseGate = true;
+      });
+      if (hasModalAndPhaseGate) hasVoiceAnswerGuard = true;
+    }
+  });
+  if (!hasVoiceAnswerGuard) {
+    errors.push('src/components/BattleHUD.tsx: VoiceAnswer 已註冊的 keydown 監聽器必須防護 modal、phase 與 canStartSpeakingByEnter(e, ref.current)，並呼叫 recognizer.current?.start()');
+  }
+
+  // 6. 各口說 UI 元件（QuizRunner / TrueNameModal / WorldBossModal）已註冊的 keydown 都要呼叫 canStartSpeakingByEnter(..., ref.current) 與 recognizer.current?.start()
+  if (!hasRegisteredEnterSpeakingTrigger(input.quizRunnerTsx, 'src/components/QuizRunner.tsx')) {
+    errors.push('src/components/QuizRunner.tsx: 已註冊的 keydown 監聽器必須透過 canStartSpeakingByEnter(..., ref.current) 呼叫 recognizer.current?.start()');
+  }
+  if (!hasRegisteredEnterSpeakingTrigger(input.trueNameModalTsx, 'src/components/TrueNameModal.tsx')) {
+    errors.push('src/components/TrueNameModal.tsx: 已註冊的 keydown 監聽器必須透過 canStartSpeakingByEnter(..., ref.current) 呼叫 recognizer.current?.start()');
+  }
+  if (!hasRegisteredEnterSpeakingTrigger(input.worldBossModalTsx, 'src/components/WorldBossModal.tsx')) {
+    errors.push('src/components/WorldBossModal.tsx: 已註冊的 keydown 監聽器必須透過 canStartSpeakingByEnter(..., ref.current) 呼叫 recognizer.current?.start()');
+  }
+
+  // 7. Modal.tsx 掛載 useEffect 內必須聚焦 dialog.focus() 而非自動聚焦 getFocusableElements(dialog)[0]
+  const modalSf = ts.createSourceFile('src/components/Modal.tsx', input.modalTsx, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  let focusesDialogInMountEffect = false;
+  let focusesFirstFocusableInEffect = false;
+  walkReachableAst(modalSf, node => {
+    if (
+      ts.isCallExpression(node) &&
+      ((ts.isIdentifier(node.expression) && node.expression.text === 'useEffect') ||
+        (ts.isPropertyAccessExpression(node.expression) && node.expression.name.text === 'useEffect')) &&
+      node.arguments[0] &&
+      (ts.isArrowFunction(node.arguments[0]) || ts.isFunctionExpression(node.arguments[0]))
+    ) {
+      const effBody = node.arguments[0].body;
+      if (!effBody.getText(modalSf).includes('addEventListener')) return;
+      walkDirectControlFlow(effBody, inner => {
+        if (
+          ts.isCallExpression(inner) &&
+          ts.isPropertyAccessExpression(inner.expression) &&
+          inner.expression.expression.getText(modalSf) === 'dialog' &&
+          inner.expression.name.text === 'focus'
+        ) {
+          focusesDialogInMountEffect = true;
+        }
+        if (
+          ts.isElementAccessExpression(inner) &&
+          ts.isCallExpression(inner.expression) &&
+          inner.expression.expression.getText(modalSf) === 'getFocusableElements' &&
+          inner.expression.arguments[0]?.getText(modalSf) === 'dialog'
+        ) {
+          focusesFirstFocusableInEffect = true;
+        }
+      });
+    }
+  });
+  if (!focusesDialogInMountEffect || focusesFirstFocusableInEffect) {
+    errors.push('src/components/Modal.tsx: 掛載 useEffect 內應直接執行 dialog.focus() 而非 getFocusableElements(dialog)[0]，避免口說按 Enter 誤觸關閉按鈕');
+  }
+
+  return errors;
+}
+
+function loadAllSpeakingSets(root: string): Record<string, Question[]> {
+  const out: Record<string, Question[]> = {};
+  const bankNames = ['r-pre.json', ...Array.from({ length: 9 }, (_, i) => `r${i}.json`)];
+  for (const name of bankNames) {
+    const raw = JSON.parse(readFileSync(join(root, 'src/game/questions/bank', name), 'utf8')) as {
+      normal?: Question[];
+      boss?: Question[];
+    };
+    out[`src/game/questions/bank/${name}`] = [...(raw.normal ?? []), ...(raw.boss ?? [])];
+  }
+  out['src/game/questions/bank/diag.json'] = JSON.parse(
+    readFileSync(join(root, 'src/game/questions/bank/diag.json'), 'utf8'),
+  ) as Question[];
+  const generated = JSON.parse(readFileSync(join(root, 'src/game/questions/generated.json'), 'utf8')) as Record<
+    string,
+    { normal?: Question[]; boss?: Question[] }
+  >;
+  for (const [levelKey, deck] of Object.entries(generated)) {
+    const combined = [...(deck.normal ?? []), ...(deck.boss ?? [])];
+    if (combined.some(q => q.type === 'voice')) {
+      out[`src/game/questions/generated.json#${levelKey}`] = combined;
+    }
+  }
+  return out;
+}
+
 function collectFiles(rootDir: string, relTargets: string[]): string[] {
   const out: string[] = [];
   const visit = (rel: string) => {
@@ -1202,13 +1660,27 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     }
   }
   errors.push(...checkZeroPhaserUiLeak(uiLeakTargets));
-  errors.push(...checkModalFocusContract(readFileSync(join(root, 'src/components/Modal.tsx'), 'utf8')));
+  const modalTsx = readFileSync(join(root, 'src/components/Modal.tsx'), 'utf8');
+  errors.push(...checkModalFocusContract(modalTsx));
   errors.push(...checkIconOnlyButtonA11y(uiButtonTargets));
+  errors.push(
+    ...checkSpeakingInvariants({
+      questionSets: loadAllSpeakingSets(root),
+      chantSpells: CHANT_SPELLS,
+      speechTs: readFileSync(join(root, 'src/game/speech.ts'), 'utf8'),
+      speakingHotkeyTs: readFileSync(join(root, 'src/components/speakingHotkey.ts'), 'utf8'),
+      battleHudTsx: readFileSync(join(root, 'src/components/BattleHUD.tsx'), 'utf8'),
+      quizRunnerTsx: readFileSync(join(root, 'src/components/QuizRunner.tsx'), 'utf8'),
+      trueNameModalTsx: readFileSync(join(root, 'src/components/TrueNameModal.tsx'), 'utf8'),
+      worldBossModalTsx: readFileSync(join(root, 'src/components/WorldBossModal.tsx'), 'utf8'),
+      modalTsx,
+    }),
+  );
 
   if (errors.length > 0) {
     console.error(`❌ 專案品質不變量檢查失敗（${errors.length} 項）：`);
     for (const err of errors) console.error('  -', err);
     process.exit(1);
   }
-  console.log('✓ 專案品質不變量檢查通過（無衝突標記／文件分工一致／a11y／對比字型／零 Phaser 洩漏／CSS 級聯／SW 原子快取）');
+  console.log('✓ 專案品質不變量檢查通過（無衝突標記／文件分工一致／a11y／對比字型／零 Phaser 洩漏／CSS 級聯／SW 原子快取／全等級口說防護）');
 }

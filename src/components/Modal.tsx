@@ -133,8 +133,7 @@ export default function Modal({
 
     const dialog = dialogRef.current;
     if (dialog && !dialog.contains(document.activeElement)) {
-      const first = getFocusableElements(dialog)[0] ?? dialog;
-      first.focus({ preventScroll: true });
+      dialog.focus({ preventScroll: true });
     }
 
     const onKey = (e: KeyboardEvent) => {

@@ -18,6 +18,7 @@ import { skillReady } from '../game/party';
 import type { Recognizer } from '../game/speech';
 import { useSpeak } from './useSpeak';
 import { keepFocus } from './keepFocus';
+import { canStartSpeakingByEnter } from './speakingHotkey';
 import { useSpeechJam } from './useSpeechJam';
 import LessonPanel from './LessonPanel';
 import SummaryPanel from './SummaryPanel';
@@ -92,8 +93,8 @@ export default function BattleHUD() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      // 視窗開著，或女神的祝福等說明還沒點掉（計時暫停中）時，鍵盤不作答
-      if (e.ctrlKey || e.metaKey || e.altKey || useUiStore.getState().modal || useUiStore.getState().celebrations[0]?.blocking) return;
+      // 視窗開著、正在查單字，或女神的祝福等說明還沒點掉（計時暫停中）時，鍵盤不作答
+      if (e.ctrlKey || e.metaKey || e.altKey || useUiStore.getState().modal || useUiStore.getState().celebrations[0]?.blocking || useUiStore.getState().studyWord) return;
       // 注音等中文輸入法開著時，瀏覽器給的是 Process 而不是字母：提示玩家切換成英文
       if (e.key === 'Process' || e.isComposing) { useUiStore.getState().setImeWarning(true); return; }
       const s = useBattleStore.getState();
@@ -125,7 +126,7 @@ export default function BattleHUD() {
       // 失敗畫面不接受 Enter：連按 Enter 的玩家才不會沒看到結算就直接重來
       if (s.phase !== 'answering' || !q) return;
 
-      if (e.key === ' ') { handled(); return say(q.speak); }
+      if (e.key === ' ' && !ui.hintOpen && document.activeElement?.tagName !== 'BUTTON') { handled(); return say(q.speak); }
       // 1～4：施放對應隊員的技能（答案只會是英文字母，數字鍵不會衝突）
       if (/^[1-4]$/.test(e.key)) { handled(); return s.requestSkill(Number(e.key) - 1); }
       if (e.key === 'Backspace') { handled(); return s.backspace(); }
@@ -452,6 +453,7 @@ function VoiceAnswer({ question }: { question: Question }) {
   const [listening, setListening] = useState(false);
   const [error, setError] = useState('');
   const showWord = useBattleStore(s => s.assist?.showWord ?? false);
+  const voiceRef = useRef<HTMLDivElement>(null);
   const recognizer = useRef<Recognizer | null>(null);
   const say = useSpeak(true);
 
@@ -484,10 +486,10 @@ function VoiceAnswer({ question }: { question: Question }) {
       onEnd: () => setListening(false),
     });
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Enter' && useBattleStore.getState().phase === 'answering' && !useUiStore.getState().modal) {
-        e.preventDefault();
-        recognizer.current?.start();
-      }
+      if (useUiStore.getState().modal || useBattleStore.getState().phase !== 'answering') return;
+      if (!canStartSpeakingByEnter(e, voiceRef.current)) return;
+      e.preventDefault();
+      recognizer.current?.start();
     };
     window.addEventListener('keydown', onKey);
     return () => { window.removeEventListener('keydown', onKey); recognizer.current?.stop(); };
@@ -500,7 +502,7 @@ function VoiceAnswer({ question }: { question: Question }) {
   }, [showWord]);
 
   return (
-    <div className="voice">
+    <div ref={voiceRef} className="voice">
       {showWord && <p className="voice-word">{(question.speak ?? question.ans).toLowerCase()}</p>}
       <button className={`mic-btn ${listening ? 'is-listening' : ''}`} onMouseDown={keepFocus} onClick={() => recognizer.current?.start()} disabled={listening}>
         <PixelIcon name="mic" /> {listening ? '聆聽中…' : '點我開始說'}

@@ -244,3 +244,124 @@ it('口說相近但不同義/反義詞不可由編輯距離放行，正常拼讀
   }
   expect(checkVoice({ type: 'voice', desc: '請唸出', ans: 'HELICOPTER' }, 'hellicopter')).toBe(true);
 });
+
+describe('口說辨識全面強化：數字／時間／縮寫／英美拼法／複合詞／單字同音／全等級掃描', () => {
+  it('辨識數字、序數與時間格式（如 2:00、2nd、10,000、0 trust、scope 3）', () => {
+    expect(checkVoice({ type: 'voice', desc: '現在兩點整', ans: "IT IS TWO O'CLOCK" }, 'it is 2:00')).toBe(true);
+    expect(checkVoice({ type: 'voice', desc: '在二樓', ans: 'ON THE SECOND FLOOR' }, 'on the 2nd floor')).toBe(true);
+    expect(checkVoice({ type: 'voice', desc: '零信任架構', ans: 'ZERO TRUST ARCHITECTURE' }, '0 trust architecture')).toBe(true);
+    expect(checkVoice({ type: 'voice', desc: '範疇三排放', ans: 'SCOPE THREE EMISSIONS' }, 'scope 3 emissions')).toBe(true);
+    expect(checkVoice({ type: 'voice', desc: '兩千', ans: 'TWO THOUSAND' }, '2,000')).toBe(true);
+    expect(isVoiceFragment({ type: 'voice', desc: '兩點整', ans: "TWO O'CLOCK", speak: "two o'clock" }, ['2'])).toBe(true);
+    expect(isVoiceFragment({ type: 'voice', desc: '現在兩點整', ans: "IT IS TWO O'CLOCK", speak: "it is two o'clock" }, ['it'])).toBe(true);
+  });
+
+  it('擴充縮寫、英美拼字差異與連寫／拆詞複合詞皆可正確辨識，且否定保護不退讓', () => {
+    expect(checkVoice({ type: 'voice', desc: '她會去', ans: 'SHE WOULD GO' }, "she'd go")).toBe(true);
+    expect(checkVoice({ type: 'voice', desc: '在這裡', ans: 'HERE IS THE KEY' }, "here's the key")).toBe(true);
+    expect(checkVoice({ type: 'voice', desc: '以前不在', ans: 'IT WAS NOT READY' }, "it wasn't ready")).toBe(true);
+    expect(checkVoice({ type: 'voice', desc: '絕對不能去', ans: 'WE MUST NOT LEAVE' }, 'we must leave')).toBe(false);
+    expect(checkVoice({ type: 'voice', desc: '毒丸防禦', ans: 'A POISON PILL DEFENCE' }, 'a poison pill defense')).toBe(true);
+    expect(checkVoice({ type: 'voice', desc: '顏色', ans: 'COLOUR' }, 'color')).toBe(true);
+    expect(checkVoice({ type: 'voice', desc: '勞動分工', ans: 'DIVISION OF LABOUR' }, 'division of labor')).toBe(true);
+    expect(checkVoice({ type: 'voice', desc: '電子郵件', ans: 'EMAIL' }, 'e-mail')).toBe(true);
+    expect(checkVoice({ type: 'voice', desc: '電子郵件', ans: 'E-MAIL' }, 'email')).toBe(true);
+    expect(checkVoice({ type: 'voice', desc: '冰淇淋', ans: 'ICECREAM' }, 'ice cream')).toBe(true);
+  });
+
+  it('獨立單字口說接受同音字誤寫，但拼字備援仍嚴格拒絕錯拼同音字', async () => {
+    const { voiceFallback, checkTypedAnswer } = await import('./battle');
+    const twoQ: Question = { type: 'voice', desc: '請唸出單字：二', ans: 'TWO', speak: 'two' };
+    expect(checkVoice(twoQ, 'too')).toBe(true);
+    expect(checkVoice(twoQ, 'to')).toBe(true);
+    expect(checkTypedAnswer(voiceFallback(twoQ), 'TOO')).toBe(false);
+
+    const knowQ: Question = { type: 'voice', desc: '請唸出單字：知道', ans: 'KNOW', speak: 'know' };
+    expect(checkVoice(knowQ, 'no')).toBe(true);
+    expect(checkTypedAnswer(voiceFallback(knowQ), 'NO')).toBe(false);
+
+    const seaQ: Question = { type: 'voice', desc: '請唸出單字：看見', ans: 'SEE', speak: 'see' };
+    expect(checkVoice(seaQ, 'sea')).toBe(true);
+
+    const aloudQ: Question = { type: 'voice', desc: '請唸出單字：被允許', ans: 'ALLOWED', speak: 'allowed' };
+    expect(checkVoice(aloudQ, 'aloud')).toBe(true);
+
+    expect(checkVoice({ type: 'voice', desc: '那裡', ans: 'THERE' }, "they're")).toBe(true);
+    expect(checkVoice({ type: 'voice', desc: '那裡', ans: 'THERE' }, 'they are')).toBe(false);
+    expect(checkVoice({ type: 'voice', desc: '你的', ans: 'YOUR' }, "you're")).toBe(true);
+    expect(checkVoice({ type: 'voice', desc: '你的', ans: 'YOUR' }, 'you are')).toBe(false);
+    expect(checkVoice({ type: 'voice', desc: '誰的', ans: 'WHOSE' }, "who's")).toBe(true);
+    expect(checkVoice({ type: 'voice', desc: '它的', ans: 'ITS' }, "it's")).toBe(true);
+    expect(checkVoice({ type: 'voice', desc: '漂白', ans: 'BLEACH' }, 'breech')).toBe(false);
+    expect(checkVoice({ type: 'voice', desc: '原因', ans: 'CAUSE' }, 'claws')).toBe(false);
+  });
+
+  it('句子模式仍嚴守反義前綴、混淆詞對與否定詞位置保護（防 unsafe/decrease/正反義對調/NOT 跨詞移位繞過）', () => {
+    expect(checkVoice({ type: 'voice', desc: '我需要安全的車', ans: 'I NEED A CAR WHICH IS SAFE' }, 'I need a car which is unsafe')).toBe(false);
+    expect(checkVoice({ type: 'voice', desc: '我們會提升產能效率', ans: 'WE WILL INCREASE PRODUCTION EFFICIENCY TODAY' }, 'We will decrease production efficiency today')).toBe(false);
+    expect(checkVoice({ type: 'voice', desc: '不應忽視明確警告', ans: 'WE SHOULD NOT IGNORE THE CLEAR WARNINGS TODAY' }, 'We should ignore the clear warnings not today')).toBe(false);
+    expect(checkVoice({ type: 'voice', desc: '沒有承諾幫忙', ans: 'I DID NOT PROMISE TO HELP YOU WITH YOUR HOMEWORK AFTER SCHOOL TODAY' }, 'I did promise not to help you with your homework after school today')).toBe(false);
+    expect(checkVoice({ type: 'voice', desc: '並非真的想幫', ans: 'I DID NOT REALLY WANT TO HELP YOU WITH YOUR HOMEWORK AFTER SCHOOL TODAY' }, 'I did really want not to help you with your homework after school today')).toBe(false);
+    expect(checkVoice({ type: 'voice', desc: '左右安全狀態', ans: 'THE SAFE DEVICE IS ON THE LEFT AND THE UNSAFE DEVICE IS ON THE RIGHT' }, 'the unsafe device is on the left and the safe device is on the right')).toBe(false);
+    expect(checkVoice({ type: 'voice', desc: '不接受遲交', ans: 'HE DOES NOT ORDINARILY ACCEPT LATE WORK AFTER FRIDAY' }, 'he does not accept late work after friday')).toBe(true);
+    expect(checkVoice({ type: 'voice', desc: '比較安全與不安全狀態', ans: 'COMPARE SAFE AND UNSAFE STATES CAREFULLY' }, 'compare safe and unsafe states carefully')).toBe(true);
+  });
+
+  it('世界王詠唱 checkChant 支援數字與全部 75 首古咒', async () => {
+    const { CHANT_SPELLS, checkChant } = await import('./worldBoss');
+    const c22 = CHANT_SPELLS.find(c => c.id === 'c22')!;
+    expect(checkChant(c22, 'The sovereign realm shall endure for 10,000 years!')).toBe(true);
+    for (const spell of CHANT_SPELLS) {
+      expect(checkChant(spell, spell.en.toLowerCase()), `${spell.id} en`).toBe(true);
+      expect(checkChant(spell, spell.speak), `${spell.id} speak`).toBe(true);
+    }
+  });
+
+  it('全等級（PRE + A1..C2）、程度測驗 diag、技能首領與 50 位英雄真名口說考驗皆可正確辨識', async () => {
+    const { LEVELS, QUESTION_POOL } = await import('./QuestionData');
+    const { PROLOGUE_KEY } = await import('./stageLayout');
+    const { loadBank } = await import('./questions/bank/loader');
+    const { HEROES } = await import('./heroes');
+    const { trialQuestion } = await import('./trueName');
+    const { prepareSkillBossPool, skillBossQuestions } = await import('./skillBosses');
+    const { default: diag } = await import('./questions/bank/diag.json');
+
+    for (let i = 0; i < LEVELS.length; i++) await loadBank(i);
+
+    const regions = [PROLOGUE_KEY, ...LEVELS];
+    for (const key of regions) {
+      const pool = QUESTION_POOL[key];
+      const allQs = [...(pool?.normal ?? []), ...(pool?.boss ?? [])];
+      const voiceQs = allQs.filter(q => q.type === 'voice');
+      expect(voiceQs.length, `${key} 應有口說題`).toBeGreaterThan(0);
+      for (const q of voiceQs) {
+        expect(checkVoice(q, q.ans.toLowerCase()), `${key} ans: ${q.ans}`).toBe(true);
+        if (q.speak) expect(checkVoice(q, q.speak), `${key} speak: ${q.speak}`).toBe(true);
+      }
+    }
+
+    const diagVoice = (diag as Question[]).filter(q => q.type === 'voice');
+    expect(diagVoice.length).toBeGreaterThan(0);
+    for (const q of diagVoice) {
+      expect(checkVoice(q, q.ans.toLowerCase()), `diag ans: ${q.ans}`).toBe(true);
+      if (q.speak) expect(checkVoice(q, q.speak), `diag speak: ${q.speak}`).toBe(true);
+    }
+
+    for (let region = 0; region < LEVELS.length; region++) {
+      const bossPool = prepareSkillBossPool(region);
+      const bossVoice = skillBossQuestions('speaking', bossPool);
+      expect(bossVoice.length, `skillBoss R${region} 應有口說題`).toBeGreaterThan(0);
+      for (const q of bossVoice) {
+        expect(checkVoice(q, q.ans.toLowerCase()), `skillBoss R${region}: ${q.ans}`).toBe(true);
+      }
+    }
+
+    for (const hero of HEROES) {
+      const tq = trialQuestion(hero.id, 3, () => 0);
+      expect(tq.kind).toBe('voice');
+      const voiceQ: Question = { type: 'voice', desc: tq.prompt, ans: tq.answer, accept: tq.speak ? [tq.speak] : undefined };
+      expect(checkVoice(voiceQ, tq.answer.toLowerCase()), `trueName ${hero.id} ans: ${tq.answer}`).toBe(true);
+      if (tq.speak) expect(checkVoice(voiceQ, tq.speak), `trueName ${hero.id} speak: ${tq.speak}`).toBe(true);
+    }
+  });
+});

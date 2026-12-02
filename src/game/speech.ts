@@ -287,13 +287,34 @@ export function createRecognizer(handlers: {
   let segments: string[][] = [];
   let delivered = false;
   let generation = 0;
-  let requested = false;
+  let state: 'idle' | 'waiting' | 'active' | 'stopping' = 'idle';
+  let engineStarted = false;
+  let pendingRestart = false;
   let silence: number | undefined;
   let limit: number | undefined;
   let startup: number | undefined;
   const candidates = () => {
-    const whole = segments.map(alts => alts[0] ?? '').join(' ').trim();
-    return [whole, ...segments.flat()].filter((t, i, all) => t && all.indexOf(t) === i);
+    const cleanSegs = segments.map(alts => (alts ?? []).filter(Boolean)).filter(alts => alts.length > 0);
+    if (!cleanSegs.length) return [];
+    const whole = cleanSegs.map(alts => alts[0]).join(' ').trim();
+    // 多段各自取前幾名候選做交叉組合，絕不拆出忽略前段否定詞的單段片段（cleanSegs.length === 1 時保留全數候選）
+    const combined: string[] = [];
+    let beam: { text: string; score: number }[] = [{ text: '', score: 0 }];
+    const perSegCap = cleanSegs.length === 1 ? cleanSegs[0].length : 3;
+    for (const alts of cleanSegs) {
+      const top = alts.slice(0, perSegCap);
+      const next: { text: string; score: number }[] = [];
+      for (const prefix of beam) {
+        for (let idx = 0; idx < top.length; idx++) {
+          const text = prefix.text ? `${prefix.text} ${top[idx]}` : top[idx];
+          next.push({ text, score: prefix.score + idx });
+        }
+      }
+      next.sort((a, b) => a.score - b.score);
+      beam = next.slice(0, 24);
+    }
+    for (const item of beam) combined.push(item.text);
+    return [whole, ...combined].filter((t, i, all) => t && all.indexOf(t) === i);
   };
   const deliver = () => {
     if (delivered) return;
@@ -303,17 +324,81 @@ export function createRecognizer(handlers: {
     handlers.onResult(list);
   };
   const clearTimers = () => { window.clearTimeout(silence); window.clearTimeout(limit); window.clearTimeout(startup); };
-  const finish = () => { clearTimers(); try { recognition.stop(); } catch { /* 已經停了 */ } };
+  // 聆聽時背景音樂與音效靜音：Mac 的喇叭就在麥克風旁邊，音樂會一起被收進去，辨識就會錯
+  let holding = false;
+  const hold = (on: boolean) => {
+    if (holding === on) return;
+    holding = on;
+    holdMusic(on);
+    muteSfx(on);
+  };
+  const finish = () => {
+    clearTimers();
+    if (state === 'active' || engineStarted) {
+      state = 'stopping';
+      try { recognition.stop(); } catch { engineStarted = false; state = 'idle'; }
+      return;
+    }
+    if (state === 'waiting') {
+      generation++;
+      state = 'idle';
+      hold(false);
+      handlers.onPhase?.('idle');
+    }
+  };
+  const beginStart = () => {
+    state = 'waiting';
+    engineStarted = false;
+    segments = [];
+    delivered = false;
+    const request = ++generation;
+    handlers.onPhase?.('waiting');
+    window.clearTimeout(startup);
+    startup = window.setTimeout(() => {
+      if (state !== 'waiting') return;
+      generation++; pendingRestart = false;
+      clearTimers(); hold(false); delivered = true;
+      handlers.onPhase?.('idle');
+      if (engineStarted) {
+        state = 'stopping';
+        try { recognition.stop(); } catch { engineStarted = false; state = 'idle'; }
+      } else {
+        state = 'idle';
+      }
+      handlers.onError('startup-timeout');
+    }, 10_000);
+    stopSpeaking();
+    whenSilent(() => {
+      if (request !== generation || state !== 'waiting') return;
+      hold(true);
+      engineStarted = true;
+      try {
+        recognition.start();
+      } catch {
+        engineStarted = false;
+        generation++; state = 'idle'; pendingRestart = false;
+        clearTimers(); hold(false); delivered = true;
+        handlers.onPhase?.('idle');
+        handlers.onError('start-failed');
+      }
+    });
+  };
   recognition.onstart = () => {
-    if (!requested) { try { recognition.stop(); } catch { /* 已停止 */ } return; }
+    if (state !== 'waiting') {
+      if (engineStarted) state = 'stopping';
+      try { recognition.stop(); } catch { engineStarted = false; }
+      return;
+    }
+    state = 'active';
     window.clearTimeout(startup);
     limit = window.setTimeout(finish, handlers.maxListenMs ?? MAX_LISTEN_MS);
     handlers.onPhase?.('speaking');
     handlers.onStart();
   };
   recognition.onspeechstart = () => handlers.onPhase?.('speaking');
-  recognition.onspeechend = () => handlers.onPhase?.('waiting');
+  recognition.onspeechend = () => { if (state === 'active') handlers.onPhase?.('waiting'); };
   recognition.onresult = (event: any) => {
+    segments.length = event.results.length;
     for (let i = event.resultIndex; i < event.results.length; i++) {
       const result = event.results[i];
       const alts: string[] = [];
@@ -325,16 +410,9 @@ export function createRecognizer(handlers: {
     window.clearTimeout(silence);
     silence = window.setTimeout(finish, SILENCE_MS);
   };
-  // 聆聽時背景音樂與音效靜音：Mac 的喇叭就在麥克風旁邊，音樂會一起被收進去，辨識就會錯
-  let holding = false;
-  const hold = (on: boolean) => {
-    if (holding === on) return;
-    holding = on;
-    holdMusic(on);
-    muteSfx(on);
-  };
   recognition.onerror = (event: any) => {
-    requested = false;
+    engineStarted = false;
+    state = 'idle';
     clearTimers();
     hold(false);
     handlers.onPhase?.('idle');
@@ -342,31 +420,40 @@ export function createRecognizer(handlers: {
     if (candidates().length && event.error !== 'aborted') deliver();
     else handlers.onError(event.error);
   };
-  recognition.onend = () => { requested = false; clearTimers(); hold(false); handlers.onPhase?.('idle'); deliver(); handlers.onEnd(); };
+  recognition.onend = () => {
+    const shouldRestart = pendingRestart;
+    pendingRestart = false;
+    engineStarted = false;
+    state = 'idle';
+    clearTimers();
+    hold(false);
+    handlers.onPhase?.('idle');
+    deliver();
+    handlers.onEnd();
+    if (shouldRestart) beginStart();
+  };
   return {
     start: () => {
       // 不打斷遊戲正在唸的句子：清掉排隊的，等這一句唸完（最多 3 秒）再開始收音
-      if (requested) return;
-      requested = true;
-      segments = [];
-      delivered = false;
-      const request = ++generation;
-      handlers.onPhase?.('waiting');
-      window.clearTimeout(startup);
-      startup = window.setTimeout(() => {
-        generation++; requested = false;
-        clearTimers(); hold(false); delivered = true;
-        handlers.onPhase?.('idle');
-        try { recognition.stop(); } catch { /* 尚未啟動 */ }
-        handlers.onError('startup-timeout');
-      }, 10_000);
-      stopSpeaking();
-      whenSilent(() => {
-        if (request !== generation) return;
-        hold(true);
-        try { recognition.start(); } catch { /* 已在錄音中 */ }
-      });
+      if (state === 'waiting' || state === 'active') return;
+      if (state === 'stopping') {
+        pendingRestart = true;
+        return;
+      }
+      beginStart();
     },
-    stop: () => { generation++; requested = false; handlers.onPhase?.('idle'); clearTimers(); hold(false); delivered = true; try { recognition.stop(); } catch { /* 已經停了 */ } },
+    stop: () => {
+      const shouldStopEngine = engineStarted || state === 'active' || state === 'stopping';
+      pendingRestart = false;
+      generation++;
+      clearTimers();
+      hold(false);
+      delivered = true;
+      state = shouldStopEngine ? 'stopping' : 'idle';
+      handlers.onPhase?.('idle');
+      if (shouldStopEngine) {
+        try { recognition.stop(); } catch { engineStarted = false; state = 'idle'; }
+      }
+    },
   };
 }

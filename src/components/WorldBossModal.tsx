@@ -16,9 +16,10 @@ import {
   type ChantSpell,
   type WorldBossReward,
 } from '../game/worldBoss';
-import { createRecognizer, isSpeechRecognitionSupported, speakableText, type Recognizer } from '../game/speech';
+import { createRecognizer, isSpeechRecognitionSupported, recognitionErrorText, speakableText, type Recognizer } from '../game/speech';
 import { sfx } from '../game/sfx';
 import { keepFocus } from './keepFocus';
+import { canStartSpeakingByEnter } from './speakingHotkey';
 import { useSpeak } from './useSpeak';
 
 export default function WorldBossModal() {
@@ -39,6 +40,7 @@ export default function WorldBossModal() {
   const [keywordRevealed, setKeywordRevealed] = useState(false);
   const [battleState, setBattleState] = useState<'intro' | 'active' | 'victory' | 'defeat'>('intro');
 
+  const containerRef = useRef<HTMLDivElement>(null);
   const recognizer = useRef<Recognizer | null>(null);
   const raid = useRef({ hp: WORLD_BOSS_HP, combo: 0, index: 0, deadline: 0, active: false });
   const say = useSpeak();
@@ -101,7 +103,7 @@ export default function WorldBossModal() {
 
   useEffect(() => () => { raid.current.active = false; }, []);
 
-  // 語音辨識綁定
+  // 語音辨識綁定與 Enter 快捷開麥
   useEffect(() => {
     if (battleState !== 'active' || !allowVoice) return;
     let current = true;
@@ -123,7 +125,7 @@ export default function WorldBossModal() {
       onError: (err) => {
         if (!current) return;
         setListening(false);
-        setStatusText(`辨識暫停（${err}），您也可以使用鍵盤拼寫關鍵詞破盾！`);
+        setStatusText(`${recognitionErrorText(err)}（也可按 Enter 重試或輸入關鍵詞破盾）`);
       },
       onEnd: () => {
         if (current) setListening(false);
@@ -131,8 +133,16 @@ export default function WorldBossModal() {
     });
     recognizer.current = recognition;
 
+    const onKey = (e: KeyboardEvent) => {
+      if (!canStartSpeakingByEnter(e, containerRef.current)) return;
+      e.preventDefault();
+      recognizer.current?.start();
+    };
+    window.addEventListener('keydown', onKey);
+
     return () => {
       current = false;
+      window.removeEventListener('keydown', onKey);
       recognition?.stop();
       recognizer.current = null;
     };
@@ -174,7 +184,7 @@ export default function WorldBossModal() {
 
   return (
     <Modal title="🐉 世界王突襲・法夫納" onClose={closeModal} wide>
-      <div className="worldboss-container" style={{ textAlign: 'center', padding: '12px' }}>
+      <div ref={containerRef} className="worldboss-container" style={{ textAlign: 'center', padding: '12px' }}>
         {battleState === 'intro' && (
           <div className="worldboss-intro">
             <div style={{ fontSize: '64px', marginBottom: '8px' }}>🐉⚡</div>
@@ -245,12 +255,12 @@ export default function WorldBossModal() {
             {/* 快捷朗讀與鍵盤拼寫 */}
             <div style={{ display: 'flex', gap: '8px', justifyContent: 'center', alignItems: 'center', flexWrap: 'wrap' }}>
               {allowVoice && <button
-                className={`btn ${listening ? 'btn-primary' : 'btn-secondary'}`}
+                className={`btn mic-btn ${listening ? 'btn-primary is-listening' : 'btn-secondary'}`}
                 onMouseDown={keepFocus}
                 onClick={() => recognizer.current?.start()}
                 style={{ padding: '10px 20px', fontSize: '15px' }}
               >
-                {listening ? '🎙️ 正在收音……' : '🎙️ 點擊開始朗讀'}
+                {listening ? '🎙️ 正在收音……' : '🎙️ 點擊開始朗讀 (Enter)'}
               </button>}
 
               <form onSubmit={handleKeywordSubmit} style={{ display: 'inline-flex', gap: '6px', flexWrap: 'wrap', justifyContent: 'center', maxWidth: '100%' }}>

@@ -8,6 +8,7 @@ import {
   checkModalFocusContract,
   checkRadioA11y,
   checkRuntimeAndTestInvariants,
+  checkSpeakingInvariants,
   checkSwAndBuildInvariants,
   checkZeroPhaserUiLeak,
 } from './lint-invariants';
@@ -282,5 +283,287 @@ describe('lint-invariants', () => {
         `,
       }),
     ).toHaveLength(6);
+  });
+
+  it('validates speaking recognition, keyboard hotkeys, and overlay guards without false passes', () => {
+    const valid = {
+      questionSets: {
+        'r0.json': [{ type: 'voice' as const, desc: '請唸出：兩點整', ans: "IT IS TWO O'CLOCK", speak: "it is two o'clock" }],
+      },
+      speechTs: `
+        export function createRecognizer() {
+          let engineStarted = false;
+          let pendingRestart = false;
+          const beginStart = () => { engineStarted = true; recognition.start(); };
+          recognition.onresult = (e: any) => { segments.length = e.results.length; };
+          recognition.onend = () => { const shouldRestart = pendingRestart; pendingRestart = false; if (shouldRestart) beginStart(); };
+          return {
+            stop: () => {
+              const shouldStopEngine = engineStarted || state === 'active';
+              if (shouldStopEngine) recognition.stop();
+            },
+          };
+        }
+      `,
+      speakingHotkeyTs: `
+        export function canStartSpeakingByEnter(e: KeyboardEvent, containerEl?: HTMLElement | null): boolean {
+          if (e.key !== 'Enter' || e.defaultPrevented || e.isComposing) return false;
+          if (containerEl && (!containerEl.isConnected || containerEl.closest('[inert], [aria-hidden="true"]'))) return false;
+          const ui = useUiStore.getState();
+          if (ui.studyWord || ui.hintOpen || ui.retreatAsk || ui.celebrations[0]?.blocking) return false;
+          return true;
+        }
+      `,
+      battleHudTsx: `
+        function VoiceAnswer() {
+          const voiceRef = useRef<HTMLDivElement>(null);
+          useEffect(() => {
+            const onKey = (e: KeyboardEvent) => {
+              if (useUiStore.getState().modal || useBattleStore.getState().phase !== 'answering') return;
+              if (!canStartSpeakingByEnter(e, voiceRef.current)) return;
+              recognizer.current?.start();
+            };
+            window.addEventListener('keydown', onKey);
+            return () => window.removeEventListener('keydown', onKey);
+          }, []);
+        }
+      `,
+      quizRunnerTsx: `
+        export function QuizRunner() {
+          const quizRef = useRef<HTMLElement>(null);
+          useEffect(() => {
+            keyRef.current = (e: KeyboardEvent) => {
+              if (canStartSpeakingByEnter(e, quizRef.current)) recognizer.current?.start();
+            };
+          });
+          useEffect(() => {
+            const onKey = (e: KeyboardEvent) => keyRef.current(e);
+            window.addEventListener('keydown', onKey);
+            return () => window.removeEventListener('keydown', onKey);
+          }, []);
+        }
+      `,
+      trueNameModalTsx: `
+        function TrialPanel() {
+          const panelRef = useRef<HTMLElement>(null);
+          useEffect(() => {
+            const onKey = (e: KeyboardEvent) => {
+              if (!canStartSpeakingByEnter(e, panelRef.current)) return;
+              recognizer.current?.start();
+            };
+            window.addEventListener('keydown', onKey);
+            return () => window.removeEventListener('keydown', onKey);
+          }, []);
+        }
+      `,
+      worldBossModalTsx: `
+        export function WorldBossModal() {
+          const containerRef = useRef<HTMLDivElement>(null);
+          useEffect(() => {
+            const onKey = (e: KeyboardEvent) => {
+              if (!canStartSpeakingByEnter(e, containerRef.current)) return;
+              recognizer.current?.start();
+            };
+            window.addEventListener('keydown', onKey);
+            return () => window.removeEventListener('keydown', onKey);
+          }, []);
+        }
+      `,
+      modalTsx: `
+        export function Modal() {
+          useEffect(() => {
+            if (dialog) dialog.focus({ preventScroll: true });
+            window.addEventListener('keydown', onKey, true);
+            return () => window.removeEventListener('keydown', onKey, true);
+          }, []);
+        }
+      `,
+    };
+    expect(checkSpeakingInvariants(valid)).toEqual([]);
+
+    // Codex 假過反例：未註冊死函式、if (false) 死分支、字串假屬性、cleanSegs.flat、未接 listener 的 keydown、未呼叫的 dialog.focus 輔助函式
+    const fakePassAttempt = checkSpeakingInvariants({
+      questionSets: { 'empty.json': [{ type: 'choice', desc: 'A', ans: 'A' }] },
+      speechTs: `
+        export function createRecognizer() {
+          const candidates = () => [...cleanSegs.flat()];
+          recognition.onresult = (e: any) => { if (false) { segments.length = e.results.length; } };
+          recognition.onend = () => {};
+          return { stop: () => {} };
+        }
+      `,
+      speakingHotkeyTs: `
+        export function canStartSpeakingByEnter() {
+          const labels = ['defaultPrevented', 'isComposing', 'closest', 'inert', 'studyWord', 'hintOpen', 'retreatAsk', 'blocking'];
+          return labels.length > 0;
+        }
+      `,
+      battleHudTsx: `
+        function VoiceAnswer() {
+          const unusedHelper = (e: KeyboardEvent) => {
+            if (ui.modal || b.phase !== 'answering') return;
+            if (canStartSpeakingByEnter(e, voiceRef.current)) recognizer.current?.start();
+          };
+          return null;
+        }
+      `,
+      quizRunnerTsx: `const dead = (e: KeyboardEvent) => { if (canStartSpeakingByEnter(e, quizRef.current)) recognizer.current?.start(); };`,
+      trueNameModalTsx: `
+        function TrialPanel() {
+          useEffect(() => {
+            const onKey = (e: KeyboardEvent) => { if (e.key === 'Enter') recognizer.current?.start(); };
+            window.addEventListener('keydown', onKey);
+          }, []);
+        }
+      `,
+      worldBossModalTsx: `
+        export function WorldBossModal() {
+          const dead = (e: KeyboardEvent) => { if (canStartSpeakingByEnter(e, containerRef.current)) recognizer.current?.start(); };
+          useEffect(() => {
+            const onKey = () => {};
+            window.addEventListener('keydown', onKey);
+          }, []);
+        }
+      `,
+      modalTsx: `
+        export function Modal() {
+          const deadFocus = () => dialog.focus();
+          useEffect(() => {
+            const first = getFocusableElements(dialog)[0] ?? dialog;
+            first.focus();
+            window.addEventListener('keydown', onKey, true);
+          }, []);
+        }
+      `,
+    });
+    expect(fakePassAttempt).toHaveLength(8);
+
+    // Codex 第二輪個別突襲反例：
+    // 1) WorldBoss onKey 開頭無條件 return 導致後續 guard/start 不可達
+    expect(
+      checkSpeakingInvariants({
+        ...valid,
+        worldBossModalTsx: `
+          export function WorldBossModal() {
+            const containerRef = useRef<HTMLDivElement>(null);
+            useEffect(() => {
+              const onKey = (e: KeyboardEvent) => {
+                return;
+                if (!canStartSpeakingByEnter(e, containerRef.current)) return;
+                recognizer.current?.start();
+              };
+              window.addEventListener('keydown', onKey);
+            }, []);
+          }
+        `,
+      }),
+    ).toHaveLength(1);
+
+    // 2) 呼叫 guard 但丟棄回傳值，未實際控制 recognizer.current?.start()
+    expect(
+      checkSpeakingInvariants({
+        ...valid,
+        trueNameModalTsx: `
+          function TrialPanel() {
+            const panelRef = useRef<HTMLElement>(null);
+            useEffect(() => {
+              const onKey = (e: KeyboardEvent) => {
+                canStartSpeakingByEnter(e, panelRef.current);
+                recognizer.current?.start();
+              };
+              window.addEventListener('keydown', onKey);
+            }, []);
+          }
+        `,
+      }),
+    ).toHaveLength(1);
+
+    // 3) BattleHUD modal / phase 未做早退控制流程
+    expect(
+      checkSpeakingInvariants({
+        ...valid,
+        battleHudTsx: `
+          function VoiceAnswer() {
+            const voiceRef = useRef<HTMLDivElement>(null);
+            useEffect(() => {
+              const onKey = (e: KeyboardEvent) => {
+                void useUiStore.getState().modal;
+                void useBattleStore.getState().phase;
+                if (!canStartSpeakingByEnter(e, voiceRef.current)) return;
+                recognizer.current?.start();
+              };
+              window.addEventListener('keydown', onKey);
+            }, []);
+          }
+        `,
+      }),
+    ).toHaveLength(1);
+
+    // 4) Codex 第三輪突襲：已註冊 onKey 內部包了一層未呼叫的巢狀 helper，按鍵實際不做事
+    expect(
+      checkSpeakingInvariants({
+        ...valid,
+        worldBossModalTsx: `
+          export function WorldBossModal() {
+            const containerRef = useRef<HTMLDivElement>(null);
+            useEffect(() => {
+              const onKey = (e: KeyboardEvent) => {
+                const unused = () => {
+                  if (!canStartSpeakingByEnter(e, containerRef.current)) return;
+                  recognizer.current?.start();
+                };
+                void unused;
+              };
+              window.addEventListener('keydown', onKey);
+            }, []);
+          }
+        `,
+      }),
+    ).toHaveLength(1);
+
+    // 5) Codex 第四／五輪突襲：已註冊 onKey 內部宣告未呼叫的 function unused() 或物件方法 run()
+    expect(
+      checkSpeakingInvariants({
+        ...valid,
+        worldBossModalTsx: `
+          export function WorldBossModal() {
+            const containerRef = useRef<HTMLDivElement>(null);
+            useEffect(() => {
+              const onKey = (e: KeyboardEvent) => {
+                function unused() {
+                  if (!canStartSpeakingByEnter(e, containerRef.current)) return;
+                  recognizer.current?.start();
+                }
+                void unused;
+              };
+              window.addEventListener('keydown', onKey);
+            }, []);
+          }
+        `,
+      }),
+    ).toHaveLength(1);
+
+    expect(
+      checkSpeakingInvariants({
+        ...valid,
+        worldBossModalTsx: `
+          export function WorldBossModal() {
+            const containerRef = useRef<HTMLDivElement>(null);
+            useEffect(() => {
+              const onKey = (e: KeyboardEvent) => {
+                const unused = {
+                  run() {
+                    if (!canStartSpeakingByEnter(e, containerRef.current)) return;
+                    recognizer.current?.start();
+                  },
+                };
+                void unused;
+              };
+              window.addEventListener('keydown', onKey);
+            }, []);
+          }
+        `,
+      }),
+    ).toHaveLength(1);
   });
 });

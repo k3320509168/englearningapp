@@ -8,12 +8,13 @@ import { TRIALS, TRIAL_COUNT, TRIAL_SHARDS, TRUE_NAME_BONUS, TRUE_NAME_REWARD, c
 import { NameGlow } from './HeroBits';
 import type { TrialQuestion } from '../game/trueName';
 import { checkVoice } from '../game/battle';
-import { createRecognizer, isSpeechRecognitionSupported } from '../game/speech';
+import { createRecognizer, isSpeechRecognitionSupported, recognitionErrorText } from '../game/speech';
 import type { Recognizer } from '../game/speech';
 import { heroDataUrl } from '../game/art/sprites';
 import { sfx } from '../game/sfx';
 import { useSpeak } from './useSpeak';
 import { keepFocus } from './keepFocus';
+import { canStartSpeakingByEnter } from './speakingHotkey';
 import { getHeroLoreStory } from '../game/heroStories';
 
 type Result = { correct: boolean; given: string } | null;
@@ -114,8 +115,14 @@ function TrialPanel({ question, onPass, onRetry }: { question: TrialQuestion; on
   const [input, setInput] = useState('');
   const [result, setResult] = useState<Result>(null);
   const [listening, setListening] = useState(false);
+  const [voiceError, setVoiceError] = useState('');
   const say = useSpeak();
+  const panelRef = useRef<HTMLElement>(null);
   const recognizer = useRef<Recognizer | null>(null);
+  const resultRef = useRef<Result>(null);
+  useEffect(() => {
+    resultRef.current = result;
+  }, [result]);
   const voiceAsSpelling = useSaveStore(s => s.settings.voiceAsSpelling);
   // 沒有麥克風（或設定暫不使用）時，發音考驗改成「聽寫」
   const dictation = question.kind === 'voice' && (!isSpeechRecognitionSupported() || voiceAsSpelling);
@@ -128,21 +135,29 @@ function TrialPanel({ question, onPass, onRetry }: { question: TrialQuestion; on
 
   useEffect(() => {
     if (question.kind !== 'voice' || dictation) return;
+    const voiceQ = { type: 'voice' as const, desc: '', ans: question.answer, accept: question.speak ? [question.speak] : undefined };
     recognizer.current = createRecognizer({
-      onStart: () => setListening(true),
-      accept: (t) => checkVoice({ type: 'voice', desc: '', ans: question.answer }, t),
-      onResult: (t) => judge(t[0] ?? '', checkVoice({ type: 'voice', desc: '', ans: question.answer }, t)),
-      onError: () => setListening(false),
+      onStart: () => { setListening(true); setVoiceError(''); setResult(null); },
+      accept: (t) => checkVoice(voiceQ, t),
+      onResult: (t) => judge(t[0] ?? '', checkVoice(voiceQ, t)),
+      onError: (err) => { setListening(false); setVoiceError(recognitionErrorText(err)); },
       onEnd: () => setListening(false),
     });
-    return () => recognizer.current?.stop();
+    const onKey = (e: KeyboardEvent) => {
+      if (resultRef.current?.correct) return;
+      if (!canStartSpeakingByEnter(e, panelRef.current)) return;
+      e.preventDefault();
+      recognizer.current?.start();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => { window.removeEventListener('keydown', onKey); recognizer.current?.stop(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const submitTyped = () => { if (input.trim()) judge(input.trim(), checkTyped(question.answer, input)); };
 
   return (
-    <section className="trial-panel">
+    <section ref={panelRef} className="trial-panel">
       <p className="trial-prompt">{dictation ? '聽發音，拼出這個字' : question.prompt}</p>
       {question.sub && !dictation && <p className="muted">{question.sub}</p>}
       {speakText && (question.kind !== 'type' || dictation) ? (
@@ -168,9 +183,13 @@ function TrialPanel({ question, onPass, onRetry }: { question: TrialQuestion; on
             </div>
           )}
           {question.kind === 'voice' && !dictation && (
-            <button className={`mic-btn ${listening ? 'is-listening' : ''}`} onMouseDown={keepFocus} onClick={() => recognizer.current?.start()} disabled={listening}>
-              {listening ? '🎤 聆聽中…' : '🎤 點我開始說'}
-            </button>
+            <>
+              <button className={`mic-btn ${listening ? 'is-listening' : ''}`} onMouseDown={keepFocus} onClick={() => recognizer.current?.start()} disabled={listening}>
+                {listening ? '🎤 聆聽中…' : '🎤 點我開始說'}
+              </button>
+              {voiceError && <p className="voice-error">{voiceError}</p>}
+              <p className="kbd-hint">也可以按 Enter 開始錄音</p>
+            </>
           )}
         </>
       ) : null}

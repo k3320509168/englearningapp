@@ -4,12 +4,22 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import CaravanModal from '../components/CaravanModal';
 import AdventureModal from '../components/AdventureModal';
+import { LazyOpenWritingTaskPanel } from '../components/preloadableModals';
 import { useSaveStore, initialSave } from '../store/saveStore';
 import { useUiStore } from '../store/uiStore';
 import { DEFAULT_CHARACTER } from './character';
 import { CARAVAN_UPDATE, caravanFlag } from './caravanScenario';
-const mock = vi.hoisted(() => ({ say: vi.fn() }));
+const mock = vi.hoisted(() => ({ say: vi.fn(), failOpenWriting: false }));
 vi.mock('../components/useSpeak', () => ({ useSpeak: () => mock.say }));
+vi.mock('../components/OpenWritingTaskPanel', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../components/OpenWritingTaskPanel')>();
+  return {
+    get default() {
+      if (mock.failOpenWriting) throw new Error('simulated chunk error');
+      return actual.default;
+    },
+  };
+});
 let root: Root;
 async function click(text: string) {
   const button = [...document.querySelectorAll('button')].find(b => b.textContent?.includes(text));
@@ -36,7 +46,7 @@ async function third(alt = 'message') {
 }
 beforeEach(() => {
   Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
-  localStorage.clear(); mock.say.mockClear();
+  localStorage.clear(); mock.say.mockClear(); mock.failOpenWriting = false;
   useSaveStore.setState({ ...structuredClone(initialSave), character: { ...DEFAULT_CHARACTER }, gold: 1234 });
   useUiStore.setState({ modal: 'caravan' });
   document.body.innerHTML = '<div id="root"></div>'; root = createRoot(document.getElementById('root')!);
@@ -103,4 +113,27 @@ it('完成後重播不重獎，舊存檔沒有scenario欄位也能開始', async
   expect(resources()).toEqual(before);
   expect(useSaveStore.getState().storySeen.filter(s => s === caravanFlag('done:respond'))).toHaveLength(1);
   await render('completed'); expect(document.body.textContent).toContain('商隊安全抵達');
+});
+it('結局選練面板載入失敗時保留商隊結局並可點擊重試復原', async () => {
+  const errSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+  try {
+    useSaveStore.setState({ storySeen: [caravanFlag('done:read'), caravanFlag('done:listen'), caravanFlag('done:respond')] });
+    LazyOpenWritingTaskPanel.retry();
+    mock.failOpenWriting = true;
+    await render('completed-fail');
+    await vi.waitFor(() => {
+      expect(document.body.textContent).toContain('商隊安全抵達');
+      expect(document.body.textContent).toContain('回到冒險');
+      expect(document.body.textContent).toContain('選練面板載入失敗');
+      expect(document.body.textContent).toContain('重試載入練習面板');
+    });
+    mock.failOpenWriting = false;
+    await click('重試載入練習面板');
+    await vi.waitFor(() => {
+      expect(document.body.textContent).not.toContain('選練面板載入失敗');
+      expect(document.body.textContent).toContain('進階互動說寫評估');
+    });
+  } finally {
+    errSpy.mockRestore();
+  }
 });

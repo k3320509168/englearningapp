@@ -1,4 +1,6 @@
+import { useEffect } from 'react';
 import { openClassAdvance } from './openClassAdvance';
+import { LazyAdventureModal } from './preloadableModals';
 import { classAdvanceMessage } from '../game/growth';
 import { useSaveStore } from '../store/saveStore';
 import { PROLOGUE, REGIONS } from '../game/regions';
@@ -31,6 +33,10 @@ export default function MapLevelBar() {
   const reviewDue = useSaveStore(s => isPlacementReviewDue(s.placement));
   const step = nextStep(notices);
   const { openModal, openGrowth } = useUiStore.getState();
+  // 首屏繪製後背景預載副本選單（僅約 2 kB gzip），避免點擊「副本與挑戰」觸發 Suspense 延遲
+  useEffect(() => {
+    void LazyAdventureModal.preload().catch(() => {});
+  }, []);
   // 下一步建議的按鈕：鍛造直接打開鍛造坊分頁
   const doStep = () => {
     if (classHint) return openClassAdvance();

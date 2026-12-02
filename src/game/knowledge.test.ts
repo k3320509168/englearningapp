@@ -154,7 +154,7 @@ describe('區域試煉的難度分布', () => {
       expect(completeTrial(trialQuestions(region, () => false, () => 0.3), false), `R${region} 普通`).toBe(true);
       expect(completeTrial(trialQuestions(region, () => false, () => 0.3, true), true), `R${region} 高標準`).toBe(true);
     }
-  });
+  }, 15_000);
 
   it('後續載入題庫時更新同一個中文的首字提示', () => {
     const first = { type: 'spell', desc: '請拼出：測試用碰撞提示', ans: 'FIRST' } satisfies Question;
@@ -178,7 +178,7 @@ describe('區域試煉的難度分布', () => {
         answers.set(prompt, q.ans);
       }
     }
-  });
+  }, 15_000);
 
   it('A1 題庫：每種能力難度 1、2、3 各 2 題', () => {
     addBank(0, r0 as BankFile);

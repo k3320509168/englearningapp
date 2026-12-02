@@ -4,7 +4,7 @@ import { DEFAULT_CHARACTER } from '../src/game/character';
 test.use({ timezoneId: 'Asia/Taipei', viewport: { width: 375, height: 812 } });
 
 test('週一午夜更新開著的任務視窗，簽到獎勵只能領一次', async ({ page }) => {
-  const beforeMidnight = new Date('2026-11-22T23:59:55+08:00');
+  const beforeMidnight = new Date('2026-11-22T23:58:00+08:00');
   await page.clock.install({ time: beforeMidnight });
   await page.addInitScript(character => {
     if (localStorage.getItem('english-rpg-save')) return;
@@ -20,7 +20,7 @@ test('週一午夜更新開著的任務視窗，簽到獎勵只能領一次', as
   await expect(page.getByRole('dialog')).toContainText('2026-11-16 起');
   await expect(page.getByRole('dialog')).toContainText('今天已完成');
 
-  await page.clock.fastForward(61_000);
+  await page.clock.fastForward(150_000);
   await expect(page.getByRole('dialog')).toContainText('2026-11-23 起');
   await expect(page.getByRole('dialog')).not.toContainText('今天已完成');
   await page.getByRole('dialog').getByLabel('關閉').click();

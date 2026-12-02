@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { LazyAdventureModal, LazyCaravanModal } from '../components/preloadableModals';
 import type Phaser from 'phaser';
 import { useBattleStore } from '../store/battleStore';
 import MapToolbar from '../components/MapToolbar';
@@ -27,7 +28,7 @@ const BattleHUD = lazy(() => import('../components/BattleHUD'));
 const TransferModal = lazy(() => import('../components/TransferModal'));
 const SettingsModal = lazy(() => import('../components/SettingsModal'));
 const StoryLogModal = lazy(() => import('../components/StoryLogModal'));
-const AdventureModal = lazy(() => import('../components/AdventureModal'));
+const AdventureModal = LazyAdventureModal;
 const TutorialModal = lazy(() => import('../components/TutorialModal'));
 const ShopModal = lazy(() => import('../components/ShopModal'));
 const HeroModal = lazy(() => import('../components/HeroModal'));
@@ -52,7 +53,7 @@ const HolyForgeModal = lazy(() => import('../components/HolyForgeModal'));
 const RushModal = lazy(() => import('../components/RushModal'));
 const TowerModal = lazy(() => import('../components/TowerModal'));
 const WorldBossModal = lazy(() => import('../components/WorldBossModal'));
-const CaravanModal = lazy(() => import('../components/CaravanModal'));
+const CaravanModal = LazyCaravanModal;
 
 // 遊戲畫布固定 800x480 的邏輯座標，由 Phaser 依容器大小等比縮放（RWD）
 export const GAME_WIDTH = 800;

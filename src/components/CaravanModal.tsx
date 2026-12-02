@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { Component, Suspense, useState } from 'react';
+import type { ReactNode } from 'react';
 import Modal from './Modal';
 import { useSaveStore } from '../store/saveStore';
 import { useUiStore } from '../store/uiStore';
@@ -6,9 +7,33 @@ import { useSpeak } from './useSpeak';
 import { keepFocus } from './keepFocus';
 import { CARAVAN_EXAMPLE, CARAVAN_MANIFEST, CARAVAN_NOTICE, CARAVAN_STAGES, CARAVAN_UPDATE, caravanFlag, caravanListenAnswer, caravanReadAnswer, caravanResponseAnswer, caravanResume } from '../game/caravanScenario';
 import './CaravanModal.css';
-import CaravanWritingPractice from './CaravanWritingPractice';
-import CaravanSpeakingPractice from './CaravanSpeakingPractice';
-import OpenWritingTaskPanel from './OpenWritingTaskPanel';
+import { LazyCaravanSpeakingPractice, LazyCaravanWritingPractice, LazyOpenWritingTaskPanel } from './preloadableModals';
+
+interface PracticeBoundaryProps {
+  resetKey: number;
+  onRetry: () => void;
+  children: ReactNode;
+}
+class PracticeBoundary extends Component<PracticeBoundaryProps, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  componentDidUpdate(prevProps: PracticeBoundaryProps) {
+    if (prevProps.resetKey !== this.props.resetKey && this.state.failed) {
+      this.setState({ failed: false });
+    }
+  }
+  render() {
+    if (!this.state.failed) return this.props.children;
+    return (
+      <div className="caravan-support" role="alert">
+        <p className="caravan-note">選練面板載入失敗（商隊結局與上方返回按鈕仍可正常使用）。</p>
+        <div className="caravan-actions">
+          <button type="button" className="btn btn-small" onMouseDown={keepFocus} onClick={this.props.onRetry}>重試載入練習面板</button>
+        </div>
+      </div>
+    );
+  }
+}
 
 type Card = { value: string; text: string };
 function Cards({ title, name, value, onChange, cards, disabled }: { title: string; name: string; value: string; onChange: (v: string) => void; cards: Card[]; disabled: boolean }) {
@@ -26,6 +51,7 @@ export default function CaravanModal() {
   const [reason, setReason] = useState('');
   const [alternative, setAlternative] = useState('');
   const [feedback, setFeedback] = useState<'correct' | 'retry' | null>(null);
+  const [practiceRetry, setPracticeRetry] = useState(0);
   const say = useSpeak();
   const supported = seen.includes(caravanFlag('listen:subtitles'));
   const hinted = seen.includes(caravanFlag('read:hint'));
@@ -51,9 +77,21 @@ export default function CaravanModal() {
         <p>{hinted ? '選路曾使用提示。' : '選路未開啟提示。'}{supported ? '更新路線曾開啟字幕，記為文字輔助練習。' : audioRequested ? '曾要求播放音訊；尚不能據此確認獨立聽力能力。' : '沒有音訊播放紀錄，聽力未驗證。'}</p>
         <p>參考表達（其中一種可行安排）：</p><blockquote lang="en">{CARAVAN_EXAMPLE}</blockquote>
         <p className="caravan-note">本次為引導式情境練習，自由口說與寫作程度尚未評量。</p>
-        <CaravanWritingPractice />
-        <CaravanSpeakingPractice />
-        <OpenWritingTaskPanel />
+        <PracticeBoundary
+          resetKey={practiceRetry}
+          onRetry={() => {
+            LazyCaravanWritingPractice.retry();
+            LazyCaravanSpeakingPractice.retry();
+            LazyOpenWritingTaskPanel.retry();
+            setPracticeRetry(n => n + 1);
+          }}
+        >
+          <Suspense fallback={<p className="caravan-note" role="status">載入選練面板中…</p>}>
+            <LazyCaravanWritingPractice />
+            <LazyCaravanSpeakingPractice />
+            <LazyOpenWritingTaskPanel />
+          </Suspense>
+        </PracticeBoundary>
         <div className="caravan-actions"><button className="btn btn-primary" onMouseDown={keepFocus} onClick={() => jump(0)}>重玩三節（無額外獎勵）</button><button className="btn" onMouseDown={keepFocus} onClick={closeModal}>回到冒險</button><button className="btn" onClick={() => useUiStore.getState().openModal('transfer')}>新情境挑戰</button></div>
       </section> : <>
         <h3>{['第一節：選最快的安全路線', '第二節：商人帶來新消息', '第三節：說服商隊長'][stage]}</h3>

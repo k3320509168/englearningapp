@@ -40,17 +40,16 @@ it('LE-03：練習、第一批延後檢核、第二批平行檢核、曝光與�
   });
 
   await act(async () => root.render(<TransferModal />));
-  // 動態 import transferCheckItems 需要一個 microtask flush
-  await act(async () => { await new Promise(r => setTimeout(r, 20)); });
-
-  // 第一批第一題：exhibit 已記錄曝光
-  expect(document.body.textContent).toContain('展覽手冊');
+  // 動態 import transferCheckItems 後等待目標情境確實渲染完成，避免高負載下固定 sleep 競態
+  await vi.waitFor(() => {
+    expect(document.body.textContent).toContain('展覽手冊');
+  });
   expect(useSaveStore.getState().storySeen).toContain(exposureFlag('exhibit'));
   await click('Remove the workplace before sending the layout to print.');
 
-  // 第一批第二題：workshop 已記錄曝光
-  await act(async () => { await new Promise(r => setTimeout(r, 10)); });
-  expect(document.body.textContent).toContain('工作坊教材');
+  await vi.waitFor(() => {
+    expect(document.body.textContent).toContain('工作坊教材');
+  });
   expect(useSaveStore.getState().storySeen).toContain(exposureFlag('workshop'));
   await click('Share the exercise sheet alongside the recording');
 
@@ -64,8 +63,9 @@ it('LE-03：練習、第一批延後檢核、第二批平行檢核、曝光與�
   expect(useSaveStore.getState().storySeen).toContain(exposureFlag('shuttle'));
   await click('Seat the two wheelchair users on the low-floor minibus');
 
-  await act(async () => { await new Promise(r => setTimeout(r, 10)); });
-  expect(document.body.textContent).toContain('疫苗領取站');
+  await vi.waitFor(() => {
+    expect(document.body.textContent).toContain('疫苗領取站');
+  });
   expect(useSaveStore.getState().storySeen).toContain(exposureFlag('clinic'));
   await click('Schedule pickup right after the cooling log is signed at eight');
 
@@ -105,8 +105,9 @@ it('LE-03 審查邊界：曝光後重開不計首次陌生證據、練習錯答�
     ],
   });
   await act(async () => root.render(<TransferModal />));
-  await act(async () => { await new Promise(r => setTimeout(r, 20)); });
-  expect(document.body.textContent).toContain('此題先前已曝光過題面，本次作答僅供練習');
+  await vi.waitFor(() => {
+    expect(document.body.textContent).toContain('此題先前已曝光過題面，本次作答僅供練習');
+  });
   await click('Remove the workplace before sending the layout to print.');
   expect(useSaveStore.getState().storySeen).toContain(checkFlag('exhibit', 1));
   expect(useSaveStore.getState().storySeen).toContain(reopenedFlag('exhibit'));
@@ -116,7 +117,9 @@ it('LE-03 審查邊界：曝光後重開不計首次陌生證據、練習錯答�
   const spy = vi.spyOn(useSaveStore.getState(), 'recordTransferProgress').mockImplementation(() => {
     throw new Error('quota');
   });
-  await act(async () => { await new Promise(r => setTimeout(r, 10)); });
+  await vi.waitFor(() => {
+    expect(document.body.textContent).toContain('Share the exercise sheet alongside the recording');
+  });
   await click('Share the exercise sheet alongside the recording');
   expect(document.body.textContent).toContain('儲存空間不足');
   expect(useSaveStore.getState().storySeen).not.toContain(checkFlag('workshop', 2));

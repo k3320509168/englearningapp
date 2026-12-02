@@ -1,4 +1,6 @@
+import { useEffect } from 'react';
 import Modal from './Modal';
+import { LazyCaravanModal } from './preloadableModals';
 import { useSaveStore } from '../store/saveStore';
 import { useUiStore } from '../store/uiStore';
 import type { ModalName } from '../store/uiStore';
@@ -21,6 +23,10 @@ interface DungeonCard {
 // 副本與挑戰：奇幻 RPG 地下城卡牌風格，告別陽春感
 export default function AdventureModal() {
   const { closeModal, openModal } = useUiStore.getState();
+  // 打開副本選單時並行預載商隊分塊並完成元件解除暫停，減少點擊「護送商隊」後的等待
+  useEffect(() => {
+    void LazyCaravanModal.preload().catch(() => {});
+  }, []);
   const notices = useNotices();
   const goldenBest = useSaveStore(s => s.goldenBest);
   const towerFloor = useSaveStore(s => s.towerFloor);

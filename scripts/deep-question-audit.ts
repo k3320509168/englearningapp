@@ -5,11 +5,26 @@ import type { Question, VocabEntry } from '../src/game/types';
 
 // 補充正式區域題庫的結構與靜態品質規則。語意、答案合理性與分級由內容審核處理。
 
-const TEMPLATE_VOCAB_EX_RE = /frequently used in practical English|commonly used in everyday English|important expression in English|useful English (?:word|phrase|expression)|This example demonstrates|focus on the usage of|is a useful word|in daily communication|^The word is |🎧|空格中應填入|最適合的回應是/i;
-const TEMPLATE_VOCAB_CORE_RE = /frequently used in practical English|commonly used in everyday English|important expression in English|useful English (?:word|phrase|expression)|This example demonstrates|focus on the usage of|is a useful word|in daily communication|^The word is /i;
+const TEMPLATE_VOCAB_EX_RE = /frequently used in practical English|commonly used in everyday English|important expression in English|useful English (?:word|phrase|expression)|This example demonstrates|focus on the usage of|is a useful word|in daily communication|^The word is |🎧|空格中應填入|最適合的回應是|關於\s+[A-Z]+\s+的短文閱讀|閱讀「[^」]+」後/i;
 const CJK_LEAD_EX_RE = /^[\u4e00-\u9fff「『（【]/;
 const QUESTION_VOCAB_MEANING_RE = /[?？]|是什麼|怎麼說|怎麼拼|如何表達|什麼意思/;
-const QUIZ_META_VOCAB_MEANING_RE = /此題測試|測試.*理解|空格中|最適合的回應|聽力原文|繁體中文解說|^選\s*[A-D]$|^(?:的|引|被|有|示|標|稱|真|球|出|單數|主動|被動)$/;
+const QUIZ_META_VOCAB_MEANING_RE = /此題測試|測試.*理解|空格中|最適合的回應|聽力原文|繁體中文解說|^選\s*[A-D]$|^(?:的|引|被|有|示|標|稱|真|球|出|單數|主動|被動|原句|唯一正確選項)$|(?:有\s*than|than\s*提示|the\s*[+＋]|the\s*提示|合乎文法的選項|正確選項|最佳回應|一個假設語氣|開頭，\d+\s*個字母)/;
+const PURE_GRAMMAR_TERM_MAP: ReadonlyArray<[string, ReadonlySet<string>]> = [
+  ['不定詞', new Set(['INFINITIVE', 'INFINITIVES', 'TO_INFINITIVE'])],
+  ['動名詞', new Set(['GERUND', 'GERUNDS'])],
+  ['比較級', new Set(['COMPARATIVE', 'COMPARATIVES', 'COMPARATIVE_DEGREE'])],
+  ['最高級', new Set(['SUPERLATIVE', 'SUPERLATIVES', 'SUPERLATIVE_DEGREE'])],
+  ['被動語態', new Set(['PASSIVE', 'PASSIVE_VOICE'])],
+  ['現在完成式', new Set(['PRESENT_PERFECT', 'PRESENT_PERFECT_TENSE'])],
+  ['過去完成式', new Set(['PAST_PERFECT', 'PAST_PERFECT_TENSE'])],
+  ['未來完成式', new Set(['FUTURE_PERFECT', 'FUTURE_PERFECT_TENSE'])],
+  ['現在進行式', new Set(['PRESENT_CONTINUOUS', 'PRESENT_PROGRESSIVE'])],
+  ['過去進行式', new Set(['PAST_CONTINUOUS', 'PAST_PROGRESSIVE'])],
+  ['關係代名詞', new Set(['RELATIVE_PRONOUN', 'RELATIVE_PRONOUNS'])],
+  ['假設語氣', new Set(['SUBJUNCTIVE', 'SUBJUNCTIVE_MOOD', 'CONDITIONAL'])],
+];
+const PURE_GRAMMAR_TERM_BY_MEANING = new Map<string, ReadonlySet<string>>(PURE_GRAMMAR_TERM_MAP);
+const BROKEN_REGION_PREFIX_KEY_RE = /^R[0-8][A-Z_]/;
 
 const META_LEAK_RE = /\bWait\s*,|\b(?:incorrect based on|loop pattern|assign ans|must be chosen|Oops)\b|選項調整|為符合順序|此處答案為|FIXME|TODO/i;
 const DUP_WORD_RE = /\b([A-Za-z]{2,})\s+\1\b/gi;
@@ -147,32 +162,28 @@ export function auditQuestion(q: Question, loc: string, options: AuditOptions = 
   return errors;
 }
 
-export interface VocabAuditOptions {
-  checkMeaning?: boolean;
-  coreTemplateOnly?: boolean;
-}
-
-export function auditVocabEntry(key: string, entry: VocabEntry, loc: string, options: VocabAuditOptions = {}): string[] {
-  const { checkMeaning = true, coreTemplateOnly = false } = options;
+export function auditVocabEntry(key: string, entry: VocabEntry, loc: string): string[] {
   const errors: string[] = [];
+  if (BROKEN_REGION_PREFIX_KEY_RE.test(key)) {
+    errors.push(`${loc}: 詞庫鍵名含異常分區前綴粘連 -> ${key}`);
+  }
   const checkExample = (ex: string | undefined, tag: string) => {
     if (!ex) return;
-    if (coreTemplateOnly) {
-      if (TEMPLATE_VOCAB_CORE_RE.test(ex)) {
-        errors.push(`${loc} (${tag}): 詞庫例句含機械範本 -> ${ex.slice(0, 60)}`);
-      }
-      return;
-    }
     if (TEMPLATE_VOCAB_EX_RE.test(ex) || CJK_LEAD_EX_RE.test(ex.trim())) {
       errors.push(`${loc} (${tag}): 詞庫例句含機械範本或題幹殘留 -> ${ex.slice(0, 60)}`);
     }
   };
+  const bareKey = key.replace(/^R\d+:/, '').trim().replace(/\s+/g, '_').toUpperCase();
   const checkMeaningText = (m: string | undefined, tag: string) => {
-    if (!checkMeaning || !m) return;
+    if (!m) return;
     const trimmed = m.trim();
+    const allowedGrammarKeys = PURE_GRAMMAR_TERM_BY_MEANING.get(trimmed);
     if (QUESTION_VOCAB_MEANING_RE.test(trimmed)) {
       errors.push(`${loc} (${tag}): 詞庫字義為問句而非釋義 -> ${trimmed}`);
-    } else if (QUIZ_META_VOCAB_MEANING_RE.test(trimmed)) {
+    } else if (
+      QUIZ_META_VOCAB_MEANING_RE.test(trimmed) ||
+      (allowedGrammarKeys && !allowedGrammarKeys.has(bareKey))
+    ) {
       errors.push(`${loc} (${tag}): 詞庫字義含題庫註記或截斷殘字 -> ${trimmed}`);
     }
   };
@@ -230,7 +241,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
 
   console.log(`已檢查 ${totalCount} 道正式區域題目，以及 ${diagCount} 道診斷測驗題目。`);
 
-  // 檢查全九區詞庫（vocab-r0..vocab-r8）：禁止機械範本例句、問句字義與題庫殘留；另掃描 generated-vocab 的機械範本例句。
+  // 檢查全九區詞庫（vocab-r0..vocab-r8）與 generated-vocab：禁止機械範本例句、問句字義、文法/題幹殘留與前綴粘連鍵名。
   let vocabCount = 0;
   for (let r = 0; r <= 8; r++) {
     const vp = `src/game/questions/bank/vocab-r${r}.json`;
@@ -248,7 +259,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     const gv = JSON.parse(readFileSync('src/game/questions/generated-vocab.json', 'utf-8')) as Record<string, VocabEntry>;
     for (const [key, entry] of Object.entries(gv)) {
       vocabCount++;
-      errors.push(...auditVocabEntry(key, entry, `generated-vocab[${key}]`, { checkMeaning: false, coreTemplateOnly: true }));
+      errors.push(...auditVocabEntry(key, entry, `generated-vocab[${key}]`));
     }
   } catch (e: unknown) {
     errors.push(`generated-vocab: 無法讀取詞庫檔案 ${e instanceof Error ? e.message : String(e)}`);

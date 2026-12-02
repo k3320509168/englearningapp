@@ -105,5 +105,25 @@ describe('deep-question-audit rules', () => {
     const leakErrs = auditVocabEntry('DRIVE', promptLeak, 'vocab-leak');
     expect(leakErrs.some(e => e.includes('機械範本'))).toBe(true);
     expect(leakErrs.some(e => e.includes('題庫註記'))).toBe(true);
+
+    const readingLeak: VocabEntry = {
+      ...clean,
+      meaning: '有 than 用比較級',
+      example: '關於 INTERVIEW 的短文閱讀',
+    };
+    const readingErrs = auditVocabEntry('R7PREREQUISITE', readingLeak, 'vocab-extra');
+    expect(readingErrs.some(e => e.includes('異常分區前綴粘連'))).toBe(true);
+    expect(readingErrs.some(e => e.includes('題庫註記'))).toBe(true);
+    expect(readingErrs.some(e => e.includes('機械範本'))).toBe(true);
+
+    const rawNoteErrs = auditVocabEntry('TEST_NOTE', { ...clean, meaning: '原句' }, 'vocab-note');
+    expect(rawNoteErrs.some(e => e.includes('題庫註記'))).toBe(true);
+    expect(auditVocabEntry('R7:PREREQUISITE', clean, 'vocab-colon-ok')).toEqual([]);
+
+    expect(auditVocabEntry('GERUND', { ...clean, meaning: '動名詞' }, 'vocab-gerund')).toEqual([]);
+    expect(auditVocabEntry('COMPARATIVE', { ...clean, meaning: '比較級' }, 'vocab-comp')).toEqual([]);
+    expect(auditVocabEntry('PASSIVE_VOICE', { ...clean, meaning: '被動語態' }, 'vocab-passive')).toEqual([]);
+    expect(auditVocabEntry('LIVE', { ...clean, meaning: '不定詞' }, 'vocab-live-leak').some(e => e.includes('題庫註記'))).toBe(true);
+    expect(auditVocabEntry('HAS_ANNOUNCED', { ...clean, meaning: '被動語態' }, 'vocab-has-leak').some(e => e.includes('題庫註記'))).toBe(true);
   });
 });

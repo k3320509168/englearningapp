@@ -115,7 +115,7 @@ export default function SettingsModal() {
             <div className="text-scale" role="radiogroup" aria-label="文字大小">
               <span>文字大小</span>
               {TEXT_SCALES.map(([v, label]) => (
-                <button key={v} role="radio" aria-checked={settings.textScale === v} className={`btn btn-small ${settings.textScale === v ? 'btn-primary' : ''}`}
+                <button key={v} role="radio" aria-checked={settings.textScale === v} aria-label={label} className={`btn btn-small ${settings.textScale === v ? 'btn-primary' : ''}`}
                   onMouseDown={keepFocus} onClick={() => updateSettings({ textScale: v })}>{label}</button>
               ))}
             </div>

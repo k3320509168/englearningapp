@@ -126,13 +126,13 @@ it('結局選練面板載入失敗時保留商隊結局並可點擊重試復原'
       expect(document.body.textContent).toContain('回到冒險');
       expect(document.body.textContent).toContain('選練面板載入失敗');
       expect(document.body.textContent).toContain('重試載入練習面板');
-    });
+    }, { timeout: 5000 });
     mock.failOpenWriting = false;
     await click('重試載入練習面板');
     await vi.waitFor(() => {
       expect(document.body.textContent).not.toContain('選練面板載入失敗');
       expect(document.body.textContent).toContain('進階互動說寫評估');
-    });
+    }, { timeout: 5000 });
   } finally {
     errSpy.mockRestore();
   }

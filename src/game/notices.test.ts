@@ -69,6 +69,16 @@ describe('繼續征途', () => {
 });
 
 describe('前置區域', () => {
+  it('還沒打完失語邊境 P-1 時，下一步優先指向踏上征途而不是去召喚', () => {
+    const n = computeNotices({ ...base(), prologueDone: false, tickets: 10 });
+    expect(n.summon).toBe(true);
+    expect(nextStep(n, { kind: 'prologue', stage: 0 })).toMatchObject({ action: 'continue' });
+    expect(nextStep(n, { kind: 'prologue', stage: 0 }).text).toContain('P-1');
+    // P-5 召喚引導之前仍不搶先催召喚，直到序章結束後才提示
+    expect(nextStep(n, { kind: 'prologue', stage: 2 }).action).toBe('continue');
+    expect(nextStep(n, { kind: 'region', stage: 0 }).action).toBe('summon');
+  });
+
   it('還沒打完失語邊境：踏上征途先去那裡；打完或已經往前走就去區域', () => {
     expect(continueTarget({ ...base(), prologueDone: false })).toEqual({ kind: 'prologue', stage: 0 });
     expect(continueTarget({ ...base(), prologueDone: false, levelProgress: { PRE: 4 } })).toEqual({ kind: 'prologue', stage: 4 });

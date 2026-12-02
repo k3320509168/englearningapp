@@ -1,6 +1,6 @@
 # PM_STATUS.md — 目前進度、已定案決策、未解決問題（接任大腦：Antigravity）
 
-最後更新：2026-12-02 15:25。**開工必讀**（順序：`AGENTS.md` → `docs/TEAM.md` → 本文件 → `docs/COLLAB.md`）。
+最後更新：2026-12-02 16:02。**開工必讀**（順序：`AGENTS.md` → `docs/TEAM.md` → 本文件 → `docs/COLLAB.md`）。
 本文件取代零散的「下一步」：決策寫第 2 節，未解決的都在第 4、5 節，做完就打勾並在 COLLAB 留言。
 
 ## 2026-11-28 製作人最新分工
@@ -16,7 +16,9 @@
      - **LE-04 全九區（A1～C2）擴充**：於 A2～B2 新增 5 個 `core:false` 非守門文法標籤與 15 題雙維（`family`＋`context`）相異題組，[reviewContexts.ts](../src/game/reviewContexts.ts) 現覆蓋全九區 **27 題組**（[reviewContexts.test.ts](../src/store/reviewContexts.test.ts) 全數驗證）。
      - **LE-06**：[openTasks.ts](../src/game/openTasks.ts) 雙件任務（`caravan-negotiation`、`archive-dispatch`）採保守三態評估與結構驗證，[OpenWritingTaskPanel.tsx](../src/components/OpenWritingTaskPanel.tsx) 具備 ASR 代次防護；並已於 [e2e/caravan.spec.ts](../e2e/caravan.spec.ts) 完成 375×812／1366×768／1920×1080 真 Chrome 完整互動與 Growth 分頁呈現回歸。
   4. **真實 Chrome 互動實測、三尺寸視覺、44px 觸控修復與全九區平衡複驗**：直接透過 Google Chrome 針對建置預覽於 `1920×1080`、`1366×768`、`375×812` 三尺寸全流程實測並驗證 `0` console error、`0` page error、`0` 溢位，`.summon-rate-btn`、`.codex-search-clear`、`.pill-row .pill` 及輔助操作鍵（`.modal-head .btn-small`、`.hero-chip`、`.today-chip`、`.inline-say`、`.lesson-card .btn-small`／`.lesson-head .btn-small`）皆達 `>=44px` 觸控高度；另重跑 [FULL_BALANCE_SIMULATION_REPORT.md](FULL_BALANCE_SIMULATION_REPORT.md)（3×3 矩陣：90% 裸裝 A1/B1+ 100%/100%、C2 100%/75%；normal 83–100%、high 全 100%）與全九區（`r0..r8`）`budget`／`C2 bare 40x` 驗證（`good/budget` 與 `average/budget` 全九區一般/菁英/守門/小BOSS 100%、終王 83–100%、Lv20→188、金幣 13.7k→41k→28k–34k、卡死 0；`struggling/budget` 72% 全九區 `≤3次 100%`、卡死 0；`good/bare` r8 40 場終王首過 `75%`、`≤3次 98%`）。
-  - **驗收狀態（本機執行於 Node `v26.13.0`，並經 Codex `01a22c2e`／`01a235a2` 唯讀審查確認 0 P1／0 P2）**：針對 GPT 獨立驗收報告兩項退步與測試時序浮動完成修正，最後一次程式編輯後已全數重驗：`npx tsc -b`（0 錯）、`npm run lint`（含 ESLint、`deep-question-audit.ts`、`lint-reviewed-distractors.ts`、`build.mjs --check`、`scripts/sw-precache.*` 全過）、`node --import tsx scripts/validate-questions.ts`（**15,865 題** 0 誤 0 警）、`node --import tsx scripts/question-bank/audit.ts`（`draft: true`, `questions: [3001, 2552, 2260]`, `assertions: 162106`, `placementRuns: 1000`, `goldenStages: 45`）、`npx vitest run`（**73 檔／606 項測試全過**，新增 [sw-precache.test.ts](../scripts/sw-precache.test.ts) 3 題與 [caravanScenario.ui.test.tsx](../src/game/caravanScenario.ui.test.tsx) 選練失敗重試恢復測試）、`BASE_PATH=/englearningapp/ npm run build`（產出確定性版本號 `english-rpg-ebb99b82c8` 與 `PRECACHE_EXTRA` 核心閉包）。最終 `dist/` 實測：首次線上開圖隨即斷線重開（`warm: false` 與 `warm: true`）均為 `{ shellVisible: true, canvasVisible: true, retryVisible: false }`；5 輪冷啟動中位數桌面 FCP **92 ms**／進商隊首題 **533 ms**（優於前版 `0.58s` 與 `1.59s`），手機弱網 FCP **1148 ms**／進商隊首題 **1940 ms**／**456,451 bytes**（`errors: []`、`anyGlobals: false`、`anyRevisionChunks: false`）；受影響 Playwright E2E（`performance` **2/2**、`date-rollover --repeat-each=3` **3/3**、`caravan`＋`lazy-recovery`＋`mode-entrances` **41/41**）全部通過；Codex `01a235a2` 唯讀覆審確認 **0 P1／0 P2，可放行**。仍待實機／人工項目：實機手機觸控與 Safari（含語音／WebSpeech 真實相容）、真人麥克風收音與發音體感、真實 Supabase 跨裝置帳號與 RLS、LE-07 真人研究前後測樣本。
+  - **驗收狀態（本機執行於 Node `v26.13.0`；另已於隔離工作樹 `/Users/dzzz/agy-worktrees/EngGame` 完成 2026-12-02 Claude 驗收回饋 1～15 項修正）**：
+    - `4ebb099` 階段：完成 GPT 獨立驗收兩項退步修正（離線核心閉包預快取與失敗中止、`lazyPreloadable`＋局部 `PracticeBoundary`），獲 Codex `01a235a2` **0 P1／0 P2** 簽核。
+    - `2026-12-02 Claude 驗收回饋 1～15 項`：清出 `AGENTS.md` 衝突標記、把 `PM_STATUS.md` 第 1 節 11-04 舊分工標為歷史、穩定 `transferModal.test.tsx` 時序、`vocab-r0..r6` 清修 **887** 筆（含 7 筆 `TWO` 範本例句、55 筆問句字義、228 筆閱讀標籤殘留與 3 筆純中文例句，剩 **0** 筆）並同步清修 `generated-vocab.json` **381** 筆，於 [deep-question-audit.ts](../scripts/deep-question-audit.ts) 納入詞庫永久 `lint`（涵蓋 `31,699` 筆條目）；手機 `375×812` 地圖改僅大字高對比標示目前區域、新手 `P-1` 前「下一步」改指向主線首關、擊敗怪獸結算卡垂直置中放大、建角 `role="radio"` 補齊 `aria-label`、戰鬥標題改「`1-6 / 20（全區 6/141）`」、`1920×1080` 選項框縮窄並放大字級靠中、`beginLevel` 改為補齊 `0..region` 前區題庫以利跳級玩家螺旋抽題。B1+ Map 1（20 關 / 88 題）50 次模擬：不同目標字平均 **81.62** 個（單次 77 個）、同字最多重複平均 **3.58** 次（單次 4 次）、前區螺旋重現平均 **28.0%**（單次 25.0%）。仍待實機／人工項目：實機手機觸控與 Safari（含語音／WebSpeech 真實相容）、真人麥克風收音與發音體感、真實 Supabase 跨裝置帳號與 RLS、LE-07 真人研究前後測樣本。
 
 下方日期條目保留歷史分工與測試紀錄。
 
@@ -27,12 +29,16 @@
 4. **介面修改準則**：不影響平衡的介面修改大膽做；影響平衡的重大設定與英雄擴充等任務深度思考再執行。
 5. **任務管理與壓縮**：任務眾多時，先把任務與進度寫進持久化文件，隨後壓縮上下文或開新對話接續執行。
 
-## 1. 額度與大腦狀態（2026-11-04 22:32 更新）
-| 成員 | 角色與責任分工 | 狀態 |
+## 1. 歷史分工與大腦交接紀錄（2026-11-01～11-04 歷史快照；現行分工已全面採用上方 `2026-11-28` 規則）
+> [!NOTE]
+> 以下第 1 節（含 `1.1`～`1.5`）為 2026-11-01～11-04 階段之歷史紀錄，僅供追溯；目前已全面由最上方「**2026-11-28 製作人最新分工**（Antigravity 主程式建構者、Codex 顧問）」取代。
+
+### 1.0 2026-11-04 22:32 階段性分工（歷史紀錄）
+| 成員 | 角色與責任分工（歷史） | 狀態（歷史） |
 |---|---|---|
-| **GPT (ChatGPT)** | **主要 Coder 與執行測試大腦**：主導程式碼開發、任務排程、測試執行與整體工程推進 | 活躍主導 |
-| **Antigravity (Gemini)** | **專案顧問（Advisor / Consultant）**：終止主動寫入；專注於技術諮詢、架構審查、題庫數據分析、Code Review，隨時與 GPT 哥對話討論 | 隨時待命支援 |
-| **Claude / Codex** | 協同巡檢與歷史工具庫維護 | 待命 |
+| **GPT (ChatGPT)** | 當時階段性主要 Coder 與執行測試大腦 | 歷史（已由 11-28 分工取代） |
+| **Antigravity (Gemini)** | 當時階段性顧問角色 | 歷史（11-28 起轉為主要程式建構者） |
+| **Claude / Codex** | 當時協同巡檢／維護；11-28 起 Codex 擔任顧問與獨立驗收 | 歷史／11-28 調整 |
 
 > [!IMPORTANT]
 > **2026-11-04 22:32 製作人最新交接指令**：

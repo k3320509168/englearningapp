@@ -31,7 +31,7 @@ export default function MapLevelBar() {
   const atGate = useSaveStore(s => s.bossDown.includes(unlockedIndex)) && unlockedIndex < SKIPPABLE_REGIONS;
   const wheelPending = useSaveStore(s => s.wheelPending);
   const reviewDue = useSaveStore(s => isPlacementReviewDue(s.placement));
-  const step = nextStep(notices);
+  const step = nextStep(notices, target);
   const { openModal, openGrowth } = useUiStore.getState();
   // 首屏繪製後背景預載副本選單（僅約 2 kB gzip），避免點擊「副本與挑戰」觸發 Suspense 延遲
   useEffect(() => {
@@ -61,8 +61,8 @@ export default function MapLevelBar() {
               : `${REGIONS[target.regionIdx].name}・${mapName(REGIONS[target.regionIdx].id, target.stage)}・第 ${stageLabel(target.stage, target.regionIdx)} 關`}</small>
           </button>
         )}
-        {/* 下一步：只佔一行的提示，點了直接去做 */}
-        {(classHint || step.action !== 'continue') && (
+        {/* 下一步：只佔一行的提示，點了直接去做（新手 P-1 前顯示引導前往踏上征途） */}
+        {(classHint || step.action !== 'continue' || (target.kind === 'prologue' && target.stage === 0)) && (
           <button className="next-step" onMouseDown={keepFocus} onClick={doStep}>
             <span aria-hidden>{classHint ? '⚡' : step.icon}</span><small>下一步</small><span>{classHint ?? step.text}</span>
           </button>

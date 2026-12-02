@@ -23,7 +23,7 @@ import LessonPanel from './LessonPanel';
 import SummaryPanel from './SummaryPanel';
 import { ItemMenu } from './BattleExtras';
 import DefeatModal from './DefeatModal';
-import { mapName, stageLabel } from '../game/regions';
+import { MAP_SIZE, mapName, stageInMap, stageLabel } from '../game/regions';
 import { BossQuestionTag, CastConfirm, PartyBar, TimerBars } from './BattleParty';
 import { useBattleClock } from './useBattleClock';
 import { finishBattle } from '../game/startLevel';
@@ -38,19 +38,26 @@ const KEYBOARD_ROWS = ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'];
 const correctWord = (q: Question) => (q.type === 'fill' ? (q.speak ?? q.ans).toUpperCase() : q.ans);
 
 export default function BattleHUD() {
-  const { question, questionSeq, phase, stageName, stageNo, stageCount, shield } = useBattleStore(useShallow(s => ({
-    question: s.question,
-    questionSeq: s.questionSeq,
-    phase: s.phase,
-    // 例如「風車丘 2-5：菁英怪」
-    stageName: s.mode === 'skill' ? `⚔️ 魔王挑戰：${s.stages[0]?.name ?? ''}`
-      : s.mode === 'golden'
-      ? `👑 黃金之路・${(s.stages[s.stageIdx]?.name ?? '').replace(/^第 \d+ 關：/, '')}`
-      : `${mapName(s.levelKey, s.stageIdx)} ${stageLabel(s.stageIdx, s.levelIdx, s.levelKey)}：${(s.stages[s.stageIdx]?.name ?? '').replace(/^第 \d+ 關：/, '')}`,
-    stageNo: s.stageIdx + 1,
-    stageCount: s.stages.length,
-    shield: s.shield,
-  })));
+  const { question, questionSeq, phase, stageName, stageProgress, regionProgress, shield } = useBattleStore(useShallow(s => {
+    const rawTitle = (s.stages[s.stageIdx]?.name ?? '').replace(/^第 \d+ 關：/, '');
+    const count = s.stages.length;
+    const isFinalBossMap = s.mode === 'normal' && !isPrologue(s.levelKey) && s.stageIdx >= count - 1;
+    const isNormalRegionMap = s.mode === 'normal' && !isPrologue(s.levelKey) && !isFinalBossMap;
+    return {
+      question: s.question,
+      questionSeq: s.questionSeq,
+      phase: s.phase,
+      // 例如「紅岩隘口 1-6：持續推進」
+      stageName: s.mode === 'skill' ? `⚔️ 魔王挑戰：${s.stages[0]?.name ?? ''}`
+        : s.mode === 'golden'
+        ? `👑 黃金之路・${rawTitle}`
+        : `${mapName(s.levelKey, s.stageIdx)} ${stageLabel(s.stageIdx, s.levelIdx, s.levelKey)}：${rawTitle}`,
+      // 一般地圖顯示「1-6 / 20」本地圖進度，避免與全區 141 混在一起；全區總進度另以次要標籤呈現
+      stageProgress: isNormalRegionMap ? `${stageInMap(s.stageIdx)}/${MAP_SIZE}` : `${s.stageIdx + 1}/${count}`,
+      regionProgress: isNormalRegionMap ? `全區 ${s.stageIdx + 1}/${count}` : null,
+      shield: s.shield,
+    };
+  }));
   const openModal = useUiStore(s => s.openModal);
   const modal = useUiStore(s => s.modal);
   const retreatAsk = useUiStore(s => s.retreatAsk);
@@ -141,7 +148,8 @@ export default function BattleHUD() {
       <header className="hud-top">
         <button className="btn btn-ghost btn-small" onMouseDown={keepFocus} onClick={() => setRetreatAsk(true)} aria-label="撤退回地圖">←<span className="btn-label"> 撤退</span></button>
         <span className="hud-stage">
-          {stageName}<small> {stageNo}/{stageCount}</small>
+          {stageName}<small> {stageProgress}</small>
+          {regionProgress && <small className="hud-region-total">（{regionProgress}）</small>}
           {shield && <span className="shield-badge" title="護盾：下一次答錯不扣血">🛡️</span>}
         </span>
         <div className="hud-tools">

@@ -3389,17 +3389,17 @@
   },
   "HOW ARE YOU TODAY": {
     "word": "how are you today",
-    "pos": "phr.",
-    "meaning": "你今天好嗎？",
-    "example": "How are you today.",
-    "exampleZh": "你今天好嗎？"
+    "pos": "sent.",
+    "meaning": "問候語：你今天好嗎",
+    "example": "Hello Amy, how are you today?",
+    "exampleZh": "嗨，艾咪，你今天好嗎？"
   },
   "HOW_ARE_YOU_TODAY": {
     "word": "how are you today",
-    "pos": "phr.",
-    "meaning": "你今天好嗎？",
-    "example": "How are you today.",
-    "exampleZh": "你今天好嗎？"
+    "pos": "sent.",
+    "meaning": "問候語：你今天好嗎",
+    "example": "Hello Amy, how are you today?",
+    "exampleZh": "嗨，艾咪，你今天好嗎？"
   },
   "NICE TO MEET YOU": {
     "word": "nice to meet you",
@@ -3445,17 +3445,17 @@
   },
   "WHERE IS THE RESTROOM": {
     "word": "where is the restroom",
-    "pos": "phr.",
-    "meaning": "洗手間在哪裡？",
-    "example": "Where is the restroom.",
-    "exampleZh": "請問洗手間在哪裡？"
+    "pos": "sent.",
+    "meaning": "詢問洗手間在哪裡",
+    "example": "Excuse me, where is the restroom in this mall?",
+    "exampleZh": "不好意思，這間商場的洗手間在哪裡？"
   },
   "WHERE_IS_THE_RESTROOM": {
     "word": "where is the restroom",
-    "pos": "phr.",
-    "meaning": "洗手間在哪裡？",
-    "example": "Where is the restroom.",
-    "exampleZh": "請問洗手間在哪裡？"
+    "pos": "sent.",
+    "meaning": "詢問洗手間在哪裡",
+    "example": "Excuse me, where is the restroom in this mall?",
+    "exampleZh": "不好意思，這間商場的洗手間在哪裡？"
   },
   "A GLASS OF WATER PLEASE": {
     "word": "a glass of water please",
@@ -3488,16 +3488,16 @@
   "HOW MUCH IS THIS": {
     "word": "how much is this",
     "pos": "sent.",
-    "meaning": "這個多少錢？",
-    "example": "How much is this.",
-    "exampleZh": "這個多少錢？"
+    "meaning": "詢問這個多少錢",
+    "example": "Excuse me, how much is this notebook?",
+    "exampleZh": "請問這本筆記本多少錢？"
   },
   "HOW_MUCH_IS_THIS": {
     "word": "how much is this",
     "pos": "sent.",
-    "meaning": "這個多少錢？",
-    "example": "How much is this.",
-    "exampleZh": "這個多少錢？"
+    "meaning": "詢問這個多少錢",
+    "example": "Excuse me, how much is this notebook?",
+    "exampleZh": "請問這本筆記本多少錢？"
   },
   "THE CHECK PLEASE": {
     "word": "the check please",
@@ -3515,17 +3515,17 @@
   },
   "CAN YOU HELP ME": {
     "word": "can you help me",
-    "pos": "phr.",
-    "meaning": "你能幫我嗎？",
-    "example": "Can you help me.",
-    "exampleZh": "你能幫我嗎？"
+    "pos": "sent.",
+    "meaning": "請求幫忙：你能幫我嗎",
+    "example": "Excuse me, can you help me carry this box?",
+    "exampleZh": "不好意思，你能幫我搬這個箱子嗎？"
   },
   "CAN_YOU_HELP_ME": {
     "word": "can you help me",
-    "pos": "phr.",
-    "meaning": "你能幫我嗎？",
-    "example": "Can you help me.",
-    "exampleZh": "你能幫我嗎？"
+    "pos": "sent.",
+    "meaning": "請求幫忙：你能幫我嗎",
+    "example": "Excuse me, can you help me carry this box?",
+    "exampleZh": "不好意思，你能幫我搬這個箱子嗎？"
   },
   "I AM BUSY TODAY": {
     "word": "i am busy today",
@@ -3712,15 +3712,15 @@
   "WHAT TIME IS IT": {
     "word": "what time is it",
     "pos": "sent.",
-    "meaning": "現在幾點了？",
-    "example": "What time is it.",
+    "meaning": "詢問現在幾點",
+    "example": "What time is it right now?",
     "exampleZh": "現在幾點了？"
   },
   "WHAT_TIME_IS_IT": {
     "word": "what time is it",
     "pos": "sent.",
-    "meaning": "現在幾點了？",
-    "example": "What time is it.",
+    "meaning": "詢問現在幾點",
+    "example": "What time is it right now?",
     "exampleZh": "現在幾點了？"
   },
   "IT IS TWO OCLOCK": {
@@ -3740,16 +3740,16 @@
   "PLEASE OPEN THE WINDOW": {
     "word": "please open the window",
     "pos": "sent.",
-    "meaning": "打開窗戶好嗎？",
-    "example": "Please open the window.",
-    "exampleZh": "打開窗戶好嗎？"
+    "meaning": "請打開窗戶",
+    "example": "It is warm inside; please open the window.",
+    "exampleZh": "裡面有點熱，請打開窗戶。"
   },
   "PLEASE_OPEN_THE_WINDOW": {
     "word": "please open the window",
     "pos": "sent.",
-    "meaning": "打開窗戶好嗎？",
-    "example": "Please open the window.",
-    "exampleZh": "打開窗戶好嗎？"
+    "meaning": "請打開窗戶",
+    "example": "It is warm inside; please open the window.",
+    "exampleZh": "裡面有點熱，請打開窗戶。"
   },
   "MY HEAD HURTS": {
     "word": "my head hurts",
@@ -4006,16 +4006,16 @@
   "CAN YOU SPEAK LOUDER": {
     "word": "can you speak louder",
     "pos": "sent.",
-    "meaning": "你能大聲點說嗎？",
-    "example": "Can you speak louder.",
-    "exampleZh": "你能大聲點說嗎？"
+    "meaning": "請求對方說話大聲一點",
+    "example": "Sorry, I can't hear clearly. Can you speak louder?",
+    "exampleZh": "抱歉我聽不清楚，你能說大聲一點嗎？"
   },
   "CAN_YOU_SPEAK_LOUDER": {
     "word": "can you speak louder",
     "pos": "sent.",
-    "meaning": "你能大聲點說嗎？",
-    "example": "Can you speak louder.",
-    "exampleZh": "你能大聲點說嗎？"
+    "meaning": "請求對方說話大聲一點",
+    "example": "Sorry, I can't hear clearly. Can you speak louder?",
+    "exampleZh": "抱歉我聽不清楚，你能說大聲一點嗎？"
   },
   "I WANT TO CHECK IN": {
     "word": "i want to check in",
@@ -4412,16 +4412,16 @@
   "CAN I ORDER NOW": {
     "word": "can i order now",
     "pos": "sent.",
-    "meaning": "我可以點餐了嗎？",
-    "example": "Can i order now.",
-    "exampleZh": "我可以點餐了嗎？"
+    "meaning": "詢問現在是否可以點餐",
+    "example": "Excuse me, we are ready. Can I order now?",
+    "exampleZh": "不好意思，我們選好了，現在可以點餐嗎？"
   },
   "CAN_I_ORDER_NOW": {
     "word": "can i order now",
     "pos": "sent.",
-    "meaning": "我可以點餐了嗎？",
-    "example": "Can i order now.",
-    "exampleZh": "我可以點餐了嗎？"
+    "meaning": "詢問現在是否可以點餐",
+    "example": "Excuse me, we are ready. Can I order now?",
+    "exampleZh": "不好意思，我們選好了，現在可以點餐嗎？"
   },
   "AN ORANGE JUICE PLEASE": {
     "word": "an orange juice please",
@@ -4453,17 +4453,17 @@
   },
   "IS THIS DISH SPICY": {
     "word": "is this dish spicy",
-    "pos": "phr.",
-    "meaning": "這道菜會辣嗎？",
-    "example": "Is this dish spicy.",
-    "exampleZh": "這道菜會辣嗎？"
+    "pos": "sent.",
+    "meaning": "詢問這道菜是否會辣",
+    "example": "Before we order, is this dish spicy?",
+    "exampleZh": "我們點餐前先問一下，這道菜會辣嗎？"
   },
   "IS_THIS_DISH_SPICY": {
     "word": "is this dish spicy",
-    "pos": "phr.",
-    "meaning": "這道菜會辣嗎？",
-    "example": "Is this dish spicy.",
-    "exampleZh": "這道菜會辣嗎？"
+    "pos": "sent.",
+    "meaning": "詢問這道菜是否會辣",
+    "example": "Before we order, is this dish spicy?",
+    "exampleZh": "我們點餐前先問一下，這道菜會辣嗎？"
   },
   "WHERE IS THE SUBWAY STATION": {
     "word": "where is the subway station",
@@ -4831,17 +4831,17 @@
   },
   "IS BREAKFAST INCLUDED": {
     "word": "is breakfast included",
-    "pos": "phr.",
-    "meaning": "早餐有包含在房價內嗎？",
-    "example": "Is breakfast included.",
-    "exampleZh": "早餐有包含在房價內嗎？"
+    "pos": "sent.",
+    "meaning": "詢問是否包含早餐",
+    "example": "Excuse me, is breakfast included in the room rate?",
+    "exampleZh": "請問房價有包含早餐嗎？"
   },
   "IS_BREAKFAST_INCLUDED": {
     "word": "is breakfast included",
-    "pos": "phr.",
-    "meaning": "早餐有包含在房價內嗎？",
-    "example": "Is breakfast included.",
-    "exampleZh": "早餐有包含在房價內嗎？"
+    "pos": "sent.",
+    "meaning": "詢問是否包含早餐",
+    "example": "Excuse me, is breakfast included in the room rate?",
+    "exampleZh": "請問房價有包含早餐嗎？"
   },
   "I NEED A DOCTOR APPOINTMENT": {
     "word": "i need a doctor appointment",
@@ -9367,17 +9367,17 @@
   },
   "HAVE TO": {
     "word": "have to",
-    "pos": "sent.",
-    "meaning": "必須",
-    "example": "We should focus on the usage of have to in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「必須」的核心用法。"
+    "pos": "phr.",
+    "meaning": "必須；不得不",
+    "example": "We have to submit the expense report before five today.",
+    "exampleZh": "我們今天五點前必須提交報帳單。"
   },
   "HAVE_TO": {
     "word": "have to",
-    "pos": "sent.",
-    "meaning": "必須",
-    "example": "We should focus on the usage of have to in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「必須」的核心用法。"
+    "pos": "phr.",
+    "meaning": "必須；不得不",
+    "example": "We have to submit the expense report before five today.",
+    "exampleZh": "我們今天五點前必須提交報帳單。"
   },
   "BOOK A ROOM": {
     "word": "book a room",
@@ -10095,17 +10095,17 @@
   },
   "AISLE SEAT": {
     "word": "aisle seat",
-    "pos": "phr.",
-    "meaning": "靠走道的座位」是？",
-    "example": "We should focus on the usage of aisle seat in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「aisle seat」的核心用法。"
+    "pos": "n.",
+    "meaning": "靠走道的座位",
+    "example": "I always choose an aisle seat on long flights so I can stretch easily.",
+    "exampleZh": "搭長途班機時我總會選靠走道的座位，方便伸展。"
   },
   "AISLE_SEAT": {
     "word": "aisle seat",
-    "pos": "phr.",
-    "meaning": "靠走道的座位」是？",
-    "example": "We should focus on the usage of aisle seat in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「aisle seat」的核心用法。"
+    "pos": "n.",
+    "meaning": "靠走道的座位",
+    "example": "I always choose an aisle seat on long flights so I can stretch easily.",
+    "exampleZh": "搭長途班機時我總會選靠走道的座位，方便伸展。"
   },
   "STAY FIT": {
     "word": "stay fit",
@@ -13771,9 +13771,9 @@
   "FRIDAY": {
     "word": "friday",
     "pos": "n.",
-    "meaning": "Friday 星期五",
-    "example": "This example demonstrates friday.",
-    "exampleZh": "此例句展示了「Friday 星期五」。"
+    "meaning": "星期五",
+    "example": "Our weekly report is due every Friday afternoon.",
+    "exampleZh": "我們的每週報告要在每週五下午繳交。"
   },
   "BECAUSE": {
     "word": "because",
@@ -13847,10 +13847,10 @@
   },
   "THERE": {
     "word": "there",
-    "pos": "n.",
-    "meaning": "有",
-    "example": "there are two birds in the park.",
-    "exampleZh": "There are 表示「有」，後面接複數名詞 two birds，所以選 There。"
+    "pos": "adv./pron.",
+    "meaning": "那裡；存在（there is/are 表示有）",
+    "example": "There are two birds singing in the park.",
+    "exampleZh": "公園裡有兩隻鳥正在唱歌。"
   },
   "WHERE": {
     "word": "where",
@@ -13868,10 +13868,10 @@
   },
   "THEY": {
     "word": "they",
-    "pos": "n.",
-    "meaning": "我",
-    "example": "Anna and Ben work here. they are very busy today.",
-    "exampleZh": "Anna and Ben 是兩個人、不包含說話的人，代名詞用 They。"
+    "pos": "pron.",
+    "meaning": "他們；她們；它們",
+    "example": "Anna and Ben work here, and they are very helpful.",
+    "exampleZh": "安娜和班在這裡工作，他們非常熱心幫忙。"
   },
   "SPEAK": {
     "word": "speak",
@@ -13974,9 +13974,9 @@
   "CHEESE": {
     "word": "cheese",
     "pos": "n.",
-    "meaning": "起司",
-    "example": "She put cheese in the sandwich.",
-    "exampleZh": "她在三明治裡放了起司。"
+    "meaning": "起司；乳酪",
+    "example": "I put a slice of cheese on my sandwich.",
+    "exampleZh": "我在三明治裡夾了一片起司。"
   },
   "SPRING": {
     "word": "spring",
@@ -14001,17 +14001,17 @@
   },
   "BROWN": {
     "word": "brown",
-    "pos": "n.",
-    "meaning": "繁體中文解說",
-    "example": "This example demonstrates brown.",
-    "exampleZh": "此例句展示了「繁體中文解說」。"
+    "pos": "adj.",
+    "meaning": "棕色的；褐色的",
+    "example": "He wears a warm brown jacket in winter.",
+    "exampleZh": "他冬天穿一件保暖的棕色外套。"
   },
   "STUDENTS": {
     "word": "students",
     "pos": "n.",
-    "meaning": "繁體中文解說",
-    "example": "This example demonstrates students.",
-    "exampleZh": "此例句展示了「繁體中文解說」。"
+    "meaning": "學生",
+    "example": "All the students are studying quietly in the library.",
+    "exampleZh": "所有學生都在圖書館裡安靜地讀書。"
   },
   "WENT": {
     "word": "went",
@@ -14352,65 +14352,65 @@
   "SUITCASE": {
     "word": "suitcase",
     "pos": "n.",
-    "meaning": "了這趟旅行",
-    "example": "「為了這趟旅行，他把衣服放進suitcase裡」空格中應填入：",
-    "exampleZh": "此語境充分體現了「了這趟旅行」的實際運用。"
+    "meaning": "行李箱",
+    "example": "He packed his clothes neatly into his suitcase for the trip.",
+    "exampleZh": "為了這趟旅行，他把衣服整齊地放進行李箱。"
   },
   "LIGHTER": {
     "word": "lighter",
-    "pos": "n./adj.",
-    "meaning": "打火機；較輕的",
-    "example": "「這台新筆電比舊的那台lighter多了」空格中應填入：",
-    "exampleZh": "此語境充分體現了「【詞彙】lighter」的實際運用。"
+    "pos": "adj./n.",
+    "meaning": "更輕的；打火機",
+    "example": "This new laptop is much lighter than my old one.",
+    "exampleZh": "這台新筆電比我舊的那台輕多了。"
   },
   "PARCEL": {
     "word": "parcel",
     "pos": "n.",
     "meaning": "包裹；郵包",
-    "example": "「送貨員在前門留下了一個大parcel」空格中應填入：",
-    "exampleZh": "此語境充分體現了「【詞彙】parcel」的實際運用。"
+    "example": "The delivery driver left a large parcel at the front door.",
+    "exampleZh": "快遞員在前門留下了一個大包裹。"
   },
   "CANCELED": {
     "word": "canceled",
-    "pos": "n.",
-    "meaning": "昨天",
-    "example": "「經理昨天canceled了會議，因為她生病了」空格中應填入：",
-    "exampleZh": "此語境充分體現了「昨天」的實際運用。"
+    "pos": "v.",
+    "meaning": "取消（cancel 的過去式）",
+    "example": "The manager canceled yesterday's meeting because she caught a cold.",
+    "exampleZh": "經理因為感冒取消了昨天的會議。"
   },
   "MODERN": {
     "word": "modern",
-    "pos": "n.",
-    "meaning": "新博物館好嗎？",
-    "example": "This example demonstrates modern.",
-    "exampleZh": "此例句展示了「新博物館好嗎？」。"
+    "pos": "adj.",
+    "meaning": "現代的；摩登的",
+    "example": "The new museum features a clean, modern glass design.",
+    "exampleZh": "這座新博物館採用簡潔又現代的玻璃設計。"
   },
   "PLAYED": {
     "word": "played",
-    "pos": "n.",
-    "meaning": "昨天下午",
-    "example": "「我們昨天下午在新球場上played籃球」空格中應填入：",
-    "exampleZh": "此語境充分體現了「昨天下午」的實際運用。"
+    "pos": "v.",
+    "meaning": "遊玩；演奏；比賽（play 的過去式）",
+    "example": "We played basketball on the new court yesterday afternoon.",
+    "exampleZh": "我們昨天下午在新球場打了籃球。"
   },
   "BOARD": {
     "word": "board",
     "pos": "n./v.",
-    "meaning": "董事會；木板；登機/船",
-    "example": "「你有看到board上的通知嗎？」空格中應填入：",
-    "exampleZh": "此語境充分體現了「【詞彙】board」的實際運用。"
+    "meaning": "木板；公告欄；董事會；登機／登船",
+    "example": "Please check the notice on the board outside the office.",
+    "exampleZh": "請查看辦公室外面公告欄上的通知。"
   },
   "BRILLIANT": {
     "word": "brilliant",
     "pos": "adj.",
-    "meaning": "傑出的；耀眼的；聰穎的",
-    "example": "「她是班上最brilliant的學生；她考試總是拿滿分」空格中應填入：",
-    "exampleZh": "此語境充分體現了「【詞彙】brilliant」的實際運用。"
+    "meaning": "傑出的；聰穎的；燦爛的",
+    "example": "She is a brilliant student who always helps her classmates.",
+    "exampleZh": "她是位聰穎優秀的學生，總會幫忙同學。"
   },
   "ARRIVAL": {
     "word": "arrival",
-    "pos": "adj.",
-    "meaning": "我的行李在哪裡？",
-    "example": "This example demonstrates arrival.",
-    "exampleZh": "此例句展示了「我的行李在哪裡？」。"
+    "pos": "n.",
+    "meaning": "抵達；到達",
+    "example": "Please go to the arrival gate to pick up our guests.",
+    "exampleZh": "請前往入境抵達口接我們的賓客。"
   },
   "FORWARDED": {
     "word": "forwarded",
@@ -14423,43 +14423,43 @@
     "word": "inbox",
     "pos": "n.",
     "meaning": "收件匣",
-    "example": "This example demonstrates inbox.",
-    "exampleZh": "此例句展示了「收件匣」。"
+    "example": "Check your email inbox for the confirmation code.",
+    "exampleZh": "請查看你的電子郵件收件匣裡的確認碼。"
   },
   "BUTTON": {
     "word": "button",
     "pos": "n.",
-    "meaning": "按下這個紅色的按鈕來打開電視",
-    "example": "This example demonstrates button.",
-    "exampleZh": "此例句展示了「按下這個紅色的按鈕來打開電視」。"
+    "meaning": "按鈕；鈕扣",
+    "example": "Press the green button to start the printer.",
+    "exampleZh": "按下綠色按鈕即可啟動印表機。"
   },
   "CABLE": {
     "word": "cable",
-    "pos": "adj.",
-    "meaning": "線纜、電線",
-    "example": "This example demonstrates cable.",
-    "exampleZh": "此例句展示了「線纜、電線」。"
+    "pos": "n.",
+    "meaning": "電線；纜線",
+    "example": "Connect the laptop to the projector using this HDMI cable.",
+    "exampleZh": "用這條 HDMI 線將筆電連接到投影機。"
   },
   "NEWSPAPER": {
     "word": "newspaper",
     "pos": "n.",
-    "meaning": "我祖父喜歡一邊喝咖啡一邊看早報",
-    "example": "This example demonstrates newspaper.",
-    "exampleZh": "此例句展示了「我祖父喜歡一邊喝咖啡一邊看早報」。"
+    "meaning": "報紙",
+    "example": "My grandfather reads the morning newspaper over coffee.",
+    "exampleZh": "我祖父喜歡一邊喝咖啡一邊看早報。"
   },
   "STAGE": {
     "word": "stage",
     "pos": "n.",
-    "meaning": "演員走到舞台上並開始唱歌",
-    "example": "This example demonstrates stage.",
-    "exampleZh": "此例句展示了「演員走到舞台上並開始唱歌」。"
+    "meaning": "舞台；階段",
+    "example": "The singer stepped onto the stage under bright spotlights.",
+    "exampleZh": "歌手在明亮的聚光燈下走上舞台。"
   },
   "CAPITAL": {
     "word": "capital",
-    "pos": "adj.",
-    "meaning": "首都",
-    "example": "This example demonstrates capital.",
-    "exampleZh": "此例句展示了「首都」。"
+    "pos": "n./adj.",
+    "meaning": "首都；資本；大寫字母",
+    "example": "Tokyo is the capital city of Japan.",
+    "exampleZh": "東京是日本的首都。"
   },
   "FOLLOWERS": {
     "word": "followers",
@@ -14470,143 +14470,143 @@
   },
   "SHARE": {
     "word": "share",
-    "pos": "n.",
-    "meaning": "點擊按鈕與你的朋友分享這則貼文",
-    "example": "This example demonstrates share.",
-    "exampleZh": "此例句展示了「點擊按鈕與你的朋友分享這則貼文」。"
+    "pos": "v./n.",
+    "meaning": "分享；份額；股份",
+    "example": "Click the icon to share your photos with teammates.",
+    "exampleZh": "點擊圖示即可與隊友分享你的照片。"
   },
   "VOLUNTEER": {
     "word": "volunteer",
-    "pos": "n.",
-    "meaning": "志工",
-    "example": "This example demonstrates volunteer.",
-    "exampleZh": "此例句展示了「志工」。"
+    "pos": "n./v.",
+    "meaning": "志工；自願參與",
+    "example": "Many students work as volunteers at the community center.",
+    "exampleZh": "許多學生在社區中心擔任志工。"
   },
   "OCEAN": {
     "word": "ocean",
     "pos": "n.",
-    "meaning": "海洋",
-    "example": "This example demonstrates ocean.",
-    "exampleZh": "此例句展示了「海洋」。"
+    "meaning": "海洋；大洋",
+    "example": "Plastic pollution poses a serious threat to ocean wildlife.",
+    "exampleZh": "塑膠汙染對海洋野生動物構成嚴重威脅。"
   },
   "HARBOR": {
     "word": "harbor",
     "pos": "n.",
-    "meaning": "港口",
-    "example": "This example demonstrates harbor.",
-    "exampleZh": "此例句展示了「港口」。"
+    "meaning": "港口；海港",
+    "example": "Fishing boats returned safely to the harbor before the storm.",
+    "exampleZh": "漁船在暴風雨來臨前安全返回港口。"
   },
   "HISTORIC": {
     "word": "historic",
     "pos": "adj.",
-    "meaning": "具歷史意義的",
-    "example": "This example demonstrates historic.",
-    "exampleZh": "此例句展示了「具歷史意義的」。"
+    "meaning": "具歷史意義的；歷史悠久的",
+    "example": "Tainan is famous for its historic temples and street food.",
+    "exampleZh": "台南以古蹟寺廟和街頭美食聞名。"
   },
   "LANTERN": {
     "word": "lantern",
     "pos": "n.",
-    "meaning": "燈籠",
-    "example": "This example demonstrates lantern.",
-    "exampleZh": "此例句展示了「燈籠」。"
+    "meaning": "燈籠；提燈",
+    "example": "Colorful lanterns lit up the old street during the festival.",
+    "exampleZh": "節慶期間繽紛的燈籠點亮了整條老街。"
   },
   "JOIN": {
     "word": "join",
-    "pos": "n.",
-    "meaning": "加入",
-    "example": "This example demonstrates join.",
-    "exampleZh": "此例句展示了「加入」。"
+    "pos": "v.",
+    "meaning": "加入；參加",
+    "example": "Feel free to join our reading club this Friday.",
+    "exampleZh": "歡迎這週五加入我們的讀書會。"
   },
   "DONATE": {
     "word": "donate",
     "pos": "v.",
-    "meaning": "捐贈",
-    "example": "This example demonstrates donate.",
-    "exampleZh": "此例句展示了「捐贈」。"
+    "meaning": "捐贈；捐款",
+    "example": "Our school decided to donate books to rural libraries.",
+    "exampleZh": "我們學校決定捐贈書籍給偏鄉圖書館。"
   },
   "DEGREES": {
     "word": "degrees",
     "pos": "n.",
-    "meaning": "溫度",
-    "example": "This example demonstrates degrees.",
-    "exampleZh": "此例句展示了「度數（溫度）」。"
+    "meaning": "度數（溫度／角度）",
+    "example": "The temperature rose to thirty degrees Celsius today.",
+    "exampleZh": "今天的氣溫上升到了攝氏三十度。"
   },
   "PENGUIN": {
     "word": "penguin",
     "pos": "n.",
     "meaning": "企鵝",
-    "example": "This example demonstrates penguin.",
-    "exampleZh": "此例句展示了「企鵝」。"
+    "example": "The penguin dives into icy water to catch fish.",
+    "exampleZh": "企鵝會潛入冰冷的海水中捕魚。"
   },
   "WILD": {
     "word": "wild",
-    "pos": "n.",
-    "meaning": "野生的",
-    "example": "This example demonstrates wild.",
-    "exampleZh": "此例句展示了「野生的」。"
+    "pos": "adj./n.",
+    "meaning": "野生的；荒野",
+    "example": "Visitors should never feed wild animals in national parks.",
+    "exampleZh": "遊客在國家公園切勿餵食野生動物。"
   },
   "MIDNIGHT": {
     "word": "midnight",
     "pos": "n.",
-    "meaning": "午夜",
-    "example": "This example demonstrates midnight.",
-    "exampleZh": "此例句展示了「午夜」。"
+    "meaning": "午夜十二點",
+    "example": "The online sale ends at midnight tonight.",
+    "exampleZh": "線上特賣會在今晚午夜結束。"
   },
   "GATHER": {
     "word": "gather",
-    "pos": "n.",
-    "meaning": "聚集",
-    "example": "This example demonstrates gather.",
-    "exampleZh": "此例句展示了「聚集」。"
+    "pos": "v.",
+    "meaning": "聚集；收集",
+    "example": "Let's gather at the main gate at nine tomorrow.",
+    "exampleZh": "明天九點我們在大門集合吧。"
   },
   "CRAFT": {
     "word": "craft",
-    "pos": "n.",
-    "meaning": "手工藝",
-    "example": "This example demonstrates craft.",
-    "exampleZh": "此例句展示了「手工藝」。"
+    "pos": "n./v.",
+    "meaning": "手工藝；技巧；精心製作",
+    "example": "Local artists sell handmade pottery at the weekend craft market.",
+    "exampleZh": "當地藝術家在週末手作市集販售手工陶器。"
   },
   "ELDERLY": {
     "word": "elderly",
-    "pos": "adv.",
-    "meaning": "年長的",
-    "example": "This example demonstrates elderly.",
-    "exampleZh": "此例句展示了「年長的」。"
+    "pos": "adj.",
+    "meaning": "年長的；上了年紀的",
+    "example": "Priority seats on the bus are reserved for elderly passengers.",
+    "exampleZh": "公車上的博愛座保留給年長乘客使用。"
   },
   "CLIMATE": {
     "word": "climate",
-    "pos": "v.",
-    "meaning": "氣候",
-    "example": "This example demonstrates climate.",
-    "exampleZh": "此例句展示了「氣候」。"
+    "pos": "n.",
+    "meaning": "氣候；風氣",
+    "example": "Changing climate patterns affect crops around the world.",
+    "exampleZh": "氣候型態的改變影響全球農作物收成。"
   },
   "UNDERGROUND": {
     "word": "underground",
-    "pos": "n.",
-    "meaning": "這題考單字",
-    "example": "This example demonstrates underground.",
-    "exampleZh": "此例句展示了「這題考單字」。"
+    "pos": "adj./adv.",
+    "meaning": "地下的；地鐵",
+    "example": "The new underground rail line connects both sides of the city.",
+    "exampleZh": "這條新的地下鐵路線連接城市兩端。"
   },
   "LEAF": {
     "word": "leaf",
     "pos": "n.",
-    "meaning": "葉子",
-    "example": "This example demonstrates leaf.",
-    "exampleZh": "此例句展示了「葉子」。"
+    "meaning": "葉子；樹葉",
+    "example": "A single green leaf floated gently onto the pond.",
+    "exampleZh": "一片綠葉輕輕飄落到池塘上。"
   },
   "WEIGHT": {
     "word": "weight",
     "pos": "n.",
-    "meaning": "重量、體重",
-    "example": "This example demonstrates weight.",
-    "exampleZh": "此例句展示了「重量、體重」。"
+    "meaning": "重量；體重",
+    "example": "Check the maximum luggage weight before going to the airport.",
+    "exampleZh": "去機場前先確認行李的最高限重。"
   },
   "PAINTING": {
     "word": "painting",
     "pos": "n.",
-    "meaning": "畫作",
-    "example": "This example demonstrates painting.",
-    "exampleZh": "此例句展示了「畫作」。"
+    "meaning": "畫作；繪畫",
+    "example": "The colorful painting hangs above the fireplace.",
+    "exampleZh": "那幅色彩繽紛的畫作掛在壁爐上方。"
   },
   "RENTED": {
     "word": "rented",
@@ -14807,9 +14807,9 @@
   "JUNGLE": {
     "word": "jungle",
     "pos": "n.",
-    "meaning": "叢林",
-    "example": "This example demonstrates jungle.",
-    "exampleZh": "此例句展示了「叢林」。"
+    "meaning": "叢林；熱帶密林",
+    "example": "Rare birds and monkeys live deep in the tropical jungle.",
+    "exampleZh": "稀有鳥類和猴子棲息在熱帶叢林深處。"
   },
   "ALTHOUGH": {
     "word": "although",
@@ -14905,86 +14905,86 @@
   "DECORATE": {
     "word": "decorate",
     "pos": "v.",
-    "meaning": "裝飾",
-    "example": "This example demonstrates decorate.",
-    "exampleZh": "此例句展示了「裝飾」。"
+    "meaning": "裝飾；佈置",
+    "example": "Students helped decorate the hall with paper banners.",
+    "exampleZh": "學生們幫忙用紙質布條裝飾禮堂。"
   },
   "SPACES": {
     "word": "spaces",
     "pos": "n.",
-    "meaning": "停車位",
-    "example": "This example demonstrates spaces.",
-    "exampleZh": "此例句展示了「停車位」。"
+    "meaning": "空間；停車位（space 複數）",
+    "example": "All the parking spaces near the entrance are already taken.",
+    "exampleZh": "入口附近的所有停車位都已經停滿了。"
   },
   "BALANCE": {
     "word": "balance",
-    "pos": "n.",
-    "meaning": "平衡",
-    "example": "This example demonstrates balance.",
-    "exampleZh": "此例句展示了「平衡」。"
+    "pos": "n./v.",
+    "meaning": "平衡；餘額；使平衡",
+    "example": "She tries to keep a healthy balance between work and rest.",
+    "exampleZh": "她努力在工作與休息之間保持健康平衡。"
   },
   "CHARITY": {
     "word": "charity",
     "pos": "n.",
-    "meaning": "慈善機構",
-    "example": "This example demonstrates charity.",
-    "exampleZh": "此例句展示了「慈善機構」。"
+    "meaning": "慈善機構；善舉",
+    "example": "Proceeds from the concert will support a local children's charity.",
+    "exampleZh": "這場音樂會的收益將支持當地兒童慈善機構。"
   },
   "PRIVACY": {
     "word": "privacy",
     "pos": "n.",
-    "meaning": "隱私",
-    "example": "This example demonstrates privacy.",
-    "exampleZh": "此例句展示了「隱私」。"
+    "meaning": "隱私；隱私權",
+    "example": "Review your privacy settings after installing a new app.",
+    "exampleZh": "安裝新應用程式後記得檢查隱私權設定。"
   },
   "EXPIRE": {
     "word": "expire",
-    "pos": "n.",
-    "meaning": "到期",
-    "example": "This example demonstrates expire.",
-    "exampleZh": "此例句展示了「到期」。"
+    "pos": "v.",
+    "meaning": "到期；失效",
+    "example": "Unused gift vouchers expire at the end of December.",
+    "exampleZh": "未使用的禮券將於十二月底到期。"
   },
   "PROMOTE": {
     "word": "promote",
-    "pos": "n.",
-    "meaning": "晉升",
-    "example": "This example demonstrates promote.",
-    "exampleZh": "此例句展示了「晉升；提拔」。"
+    "pos": "v.",
+    "meaning": "促進；推廣；晉升",
+    "example": "The campaign aims to promote safer cycling in the city.",
+    "exampleZh": "這項活動旨在推廣更安全的市區單車騎乘。"
   },
   "EVALUATION": {
     "word": "evaluation",
     "pos": "n.",
-    "meaning": "評估",
-    "example": "This example demonstrates evaluation.",
-    "exampleZh": "此例句展示了「評估；考核」。"
+    "meaning": "評估；評鑑",
+    "example": "Every intern receives a detailed evaluation after the program.",
+    "exampleZh": "每位實習生在計畫結束後都會收到詳細評估。"
   },
   "COUNCIL": {
     "word": "council",
     "pos": "n.",
-    "meaning": "議會",
-    "example": "This example demonstrates council.",
-    "exampleZh": "此例句展示了「議會；委員會」。"
+    "meaning": "議會；委員會",
+    "example": "The city council approved funding for three new bike lanes.",
+    "exampleZh": "市議會批准了三條新單車道的經費。"
   },
   "ADMISSION": {
     "word": "admission",
     "pos": "n.",
-    "meaning": "入場費",
-    "example": "This example demonstrates admission.",
-    "exampleZh": "此例句展示了「入場費；入場許可」。"
+    "meaning": "入場費；准許進入",
+    "example": "Museum admission is free for children under twelve.",
+    "exampleZh": "十二歲以下兒童參觀博物館免入場費。"
   },
   "ADVANCE": {
     "word": "advance",
-    "pos": "n.",
-    "meaning": "事先",
-    "example": "This example demonstrates advance.",
-    "exampleZh": "此例句展示了「事先；提前」。"
+    "pos": "n./v.",
+    "meaning": "預先；前進；提前",
+    "example": "Please book your train seats in advance for the holiday.",
+    "exampleZh": "假期期間請提前預訂火車座位。"
   },
   "VALID": {
     "word": "valid",
-    "pos": "n.",
-    "meaning": "有效的",
-    "example": "This example demonstrates valid.",
-    "exampleZh": "此例句展示了「有效的」。"
+    "pos": "adj.",
+    "meaning": "有效的；具正當性的",
+    "example": "Make sure your passport is still valid before booking flights.",
+    "exampleZh": "訂機票前請確認你的護照仍然有效。"
   },
   "BENEFITS": {
     "word": "benefits",
@@ -15086,10 +15086,10 @@
   },
   "MODIFIED": {
     "word": "modified",
-    "pos": "n.",
-    "meaning": "已經被修改",
-    "example": "This example demonstrates modified.",
-    "exampleZh": "此例句展示了「已經被修改」。"
+    "pos": "v./adj.",
+    "meaning": "修改；經過修改的",
+    "example": "The team modified the schedule to fit everyone's availability.",
+    "exampleZh": "團隊修改了時程表，好配合每個人的時間。"
   },
   "WERE": {
     "word": "were",
@@ -15583,10 +15583,10 @@
   },
   "SUBMITTED": {
     "word": "submitted",
-    "pos": "n.",
-    "meaning": "被",
-    "example": "The report must be submitted to the manager by Friday.",
-    "exampleZh": "must be + p.p. 被動語態：報告「被」提交。"
+    "pos": "v.",
+    "meaning": "提交；呈遞（submit 的過去分詞）",
+    "example": "All expense reports must be submitted to accounting by Friday.",
+    "exampleZh": "所有報帳單必須在星期五前提交給會計部。"
   },
   "ISOLATE": {
     "word": "isolate",
@@ -15787,261 +15787,261 @@
   "GOING": {
     "word": "going",
     "pos": "v.",
-    "meaning": "進行、前往",
-    "example": "「I am going to travel to Paris.」請選出正確符合未來式 going to 的選項：",
-    "exampleZh": "be going to 表示未來的計畫。"
+    "meaning": "正要前往（go 的現在分詞）",
+    "example": "We are going to visit the science museum this Saturday.",
+    "exampleZh": "我們這週六要去參觀科學博物館。"
   },
   "MUST": {
     "word": "must",
     "pos": "v.aux.",
     "meaning": "必須；必定",
-    "example": "This example demonstrates must.",
-    "exampleZh": "此例句展示了「必須」。"
+    "example": "All passengers must fasten their seatbelts during takeoff.",
+    "exampleZh": "所有乘客在起飛期間必須繫好安全帶。"
   },
   "SCHEDULES": {
     "word": "schedules",
     "pos": "n.",
-    "meaning": "行程表",
-    "example": "This example demonstrates schedules.",
-    "exampleZh": "此例句展示了「行程表；時間表」。"
+    "meaning": "行程表；班表（複數）",
+    "example": "Check the bus schedules on the screen before boarding.",
+    "exampleZh": "上車前先確認螢幕上的公車班表。"
   },
   "RARELY": {
     "word": "rarely",
     "pos": "adv.",
-    "meaning": "很少",
-    "example": "This example demonstrates rarely.",
-    "exampleZh": "此例句展示了「很少；難得」。"
+    "meaning": "很少；難得",
+    "example": "He rarely eats fast food because he prefers home-cooked meals.",
+    "exampleZh": "他很少吃速食，因為他比較喜歡家常菜。"
   },
   "DELAYED": {
     "word": "delayed",
-    "pos": "n.",
-    "meaning": "延遲",
-    "example": "This example demonstrates delayed.",
-    "exampleZh": "此例句展示了「延遲；延誤」。"
+    "pos": "adj.",
+    "meaning": "延誤的；延遲的",
+    "example": "Our flight was delayed by thirty minutes due to heavy fog.",
+    "exampleZh": "我們的班機因為濃霧延誤了三十分鐘。"
   },
   "OCCASIONALLY": {
     "word": "occasionally",
     "pos": "adv.",
-    "meaning": "偶爾",
-    "example": "This example demonstrates occasionally.",
-    "exampleZh": "此例句展示了「偶爾」。"
+    "meaning": "偶爾；有時",
+    "example": "We occasionally work from the cafe for a change of pace.",
+    "exampleZh": "我們偶爾會去咖啡廳辦公換換氣氛。"
   },
   "NORMALLY": {
     "word": "normally",
     "pos": "adv.",
-    "meaning": "通常地",
-    "example": "This example demonstrates normally.",
-    "exampleZh": "此例句展示了「通常地」。"
+    "meaning": "通常；正常情況下",
+    "example": "The library normally stays open until nine on weekdays.",
+    "exampleZh": "圖書館平日通常開放到晚上九點。"
   },
   "REGULARLY": {
     "word": "regularly",
     "pos": "adv.",
-    "meaning": "規律地",
-    "example": "This example demonstrates regularly.",
-    "exampleZh": "此例句展示了「規律地」。"
+    "meaning": "規律地；定期地",
+    "example": "Back up your project files regularly to prevent data loss.",
+    "exampleZh": "請定期備份你的專案檔案以避免資料遺失。"
   },
   "GENERALLY": {
     "word": "generally",
     "pos": "adv.",
-    "meaning": "通常地",
-    "example": "This example demonstrates generally.",
-    "exampleZh": "此例句展示了「通常地」。"
+    "meaning": "一般而言；通常",
+    "example": "Traffic is generally lighter on Sunday mornings.",
+    "exampleZh": "星期天早上的交通通常比較順暢。"
   },
   "FRESH": {
     "word": "fresh",
-    "pos": "n.",
-    "meaning": "新鮮蔬菜",
-    "example": "This example demonstrates fresh.",
-    "exampleZh": "此例句展示了「新鮮蔬菜」。"
+    "pos": "adj.",
+    "meaning": "新鮮的；清新的",
+    "example": "This market sells fresh fruit and vegetables every morning.",
+    "exampleZh": "這個市場每天早上都賣新鮮蔬果。"
   },
   "OVERSEAS": {
     "word": "overseas",
-    "pos": "n.",
-    "meaning": "出國旅行",
-    "example": "This example demonstrates overseas.",
-    "exampleZh": "此例句展示了「出國旅行」。"
+    "pos": "adv./adj.",
+    "meaning": "在海外；赴國外",
+    "example": "She plans to study overseas after graduating next year.",
+    "exampleZh": "她計畫明年畢業後出國深造。"
   },
   "VERSION": {
     "word": "version",
     "pos": "n.",
-    "meaning": "版本",
-    "example": "This example demonstrates version.",
-    "exampleZh": "此例句展示了「版本」。"
+    "meaning": "版本；說法",
+    "example": "Please install the latest version of the app before the test.",
+    "exampleZh": "測驗前請先安裝這個應用程式的最新版本。"
   },
   "GOAL": {
     "word": "goal",
-    "pos": "adj.",
-    "meaning": "設定新目標",
-    "example": "This example demonstrates goal.",
-    "exampleZh": "此例句展示了「設定新目標」。"
+    "pos": "n.",
+    "meaning": "目標；球門進球",
+    "example": "Our main goal this quarter is to improve response speed.",
+    "exampleZh": "我們本季的主要目標是提升回覆速度。"
   },
   "WASTE": {
     "word": "waste",
-    "pos": "n.",
-    "meaning": "浪費",
-    "example": "This example demonstrates waste.",
-    "exampleZh": "此例句展示了「浪費」。"
+    "pos": "v./n.",
+    "meaning": "浪費；廢棄物",
+    "example": "Turn off unused lights so we do not waste electricity.",
+    "exampleZh": "關掉沒在用的電燈，才不會浪費電。"
   },
   "SORT": {
     "word": "sort",
-    "pos": "n.",
-    "meaning": "分類",
-    "example": "This example demonstrates sort.",
-    "exampleZh": "此例句展示了「分類」。"
+    "pos": "v./n.",
+    "meaning": "分類；整理；種類",
+    "example": "Please sort the packages by region before loading the truck.",
+    "exampleZh": "裝車前請依地區將包裹分類。"
   },
   "WOULD": {
     "word": "would",
     "pos": "v.aux.",
-    "meaning": "將會；願意（過去式或客氣委婉）",
-    "example": "This example demonstrates would.",
-    "exampleZh": "此例句展示了「想要、願意」。"
+    "meaning": "將會；願意（過去式或委婉語氣）",
+    "example": "Would you like another cup of tea?",
+    "exampleZh": "您還想再來一杯茶嗎？"
   },
   "TRAINER": {
     "word": "trainer",
     "pos": "n.",
-    "meaning": "教練",
-    "example": "This example demonstrates trainer.",
-    "exampleZh": "此例句展示了「教練」。"
+    "meaning": "教練；訓練師",
+    "example": "Our fitness trainer designed a safe warm-up routine.",
+    "exampleZh": "我們的健身教練設計了一套安全的暖身流程。"
   },
   "MEMBERSHIP": {
     "word": "membership",
     "pos": "n.",
-    "meaning": "會費、會員費",
-    "example": "This example demonstrates membership.",
-    "exampleZh": "此例句展示了「會費、會員費」。"
+    "meaning": "會員資格；會費",
+    "example": "My gym membership expires at the end of this month.",
+    "exampleZh": "我的健身房會員資格在這個月底到期。"
   },
   "MAY": {
     "word": "may",
     "pos": "v.aux.",
-    "meaning": "也許；可以",
-    "example": "This example demonstrates may.",
-    "exampleZh": "此例句展示了「可能」。"
+    "meaning": "也許；可以（禮貌請求或推測）",
+    "example": "May I ask a quick question before we finish?",
+    "exampleZh": "結束前我可以問一個簡短的問題嗎？"
   },
   "MIGHT": {
     "word": "might",
     "pos": "v.aux.",
-    "meaning": "可能；也許",
-    "example": "This example demonstrates might.",
-    "exampleZh": "此例句展示了「本題測驗情態動詞」。"
+    "meaning": "可能；也許（較不確定的推測）",
+    "example": "Bring a raincoat because it might rain later this evening.",
+    "exampleZh": "帶件雨衣吧，今晚稍晚可能會下雨。"
   },
   "SOMETIMES": {
     "word": "sometimes",
-    "pos": "n.",
+    "pos": "adv.",
     "meaning": "有時候",
-    "example": "This example demonstrates sometimes.",
-    "exampleZh": "此例句展示了「有時候」。"
+    "example": "Sometimes we take the scenic coastal road on weekends.",
+    "exampleZh": "我們週末有時候會走風景優美的海岸公路。"
   },
   "METAL": {
     "word": "metal",
-    "pos": "adj.",
-    "meaning": "金屬",
-    "example": "This example demonstrates metal.",
-    "exampleZh": "此例句展示了「金屬」。"
+    "pos": "n./adj.",
+    "meaning": "金屬；金屬製的",
+    "example": "Separate plastic bottles from metal cans for recycling.",
+    "exampleZh": "請把塑膠瓶和金屬罐分開回收。"
   },
   "REUSE": {
     "word": "reuse",
-    "pos": "n.",
+    "pos": "v.",
     "meaning": "重複使用",
-    "example": "This example demonstrates reuse.",
-    "exampleZh": "此例句展示了「重複使用」。"
+    "example": "Bring your own mug so you can reuse it every day.",
+    "exampleZh": "自備馬克杯就能每天重複使用。"
   },
   "SESSION": {
     "word": "session",
     "pos": "n.",
-    "meaning": "活動或課程的",
-    "example": "This example demonstrates session.",
-    "exampleZh": "此例句展示了「（活動或課程的）時段、一節課」。"
+    "meaning": "一場活動／會議／課程時段",
+    "example": "The morning training session starts promptly at nine.",
+    "exampleZh": "早上的培訓場次九點準時開始。"
   },
   "STUDIO": {
     "word": "studio",
     "pos": "n.",
-    "meaning": "工作室、練習室",
-    "example": "This example demonstrates studio.",
-    "exampleZh": "此例句展示了「工作室、練習室」。"
+    "meaning": "工作室；攝影棚；練團室",
+    "example": "She records her weekly podcast inside a quiet home studio.",
+    "exampleZh": "她在安靜的居家工作室錄製每週的播客節目。"
   },
   "COINS": {
     "word": "coins",
     "pos": "n.",
-    "meaning": "硬幣",
-    "example": "This example demonstrates coins.",
-    "exampleZh": "此例句展示了「硬幣」。"
+    "meaning": "硬幣（coin 複數）",
+    "example": "Keep a few coins in your bag for the vending machine.",
+    "exampleZh": "包包裡留幾枚硬幣投自動販賣機用。"
   },
   "CHARACTER": {
     "word": "character",
     "pos": "n.",
-    "meaning": "角色",
-    "example": "This example demonstrates character.",
-    "exampleZh": "此例句展示了「角色」。"
+    "meaning": "角色；性格；字元",
+    "example": "The main character grows braver throughout the story.",
+    "exampleZh": "主角在整個故事中變得越來越勇敢。"
   },
   "STADIUM": {
     "word": "stadium",
     "pos": "n.",
-    "meaning": "體育場",
-    "example": "This example demonstrates stadium.",
-    "exampleZh": "此例句展示了「體育場」。"
+    "meaning": "體育場；競技場",
+    "example": "Forty thousand fans packed the stadium for the final match.",
+    "exampleZh": "四萬名球迷擠滿了體育場觀看決賽。"
   },
   "BAKE": {
     "word": "bake",
-    "pos": "n.",
-    "meaning": "烘焙",
-    "example": "This example demonstrates bake.",
-    "exampleZh": "此例句展示了「烘焙」。"
+    "pos": "v.",
+    "meaning": "烘焙；烤",
+    "example": "We are going to bake chocolate cookies this afternoon.",
+    "exampleZh": "我們今天下午要烤巧克力餅乾。"
   },
   "CHAMPION": {
     "word": "champion",
     "pos": "n.",
-    "meaning": "冠軍",
-    "example": "This example demonstrates champion.",
-    "exampleZh": "此例句展示了「冠軍」。"
+    "meaning": "冠軍；捍衛者",
+    "example": "She trained hard all year and became the national tennis champion.",
+    "exampleZh": "她全年苦練，終於成為全國網球冠軍。"
   },
   "FLOOD": {
     "word": "flood",
-    "pos": "n.",
-    "meaning": "淹沒",
-    "example": "This example demonstrates flood.",
-    "exampleZh": "此例句展示了「淹沒」。"
+    "pos": "v./n.",
+    "meaning": "淹沒；洪水",
+    "example": "Heavy rain could flood the low-lying roads near the river.",
+    "exampleZh": "大雨可能會淹沒河邊低窪的道路。"
   },
   "THEATER": {
     "word": "theater",
     "pos": "n.",
-    "meaning": "電影院、劇院",
-    "example": "This example demonstrates theater.",
-    "exampleZh": "此例句展示了「電影院、劇院」。"
+    "meaning": "劇院；電影院",
+    "example": "We arrived at the theater ten minutes before the play began.",
+    "exampleZh": "我們在舞台劇開演前十分鐘抵達劇院。"
   },
   "AUTHOR": {
     "word": "author",
     "pos": "n.",
-    "meaning": "作者",
-    "example": "This example demonstrates author.",
-    "exampleZh": "此例句展示了「作者」。"
+    "meaning": "作者；作家",
+    "example": "The author signed copies of her new novel at the bookstore.",
+    "exampleZh": "那位作家在書店為她的新小說簽名。"
   },
   "MIX": {
     "word": "mix",
-    "pos": "n.",
-    "meaning": "混合",
-    "example": "This example demonstrates mix.",
-    "exampleZh": "此例句展示了「混合」。"
+    "pos": "v./n.",
+    "meaning": "混合；攪拌",
+    "example": "Mix the flour and warm water together in a large bowl.",
+    "exampleZh": "把麵粉和溫水放進大碗裡混合。"
   },
   "GALLERY": {
     "word": "gallery",
     "pos": "n.",
-    "meaning": "畫廊、展覽館",
-    "example": "This example demonstrates gallery.",
-    "exampleZh": "此例句展示了「畫廊、展覽館」。"
+    "meaning": "畫廊；美術館展覽廳",
+    "example": "The small gallery near the park displays local watercolor art.",
+    "exampleZh": "公園附近的小畫廊展出當地的水彩畫作品。"
   },
   "EARTHQUAKE": {
     "word": "earthquake",
     "pos": "n.",
     "meaning": "地震",
-    "example": "This example demonstrates earthquake.",
-    "exampleZh": "此例句展示了「地震」。"
+    "example": "Stay calm and drop under a sturdy table during an earthquake.",
+    "exampleZh": "發生地震時請保持冷靜並躲到堅固的桌子底下。"
   },
   "BEFORE": {
     "word": "before",
-    "pos": "n.",
-    "meaning": "在...之前",
-    "example": "This example demonstrates before.",
-    "exampleZh": "此例句展示了「在...之前」。"
+    "pos": "prep.",
+    "meaning": "在……之前",
+    "example": "Please wash your hands before eating dinner.",
+    "exampleZh": "吃晚餐前請先洗手。"
   },
   "DEPARTS": {
     "word": "departs",
@@ -16052,10 +16052,10 @@
   },
   "AVERAGE": {
     "word": "average",
-    "pos": "n.",
-    "meaning": "平均銷售額",
-    "example": "This example demonstrates average.",
-    "exampleZh": "此例句展示了「平均銷售額」。"
+    "pos": "n./adj.",
+    "meaning": "平均；平均值；普通的",
+    "example": "Daily visitor numbers averaged two hundred throughout July.",
+    "exampleZh": "整個七月的每日平均訪客數為兩百人。"
   },
   "BATTERY": {
     "word": "battery",
@@ -16088,58 +16088,58 @@
   "PERSONAL": {
     "word": "personal",
     "pos": "adj.",
-    "meaning": "個人資訊",
-    "example": "This example demonstrates personal.",
-    "exampleZh": "此例句展示了「個人資訊」。"
+    "meaning": "個人的；私人的",
+    "example": "Never share personal passwords in public messages.",
+    "exampleZh": "切勿在公開訊息中分享個人密碼。"
   },
   "TIMETABLE": {
     "word": "timetable",
-    "pos": "adj.",
-    "meaning": "時刻表",
-    "example": "This example demonstrates timetable.",
-    "exampleZh": "此例句展示了「時刻表」。"
+    "pos": "n.",
+    "meaning": "時刻表；課表",
+    "example": "Check the train timetable before heading to the station.",
+    "exampleZh": "前往車站前先查看火車時刻表。"
   },
   "CHART": {
     "word": "chart",
     "pos": "n.",
-    "meaning": "圖表",
-    "example": "This example demonstrates chart.",
-    "exampleZh": "此例句展示了「圖表」。"
+    "meaning": "圖表；曲線圖",
+    "example": "This chart shows our monthly sales growth over the past year.",
+    "exampleZh": "這張圖表呈現過去一年每月的銷售成長。"
   },
   "FOLLOW": {
     "word": "follow",
-    "pos": "n.",
-    "meaning": "引",
-    "example": "This example demonstrates follow.",
-    "exampleZh": "此例句展示了「跟隨地圖(指引)」。"
+    "pos": "v.",
+    "meaning": "跟隨；遵守；追蹤",
+    "example": "Please follow the safety signs along the mountain trail.",
+    "exampleZh": "請沿著山路上的安全標誌前行。"
   },
   "SHELTER": {
     "word": "shelter",
-    "pos": "n.",
-    "meaning": "避難所、遮蔽處",
-    "example": "This example demonstrates shelter.",
-    "exampleZh": "此例句展示了「避難所、遮蔽處」。"
+    "pos": "n./v.",
+    "meaning": "避難所；遮蔽處；庇護",
+    "example": "We found shelter under an awning when the sudden rain started.",
+    "exampleZh": "突然下起大雨時，我們在遮雨棚下找到了躲雨處。"
   },
   "PLOT": {
     "word": "plot",
     "pos": "n.",
-    "meaning": "情節",
-    "example": "This example demonstrates plot.",
-    "exampleZh": "此例句展示了「情節」。"
+    "meaning": "情節；陰謀；土地",
+    "example": "The mystery novel has a clever plot that keeps readers guessing.",
+    "exampleZh": "這本推理小說有著巧妙的情節，讓讀者一路猜測。"
   },
   "CHOP": {
     "word": "chop",
-    "pos": "n.",
-    "meaning": "切、剁",
-    "example": "This example demonstrates chop.",
-    "exampleZh": "此例句展示了「切、剁」。"
+    "pos": "v.",
+    "meaning": "切碎；剁",
+    "example": "Chop the onions finely before heating the pan.",
+    "exampleZh": "熱鍋前先把洋蔥切碎。"
   },
   "GENTLY": {
     "word": "gently",
     "pos": "adv.",
-    "meaning": "輕柔地、和緩地",
-    "example": "This example demonstrates gently.",
-    "exampleZh": "此例句展示了「輕柔地、和緩地」。"
+    "meaning": "輕柔地；和緩地",
+    "example": "Fold the egg whites gently into the batter.",
+    "exampleZh": "把蛋白輕柔地拌入麵糊裡。"
   },
   "MOVING": {
     "word": "moving",
@@ -16409,10 +16409,10 @@
   },
   "PREARRANGED": {
     "word": "prearranged",
-    "pos": "n.",
-    "meaning": "預先安排",
-    "example": "This example demonstrates prearranged.",
-    "exampleZh": "此例句展示了「預先安排」。"
+    "pos": "adj.",
+    "meaning": "預先安排好的",
+    "example": "A prearranged shuttle waited outside the terminal for our team.",
+    "exampleZh": "預先安排好的接駁車在航廈外等候我們的團隊。"
   },
   "WHETHER": {
     "word": "whether",
@@ -16794,24 +16794,24 @@
   },
   "HELLO": {
     "word": "hello",
-    "pos": "n.",
-    "meaning": "你好",
-    "example": "This example demonstrates hello.",
-    "exampleZh": "此例句展示了「你好」。"
+    "pos": "int.",
+    "meaning": "你好（見面問候語）",
+    "example": "She smiled and said hello to every visitor.",
+    "exampleZh": "她微笑著向每位訪客打招呼說你好。"
   },
   "SIX": {
     "word": "six",
-    "pos": "n.",
-    "meaning": "數字 6",
-    "example": "This example demonstrates six.",
-    "exampleZh": "此例句展示了「數字 6」。"
+    "pos": "num.",
+    "meaning": "數字 6；六",
+    "example": "My father gets off work at six o'clock.",
+    "exampleZh": "我爸爸六點鐘下班。"
   },
   "NINE": {
     "word": "nine",
-    "pos": "n.",
-    "meaning": "數字 9",
-    "example": "This example demonstrates nine.",
-    "exampleZh": "此例句展示了「數字 9」。"
+    "pos": "num.",
+    "meaning": "數字 9；九",
+    "example": "The bookstore opens at nine in the morning.",
+    "exampleZh": "這間書店早上九點開門。"
   },
   "BEEN": {
     "word": "been",
@@ -16851,170 +16851,170 @@
   "IS THERE": {
     "word": "is there",
     "pos": "phr.",
-    "meaning": "有...嗎？（單數疑問）",
-    "example": "A: Excuse me, is there a post office around here? B: Yes, walk straight and it is on your left.",
-    "exampleZh": "詢問單數名詞 a post office 是否存在，疑問句需倒裝為 Is there...?(A) are there 用於複數名詞。"
+    "meaning": "那裡有……嗎（單數存在問句）",
+    "example": "Excuse me, is there a post office around here?",
+    "exampleZh": "請問這附近有郵局嗎？"
   },
   "IS_THERE": {
     "word": "is there",
     "pos": "phr.",
-    "meaning": "有...嗎？（單數疑問）",
-    "example": "A: Excuse me, is there a post office around here? B: Yes, walk straight and it is on your left.",
-    "exampleZh": "詢問單數名詞 a post office 是否存在，疑問句需倒裝為 Is there...?(A) are there 用於複數名詞。"
+    "meaning": "那裡有……嗎（單數存在問句）",
+    "example": "Excuse me, is there a post office around here?",
+    "exampleZh": "請問這附近有郵局嗎？"
   },
   "ARE THERE": {
     "word": "are there",
     "pos": "phr.",
-    "meaning": "有...嗎？（複數疑問）",
-    "example": "A: Excuse me, are there any computer labs in this building? B: Yes, there are two on the third floor.",
-    "exampleZh": "修飾複數名詞 computer labs 的存在性疑問句，應將 be 動詞倒裝為 Are there...?(A) is there 用於單數名詞。"
+    "meaning": "那裡有……嗎（複數存在問句）",
+    "example": "Are there any computer labs in this building?",
+    "exampleZh": "這棟大樓裡有電腦教室嗎？"
   },
   "ARE_THERE": {
     "word": "are there",
     "pos": "phr.",
-    "meaning": "有...嗎？（複數疑問）",
-    "example": "A: Excuse me, are there any computer labs in this building? B: Yes, there are two on the third floor.",
-    "exampleZh": "修飾複數名詞 computer labs 的存在性疑問句，應將 be 動詞倒裝為 Are there...?(A) is there 用於單數名詞。"
+    "meaning": "那裡有……嗎（複數存在問句）",
+    "example": "Are there any computer labs in this building?",
+    "exampleZh": "這棟大樓裡有電腦教室嗎？"
   },
   "ON THE DESK": {
     "word": "on the desk",
     "pos": "phr.",
-    "meaning": "請把紙放在辦公桌上",
-    "example": "We should focus on the usage of on the desk in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「請把紙放在辦公桌上」的核心用法。"
+    "meaning": "在書桌／辦公桌上",
+    "example": "Please leave the signed papers on the desk.",
+    "exampleZh": "請把簽好的文件放在辦公桌上。"
   },
   "ON_THE_DESK": {
     "word": "on the desk",
     "pos": "phr.",
-    "meaning": "請把紙放在辦公桌上",
-    "example": "We should focus on the usage of on the desk in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「請把紙放在辦公桌上」的核心用法。"
+    "meaning": "在書桌／辦公桌上",
+    "example": "Please leave the signed papers on the desk.",
+    "exampleZh": "請把簽好的文件放在辦公桌上。"
   },
   "AT THE BANK": {
     "word": "at the bank",
     "pos": "phr.",
-    "meaning": "我現在在銀行",
-    "example": "We should focus on the usage of at the bank in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「我現在在銀行」的核心用法。"
+    "meaning": "在銀行裡",
+    "example": "She is waiting in line at the bank right now.",
+    "exampleZh": "她現在正在銀行排隊。"
   },
   "AT_THE_BANK": {
     "word": "at the bank",
     "pos": "phr.",
-    "meaning": "我現在在銀行",
-    "example": "We should focus on the usage of at the bank in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「我現在在銀行」的核心用法。"
+    "meaning": "在銀行裡",
+    "example": "She is waiting in line at the bank right now.",
+    "exampleZh": "她現在正在銀行排隊。"
   },
   "MILK AND MEAT": {
     "word": "milk and meat",
     "pos": "phr.",
-    "meaning": "牛奶和肉",
-    "example": "We should focus on the usage of milk and meat in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「牛奶和肉」的核心用法。"
+    "meaning": "牛奶和肉類",
+    "example": "Put the milk and meat in the refrigerator right away.",
+    "exampleZh": "請立刻把牛奶和肉放進冰箱。"
   },
   "MILK_AND_MEAT": {
     "word": "milk and meat",
     "pos": "phr.",
-    "meaning": "牛奶和肉",
-    "example": "We should focus on the usage of milk and meat in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「牛奶和肉」的核心用法。"
+    "meaning": "牛奶和肉類",
+    "example": "Put the milk and meat in the refrigerator right away.",
+    "exampleZh": "請立刻把牛奶和肉放進冰箱。"
   },
   "A NEW SOFA": {
     "word": "a new sofa",
     "pos": "phr.",
-    "meaning": "沙發",
-    "example": "We should focus on the usage of a new sofa in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「沙發」的核心用法。"
+    "meaning": "一張新沙發",
+    "example": "We bought a new sofa for the living room.",
+    "exampleZh": "我們為客廳買了一張新沙發。"
   },
   "A_NEW_SOFA": {
     "word": "a new sofa",
     "pos": "phr.",
-    "meaning": "沙發",
-    "example": "We should focus on the usage of a new sofa in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「沙發」的核心用法。"
+    "meaning": "一張新沙發",
+    "example": "We bought a new sofa for the living room.",
+    "exampleZh": "我們為客廳買了一張新沙發。"
   },
   "A BLUE PEN": {
     "word": "a blue pen",
     "pos": "phr.",
-    "meaning": "我找不到我的藍筆",
-    "example": "We should focus on the usage of a blue pen in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「我找不到我的藍筆」的核心用法。"
+    "meaning": "一支藍色原子筆",
+    "example": "Could I borrow a blue pen to sign this form?",
+    "exampleZh": "我可以借一支藍筆來簽這張表格嗎？"
   },
   "A_BLUE_PEN": {
     "word": "a blue pen",
     "pos": "phr.",
-    "meaning": "我找不到我的藍筆",
-    "example": "We should focus on the usage of a blue pen in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「我找不到我的藍筆」的核心用法。"
+    "meaning": "一支藍色原子筆",
+    "example": "Could I borrow a blue pen to sign this form?",
+    "exampleZh": "我可以借一支藍筆來簽這張表格嗎？"
   },
   "WASH THE RICE": {
     "word": "wash the rice",
     "pos": "phr.",
-    "meaning": "請在我回來前幫忙洗米",
-    "example": "We should focus on the usage of wash the rice in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「請在我回來前幫忙洗米」的核心用法。"
+    "meaning": "洗米",
+    "example": "Please wash the rice before I come home to cook dinner.",
+    "exampleZh": "請在我回家煮晚餐前先幫忙洗米。"
   },
   "WASH_THE_RICE": {
     "word": "wash the rice",
     "pos": "phr.",
-    "meaning": "請在我回來前幫忙洗米",
-    "example": "We should focus on the usage of wash the rice in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「請在我回來前幫忙洗米」的核心用法。"
+    "meaning": "洗米",
+    "example": "Please wash the rice before I come home to cook dinner.",
+    "exampleZh": "請在我回家煮晚餐前先幫忙洗米。"
   },
   "IN THE GARDEN": {
     "word": "in the garden",
     "pos": "phr.",
-    "meaning": "我們正在花園裡吃大餐",
-    "example": "We should focus on the usage of in the garden in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「我們正在花園裡吃大餐」的核心用法。"
+    "meaning": "在花園裡",
+    "example": "Grandma loves growing tomatoes in the garden.",
+    "exampleZh": "奶奶喜歡在花園裡種番茄。"
   },
   "IN_THE_GARDEN": {
     "word": "in the garden",
     "pos": "phr.",
-    "meaning": "我們正在花園裡吃大餐",
-    "example": "We should focus on the usage of in the garden in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「我們正在花園裡吃大餐」的核心用法。"
+    "meaning": "在花園裡",
+    "example": "Grandma loves growing tomatoes in the garden.",
+    "exampleZh": "奶奶喜歡在花園裡種番茄。"
   },
   "WINDY AND COOL": {
     "word": "windy and cool",
     "pos": "phr.",
-    "meaning": "明天台北將會起風且涼爽",
-    "example": "We should focus on the usage of windy and cool in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「明天台北將會起風且涼爽」的核心用法。"
+    "meaning": "多風且涼爽的",
+    "example": "The weather will be windy and cool tomorrow afternoon.",
+    "exampleZh": "明天下午的天氣將會起風且涼爽。"
   },
   "WINDY_AND_COOL": {
     "word": "windy and cool",
     "pos": "phr.",
-    "meaning": "明天台北將會起風且涼爽",
-    "example": "We should focus on the usage of windy and cool in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「明天台北將會起風且涼爽」的核心用法。"
+    "meaning": "多風且涼爽的",
+    "example": "The weather will be windy and cool tomorrow afternoon.",
+    "exampleZh": "明天下午的天氣將會起風且涼爽。"
   },
   "DRIVE A CAR": {
     "word": "drive a car",
     "pos": "phr.",
-    "meaning": "此題測試短文理解",
-    "example": "We should focus on the usage of drive a car in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「此題測試短文理解」的核心用法。"
+    "meaning": "開車",
+    "example": "He learned how to drive a car last summer.",
+    "exampleZh": "他去年夏天學會了開車。"
   },
   "DRIVE_A_CAR": {
     "word": "drive a car",
     "pos": "phr.",
-    "meaning": "此題測試短文理解",
-    "example": "We should focus on the usage of drive a car in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「此題測試短文理解」的核心用法。"
+    "meaning": "開車",
+    "example": "He learned how to drive a car last summer.",
+    "exampleZh": "他去年夏天學會了開車。"
   },
   "A BALL": {
     "word": "a ball",
     "pos": "phr.",
-    "meaning": "此題測試短文細節理解",
-    "example": "We should focus on the usage of a ball in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「此題測試短文細節理解」的核心用法。"
+    "meaning": "一顆球",
+    "example": "The children are playing with a ball in the yard.",
+    "exampleZh": "孩子們正在院子裡玩球。"
   },
   "A_BALL": {
     "word": "a ball",
     "pos": "phr.",
-    "meaning": "此題測試短文細節理解",
-    "example": "We should focus on the usage of a ball in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「此題測試短文細節理解」的核心用法。"
+    "meaning": "一顆球",
+    "example": "The children are playing with a ball in the yard.",
+    "exampleZh": "孩子們正在院子裡玩球。"
   },
   "HOW MANY": {
     "word": "how many",
@@ -17033,156 +17033,156 @@
   "FEED THE BIRD": {
     "word": "feed the bird",
     "pos": "phr.",
-    "meaning": "要求媽媽做的事情",
-    "example": "We should focus on the usage of feed the bird in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「要求媽媽做的事情」的核心用法。"
+    "meaning": "餵鳥",
+    "example": "Remember to feed the bird before you leave for school.",
+    "exampleZh": "出門上學前別忘了餵鳥。"
   },
   "FEED_THE_BIRD": {
     "word": "feed the bird",
     "pos": "phr.",
-    "meaning": "要求媽媽做的事情",
-    "example": "We should focus on the usage of feed the bird in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「要求媽媽做的事情」的核心用法。"
+    "meaning": "餵鳥",
+    "example": "Remember to feed the bird before you leave for school.",
+    "exampleZh": "出門上學前別忘了餵鳥。"
   },
   "A NEW MOVIE": {
     "word": "a new movie",
     "pos": "phr.",
-    "meaning": "新電影",
-    "example": "We should focus on the usage of a new movie in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「新電影」的核心用法。"
+    "meaning": "一部新電影",
+    "example": "Let's watch a new movie at the cinema tonight.",
+    "exampleZh": "我們今晚去電影院看一部新電影吧。"
   },
   "A_NEW_MOVIE": {
     "word": "a new movie",
     "pos": "phr.",
-    "meaning": "新電影",
-    "example": "We should focus on the usage of a new movie in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「新電影」的核心用法。"
+    "meaning": "一部新電影",
+    "example": "Let's watch a new movie at the cinema tonight.",
+    "exampleZh": "我們今晚去電影院看一部新電影吧。"
   },
   "IN AUTUMN": {
     "word": "in autumn",
     "pos": "phr.",
-    "meaning": "我們去年秋天拜訪了京都",
-    "example": "We should focus on the usage of in autumn in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「我們去年秋天拜訪了京都」的核心用法。"
+    "meaning": "在秋天",
+    "example": "The leaves turn bright red and gold in autumn.",
+    "exampleZh": "樹葉在秋天會轉為鮮紅和金黃色。"
   },
   "IN_AUTUMN": {
     "word": "in autumn",
     "pos": "phr.",
-    "meaning": "我們去年秋天拜訪了京都",
-    "example": "We should focus on the usage of in autumn in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「我們去年秋天拜訪了京都」的核心用法。"
+    "meaning": "在秋天",
+    "example": "The leaves turn bright red and gold in autumn.",
+    "exampleZh": "樹葉在秋天會轉為鮮紅和金黃色。"
   },
   "IN THE BOX": {
     "word": "in the box",
     "pos": "phr.",
-    "meaning": "此題測試細節讀取",
-    "example": "We should focus on the usage of in the box in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「此題測試細節讀取」的核心用法。"
+    "meaning": "在盒子裡面",
+    "example": "Keep all the spare keys in the box on the shelf.",
+    "exampleZh": "把所有備用鑰匙都放在架子上的盒子裡。"
   },
   "IN_THE_BOX": {
     "word": "in the box",
     "pos": "phr.",
-    "meaning": "此題測試細節讀取",
-    "example": "We should focus on the usage of in the box in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「此題測試細節讀取」的核心用法。"
+    "meaning": "在盒子裡面",
+    "example": "Keep all the spare keys in the box on the shelf.",
+    "exampleZh": "把所有備用鑰匙都放在架子上的盒子裡。"
   },
   "NEAR THE DOOR": {
     "word": "near the door",
     "pos": "phr.",
-    "meaning": "此題測試相對位置的理解",
-    "example": "We should focus on the usage of near the door in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「此題測試相對位置的理解」的核心用法。"
+    "meaning": "在門附近",
+    "example": "Please leave your wet umbrella near the door.",
+    "exampleZh": "請把濕雨傘放在門附近。"
   },
   "NEAR_THE_DOOR": {
     "word": "near the door",
     "pos": "phr.",
-    "meaning": "此題測試相對位置的理解",
-    "example": "We should focus on the usage of near the door in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「此題測試相對位置的理解」的核心用法。"
+    "meaning": "在門附近",
+    "example": "Please leave your wet umbrella near the door.",
+    "exampleZh": "請把濕雨傘放在門附近。"
   },
   "AT NIGHT": {
     "word": "at night",
     "pos": "phr.",
-    "meaning": "此題測試時間細節",
-    "example": "We should focus on the usage of at night in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「此題測試時間細節」的核心用法。"
+    "meaning": "在夜晚",
+    "example": "This quiet street becomes very lively at night.",
+    "exampleZh": "這條安靜的街道在夜晚會變得非常熱鬧。"
   },
   "AT_NIGHT": {
     "word": "at night",
     "pos": "phr.",
-    "meaning": "此題測試時間細節",
-    "example": "We should focus on the usage of at night in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「此題測試時間細節」的核心用法。"
+    "meaning": "在夜晚",
+    "example": "This quiet street becomes very lively at night.",
+    "exampleZh": "這條安靜的街道在夜晚會變得非常熱鬧。"
   },
   "NOODLES AND FISH": {
     "word": "noodles and fish",
     "pos": "phr.",
-    "meaning": "此題測試食物細節",
-    "example": "We should focus on the usage of noodles and fish in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「此題測試食物細節」的核心用法。"
+    "meaning": "麵食與魚肉",
+    "example": "She ordered a bowl of noodles and fish for dinner.",
+    "exampleZh": "她晚餐點了一碗麵配魚肉。"
   },
   "NOODLES_AND_FISH": {
     "word": "noodles and fish",
     "pos": "phr.",
-    "meaning": "此題測試食物細節",
-    "example": "We should focus on the usage of noodles and fish in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「此題測試食物細節」的核心用法。"
+    "meaning": "麵食與魚肉",
+    "example": "She ordered a bowl of noodles and fish for dinner.",
+    "exampleZh": "她晚餐點了一碗麵配魚肉。"
   },
   "ON THE TABLE": {
     "word": "on the table",
     "pos": "phr.",
-    "meaning": "令理解",
-    "example": "We should focus on the usage of on the table in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「此題測試指令理解」的核心用法。"
+    "meaning": "在餐桌／桌面上",
+    "example": "Dinner is ready and waiting on the table.",
+    "exampleZh": "晚餐已經準備好放在桌上了。"
   },
   "ON_THE_TABLE": {
     "word": "on the table",
     "pos": "phr.",
-    "meaning": "令理解",
-    "example": "We should focus on the usage of on the table in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「此題測試指令理解」的核心用法。"
+    "meaning": "在餐桌／桌面上",
+    "example": "Dinner is ready and waiting on the table.",
+    "exampleZh": "晚餐已經準備好放在桌上了。"
   },
   "A HAT": {
     "word": "a hat",
     "pos": "phr.",
-    "meaning": "此題測試購物意圖",
-    "example": "We should focus on the usage of a hat in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「此題測試購物意圖」的核心用法。"
+    "meaning": "一頂帽子",
+    "example": "Put on a hat to protect yourself from the sun.",
+    "exampleZh": "戴上帽子防曬吧。"
   },
   "A_HAT": {
     "word": "a hat",
     "pos": "phr.",
-    "meaning": "此題測試購物意圖",
-    "example": "We should focus on the usage of a hat in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「此題測試購物意圖」的核心用法。"
+    "meaning": "一頂帽子",
+    "example": "Put on a hat to protect yourself from the sun.",
+    "exampleZh": "戴上帽子防曬吧。"
   },
   "AT THE SCHOOL": {
     "word": "at the school",
     "pos": "phr.",
-    "meaning": "此題測試時間表查閱能力",
-    "example": "We should focus on the usage of at the school in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「此題測試時間表查閱能力」的核心用法。"
+    "meaning": "在學校裡",
+    "example": "The weekend book fair takes place at the school.",
+    "exampleZh": "週末的書展將在學校舉行。"
   },
   "AT_THE_SCHOOL": {
     "word": "at the school",
     "pos": "phr.",
-    "meaning": "此題測試時間表查閱能力",
-    "example": "We should focus on the usage of at the school in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「此題測試時間表查閱能力」的核心用法。"
+    "meaning": "在學校裡",
+    "example": "The weekend book fair takes place at the school.",
+    "exampleZh": "週末的書展將在學校舉行。"
   },
   "PLAYED A GAME": {
     "word": "played a game",
     "pos": "phr.",
-    "meaning": "此題測試事件的先後順序",
-    "example": "We should focus on the usage of played a game in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「此題測試事件的先後順序」的核心用法。"
+    "meaning": "玩了一場遊戲",
+    "example": "After finishing homework, the kids played a game together.",
+    "exampleZh": "寫完功課後，孩子們一起玩了一場遊戲。"
   },
   "PLAYED_A_GAME": {
     "word": "played a game",
     "pos": "phr.",
-    "meaning": "此題測試事件的先後順序",
-    "example": "We should focus on the usage of played a game in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「此題測試事件的先後順序」的核心用法。"
+    "meaning": "玩了一場遊戲",
+    "example": "After finishing homework, the kids played a game together.",
+    "exampleZh": "寫完功課後，孩子們一起玩了一場遊戲。"
   },
   "ARE PLAYING": {
     "word": "are playing",
@@ -17271,16 +17271,16 @@
   "IS DOING": {
     "word": "is doing",
     "pos": "phr.",
-    "meaning": "單數",
-    "example": "Look! The professor is doing a very interesting experiment in the lab.",
-    "exampleZh": "Look! 提示動作正在進行中，教授 (professor) 是單數，因此用現在進行式 is doing。"
+    "meaning": "正在進行（第三人稱單數現在進行式）",
+    "example": "Look! The researcher is doing an experiment in the lab.",
+    "exampleZh": "看！那位研究人員正在實驗室裡做實驗。"
   },
   "IS_DOING": {
     "word": "is doing",
     "pos": "phr.",
-    "meaning": "單數",
-    "example": "Look! The professor is doing a very interesting experiment in the lab.",
-    "exampleZh": "Look! 提示動作正在進行中，教授 (professor) 是單數，因此用現在進行式 is doing。"
+    "meaning": "正在進行（第三人稱單數現在進行式）",
+    "example": "Look! The researcher is doing an experiment in the lab.",
+    "exampleZh": "看！那位研究人員正在實驗室裡做實驗。"
   },
   "ARE PREPARING": {
     "word": "are preparing",
@@ -17313,86 +17313,86 @@
   "IS TALKING": {
     "word": "is talking",
     "pos": "phr.",
-    "meaning": "噓！教授正在教室外面和一個學生說話",
-    "example": "We should focus on the usage of is talking in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「噓！教授正在教室外面和一個學生說話」的核心用法。"
+    "meaning": "正在交談（現在進行式）",
+    "example": "Quiet please! The professor is talking with a student outside.",
+    "exampleZh": "請安靜！教授正在教室外面和一位學生說話。"
   },
   "IS_TALKING": {
     "word": "is talking",
     "pos": "phr.",
-    "meaning": "噓！教授正在教室外面和一個學生說話",
-    "example": "We should focus on the usage of is talking in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「噓！教授正在教室外面和一個學生說話」的核心用法。"
+    "meaning": "正在交談（現在進行式）",
+    "example": "Quiet please! The professor is talking with a student outside.",
+    "exampleZh": "請安靜！教授正在教室外面和一位學生說話。"
   },
   "VERY TIRED": {
     "word": "very tired",
     "pos": "phr.",
-    "meaning": "用來形容今天的一天",
-    "example": "We should focus on the usage of very tired in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「用來形容今天的一天」的核心用法。"
+    "meaning": "非常疲倦的",
+    "example": "After hiking all afternoon, everyone felt very tired.",
+    "exampleZh": "健行了整個下午後，大家都覺得非常累。"
   },
   "VERY_TIRED": {
     "word": "very tired",
     "pos": "phr.",
-    "meaning": "用來形容今天的一天",
-    "example": "We should focus on the usage of very tired in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「用來形容今天的一天」的核心用法。"
+    "meaning": "非常疲倦的",
+    "example": "After hiking all afternoon, everyone felt very tired.",
+    "exampleZh": "健行了整個下午後，大家都覺得非常累。"
   },
   "IN THE LOCKERS": {
     "word": "in the lockers",
     "pos": "phr.",
-    "meaning": "請把包包留在外面的置物櫃裡",
-    "example": "We should focus on the usage of in the lockers in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「請把包包留在外面的置物櫃裡」的核心用法。"
+    "meaning": "在置物櫃裡",
+    "example": "Please keep your backpacks in the lockers outside the hall.",
+    "exampleZh": "請把後背包放在大廳外面的置物櫃裡。"
   },
   "IN_THE_LOCKERS": {
     "word": "in the lockers",
     "pos": "phr.",
-    "meaning": "請把包包留在外面的置物櫃裡",
-    "example": "We should focus on the usage of in the lockers in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「請把包包留在外面的置物櫃裡」的核心用法。"
+    "meaning": "在置物櫃裡",
+    "example": "Please keep your backpacks in the lockers outside the hall.",
+    "exampleZh": "請把後背包放在大廳外面的置物櫃裡。"
   },
   "ARE MOVING": {
     "word": "are moving",
     "pos": "phr.",
-    "meaning": "怎麼這麼吵？",
-    "example": "「『怎麼這麼吵？』『工人們現在正把重型設備are moving進工廠』」空格中應填入：",
-    "exampleZh": "此語境充分體現了「怎麼這麼吵？」的實際運用。"
+    "meaning": "正在搬動／移動（複數現在進行式）",
+    "example": "The workers are moving heavy equipment into the workshop now.",
+    "exampleZh": "工人們現在正把重型設備搬進工廠車間。"
   },
   "ARE_MOVING": {
     "word": "are moving",
     "pos": "phr.",
-    "meaning": "怎麼這麼吵？",
-    "example": "「『怎麼這麼吵？』『工人們現在正把重型設備are moving進工廠』」空格中應填入：",
-    "exampleZh": "此語境充分體現了「怎麼這麼吵？」的實際運用。"
+    "meaning": "正在搬動／移動（複數現在進行式）",
+    "example": "The workers are moving heavy equipment into the workshop now.",
+    "exampleZh": "工人們現在正把重型設備搬進工廠車間。"
   },
   "PROFESSOR SMITH": {
     "word": "professor smith",
-    "pos": "phr.",
-    "meaning": "請在週四前將它交給史密斯教授",
-    "example": "We should focus on the usage of professor smith in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「請在週四前將它交給史密斯教授」的核心用法。"
+    "pos": "n.",
+    "meaning": "史密斯教授",
+    "example": "Please hand in your essay to Professor Smith before Thursday.",
+    "exampleZh": "請在星期四前把你的報告交給史密斯教授。"
   },
   "PROFESSOR_SMITH": {
     "word": "professor smith",
-    "pos": "phr.",
-    "meaning": "請在週四前將它交給史密斯教授",
-    "example": "We should focus on the usage of professor smith in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「請在週四前將它交給史密斯教授」的核心用法。"
+    "pos": "n.",
+    "meaning": "史密斯教授",
+    "example": "Please hand in your essay to Professor Smith before Thursday.",
+    "exampleZh": "請在星期四前把你的報告交給史密斯教授。"
   },
   "AM ATTENDING": {
     "word": "am attending",
     "pos": "phr.",
-    "meaning": "我現在正在開會",
-    "example": "We should focus on the usage of am attending in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「我現在正在開會」的核心用法。"
+    "meaning": "我正在參加（第一人稱現在進行式）",
+    "example": "I cannot take calls right now because I am attending a meeting.",
+    "exampleZh": "我現在正在開會，暫時沒辦法接電話。"
   },
   "AM_ATTENDING": {
     "word": "am attending",
     "pos": "phr.",
-    "meaning": "我現在正在開會",
-    "example": "We should focus on the usage of am attending in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「我現在正在開會」的核心用法。"
+    "meaning": "我正在參加（第一人稱現在進行式）",
+    "example": "I cannot take calls right now because I am attending a meeting.",
+    "exampleZh": "我現在正在開會，暫時沒辦法接電話。"
   },
   "IS TESTING": {
     "word": "is testing",
@@ -17733,30 +17733,30 @@
   "ARE CLEANED": {
     "word": "are cleaned",
     "pos": "phr.",
-    "meaning": "被",
-    "example": "All the guest rooms in this hotel are cleaned perfectly every morning.",
-    "exampleZh": "every morning 表示常態性動作，使用現在式。"
+    "meaning": "定時被清掃（複數現在被動式）",
+    "example": "All guest rooms in this hotel are cleaned every morning.",
+    "exampleZh": "這間飯店的所有客房每天早上都會打掃乾淨。"
   },
   "ARE_CLEANED": {
     "word": "are cleaned",
     "pos": "phr.",
-    "meaning": "被",
-    "example": "All the guest rooms in this hotel are cleaned perfectly every morning.",
-    "exampleZh": "every morning 表示常態性動作，使用現在式。"
+    "meaning": "定時被清掃（複數現在被動式）",
+    "example": "All guest rooms in this hotel are cleaned every morning.",
+    "exampleZh": "這間飯店的所有客房每天早上都會打掃乾淨。"
   },
   "IS SPOKEN": {
     "word": "is spoken",
     "pos": "phr.",
-    "meaning": "被",
-    "example": "English is spoken in many different countries around the world.",
-    "exampleZh": "這是一個陳述事實的句子，用現在式。"
+    "meaning": "被使用／被說（現在被動式）",
+    "example": "English is spoken widely across international business teams.",
+    "exampleZh": "英語在國際商務團隊中被廣泛使用。"
   },
   "IS_SPOKEN": {
     "word": "is spoken",
     "pos": "phr.",
-    "meaning": "被",
-    "example": "English is spoken in many different countries around the world.",
-    "exampleZh": "這是一個陳述事實的句子，用現在式。"
+    "meaning": "被使用／被說（現在被動式）",
+    "example": "English is spoken widely across international business teams.",
+    "exampleZh": "英語在國際商務團隊中被廣泛使用。"
   },
   "THE CUSTOMER": {
     "word": "the customer",
@@ -17803,16 +17803,16 @@
   "IS USED": {
     "word": "is used",
     "pos": "phr.",
-    "meaning": "單數",
-    "example": "The new smartphone is used by millions of people already.",
-    "exampleZh": "主詞 The new smartphone 為單數，且與動詞 use（使用）是被動關係。"
+    "meaning": "被使用（單數現在被動式）",
+    "example": "This lightweight alloy is used in modern bicycle frames.",
+    "exampleZh": "這種輕量化合金被用於現代自行車車架。"
   },
   "IS_USED": {
     "word": "is used",
     "pos": "phr.",
-    "meaning": "單數",
-    "example": "The new smartphone is used by millions of people already.",
-    "exampleZh": "主詞 The new smartphone 為單數，且與動詞 use（使用）是被動關係。"
+    "meaning": "被使用（單數現在被動式）",
+    "example": "This lightweight alloy is used in modern bicycle frames.",
+    "exampleZh": "這種輕量化合金被用於現代自行車車架。"
   },
   "HAS CREATED": {
     "word": "has created",
@@ -18125,16 +18125,16 @@
   "ARE PROTECTED": {
     "word": "are protected",
     "pos": "phr.",
-    "meaning": "被",
-    "example": "Several endangered animals are protected in the national park by special guards.",
-    "exampleZh": "繁體中文解說：本題測驗被動語態。"
+    "meaning": "受到保護（複數現在被動式）",
+    "example": "Endangered sea turtles are protected along this quiet coast.",
+    "exampleZh": "瀕危海龜在這條安靜海岸線上受到保護。"
   },
   "ARE_PROTECTED": {
     "word": "are protected",
     "pos": "phr.",
-    "meaning": "被",
-    "example": "Several endangered animals are protected in the national park by special guards.",
-    "exampleZh": "繁體中文解說：本題測驗被動語態。"
+    "meaning": "受到保護（複數現在被動式）",
+    "example": "Endangered sea turtles are protected along this quiet coast.",
+    "exampleZh": "瀕危海龜在這條安靜海岸線上受到保護。"
   },
   "IS ADDED": {
     "word": "is added",
@@ -18181,100 +18181,100 @@
   "HAS PLANTED": {
     "word": "has planted",
     "pos": "phr.",
-    "meaning": "從過去持續到現在的一段時間",
-    "example": "We should focus on the usage of has planted in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「從過去持續到現在的一段時間」的核心用法。"
+    "meaning": "已經種植了（現在完成式）",
+    "example": "Our town has planted over three hundred shade trees since spring.",
+    "exampleZh": "我們鎮上自春天以來已種下超過三百棵遮蔭樹。"
   },
   "HAS_PLANTED": {
     "word": "has planted",
     "pos": "phr.",
-    "meaning": "從過去持續到現在的一段時間",
-    "example": "We should focus on the usage of has planted in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「從過去持續到現在的一段時間」的核心用法。"
+    "meaning": "已經種植了（現在完成式）",
+    "example": "Our town has planted over three hundred shade trees since spring.",
+    "exampleZh": "我們鎮上自春天以來已種下超過三百棵遮蔭樹。"
   },
   "STAY UP": {
     "word": "stay up",
     "pos": "phr.",
-    "meaning": "未來的結果",
-    "example": "We should focus on the usage of stay up in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「未來的結果」的核心用法。"
+    "meaning": "熬夜；不睡覺",
+    "example": "Do not stay up too late on the night before an exam.",
+    "exampleZh": "考前那一晚不要熬夜太晚。"
   },
   "STAY_UP": {
     "word": "stay up",
     "pos": "phr.",
-    "meaning": "未來的結果",
-    "example": "We should focus on the usage of stay up in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「未來的結果」的核心用法。"
+    "meaning": "熬夜；不睡覺",
+    "example": "Do not stay up too late on the night before an exam.",
+    "exampleZh": "考前那一晚不要熬夜太晚。"
   },
   "ARE EATEN": {
     "word": "are eaten",
     "pos": "phr.",
-    "meaning": "被吃的",
-    "example": "We should focus on the usage of are eaten in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「被吃的」的核心用法。"
+    "meaning": "被吃掉（被動語態）",
+    "example": "Fresh pastries are eaten quickly as soon as the bakery opens.",
+    "exampleZh": "麵包店一開門，新鮮出爐的糕點很快就會被吃光。"
   },
   "ARE_EATEN": {
     "word": "are eaten",
     "pos": "phr.",
-    "meaning": "被吃的",
-    "example": "We should focus on the usage of are eaten in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「被吃的」的核心用法。"
+    "meaning": "被吃掉（被動語態）",
+    "example": "Fresh pastries are eaten quickly as soon as the bakery opens.",
+    "exampleZh": "麵包店一開門，新鮮出爐的糕點很快就會被吃光。"
   },
   "HAS RAISED": {
     "word": "has raised",
     "pos": "phr.",
-    "meaning": "從過去到現在累積的成果",
-    "example": "We should focus on the usage of has raised in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「從過去到現在累積的成果」的核心用法。"
+    "meaning": "已經募得；已經養育／提高",
+    "example": "The community drive has raised enough money for the clinic.",
+    "exampleZh": "這次社區募款已經為診所募得足夠經費。"
   },
   "HAS_RAISED": {
     "word": "has raised",
     "pos": "phr.",
-    "meaning": "從過去到現在累積的成果",
-    "example": "We should focus on the usage of has raised in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「從過去到現在累積的成果」的核心用法。"
+    "meaning": "已經募得；已經養育／提高",
+    "example": "The community drive has raised enough money for the clinic.",
+    "exampleZh": "這次社區募款已經為診所募得足夠經費。"
   },
   "IS CLOSED": {
     "word": "is closed",
     "pos": "phr.",
-    "meaning": "被動",
-    "example": "We should focus on the usage of is closed in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「被動」的核心用法。"
+    "meaning": "處於關閉／停業狀態",
+    "example": "The bridge is closed tonight for scheduled maintenance.",
+    "exampleZh": "這座橋今晚因定期維修而封閉。"
   },
   "IS_CLOSED": {
     "word": "is closed",
     "pos": "phr.",
-    "meaning": "被動",
-    "example": "We should focus on the usage of is closed in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「被動」的核心用法。"
+    "meaning": "處於關閉／停業狀態",
+    "example": "The bridge is closed tonight for scheduled maintenance.",
+    "exampleZh": "這座橋今晚因定期維修而封閉。"
   },
   "ARE GIVEN": {
     "word": "are given",
     "pos": "phr.",
-    "meaning": "被父母及長輩給予孩子們的",
-    "example": "We should focus on the usage of are given in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「被父母及長輩給予孩子們的」的核心用法。"
+    "meaning": "被給予（複數被動語態）",
+    "example": "Free notebooks are given to all new workshop attendees.",
+    "exampleZh": "所有新加入的工作坊學員都會獲得免費筆記本。"
   },
   "ARE_GIVEN": {
     "word": "are given",
     "pos": "phr.",
-    "meaning": "被父母及長輩給予孩子們的",
-    "example": "We should focus on the usage of are given in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「被父母及長輩給予孩子們的」的核心用法。"
+    "meaning": "被給予（複數被動語態）",
+    "example": "Free notebooks are given to all new workshop attendees.",
+    "exampleZh": "所有新加入的工作坊學員都會獲得免費筆記本。"
   },
   "IS STORED": {
     "word": "is stored",
     "pos": "phr.",
-    "meaning": "主動",
-    "example": "We should focus on the usage of is stored in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「主動」的核心用法。"
+    "meaning": "被儲存在（單數被動語態）",
+    "example": "Backup data is stored safely on an encrypted drive.",
+    "exampleZh": "備份資料安全地儲存在加密硬碟中。"
   },
   "IS_STORED": {
     "word": "is stored",
     "pos": "phr.",
-    "meaning": "主動",
-    "example": "We should focus on the usage of is stored in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「主動」的核心用法。"
+    "meaning": "被儲存在（單數被動語態）",
+    "example": "Backup data is stored safely on an encrypted drive.",
+    "exampleZh": "備份資料安全地儲存在加密硬碟中。"
   },
   "HAS SECURED": {
     "word": "has secured",
@@ -18335,30 +18335,30 @@
   "IS PRINTED": {
     "word": "is printed",
     "pos": "phr.",
-    "meaning": "營養資訊被印在包裝背面",
-    "example": "We should focus on the usage of is printed in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「營養資訊被印在包裝背面」的核心用法。"
+    "meaning": "被印在……上（被動語態）",
+    "example": "Nutrition information is clearly printed on the back label.",
+    "exampleZh": "營養標示清楚印在背面標籤上。"
   },
   "IS_PRINTED": {
     "word": "is printed",
     "pos": "phr.",
-    "meaning": "營養資訊被印在包裝背面",
-    "example": "We should focus on the usage of is printed in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「營養資訊被印在包裝背面」的核心用法。"
+    "meaning": "被印在……上（被動語態）",
+    "example": "Nutrition information is clearly printed on the back label.",
+    "exampleZh": "營養標示清楚印在背面標籤上。"
   },
   "HAS BEEN": {
     "word": "has been",
     "pos": "phr.",
-    "meaning": "被提高",
-    "example": "We should focus on the usage of has been in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「被提高」的核心用法。"
+    "meaning": "一直以來；已經被（現在完成式）",
+    "example": "The safety limit has been raised after thorough testing.",
+    "exampleZh": "經過嚴謹測試後，安全上限已經提高。"
   },
   "HAS_BEEN": {
     "word": "has been",
     "pos": "phr.",
-    "meaning": "被提高",
-    "example": "We should focus on the usage of has been in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「被提高」的核心用法。"
+    "meaning": "一直以來；已經被（現在完成式）",
+    "example": "The safety limit has been raised after thorough testing.",
+    "exampleZh": "經過嚴謹測試後，安全上限已經提高。"
   },
   "HAS MANAGED": {
     "word": "has managed",
@@ -18769,16 +18769,16 @@
   "HAS NOT BEEN": {
     "word": "has not been",
     "pos": "phr.",
-    "meaning": "單數",
-    "example": "We should focus on the usage of has not been in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「單數」的核心用法。"
+    "meaning": "尚未；還沒被（現在完成否定）",
+    "example": "The final schedule has not been announced yet.",
+    "exampleZh": "最終時程表目前尚未公布。"
   },
   "HAS_NOT_BEEN": {
     "word": "has not been",
     "pos": "phr.",
-    "meaning": "單數",
-    "example": "We should focus on the usage of has not been in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「單數」的核心用法。"
+    "meaning": "尚未；還沒被（現在完成否定）",
+    "example": "The final schedule has not been announced yet.",
+    "exampleZh": "最終時程表目前尚未公布。"
   },
   "IS CONFIRMED": {
     "word": "is confirmed",
@@ -19455,16 +19455,16 @@
   "INTERNAL POLITICAL CORRUPTION": {
     "word": "internal political corruption",
     "pos": "phr.",
-    "meaning": "出",
-    "example": "History Monthly: The fall of the Roman Empire remains a complex topic. While barbarian invasions are often blamed, a prominent historian noted that internal political corruption had weakened the state's foundation long before the final external attacks occurred. Q: What weakened the state according to the historian?",
-    "exampleZh": "繁體中文解說：歷史學家指出，內部的政治腐敗在外部攻擊發生前就已經削弱了國家的根基。"
+    "meaning": "內部的政治貪腐",
+    "example": "Historians argue that internal political corruption weakened the state from within.",
+    "exampleZh": "歷史學家認為內部政治貪腐從內部削弱了國家。"
   },
   "INTERNAL_POLITICAL_CORRUPTION": {
     "word": "internal political corruption",
     "pos": "phr.",
-    "meaning": "出",
-    "example": "History Monthly: The fall of the Roman Empire remains a complex topic. While barbarian invasions are often blamed, a prominent historian noted that internal political corruption had weakened the state's foundation long before the final external attacks occurred. Q: What weakened the state according to the historian?",
-    "exampleZh": "繁體中文解說：歷史學家指出，內部的政治腐敗在外部攻擊發生前就已經削弱了國家的根基。"
+    "meaning": "內部的政治貪腐",
+    "example": "Historians argue that internal political corruption weakened the state from within.",
+    "exampleZh": "歷史學家認為內部政治貪腐從內部削弱了國家。"
   },
   "MIGHT BE": {
     "word": "might be",
@@ -20267,184 +20267,184 @@
   "MUST NOT": {
     "word": "must not",
     "pos": "phr.",
-    "meaning": "禁止、絕對不可",
-    "example": "We should focus on the usage of must not in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「禁止、絕對不可」的核心用法。"
+    "meaning": "嚴禁；絕對不可",
+    "example": "Visitors must not take flash photos inside the gallery.",
+    "exampleZh": "參觀者在展覽館內嚴禁使用閃光燈拍照。"
   },
   "MUST_NOT": {
     "word": "must not",
     "pos": "phr.",
-    "meaning": "禁止、絕對不可",
-    "example": "We should focus on the usage of must not in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「禁止、絕對不可」的核心用法。"
+    "meaning": "嚴禁；絕對不可",
+    "example": "Visitors must not take flash photos inside the gallery.",
+    "exampleZh": "參觀者在展覽館內嚴禁使用閃光燈拍照。"
   },
   "IS GOING TO": {
     "word": "is going to",
     "pos": "phr.",
-    "meaning": "單數",
-    "example": "We should focus on the usage of is going to in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「單數」的核心用法。"
+    "meaning": "將要；打算（第三人稱單數）",
+    "example": "The city is going to open a new public park next month.",
+    "exampleZh": "市府下個月將要開放一座新的公共公園。"
   },
   "IS_GOING_TO": {
     "word": "is going to",
     "pos": "phr.",
-    "meaning": "單數",
-    "example": "We should focus on the usage of is going to in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「單數」的核心用法。"
+    "meaning": "將要；打算（第三人稱單數）",
+    "example": "The city is going to open a new public park next month.",
+    "exampleZh": "市府下個月將要開放一座新的公共公園。"
   },
   "AM GOING TO VISIT": {
     "word": "am going to visit",
     "pos": "phr.",
-    "meaning": "這個週末有什麼計畫？",
-    "example": "We should focus on the usage of am going to visit in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「這個週末有什麼計畫？」的核心用法。"
+    "meaning": "我打算去拜訪／參觀",
+    "example": "I am going to visit my grandparents this Sunday.",
+    "exampleZh": "我這週日要去探望祖父母。"
   },
   "AM_GOING_TO_VISIT": {
     "word": "am going to visit",
     "pos": "phr.",
-    "meaning": "這個週末有什麼計畫？",
-    "example": "We should focus on the usage of am going to visit in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「這個週末有什麼計畫？」的核心用法。"
+    "meaning": "我打算去拜訪／參觀",
+    "example": "I am going to visit my grandparents this Sunday.",
+    "exampleZh": "我這週日要去探望祖父母。"
   },
   "ARE YOU GOING TO": {
     "word": "are you going to",
     "pos": "phr.",
-    "meaning": "你打算……嗎？",
-    "example": "Are you going to call her?",
-    "exampleZh": "你打算打電話給她嗎？"
+    "meaning": "你打算……嗎（未來計畫問句）",
+    "example": "Are you going to attend the workshop tomorrow afternoon?",
+    "exampleZh": "你明天下午打算去參加工作坊嗎？"
   },
   "ARE_YOU_GOING_TO": {
     "word": "are you going to",
     "pos": "phr.",
-    "meaning": "你打算……嗎？",
-    "example": "Are you going to call her?",
-    "exampleZh": "你打算打電話給她嗎？"
+    "meaning": "你打算……嗎（未來計畫問句）",
+    "example": "Are you going to attend the workshop tomorrow afternoon?",
+    "exampleZh": "你明天下午打算去參加工作坊嗎？"
   },
   "SHOULD NOT": {
     "word": "should not",
     "pos": "phr.",
     "meaning": "不應該",
-    "example": "We should focus on the usage of should not in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「不應該」的核心用法。"
+    "example": "You should not skip breakfast before a busy workday.",
+    "exampleZh": "忙碌的工作日前不應該不吃早餐。"
   },
   "SHOULD_NOT": {
     "word": "should not",
     "pos": "phr.",
     "meaning": "不應該",
-    "example": "We should focus on the usage of should not in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「不應該」的核心用法。"
+    "example": "You should not skip breakfast before a busy workday.",
+    "exampleZh": "忙碌的工作日前不應該不吃早餐。"
   },
   "READ THE ATTACHMENT": {
     "word": "read the attachment",
     "pos": "phr.",
-    "meaning": "選 D",
-    "example": "We should focus on the usage of read the attachment in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「選 D」的核心用法。"
+    "meaning": "閱讀附件內容",
+    "example": "Please read the attachment carefully before replying to the client.",
+    "exampleZh": "回覆客戶前請先仔細閱讀附件。"
   },
   "READ_THE_ATTACHMENT": {
     "word": "read the attachment",
     "pos": "phr.",
-    "meaning": "選 D",
-    "example": "We should focus on the usage of read the attachment in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「選 D」的核心用法。"
+    "meaning": "閱讀附件內容",
+    "example": "Please read the attachment carefully before replying to the client.",
+    "exampleZh": "回覆客戶前請先仔細閱讀附件。"
   },
   "BECAUSE OF GOOD SALES": {
     "word": "because of good sales",
     "pos": "phr.",
-    "meaning": "業績好",
-    "example": "We should focus on the usage of because of good sales in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「業績好」的核心用法。"
+    "meaning": "因為銷售業績良好",
+    "example": "The store hired two extra staff because of good sales this quarter.",
+    "exampleZh": "因為這季業績很好，門市多聘了兩名員工。"
   },
   "BECAUSE_OF_GOOD_SALES": {
     "word": "because of good sales",
     "pos": "phr.",
-    "meaning": "業績好",
-    "example": "We should focus on the usage of because of good sales in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「業績好」的核心用法。"
+    "meaning": "因為銷售業績良好",
+    "example": "The store hired two extra staff because of good sales this quarter.",
+    "exampleZh": "因為這季業績很好，門市多聘了兩名員工。"
   },
   "ON MONDAYS": {
     "word": "on mondays",
     "pos": "phr.",
-    "meaning": "週一休館",
-    "example": "We should focus on the usage of on mondays in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「週一休館」的核心用法。"
+    "meaning": "每逢星期一",
+    "example": "Most public museums are closed for cleaning on Mondays.",
+    "exampleZh": "多數公立博物館每週一休館清潔。"
   },
   "ON_MONDAYS": {
     "word": "on mondays",
     "pos": "phr.",
-    "meaning": "週一休館",
-    "example": "We should focus on the usage of on mondays in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「週一休館」的核心用法。"
+    "meaning": "每逢星期一",
+    "example": "Most public museums are closed for cleaning on Mondays.",
+    "exampleZh": "多數公立博物館每週一休館清潔。"
   },
   "EATING EGGS": {
     "word": "eating eggs",
     "pos": "phr.",
-    "meaning": "好來源",
-    "example": "We should focus on the usage of eating eggs in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「好來源」的核心用法。"
+    "meaning": "吃雞蛋（動名詞片語）",
+    "example": "Eating eggs in the morning provides steady protein for your day.",
+    "exampleZh": "早上吃雞蛋能為一天提供穩定的蛋白質。"
   },
   "EATING_EGGS": {
     "word": "eating eggs",
     "pos": "phr.",
-    "meaning": "好來源",
-    "example": "We should focus on the usage of eating eggs in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「好來源」的核心用法。"
+    "meaning": "吃雞蛋（動名詞片語）",
+    "example": "Eating eggs in the morning provides steady protein for your day.",
+    "exampleZh": "早上吃雞蛋能為一天提供穩定的蛋白質。"
   },
   "COOKING AT HOME": {
     "word": "cooking at home",
     "pos": "phr.",
-    "meaning": "出吃速食會增加體重",
-    "example": "We should focus on the usage of cooking at home in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「出吃速食會增加體重」的核心用法。"
+    "meaning": "在家下廚料理",
+    "example": "Cooking at home helps you control salt and oil intake.",
+    "exampleZh": "在家下廚能幫助你控制鹽分與油脂攝取。"
   },
   "COOKING_AT_HOME": {
     "word": "cooking at home",
     "pos": "phr.",
-    "meaning": "出吃速食會增加體重",
-    "example": "We should focus on the usage of cooking at home in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「出吃速食會增加體重」的核心用法。"
+    "meaning": "在家下廚料理",
+    "example": "Cooking at home helps you control salt and oil intake.",
+    "exampleZh": "在家下廚能幫助你控制鹽分與油脂攝取。"
   },
   "CREATE AN ACCOUNT": {
     "word": "create an account",
     "pos": "phr.",
-    "meaning": "首先建立帳號",
-    "example": "We should focus on the usage of create an account in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「首先建立帳號」的核心用法。"
+    "meaning": "建立新帳號",
+    "example": "First, create an account with your email address to log in.",
+    "exampleZh": "首先，請用你的電子郵件建立帳號再登入。"
   },
   "CREATE_AN_ACCOUNT": {
     "word": "create an account",
     "pos": "phr.",
-    "meaning": "首先建立帳號",
-    "example": "We should focus on the usage of create an account in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「首先建立帳號」的核心用法。"
+    "meaning": "建立新帳號",
+    "example": "First, create an account with your email address to log in.",
+    "exampleZh": "首先，請用你的電子郵件建立帳號再登入。"
   },
   "IN THE PARK": {
     "word": "in the park",
     "pos": "phr.",
-    "meaning": "我們將在公園集合",
-    "example": "We should focus on the usage of in the park in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「我們將在公園集合」的核心用法。"
+    "meaning": "在公園裡",
+    "example": "Many neighbors walk their dogs in the park after dinner.",
+    "exampleZh": "許多鄰居晚飯後都在公園裡遛狗。"
   },
   "IN_THE_PARK": {
     "word": "in the park",
     "pos": "phr.",
-    "meaning": "我們將在公園集合",
-    "example": "We should focus on the usage of in the park in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「我們將在公園集合」的核心用法。"
+    "meaning": "在公園裡",
+    "example": "Many neighbors walk their dogs in the park after dinner.",
+    "exampleZh": "許多鄰居晚飯後都在公園裡遛狗。"
   },
   "ALWAYS ARRIVES": {
     "word": "always arrives",
     "pos": "phr.",
-    "meaning": "早晨的會議做準備",
-    "example": "We should focus on the usage of always arrives in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「我的老闆總是提早到達以為早晨的會議做準備」的核心用法。"
+    "meaning": "總是準時抵達",
+    "example": "Our team lead always arrives early to prepare for the morning meeting.",
+    "exampleZh": "我們組長總是提早到公司為早會做準備。"
   },
   "ALWAYS_ARRIVES": {
     "word": "always arrives",
     "pos": "phr.",
-    "meaning": "早晨的會議做準備",
-    "example": "We should focus on the usage of always arrives in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「我的老闆總是提早到達以為早晨的會議做準備」的核心用法。"
+    "meaning": "總是準時抵達",
+    "example": "Our team lead always arrives early to prepare for the morning meeting.",
+    "exampleZh": "我們組長總是提早到公司為早會做準備。"
   },
   "ARE GOING TO": {
     "word": "are going to",
@@ -20505,30 +20505,30 @@
   "IN THE MORNING": {
     "word": "in the morning",
     "pos": "phr.",
-    "meaning": "早上去逛當地市場",
-    "example": "We should focus on the usage of in the morning in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「早上去逛當地市場」的核心用法。"
+    "meaning": "在早上",
+    "example": "I love visiting the traditional street market early in the morning.",
+    "exampleZh": "我喜歡一大早去逛傳統早市。"
   },
   "IN_THE_MORNING": {
     "word": "in the morning",
     "pos": "phr.",
-    "meaning": "早上去逛當地市場",
-    "example": "We should focus on the usage of in the morning in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「早上去逛當地市場」的核心用法。"
+    "meaning": "在早上",
+    "example": "I love visiting the traditional street market early in the morning.",
+    "exampleZh": "我喜歡一大早去逛傳統早市。"
   },
   "RECYCLE PLASTIC BOTTLES": {
     "word": "recycle plastic bottles",
     "pos": "phr.",
     "meaning": "回收塑膠瓶",
-    "example": "We should focus on the usage of recycle plastic bottles in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「回收塑膠瓶」的核心用法。"
+    "example": "Rinse and recycle plastic bottles instead of tossing them in regular trash.",
+    "exampleZh": "把塑膠瓶沖洗乾淨再回收，不要直接丟進一般垃圾。"
   },
   "RECYCLE_PLASTIC_BOTTLES": {
     "word": "recycle plastic bottles",
     "pos": "phr.",
     "meaning": "回收塑膠瓶",
-    "example": "We should focus on the usage of recycle plastic bottles in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「回收塑膠瓶」的核心用法。"
+    "example": "Rinse and recycle plastic bottles instead of tossing them in regular trash.",
+    "exampleZh": "把塑膠瓶沖洗乾淨再回收，不要直接丟進一般垃圾。"
   },
   "ARE NOT SUPPOSED TO": {
     "word": "are not supposed to",
@@ -21023,16 +21023,16 @@
   "PUTTING ITEMS INTO BOXES": {
     "word": "putting items into boxes",
     "pos": "phr.",
-    "meaning": "當消息宣布時作者正在做什麼？",
-    "example": "Volunteer Diary: I was packing donation boxes when the coordinator told us we had broken the record for this year's fundraiser. Everyone cheered.\nQ: What was the writer doing when the news was announced?",
-    "exampleZh": "本題測驗閱讀理解與過去進行式。"
+    "meaning": "把物品裝進箱子裡",
+    "example": "Volunteers were putting donated items into boxes for shipping.",
+    "exampleZh": "志工們當時正在把捐贈物資裝進箱子準備寄送。"
   },
   "PUTTING_ITEMS_INTO_BOXES": {
     "word": "putting items into boxes",
     "pos": "phr.",
-    "meaning": "當消息宣布時作者正在做什麼？",
-    "example": "Volunteer Diary: I was packing donation boxes when the coordinator told us we had broken the record for this year's fundraiser. Everyone cheered.\nQ: What was the writer doing when the news was announced?",
-    "exampleZh": "本題測驗閱讀理解與過去進行式。"
+    "meaning": "把物品裝進箱子裡",
+    "example": "Volunteers were putting donated items into boxes for shipping.",
+    "exampleZh": "志工們當時正在把捐贈物資裝進箱子準備寄送。"
   },
   "TO FIX THE ELEVATOR": {
     "word": "to fix the elevator",
@@ -38124,21 +38124,17 @@
   "INSTRUCT": {
     "word": "instruct",
     "pos": "v.",
-    "meaning": "示",
-    "example": "The client instructed us to delay the project.",
-    "exampleZh": "客戶指示我們延遲這個專案。",
+    "meaning": "指示；教導",
+    "example": "The client instructed us to adjust the delivery schedule.",
+    "exampleZh": "客戶指示我們調整交貨時程。",
     "senses": [
       {
         "pos": "v.",
-        "meaning": "指示",
+        "meaning": "指示；教導",
         "examples": [
           {
-            "en": "The client instructed us to delay the project.",
-            "zh": "客戶指示我們延遲這個專案。"
-          },
-          {
-            "en": "She was instructed to supervise the new team.",
-            "zh": "她被指示要監督這個新團隊。"
+            "en": "The client instructed us to adjust the delivery schedule.",
+            "zh": "客戶指示我們調整交貨時程。"
           }
         ]
       }
@@ -42325,21 +42321,17 @@
   "INDICATOR": {
     "word": "indicator",
     "pos": "n.",
-    "meaning": "標",
-    "example": "Economic growth is a key indicator of consumer spending trends.",
-    "exampleZh": "經濟成長是消費者支出趨勢的關鍵指標。",
+    "meaning": "指標；跡象",
+    "example": "Consumer confidence is a key indicator of economic growth.",
+    "exampleZh": "消費者信心是經濟成長的重要指標。",
     "senses": [
       {
         "pos": "n.",
         "meaning": "指標；跡象",
         "examples": [
           {
-            "en": "High employee retention is a positive indicator of good management.",
-            "zh": "高員工留存率是良好管理的正面指標。"
-          },
-          {
-            "en": "Stock prices serve as financial indicators for investors.",
-            "zh": "股價可作為投資人的財務指標。"
+            "en": "Consumer confidence is a key indicator of economic growth.",
+            "zh": "消費者信心是經濟成長的重要指標。"
           }
         ]
       }
@@ -59496,21 +59488,17 @@
   "ALLEGE": {
     "word": "allege",
     "pos": "v.",
-    "meaning": "稱",
+    "meaning": "聲稱；斷言；指稱",
     "example": "The villagers allege that the seal was forged.",
     "exampleZh": "村民指稱印章遭偽造。",
     "senses": [
       {
         "pos": "v.",
-        "meaning": "在尚未證實前提出某事屬實的指稱",
+        "meaning": "聲稱；斷言；指稱",
         "examples": [
           {
             "en": "The villagers allege that the seal was forged.",
             "zh": "村民指稱印章遭偽造。"
-          },
-          {
-            "en": "To allege a breach is not to prove it.",
-            "zh": "指稱違反不等於證明違反。"
           }
         ]
       }
@@ -62207,18 +62195,18 @@
   },
   "BRIEF": {
     "word": "brief",
-    "pos": "n.",
-    "meaning": "示",
-    "example": "The team needs a clear brief.",
-    "exampleZh": "團隊需要清楚的任務指示。",
+    "pos": "n./adj.",
+    "meaning": "任務簡報；簡短的",
+    "example": "The design team needs a clear brief before starting.",
+    "exampleZh": "設計團隊開始前需要一份清楚的任務簡報。",
     "senses": [
       {
-        "pos": "n.",
-        "meaning": "對任務目的與要求的指示",
+        "pos": "n./adj.",
+        "meaning": "任務簡報；簡短的",
         "examples": [
           {
-            "en": "The team needs a clear brief.",
-            "zh": "團隊需要清楚的任務指示。"
+            "en": "The design team needs a clear brief before starting.",
+            "zh": "設計團隊開始前需要一份清楚的任務簡報。"
           }
         ]
       }
@@ -106217,16 +106205,16 @@
   "WE": {
     "word": "we",
     "pos": "pron.",
-    "meaning": "我",
-    "example": "Tom and I are in the same class. we are good friends.",
-    "exampleZh": "Tom and I（湯姆和我）包含「我」，代名詞用 We。"
+    "meaning": "我們（主格代名詞）",
+    "example": "Tom and I are in the same class, and we walk home together.",
+    "exampleZh": "湯姆和我在同一班，我們會一起走回家。"
   },
   "IT": {
     "word": "it",
     "pos": "pron.",
-    "meaning": "人",
-    "example": "Look at the cat! it is very cute.",
-    "exampleZh": "動物（不知道性別時）用 It 代替。"
+    "meaning": "它；牠（第三人稱單數非人稱代名詞）",
+    "example": "Look at that cat! It is sleeping peacefully.",
+    "exampleZh": "你看那隻貓！牠睡得好安穩。"
   },
   "ITS": {
     "word": "its",
@@ -106237,24 +106225,24 @@
   },
   "SEE": {
     "word": "see",
-    "pos": "n.",
-    "meaning": "此題測試助動詞的用法",
-    "example": "Can you see the bank?",
-    "exampleZh": "繁體中文解說：此題測試助動詞的用法。"
+    "pos": "v.",
+    "meaning": "看見；明白",
+    "example": "Can you see the bank across the street?",
+    "exampleZh": "你看得見對街的那間銀行嗎？"
   },
   "A TV": {
     "word": "a tv",
     "pos": "phr.",
-    "meaning": "此題測試否定訊息的理解",
-    "example": "We should focus on the usage of a tv in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「此題測試否定訊息的理解」的核心用法。"
+    "meaning": "一台電視機",
+    "example": "There is a TV on the wall in the hotel room.",
+    "exampleZh": "飯店房間的牆上掛著一台電視機。"
   },
   "A_TV": {
     "word": "a tv",
     "pos": "phr.",
-    "meaning": "此題測試否定訊息的理解",
-    "example": "We should focus on the usage of a tv in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「此題測試否定訊息的理解」的核心用法。"
+    "meaning": "一台電視機",
+    "example": "There is a TV on the wall in the hotel room.",
+    "exampleZh": "飯店房間的牆上掛著一台電視機。"
   },
   "HAD": {
     "word": "had",
@@ -106308,9 +106296,9 @@
   "BE": {
     "word": "be",
     "pos": "v.",
-    "meaning": "是；成為",
-    "example": "We should focus on the usage of be in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「被替換（replaced）」的核心用法。"
+    "meaning": "是；成為；存在",
+    "example": "Please be quiet while the speaker is presenting.",
+    "exampleZh": "講者進行簡報時請保持安靜。"
   },
   "BY": {
     "word": "by",
@@ -124720,10 +124708,10 @@
   },
   "TWO": {
     "word": "two",
-    "pos": "n.",
-    "meaning": "數字 2 的英文是什麼？",
-    "example": "The phrase \"two\" is frequently used in practical English communication.",
-    "exampleZh": "「two」是在實用英語溝通中經常運用的重要表達。"
+    "pos": "num.",
+    "meaning": "數字 2；兩個",
+    "example": "She has two brothers who live in Taipei.",
+    "exampleZh": "她有兩個住在台北的哥哥。"
   },
   "CA": {
     "word": "cat",
@@ -126653,9 +126641,9 @@
   "UTN": {
     "word": "instruction",
     "pos": "n.",
-    "meaning": "示",
-    "example": "Instruction.",
-    "exampleZh": "指示。"
+    "meaning": "指示；指導（instruction）",
+    "example": "Read every instruction on the form before signing.",
+    "exampleZh": "簽名前請先閱讀表格上的每一項指示。"
   },
   "IF WE DO NOT ACT NOW IT WILL BE TOO LATE": {
     "word": "if we do not act now it will be too late",
@@ -129620,10 +129608,10 @@
   },
   "LEG": {
     "word": "allege",
-    "pos": "n.",
-    "meaning": "稱",
-    "example": "Allege.",
-    "exampleZh": "在尚未證實前提出某事屬實的指稱。"
+    "pos": "v.",
+    "meaning": "聲稱；斷言；指稱（allege）",
+    "example": "Witnesses allege that the driver ignored the red light.",
+    "exampleZh": "目擊者指稱駕駛忽略了紅燈。"
   },
   "SIMPLICITY NEED NOT IMPLY A LACK OF CARE": {
     "word": "simplicity need not imply a lack of care",
@@ -197514,9 +197502,9 @@
   "YES PLEASE": {
     "word": "yes, please.",
     "pos": "phr.",
-    "meaning": "好的，麻煩你",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "對方詢問「Do you need help? (需要幫忙嗎？)」，接受協助時可回答「Yes, please. (好的，麻煩你)」"
+    "meaning": "好的，麻煩你（禮貌答應提議）",
+    "example": "A: Would you like some water? B: Yes, please.",
+    "exampleZh": "A：你要喝點水嗎？ B：好的，麻煩你。"
   },
   "IT IS AT TWO PM": {
     "word": "it is at two p.m.",
@@ -197535,9 +197523,9 @@
   "NO PROBLEM YOURE WELCOME": {
     "word": "no problem, you're welcome.",
     "pos": "phr.",
-    "meaning": "謝謝你的幫忙",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "對方表達感謝「Thank you for your help. (謝謝你的幫忙)」，最適合的回應是「No problem, you're welcome. (不客氣)」"
+    "meaning": "沒問題，不客氣",
+    "example": "A: Thank you so much for your help! B: No problem, you're welcome.",
+    "exampleZh": "A：非常感謝你的幫忙！ B：沒問題，不客氣。"
   },
   "YES NOBODY IS SITTING HERE": {
     "word": "yes, nobody is sitting here.",
@@ -197549,9 +197537,9 @@
   "AT AROUND SIX OCLOCK": {
     "word": "at around six o'clock.",
     "pos": "phr.",
-    "meaning": "大約六點鐘",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "題目詢問到達時間「When will you arrive? (你何時會到達？)」，回答時間點「At around six o'clock. (大約六點鐘)」最正確"
+    "meaning": "大約在六點鐘",
+    "example": "The train usually arrives at around six o'clock.",
+    "exampleZh": "火車通常大約在六點鐘抵達。"
   },
   "I AM FINE THANK YOU": {
     "word": "i am fine, thank you.",
@@ -197562,17 +197550,17 @@
   },
   "I AM A TEACHER": {
     "word": "i am a teacher.",
-    "pos": "phr.",
+    "pos": "sent.",
     "meaning": "我是一名老師",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "詢問職業「What do you do? (你的職業是什麼？)」，回答「I am a teacher. (我是一名老師)」最合適"
+    "example": "I am a teacher at a local high school.",
+    "exampleZh": "我在當地一所高中擔任老師。"
   },
   "YES HERE IT IS": {
     "word": "yes, here it is.",
     "pos": "phr.",
-    "meaning": "有的，在這裡",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "詢問是否有地圖「Do you have a map? (你有地圖嗎？)」，遞出地圖並回答「Yes, here it is. (有的，在這裡)」最自然"
+    "meaning": "是的，就在這裡",
+    "example": "A: Do you have the receipt? B: Yes, here it is.",
+    "exampleZh": "A：你有收據嗎？ B：有的，在這裡。"
   },
   "YES I AM LOOKING FOR MY ROOM": {
     "word": "yes, i am looking for my room.",
@@ -197598,9 +197586,9 @@
   "NO IT IS SUNNY": {
     "word": "no, it is sunny.",
     "pos": "phr.",
-    "meaning": "沒有，現在是晴天",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "詢問天氣「Is it raining outside? (外面在下雨嗎？)」，回答天氣狀況「No, it is sunny. (沒有，現在是晴天)」最合適"
+    "meaning": "不，現在是晴天",
+    "example": "A: Is it raining outside? B: No, it is sunny.",
+    "exampleZh": "A：外面在下雨嗎？ B：沒有，現在是晴天。"
   },
   "I AM TWENTY-FIVE YEARS OLD": {
     "word": "i am twenty-five years old.",
@@ -197611,24 +197599,24 @@
   },
   "IT IS IN JULY": {
     "word": "it is in july.",
-    "pos": "phr.",
-    "meaning": "在七月",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "詢問生日月份/日期「When is your birthday? (你的生日是何時？)」，回答「It is in July. (在七月)」最正確"
+    "pos": "sent.",
+    "meaning": "時間是在七月",
+    "example": "A: When is the summer festival? B: It is in July.",
+    "exampleZh": "A：夏日祭典在什麼時候？ B：在七月。"
   },
   "I LIVE IN KAOHSIUNG": {
     "word": "i live in kaohsiung.",
-    "pos": "phr.",
+    "pos": "sent.",
     "meaning": "我住在高雄",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "詢問居住地「Where do you live? (你住在哪裡？)」，回答「I live in Kaohsiung. (我住在高雄)」最正確"
+    "example": "I live in Kaohsiung near the harbor.",
+    "exampleZh": "我住在高雄港附近。"
   },
   "I TAKE THE MRT": {
     "word": "i take the mrt.",
-    "pos": "phr.",
-    "meaning": "我搭捷運",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "詢問通勤方式「How do you go to work? (你怎麼去上班？)」，回答「I take the MRT. (我搭捷運)」最正確"
+    "pos": "sent.",
+    "meaning": "我搭捷運通勤",
+    "example": "I take the MRT to work every weekday.",
+    "exampleZh": "我每個平日都搭捷運去上班。"
   },
   "AT SEVEN IN THE MORNING": {
     "word": "at seven in the morning.",
@@ -197640,9 +197628,9 @@
   "NO THANKS": {
     "word": "no, thanks.",
     "pos": "phr.",
-    "meaning": "不用，謝謝",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "詢問是否需要加糖「Do you want some sugar? (你需要一點糖嗎？)」，禮貌回絕「No, thanks. (不用，謝謝)」很自然合適"
+    "meaning": "不用了，謝謝",
+    "example": "A: Would you like a shopping bag? B: No, thanks.",
+    "exampleZh": "A：需要購物袋嗎？ B：不用了，謝謝。"
   },
   "NO I WORK IN A BANK": {
     "word": "no, i work in a bank.",
@@ -197654,9 +197642,9 @@
   "YES A LITTLE BIT": {
     "word": "yes, a little bit.",
     "pos": "phr.",
-    "meaning": "會，會一點點",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "詢問語言能力「Can you speak English? (你會說英文嗎？)」，回答「Yes, a little bit. (會，會一點點)」最合適"
+    "meaning": "會的，懂一點點",
+    "example": "A: Can you speak Japanese? B: Yes, a little bit.",
+    "exampleZh": "A：你會說日文嗎？ B：會，會一點點。"
   },
   "SHE IS READING A BOOK": {
     "word": "she is reading a book.",
@@ -197688,17 +197676,17 @@
   },
   "SHE IS MY MANAGER": {
     "word": "she is my manager.",
-    "pos": "phr.",
-    "meaning": "Who is she? (她是誰？)",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "對方詢問「Who is she? (她是誰？)」，回答她的身分「She is my manager. (她是我的經理)」最正確"
+    "pos": "sent.",
+    "meaning": "她是我的主管／經理",
+    "example": "She is my manager, and she leads the marketing team.",
+    "exampleZh": "她是我的主管，負責帶領行銷團隊。"
   },
   "YES IT IS MINE": {
     "word": "yes, it is mine.",
-    "pos": "phr.",
-    "meaning": "是的，它是我的",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "對方詢問「Is this your pen? (這是你的筆嗎？)」，回答「Yes, it is mine. (是的，它是我的)」最正確"
+    "pos": "sent.",
+    "meaning": "是的，這是我的",
+    "example": "A: Is this blue umbrella yours? B: Yes, it is mine.",
+    "exampleZh": "A：這把藍色雨傘是你的嗎？ B：是的，它是我的。"
   },
   "SORRY I AM USING IT": {
     "word": "sorry, i am using it.",
@@ -197716,17 +197704,17 @@
   },
   "IT IS VERY HOT": {
     "word": "it is very hot.",
-    "pos": "phr.",
-    "meaning": "非常熱",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "對方詢問天氣「How is the weather? (天氣如何？)」，回答天氣狀況「It is very hot. (非常熱)」最正確"
+    "pos": "sent.",
+    "meaning": "天氣非常炎熱",
+    "example": "Please bring water because it is very hot today.",
+    "exampleZh": "今天非常熱，請記得帶水。"
   },
   "IN TEN MINUTES": {
     "word": "in ten minutes.",
     "pos": "phr.",
-    "meaning": "十分鐘後",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "對方詢問抵達時間「When will he arrive? (他何時會抵達？)」，回答時間點「In ten minutes. (十分鐘後)」最正確"
+    "meaning": "在十分鐘後",
+    "example": "The next bus will leave in ten minutes.",
+    "exampleZh": "下一班公車將在十分鐘後發車。"
   },
   "NO THEY ARE FROM TAIWAN": {
     "word": "no, they are from taiwan.",
@@ -197738,23 +197726,23 @@
   "AT ELEVEN OCLOCK": {
     "word": "at eleven o'clock.",
     "pos": "phr.",
-    "meaning": "十一點鐘",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "對方詢問就寢時間「What time do you go to bed? (你幾點上床睡覺？)」，回答時間「At eleven o'clock. (十一點鐘)」最正確"
+    "meaning": "在十一點鐘",
+    "example": "Our team meeting starts at eleven o'clock.",
+    "exampleZh": "我們的團隊會議在十一點鐘開始。"
   },
   "THEY ARE FIFTY DOLLARS": {
     "word": "they are fifty dollars.",
-    "pos": "phr.",
-    "meaning": "它們五十元",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "詢問鞋子的價格「How much are these shoes? (這雙鞋多少錢？)」，回答價格「They are fifty dollars. (它們五十元)」最正確"
+    "pos": "sent.",
+    "meaning": "它們價格是五十元",
+    "example": "A: How much are these apples? B: They are fifty dollars.",
+    "exampleZh": "A：這些蘋果多少錢？ B：它們五十元。"
   },
   "YES LET ME CHECK": {
     "word": "yes, let me check.",
     "pos": "phr.",
-    "meaning": "有的，讓我查一下",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "在商店詢問尺寸「Do you have a small size? (你們有小號的嗎？)」，店員回答「Yes, let me check. (有的，讓我查一下)」最合理"
+    "meaning": "有的，讓我確認一下",
+    "example": "A: Is Mr. Wu in the office today? B: Yes, let me check.",
+    "exampleZh": "A：吳先生今天在辦公室嗎？ B：有的，讓我確認一下。"
   },
   "I WILL HAVE THE CHICKEN": {
     "word": "i will have the chicken.",
@@ -197766,30 +197754,30 @@
   "TAKE BUS NUMBER FIVE": {
     "word": "take bus number five.",
     "pos": "phr.",
-    "meaning": "搭五號公車",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "詢問交通方式「How can I get to the supermarket? (我要怎麼去超市？)」，指示搭乘公車「Take bus number five. (搭五號公車)」最正確"
+    "meaning": "搭乘五號公車",
+    "example": "Take bus number five to get to the train station.",
+    "exampleZh": "搭乘五號公車就可以到火車站。"
   },
   "YES WEAR A COAT": {
     "word": "yes, wear a coat.",
     "pos": "phr.",
     "meaning": "是的，穿件外套吧",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "詢問外面天氣「Is it cold outside? (外面很冷嗎？)」，回答並給予建議「Yes, wear a coat. (是的，穿件外套吧)」最貼切"
+    "example": "A: Is it cold tonight? B: Yes, wear a coat before going out.",
+    "exampleZh": "A：今晚會冷嗎？ B：會的，出門前穿件外套吧。"
   },
   "IT STARTS AT SEVEN": {
     "word": "it starts at seven.",
-    "pos": "phr.",
-    "meaning": "它七點開始",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "詢問電影放映時間「What time is the movie? (電影幾點播？)」，回答時間點「It starts at seven. (它七點開始)」最正確"
+    "pos": "sent.",
+    "meaning": "它在七點開始",
+    "example": "Don't be late for the movie; it starts at seven.",
+    "exampleZh": "看電影別遲到了，它七點開始。"
   },
   "THREE PLEASE": {
     "word": "three, please.",
     "pos": "phr.",
-    "meaning": "請給我三顆",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "詢問數量「How many apples do you want? (你想要幾顆蘋果？)」，回答數字「Three, please. (請給我三顆)」最正確"
+    "meaning": "請給我三個／三份",
+    "example": "A: How many tickets would you like? B: Three, please.",
+    "exampleZh": "A：請問要幾張票？ B：請給我三張。"
   },
   "NO JUST A FIVE-MINUTE WALK": {
     "word": "no, just a five-minute walk.",
@@ -197807,10 +197795,10 @@
   },
   "IT IS FRIDAY": {
     "word": "it is friday.",
-    "pos": "phr.",
-    "meaning": "星期五",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "原句：What day is today?（今天是星期幾？）最適合的回應是 It is Friday. (今天是星期五"
+    "pos": "sent.",
+    "meaning": "今天是星期五",
+    "example": "A: What day is it today? B: It is Friday.",
+    "exampleZh": "A：今天星期幾？ B：今天是星期五。"
   },
   "IT IS ONE HUNDRED DOLLARS": {
     "word": "it is one hundred dollars.",
@@ -197822,9 +197810,9 @@
   "YES I DO": {
     "word": "yes, i do.",
     "pos": "phr.",
-    "meaning": "的",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "原句：Do you like cats?（你喜歡貓嗎？）最適合的回應是 Yes, I do. (是的，我喜歡"
+    "meaning": "是的，我有／我願意",
+    "example": "A: Do you like classical music? B: Yes, I do.",
+    "exampleZh": "A：你喜歡古典樂嗎？ B：是的，我喜歡。"
   },
   "MY FAVORITE COLOR IS BLUE": {
     "word": "my favorite color is blue.",
@@ -198137,9 +198125,9 @@
   "STILL WATER PLEASE": {
     "word": "still water, please.",
     "pos": "phr.",
-    "meaning": "常溫水還是氣泡水？",
-    "example": "The word is still water, please..",
-    "exampleZh": "服務生詢問要「常溫水還是氣泡水？」（Still or sparkling water），最適當的回答是「請給我們常溫水」（Still water, please）"
+    "meaning": "常溫水，謝謝",
+    "example": "Could we have two glasses of still water, please?",
+    "exampleZh": "可以請你給我們兩杯常溫水嗎？"
   },
   "SURE I WILL EMAIL IT NOW": {
     "word": "sure, i will email it now.",
@@ -198180,36 +198168,36 @@
     "word": "sure, no problem.",
     "pos": "phr.",
     "meaning": "當然，沒問題",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "請求對方重述「Could you repeat that? (你可以再說一次嗎？)」，答覆「Sure, no problem. (當然，沒問題)」最禮貌合適"
+    "example": "A: Could you hold the door for me? B: Sure, no problem.",
+    "exampleZh": "A：能幫我扶一下門嗎？ B：當然，沒問題。"
   },
   "AT FIVE THIRTY": {
     "word": "at five thirty.",
     "pos": "phr.",
-    "meaning": "五點半",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "詢問火車發車時間「What time does the train leave? (火車幾點開？)」，回答時間「At five thirty. (五點半)」最正確"
+    "meaning": "在五點半",
+    "example": "The store closes at five thirty every evening.",
+    "exampleZh": "這家店每天傍晚五點半打烊。"
   },
   "ABOUT AN HOUR": {
     "word": "about an hour.",
     "pos": "phr.",
     "meaning": "大約一小時",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "詢問時間長度「How long is the meeting? (會議有多長？)」，回答時間長度「About an hour. (大約一小時)」最正確"
+    "example": "The flight from Taipei to Kaohsiung takes about an hour.",
+    "exampleZh": "從台北飛往高雄大約需要一小時。"
   },
   "THE BLACK ONE": {
     "word": "the black one.",
     "pos": "phr.",
     "meaning": "黑色的那一個",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "詢問哪一個是特定物品「Which one is your bag? (哪一個是你的包包？)」，回答物品特徵「The black one. (黑色的那一個)」最正確"
+    "example": "Both jackets look nice, but I prefer the black one.",
+    "exampleZh": "兩件外套都很好看，但我比較喜歡黑色的那一件。"
   },
   "NO EVERYTHING IS CLEAR": {
     "word": "no, everything is clear.",
-    "pos": "phr.",
+    "pos": "sent.",
     "meaning": "沒有，一切都很清楚",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "會議或解說後詢問「Do you have any questions? (你有任何問題嗎？)」，回答「No, everything is clear. (沒有，一切都很清楚)」最合適"
+    "example": "A: Do you have any questions about the schedule? B: No, everything is clear.",
+    "exampleZh": "A：關於行程還有問題嗎？ B：沒有，一切都很清楚。"
   },
   "I NEED YOUR HELP WITH A FILE": {
     "word": "i need your help with a file.",
@@ -198242,9 +198230,9 @@
   "RIGHT THIS WAY PLEASE": {
     "word": "right this way, please.",
     "pos": "phr.",
-    "meaning": "請走這邊",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "在餐廳門口詢問「Can we have a table for two? (我們能有兩個人的位子嗎？)」，服務生回答「Right this way, please. (請走這邊)」最標準"
+    "meaning": "請往這邊走",
+    "example": "Your table is ready. Right this way, please.",
+    "exampleZh": "您的座位準備好了，請往這邊走。"
   },
   "YES IT IS VERY CHEAP": {
     "word": "yes, it is very cheap.",
@@ -198507,10 +198495,10 @@
   },
   "YES IT WAS AMAZING": {
     "word": "yes, it was amazing!",
-    "pos": "phr.",
-    "meaning": "你喜歡你的日本之旅嗎？",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "原句意思：「你喜歡你的日本之旅嗎？」(過去式 Did)"
+    "pos": "sent.",
+    "meaning": "是的，它非常棒",
+    "example": "A: How was your trip to Kyoto? B: Yes, it was amazing!",
+    "exampleZh": "A：你的京都之旅如何？ B：太棒了！"
   },
   "I AM HAVING A SANDWICH": {
     "word": "i am having a sandwich.",
@@ -198577,10 +198565,10 @@
   },
   "WALKING STRAIGHT IS FASTER": {
     "word": "walking straight is faster.",
-    "pos": "phr.",
-    "meaning": "哪條路去火車站比較快？",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "原句意思：「哪條路去火車站比較快？」(比較級 faster)"
+    "pos": "sent.",
+    "meaning": "直走比較快",
+    "example": "A: Which way is quicker to the station? B: Walking straight is faster.",
+    "exampleZh": "A：哪條路去車站比較快？ B：直走比較快。"
   },
   "YES I WAS ENJOYING A CONCERT ONLINE": {
     "word": "yes, i was enjoying a concert online.",
@@ -198633,10 +198621,10 @@
   },
   "JOHN IS THE TALLEST": {
     "word": "john is the tallest.",
-    "pos": "phr.",
-    "meaning": "你們籃球隊誰最高？",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "原句意思：「你們籃球隊誰最高？」(最高級 the tallest)"
+    "pos": "sent.",
+    "meaning": "約翰是最高的",
+    "example": "A: Who is the tallest player on the team? B: John is the tallest.",
+    "exampleZh": "A：隊上誰最高？ B：約翰是最高的。"
   },
   "YES I GOT THE CHEAPEST LAPTOP": {
     "word": "yes, i got the cheapest laptop.",
@@ -198739,9 +198727,9 @@
   "A FREE SCARF": {
     "word": "a free scarf.",
     "pos": "phr.",
-    "meaning": "出",
-    "example": "【短文】Sign: \"Buy one winter coat, get a free scarf today only!\"\nQuestion: What do you get if you buy a coat today?",
-    "exampleZh": "告示指出，今天買一件冬裝外套，就可以免費獲得一條圍巾 (free scarf)"
+    "meaning": "一條免費贈送的圍巾",
+    "example": "Customers who buy a winter coat today receive a free scarf.",
+    "exampleZh": "今天購買冬裝外套的顧客可獲贈一條免費圍巾。"
   },
   "THEY HAVE A BAD STOMACHACHE": {
     "word": "they have a bad stomachache.",
@@ -198787,101 +198775,101 @@
   },
   "HIS SALARY IS HIGHER THAN MINE": {
     "word": "his salary is higher than mine.",
-    "pos": "phr.",
-    "meaning": "單數名詞",
-    "example": "The word is his salary is higher than mine..",
-    "exampleZh": "salary 是單數名詞，動詞用 is"
+    "pos": "sent.",
+    "meaning": "他的薪水比我的高",
+    "example": "Although we joined together, his salary is higher than mine.",
+    "exampleZh": "雖然我們同時入職，但他的薪水比我高。"
   },
   "THE MECHANIC IS FIXING MY CAR RIGHT NOW": {
     "word": "the mechanic is fixing my car right now.",
-    "pos": "phr.",
-    "meaning": "現在正在進行",
-    "example": "The word is the mechanic is fixing my car right now..",
-    "exampleZh": "right now 表示現在正在進行，用現在進行式 (is/are + V-ing)"
+    "pos": "sent.",
+    "meaning": "技師現在正在修理我的車",
+    "example": "I will take the bus today because the mechanic is fixing my car right now.",
+    "exampleZh": "我今天會搭公車，因為技師現在正在修我的車。"
   },
   "THE RECEPTIONIST SMILED AT ME YESTERDAY": {
     "word": "the receptionist smiled at me yesterday.",
-    "pos": "phr.",
-    "meaning": "過去的時間",
-    "example": "The word is the receptionist smiled at me yesterday..",
-    "exampleZh": "yesterday 是過去的時間，動詞必須用過去簡單式 (smiled)"
+    "pos": "sent.",
+    "meaning": "櫃檯人員昨天對我微笑",
+    "example": "I felt very welcome when the receptionist smiled at me yesterday.",
+    "exampleZh": "昨天櫃檯人員對我微笑時，我感到非常受歡迎。"
   },
   "WE ARE CELEBRATING HIS BIRTHDAY TONIGHT": {
     "word": "we are celebrating his birthday tonight.",
-    "pos": "phr.",
-    "meaning": "即將發生的未來計畫",
-    "example": "The word is we are celebrating his birthday tonight..",
-    "exampleZh": "tonight 可以搭配現在進行式來表示即將發生的未來計畫"
+    "pos": "sent.",
+    "meaning": "我們今晚要為他慶生",
+    "example": "Do not tell Tim yet; we are celebrating his birthday tonight.",
+    "exampleZh": "先別告訴提姆，我們今晚要幫他慶祝生日。"
   },
   "THERE ARE FIFTY GUESTS AT THE PARTY": {
     "word": "there are fifty guests at the party.",
-    "pos": "phr.",
-    "meaning": "有",
-    "example": "The word is there are fifty guests at the party..",
-    "exampleZh": "fifty 是複數，名詞 guest 要加 s，且 Be 動詞要用 are"
+    "pos": "sent.",
+    "meaning": "派對上有五十位賓客",
+    "example": "We ordered extra chairs since there are fifty guests at the party.",
+    "exampleZh": "因為派對上有五十位賓客，我們多訂了椅子。"
   },
   "THEY WENT TO THE STADIUM LAST WEEKEND": {
     "word": "they went to the stadium last weekend.",
-    "pos": "phr.",
-    "meaning": "過去式",
-    "example": "The word is they went to the stadium last weekend..",
-    "exampleZh": "last weekend 是過去式，go 的過去式是 went"
+    "pos": "sent.",
+    "meaning": "他們上週末去了體育場",
+    "example": "To watch the championship game, they went to the stadium last weekend.",
+    "exampleZh": "為了看冠軍賽，他們上週末去了體育場。"
   },
   "ARE YOU EXERCISING NO I AM WATCHING TV": {
     "word": "are you exercising? no, i am watching tv.",
-    "pos": "phr.",
-    "meaning": "答句也用現在進行式",
-    "example": "The word is are you exercising? no, i am watching tv..",
-    "exampleZh": "用 Are you + V-ing 詢問現在正在進行的動作，答句也用現在進行式"
+    "pos": "sent.",
+    "meaning": "問答：你在運動嗎？不，我在看電視",
+    "example": "A: Are you exercising? B: No, I am watching TV after a long workday.",
+    "exampleZh": "A：你在運動嗎？ B：不，忙完一天工作後我在看電視。"
   },
   "SHE WANTS TO TRAVEL ABROAD NEXT YEAR": {
     "word": "she wants to travel abroad next year.",
-    "pos": "phr.",
-    "meaning": "地方副詞",
-    "example": "The word is she wants to travel abroad next year..",
-    "exampleZh": "abroad 是地方副詞，前面不需要加 to 或 in 等介系詞"
+    "pos": "sent.",
+    "meaning": "她明年想要出國旅遊",
+    "example": "She has been saving money because she wants to travel abroad next year.",
+    "exampleZh": "她一直在存錢，因為明年想出國旅遊。"
   },
   "HE CARRIED A HEAVY BACKPACK YESTERDAY": {
     "word": "he carried a heavy backpack yesterday.",
-    "pos": "phr.",
-    "meaning": "過去式",
-    "example": "The word is he carried a heavy backpack yesterday..",
-    "exampleZh": "yesterday 是過去式，carry 的過去式要去 y 加 ied，變成 carried"
+    "pos": "sent.",
+    "meaning": "他昨天背了一個很重的後背包",
+    "example": "His shoulders were sore because he carried a heavy backpack yesterday.",
+    "exampleZh": "他昨天背了重背包，所以肩膀有點痠。"
   },
   "CAN I BORROW YOUR PHONE CHARGER": {
     "word": "can i borrow your phone charger?",
-    "pos": "phr.",
-    "meaning": "借入",
-    "example": "The word is can i borrow your phone charger?.",
-    "exampleZh": "borrow 表示「借入」"
+    "pos": "sent.",
+    "meaning": "詢問是否能借用手機充電器",
+    "example": "My phone is almost dead; can I borrow your phone charger for ten minutes?",
+    "exampleZh": "我的手機快沒電了，能借用你的充電器十分鐘嗎？"
   },
   "MY BATTERY DIED AN HOUR AGO": {
     "word": "my battery died an hour ago.",
-    "pos": "phr.",
-    "meaning": "過去時間",
-    "example": "The word is my battery died an hour ago..",
-    "exampleZh": "an hour ago 是過去時間，動詞用過去式 died"
+    "pos": "sent.",
+    "meaning": "我的手機電池一小時前就沒電了",
+    "example": "Sorry I missed your message—my battery died an hour ago.",
+    "exampleZh": "抱歉漏掉你的訊息，我的電池一小時前就沒電了。"
   },
   "I AM TRYING ON MY NEW UNIFORM": {
     "word": "i am trying on my new uniform.",
-    "pos": "phr.",
-    "meaning": "現在正在試穿",
-    "example": "The word is i am trying on my new uniform..",
-    "exampleZh": "現在進行式 am + V-ing，表示現在正在試穿"
+    "pos": "sent.",
+    "meaning": "我正在試穿我的新制服",
+    "example": "Please wait a second; I am trying on my new uniform right now.",
+    "exampleZh": "請稍等一下，我現在正在試穿新制服。"
   },
   "WE HAVE MORE GUESTS TODAY THAN YESTERDAY": {
     "word": "we have more guests today than yesterday.",
-    "pos": "phr.",
-    "meaning": "比昨天多",
-    "example": "The word is we have more guests today than yesterday..",
-    "exampleZh": "guests 是可數名詞，比較級為 more (比昨天多)"
+    "pos": "sent.",
+    "meaning": "今天來的客人比昨天更多",
+    "example": "Prepare two extra trays because we have more guests today than yesterday.",
+    "exampleZh": "多準備兩盤餐點吧，今天客人比昨天還多。"
   },
   "CAN YOU PLAY ANY MUSICAL INSTRUMENT": {
     "word": "can you play any musical instrument?",
-    "pos": "phr.",
-    "meaning": "樂器",
-    "example": "The word is can you play any musical instrument?.",
-    "exampleZh": "musical instrument 是一般用來指「樂器」的組合詞"
+    "pos": "sent.",
+    "meaning": "詢問對方是否會演奏任何樂器",
+    "example": "We are forming a weekend club; can you play any musical instrument?",
+    "exampleZh": "我們要組一個週末社團，你會演奏任何樂器嗎？"
   },
   "BECAUSE I WAS TOO SICK TO TRAVEL": {
     "word": "because i was too sick to travel.",
@@ -198955,10 +198943,10 @@
   },
   "TOM WAS THE FASTEST": {
     "word": "tom was the fastest.",
-    "pos": "phr.",
-    "meaning": "誰是比賽中最快的跑者？",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "原句：Who was the fastest runner in the race? 意思是「誰是比賽中最快的跑者？」選項 (D) Tom was the fastest. (湯姆是最快的"
+    "pos": "sent.",
+    "meaning": "湯姆是跑得最快的",
+    "example": "A: Who won the race? B: Tom was the fastest runner today.",
+    "exampleZh": "A：誰贏了比賽？ B：湯姆今天是跑最快的。"
   },
   "YES I SIGNED UP YESTERDAY": {
     "word": "yes, i signed up yesterday.",
@@ -199054,9 +199042,9 @@
   "FOR TAKEOUT PLEASE": {
     "word": "for takeout, please.",
     "pos": "phr.",
-    "meaning": "你要內用還是外帶？",
-    "example": "The word is for takeout, please..",
-    "exampleZh": "店員詢問「你要內用還是外帶？」（dine-in or takeout），最適當的回應為「外帶，謝謝」（For takeout, please）"
+    "meaning": "麻煩外帶",
+    "example": "I would like two coffees for takeout, please.",
+    "exampleZh": "我想要兩杯咖啡外帶，謝謝。"
   },
   "ASK FOR OAT OR SOY MILK": {
     "word": "ask for oat or soy milk",
@@ -199074,17 +199062,17 @@
   },
   "YES IT GOES DIRECTLY THERE": {
     "word": "yes, it goes directly there.",
-    "pos": "phr.",
-    "meaning": "請問這班列車有到國際機場嗎？",
-    "example": "The word is yes, it goes directly there..",
-    "exampleZh": "乘客詢問「請問這班列車有到國際機場嗎？」，最適當的回覆是「有，它直達那裡」（Yes, it goes directly there）"
+    "pos": "sent.",
+    "meaning": "是的，這班車直達那裡",
+    "example": "A: Does this express train stop at the airport? B: Yes, it goes directly there.",
+    "exampleZh": "A：這班快車有到機場嗎？ B：有的，直接到那裡。"
   },
   "2 PILLS DAILY AFTER EATING": {
     "word": "2 pills daily, after eating",
     "pos": "phr.",
-    "meaning": "一天兩次、每次一顆、飯後服用",
-    "example": "The word is 2 pills daily, after eating.",
-    "exampleZh": "藥師說「Take one pill twice a day after meals」（一天兩次、每次一顆、飯後服用），等於一天兩顆且在用餐後服用"
+    "meaning": "每日兩顆，飯後服用",
+    "example": "The pharmacy label reads: take 2 pills daily after eating.",
+    "exampleZh": "藥袋標籤上寫著：每日服用兩顆，飯後使用。"
   },
   "BECAUSE IT IS GETTING COLDER OUTSIDE": {
     "word": "because it is getting colder outside.",
@@ -199235,10 +199223,10 @@
   },
   "IT WAS VERY COMFORTABLE": {
     "word": "it was very comfortable.",
-    "pos": "phr.",
-    "meaning": "您在我們這裡住得如何？",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "原句：How was your stay with us? 意思是「您在我們這裡住得如何？」選項 (A) It was very comfortable. (非常舒適"
+    "pos": "sent.",
+    "meaning": "這裡住起來非常舒適",
+    "example": "A: How was your stay at our inn? B: It was very comfortable.",
+    "exampleZh": "A：在我們旅店住得如何？ B：非常舒適。"
   },
   "NO I AM USING CASH": {
     "word": "no, i am using cash.",
@@ -199270,10 +199258,10 @@
   },
   "DAVID IS IN CHARGE": {
     "word": "david is in charge.",
-    "pos": "phr.",
-    "meaning": "現在是誰在管理團隊？",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "原句：Who is managing the team now? 意思是「現在是誰在管理團隊？」選項 (B) David is in charge. (大衛在負責"
+    "pos": "sent.",
+    "meaning": "由大衛負責主持／管理",
+    "example": "A: Who leads the morning briefing? B: David is in charge today.",
+    "exampleZh": "A：早會由誰負責？ B：今天由大衛負責。"
   },
   "IT IS BLOCKING THE ROAD": {
     "word": "it is blocking the road.",
@@ -199362,9 +199350,9 @@
   "YES HERE THEY ARE": {
     "word": "yes, here they are.",
     "pos": "phr.",
-    "meaning": "聽力原文",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "聽力原文：May I see your ticket and passport, please?（請讓我看一下你的車票和護照好嗎？）適合的回應是 A：Yes, here they are.（好的，在這裡"
+    "meaning": "有的，它們在這裡",
+    "example": "A: Did you bring the passports? B: Yes, here they are.",
+    "exampleZh": "A：你帶護照了嗎？ B：有的，在這裡。"
   },
   "I WILL CALL HIM BACK SOON": {
     "word": "i will call him back soon.",
@@ -199383,16 +199371,16 @@
   "THANKS I WILL": {
     "word": "thanks, i will.",
     "pos": "phr.",
-    "meaning": "聽力原文",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "聽力原文：You should take an umbrella with you.（你應該隨身帶把傘"
+    "meaning": "謝謝，我會的",
+    "example": "A: Have a safe flight home! B: Thanks, I will!",
+    "exampleZh": "A：祝你搭機平安返家！ B：謝謝，我會的！"
   },
   "NEXT THURSDAY MORNING": {
     "word": "next thursday morning.",
     "pos": "phr.",
-    "meaning": "聽力原文",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "聽力原文：When are we going to visit the museum?（我們什麼時候要去參觀博物館？）適合的回應是 C：Next Thursday morning.（下週四早上"
+    "meaning": "下週四早上",
+    "example": "A: When is the equipment check? B: Next Thursday morning.",
+    "exampleZh": "A：設備檢查排在什麼時候？ B：下週四早上。"
   },
   "SURE LET ME SEE IT": {
     "word": "sure, let me see it.",
@@ -199404,16 +199392,16 @@
   "DONT HAVE TO": {
     "word": "don't have to",
     "pos": "phr.",
-    "meaning": "Wi-Fi 免費因此房客不需要付費",
-    "example": "The word is don't have to.",
-    "exampleZh": "don't have to 表示「不需要」"
+    "meaning": "不需要、不必",
+    "example": "You don't have to pay for the Wi-Fi; it is completely free.",
+    "exampleZh": "你不需要支付 Wi-Fi 費用，它是完全免費的。"
   },
   "DONT NEED TO": {
     "word": "don't need to",
     "pos": "phr.",
-    "meaning": "昨天已在網路買好票因此不需要排隊",
-    "example": "The word is don't need to.",
-    "exampleZh": "don't need to 意為「不需要」"
+    "meaning": "不需要、不必",
+    "example": "We booked tickets online, so we don't need to stand in line.",
+    "exampleZh": "我們已經在網路上訂票了，所以不需要排隊。"
   },
   "YES I NEED TO BUY SOME MILK": {
     "word": "yes, i need to buy some milk.",
@@ -199522,10 +199510,10 @@
   },
   "WE ARE COMPLETELY FULL": {
     "word": "we are completely full.",
-    "pos": "phr.",
+    "pos": "sent.",
     "meaning": "我們已經客滿了",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "原句：Is there any room available for tonight? (今晚還有空房嗎？) available 表示可用的、有空的"
+    "example": "Sorry, we are completely full tonight without a reservation.",
+    "exampleZh": "抱歉，今晚沒有訂位的話我們已經客滿了。"
   },
   "THEY ARE ON THE TOP SHELF": {
     "word": "they are on the top shelf.",
@@ -199599,10 +199587,10 @@
   },
   "YES IT LOOKS HEAVY": {
     "word": "yes, it looks heavy.",
-    "pos": "phr.",
-    "meaning": "設備或器材",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "原句：Will you help me lift this equipment? (你可以幫我抬這個器材嗎？) equipment 指設備或器材，A 表示願意幫忙"
+    "pos": "sent.",
+    "meaning": "是的，它看起來很重",
+    "example": "A: Can you give me a hand with this crate? B: Yes, it looks heavy!",
+    "exampleZh": "A：能幫我搬這個箱子嗎？ B：好啊，它看起來好重！"
   },
   "I HAVE PRINTED IT ALREADY": {
     "word": "i have printed it already.",
@@ -199844,10 +199832,10 @@
   },
   "THE SINK IS LEAKING WATER": {
     "word": "the sink is leaking water.",
-    "pos": "phr.",
-    "meaning": "水槽底下漏水",
-    "example": "The word is the sink is leaking water..",
-    "exampleZh": "房客提到「there is a water leak under the kitchen sink」（水槽底下漏水），需要水電工修理"
+    "pos": "sent.",
+    "meaning": "洗手台正在漏水",
+    "example": "We called the plumber because the sink is leaking water onto the floor.",
+    "exampleZh": "我們叫了水電師傅，因為洗手台漏水到地板上了。"
   },
   "THURSDAY AT 215 PM": {
     "word": "thursday at 2:15 pm",
@@ -199873,30 +199861,30 @@
   "EVERY THIRTY MINUTES": {
     "word": "every thirty minutes.",
     "pos": "phr.",
-    "meaning": "聽力原文",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "聽力原文：How often do the trains leave for the airport?（開往機場的火車多久發一班？）適合的回應是 D：Every thirty minutes.（每三十分鐘一班"
+    "meaning": "每三十分鐘一次",
+    "example": "The airport shuttle departs every thirty minutes from Gate B.",
+    "exampleZh": "機場接駁車每三十分鐘從 B 號門發車一班。"
   },
   "BY CASH PLEASE": {
     "word": "by cash, please.",
     "pos": "phr.",
-    "meaning": "聽力原文",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "聽力原文：How would you like to pay?（您想怎麼付款？）適合的回應是 A：By cash, please.（請用現金"
+    "meaning": "請用現金付款",
+    "example": "A: How would you like to pay? B: By cash, please.",
+    "exampleZh": "A：請問如何付款？ B：付現金，謝謝。"
   },
   "CERTAINLY RIGHT AWAY": {
     "word": "certainly, right away.",
     "pos": "phr.",
-    "meaning": "聽力原文",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "聽力原文：Could you bring us some more water?（能給我們再拿些水來嗎？）適合的回應是 B：Certainly, right away.（好的，馬上來"
+    "meaning": "當然，馬上為您處理",
+    "example": "A: Could you bring two more forks? B: Certainly, right away.",
+    "exampleZh": "A：能再拿兩支叉子過來嗎？ B：好的，馬上為您送上。"
   },
   "WE HAVE ONE AVAILABLE": {
     "word": "we have one available.",
-    "pos": "phr.",
-    "meaning": "聽力原文",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "聽力原文：I would like to book a double room for two nights.（我想訂一間雙人房，住兩晚"
+    "pos": "sent.",
+    "meaning": "我們目前還有一間／一個空位",
+    "example": "A: Are there any quiet study rooms left? B: We have one available.",
+    "exampleZh": "A：還有安靜的自習室嗎？ B：我們還有一間空著。"
   },
   "YES THAT WORKS FOR ME": {
     "word": "yes, that works for me.",
@@ -200279,16 +200267,16 @@
   "WAS STOLEN": {
     "word": "was stolen",
     "pos": "phr.",
-    "meaning": "被",
-    "example": "My wallet was stolen while I was taking the bus to work.",
-    "exampleZh": "錢包是「被」偷，必須用被動語態，且動作發生在過去 (while I was taking...)，故選 was stolen"
+    "meaning": "被偷竊了（過去被動式）",
+    "example": "My wallet was stolen while I waited at the crowded bus stop.",
+    "exampleZh": "我在擁擠的公車站等車時錢包被偷了。"
   },
   "WILL BE SOLVED": {
     "word": "will be solved",
     "pos": "phr.",
-    "meaning": "被",
-    "example": "The technical problem will be solved by our IT team by tomorrow afternoon.",
-    "exampleZh": "時間點為 by tomorrow afternoon（明天下午之前），表示未來的動作，且問題是「被」解決，故選未來被動語態 will be solved"
+    "meaning": "將會被解決（未來被動式）",
+    "example": "The network issue will be solved by our IT team by tomorrow.",
+    "exampleZh": "網路問題明天之前將由我們的資訊團隊解決。"
   },
   "THEY HAVE UPDATED THE GRAPHICS": {
     "word": "they have updated the graphics.",
@@ -200328,9 +200316,9 @@
   "WILL BE REPAIRED": {
     "word": "will be repaired",
     "pos": "phr.",
-    "meaning": "被",
-    "example": "A: What happens if the machine breaks during the first year? \nB: Do not worry. It will be repaired by our technicians for free.",
-    "exampleZh": "A 詢問未來發生的狀況，B 的回答應為未來式"
+    "meaning": "將會被維修（未來被動式）",
+    "example": "If the printer jams under warranty, it will be repaired free of charge.",
+    "exampleZh": "保固期內印表機故障將會免費維修。"
   },
   "WILL HELP": {
     "word": "will help",
@@ -200629,9 +200617,9 @@
   "WILL BE DELETED": {
     "word": "will be deleted",
     "pos": "phr.",
-    "meaning": "將會被",
-    "example": "The word is will be deleted.",
-    "exampleZh": "此題考未來被動語態"
+    "meaning": "將會被刪除",
+    "example": "Inactive accounts will be deleted after ninety days without notice.",
+    "exampleZh": "未使用的閒置帳號將會在九十天後被刪除，恕不另行通知。"
   },
   "WILL SUFFER": {
     "word": "will suffer",
@@ -200790,9 +200778,9 @@
   "WAS WRITTEN": {
     "word": "was written",
     "pos": "phr.",
-    "meaning": "被",
-    "example": "The word is was written.",
-    "exampleZh": "這本著名的小說 (NOVEL) 是「被」寫出來的，且發生在過去，應使用過去簡單式被動語態 (was + p.p.)"
+    "meaning": "是由……寫成的（過去被動式）",
+    "example": "This classic novel was written over a hundred years ago.",
+    "exampleZh": "這部經典小說寫於一百多年前。"
   },
   "WILL UNDERSTAND": {
     "word": "will understand",
@@ -200853,16 +200841,16 @@
   "WILL BE": {
     "word": "will be",
     "pos": "phr.",
-    "meaning": "現在式",
-    "example": "The word is will be.",
-    "exampleZh": "繁體中文解說：本句為第一類條件句，「如果你把車停在這裡（現在式），你的車將會立刻被拖走（未來式被動語態）」，因此應選 D (will be)"
+    "meaning": "將會是；即將（未來式）",
+    "example": "The weather forecast says tomorrow will be sunny and warm.",
+    "exampleZh": "氣象預報說明天會是晴朗溫暖的好天氣。"
   },
   "IT MUST BE UNUSED": {
     "word": "it must be unused.",
-    "pos": "phr.",
-    "meaning": "繁體中文解說",
-    "example": "The word is it must be unused..",
-    "exampleZh": "繁體中文解說：短文說明退貨的條件是「商品必須保持未使用狀態（The item must remain unused）」"
+    "pos": "sent.",
+    "meaning": "必須是全新未拆封使用過的",
+    "example": "To return an electronics item within seven days, it must be unused.",
+    "exampleZh": "要在七天內退貨電子產品，商品必須是未使用過的。"
   },
   "YES I DID A TEN-MINUTE WARMUP JUST NOW": {
     "word": "yes, i did a ten-minute warmup just now.",
@@ -201104,10 +201092,10 @@
   },
   "I HAVENT DECIDED YET": {
     "word": "i haven't decided yet.",
-    "pos": "phr.",
-    "meaning": "如果你贏得獎學金，你會選擇哪一所大學？",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "聽到「如果你贏得獎學金，你會選擇哪一所大學？」最適合回答「我還沒決定"
+    "pos": "sent.",
+    "meaning": "我還沒做決定",
+    "example": "A: Which college will you pick? B: I haven't decided yet.",
+    "exampleZh": "A：你會選哪一所大學？ B：我還沒決定。"
   },
   "YES I NEED TO GO TO THE PHARMACY": {
     "word": "yes, i need to go to the pharmacy.",
@@ -201154,9 +201142,9 @@
   "WILL HAVE BEEN SENT": {
     "word": "will have been sent",
     "pos": "phr.",
-    "meaning": "被",
-    "example": "The financial report will have been sent to the investors by the time they arrive for the annual meeting tomorrow.",
-    "exampleZh": "by the time 加上未來的時間點，常搭配未來完成式"
+    "meaning": "屆時將已寄出（未來完成被動式）",
+    "example": "The financial report will have been sent before investors arrive tomorrow.",
+    "exampleZh": "明天投資人抵達前，財務報告將會已經寄出。"
   },
   "THEY BLOCK OUT ENGINE NOISE": {
     "word": "they block out engine noise.",
@@ -201517,10 +201505,10 @@
   },
   "THE AIR IS NOT SAFE FOR HUMANS": {
     "word": "the air is not safe for humans.",
-    "pos": "phr.",
-    "meaning": "出大氣主要由二氧化碳組成",
-    "example": "The word is the air is not safe for humans..",
-    "exampleZh": "繁體中文解說：短文指出大氣主要由二氧化碳組成，人類呼吸它將無法生存（will not survive），因此空氣對人類不安全"
+    "pos": "sent.",
+    "meaning": "空氣對人類來說並不安全",
+    "example": "Without helmets, explorers cannot step outside because the air is not safe for humans.",
+    "exampleZh": "沒有戴頭盔探險員不能外出，因為外頭的空氣對人類並不安全。"
   },
   "THE MOON BLOCKS THE SUN": {
     "word": "the moon blocks the sun.",
@@ -201679,9 +201667,9 @@
   "WERE YOU DOING": {
     "word": "were you doing",
     "pos": "phr.",
-    "meaning": "你當時在做……嗎？",
-    "example": "Were you doing your homework when I called?",
-    "exampleZh": "我打電話時，你正在做功課嗎？"
+    "meaning": "你當時在做……（過去進行式疑問）",
+    "example": "What were you doing when the power went out?",
+    "exampleZh": "停電的時候你正在做什麼？"
   },
   "WERE DISCUSSING": {
     "word": "were discussing",
@@ -202749,10 +202737,10 @@
   },
   "DID EVERYONE EVACUATE SAFELY": {
     "word": "did everyone evacuate safely?",
-    "pos": "phr.",
-    "meaning": "大家都安全撤離了嗎？",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "We were reviewing the shift schedule when the fire alarm went off.（當火災警報響起時，我們正在檢視班表"
+    "pos": "sent.",
+    "meaning": "確認大家都安全撤離",
+    "example": "A: Did everyone evacuate safely during the drill? B: Yes, all staff cleared the building in two minutes.",
+    "exampleZh": "A：演習期間大家都安全撤離了嗎？ B：是的，全體員工兩分鐘內就淨空大樓了。"
   },
   "RETURNING WASHED ITEMS": {
     "word": "returning washed items.",
@@ -202855,9 +202843,9 @@
   "THE SERVER UPGRADE PROCESS": {
     "word": "the server upgrade process.",
     "pos": "phr.",
-    "meaning": "出",
-    "example": "【短文】Office Memo: Yesterday afternoon, while the IT team was upgrading our servers, several employees experienced temporary login issues. The system is now fully restored.\nQ: What caused the temporary login issues?",
-    "exampleZh": "【閱讀】短文指出，問題發生在「while the IT team was upgrading our servers (當 IT 團隊正在升級伺服器時)」，因此造成登入問題的原因是升級過程"
+    "meaning": "伺服器升級作業流程",
+    "example": "Temporary login delays occurred during the server upgrade process yesterday.",
+    "exampleZh": "昨天伺服器升級過程中曾出現短暫的登入延遲。"
   },
   "THEY RECENTLY WON A GAME": {
     "word": "they recently won a game.",
@@ -203226,9 +203214,9 @@
   "WOULD HAVE MAINTAINED": {
     "word": "would have maintained",
     "pos": "phr.",
-    "meaning": "與過去事實相反的第三類條件句",
-    "example": "「The market fluctuation is severe. If the central bank had intervened earlier, the currency would have maintained its value.」",
-    "exampleZh": "繁體中文解說：正確答案是 D"
+    "meaning": "原本就能維持（與過去相反假設）",
+    "example": "If the central bank had intervened earlier, the currency would have maintained its stability.",
+    "exampleZh": "如果央行當初更早干預，貨幣原本就能維持穩定。"
   },
   "HADNT READ": {
     "word": "hadn't read",
@@ -204037,10 +204025,10 @@
   },
   "DISTANCE REALLY AFFECTS MOTIVATION": {
     "word": "distance really affects motivation.",
-    "pos": "phr.",
+    "pos": "sent.",
     "meaning": "距離確實會影響動力",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "英文原句：If the gym were closer to my apartment, I would visit every single day.（如果健身房離我公寓近一點，我每天都會去"
+    "example": "A: Do you prefer working near home? B: Yes, distance really affects motivation.",
+    "exampleZh": "A：你比較喜歡在住家附近工作嗎？ B：對，通勤距離真的會影響工作動力。"
   },
   "YES THEY ARE REVIEWING IT RIGHT NOW": {
     "word": "yes, they are reviewing it right now.",
@@ -204143,9 +204131,9 @@
   "HAD ISSUED": {
     "word": "had issued",
     "pos": "phr.",
-    "meaning": "的",
-    "example": "A: 「Did the manager approve your request to work from abroad?」 B: 「Yes, he confirmed that the HR department had issued the updated telecommuting policy last month.」",
-    "exampleZh": "正確答案是 D"
+    "meaning": "已經發布／核發（過去完成式）",
+    "example": "He confirmed that HR had issued the updated remote-work policy a week earlier.",
+    "exampleZh": "他確認人資部門一週前就已經發布了更新版的遠距工作規定。"
   },
   "HAD BURST": {
     "word": "had burst",
@@ -204220,9 +204208,9 @@
   "HAD INTERVIEWED": {
     "word": "had interviewed",
     "pos": "phr.",
-    "meaning": "的",
-    "example": "A: 「Did you manage to secure a credible source for the article?」 B: 「Yes, but only after I had interviewed three other anonymous informants.」",
-    "exampleZh": "繁體中文解說：正確答案是 C"
+    "meaning": "已經採訪／面試過（過去完成式）",
+    "example": "The journalist verified the quote only after she had interviewed three other witnesses.",
+    "exampleZh": "那位記者先採訪了另外三位目擊者後，才核實那句引述。"
   },
   "WOULDNT HAVE FACED": {
     "word": "wouldn't have faced",
@@ -205038,73 +205026,73 @@
   },
   "ILL MAKE SURE TO ATTEND IT THEN": {
     "word": "i'll make sure to attend it then.",
-    "pos": "phr.",
-    "meaning": "強制的、必須的",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "The safety briefing has been made mandatory for all site visitors. (所有現場參觀者的安全簡報已改為強制性"
+    "pos": "sent.",
+    "meaning": "那我一定會抽空參加",
+    "example": "A: The safety briefing is mandatory this Friday. B: I'll make sure to attend it then.",
+    "exampleZh": "A：這週五的安全簡報規定必到。 B：那我一定會準時參加。"
   },
   "GOOD THAT KEEPS US OUT OF LEGAL TROUBLE": {
     "word": "good, that keeps us out of legal trouble.",
-    "pos": "phr.",
-    "meaning": "遵守",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "We have been complying with all the new industry regulations. (我們一直遵守著所有新的行業法規"
+    "pos": "sent.",
+    "meaning": "太好了，這樣能避免法律麻煩",
+    "example": "A: We followed all audit regulations. B: Good, that keeps us out of legal trouble.",
+    "exampleZh": "A：我們完全遵守所有稽核法規了。 B：太好了，這樣能免除法律風險。"
   },
   "HAVE YOU NOTICED ANY UNUSUAL SPIKES": {
     "word": "have you noticed any unusual spikes?",
-    "pos": "phr.",
-    "meaning": "你有注意到任何異常的流量高峰嗎？",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "原句：We have been monitoring the server traffic since the product launch.（自從產品發表後，我們一直在監控伺服器流量"
+    "pos": "sent.",
+    "meaning": "確認是否有注意到異常流量高峰",
+    "example": "A: Have you noticed any unusual spikes in server traffic? B: Not since we patched the firewall.",
+    "exampleZh": "A：你有注意到伺服器流量出現異常高峰嗎？ B：修補防火牆後就沒有了。"
   },
   "I HOPE THEY REACH A CONSENSUS SOON": {
     "word": "i hope they reach a consensus soon.",
-    "pos": "phr.",
-    "meaning": "我希望他們很快達成共識",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "原句：The new zoning regulations are currently being debated at the city hall.（新的分區法規目前正在市政廳進行辯論"
+    "pos": "sent.",
+    "meaning": "我希望他們很快能達成共識",
+    "example": "Talks have lasted three hours; I hope they reach a consensus soon.",
+    "exampleZh": "談判已經進行三個小時了，我希望他們很快達成共識。"
   },
   "THEY MUST BE EXHAUSTED BY NOW": {
     "word": "they must be exhausted by now.",
-    "pos": "phr.",
+    "pos": "sent.",
     "meaning": "他們現在一定累壞了",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "原句：Our developers have been resolving the software glitches overnight.（我們的開發人員熬夜一直在解決軟體故障"
+    "example": "After a twelve-hour rescue shift, they must be exhausted by now.",
+    "exampleZh": "連續救災輪班十二小時後，他們現在一定精疲力竭了。"
   },
   "WILL THE CITY COUNCIL ADDRESS THIS ISSUE": {
     "word": "will the city council address this issue?",
-    "pos": "phr.",
-    "meaning": "市議會會處理這個問題嗎？",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "原句：The residents have been voicing their concerns about the noise pollution.（居民們一直在表達他們對噪音汙染的擔憂"
+    "pos": "sent.",
+    "meaning": "詢問市議會是否會處理這項議題",
+    "example": "Residents asked whether the city council will address the parking shortage.",
+    "exampleZh": "居民詢問市議會是否會著手解決停車位短缺問題。"
   },
   "HAVE YOU COMPILED THE RESULTS YET": {
     "word": "have you compiled the results yet?",
-    "pos": "phr.",
-    "meaning": "你們整理出結果了嗎？",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "原句：We have been gathering feedback on the new prototype for a month.（我們收集新原型機的回饋已經一個月了"
+    "pos": "sent.",
+    "meaning": "詢問結果是否已經彙整完成",
+    "example": "A: Have you compiled the survey results yet? B: Almost done—I just need the last table.",
+    "exampleZh": "A：你們把問卷結果彙整出來了嗎？ B：快好了，只差最後一張表格。"
   },
   "HAVE THEY ANSWERED ANY OF YOUR CALLS": {
     "word": "have they answered any of your calls?",
-    "pos": "phr.",
-    "meaning": "他們有接任何電話嗎？",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "原句：We have been trying to contact the supplier regarding the delayed shipment.（我們一直試圖聯繫供應商詢問延遲出貨的事"
+    "pos": "sent.",
+    "meaning": "詢問對方是否接聽過你的電話",
+    "example": "A: Have they answered any of your calls this week? B: No, only voicemail so far.",
+    "exampleZh": "A：這週他們有接過你的電話嗎？ B：沒有，到目前為止都進語音信箱。"
   },
   "DID THEY FIND ANY WEAK POINTS": {
     "word": "did they find any weak points?",
-    "pos": "phr.",
-    "meaning": "他們有發現任何弱點嗎？",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "原句：They have been analyzing the competitor's market strategy all week.（他們整個星期都在分析競爭對手的市場策略"
+    "pos": "sent.",
+    "meaning": "詢問他們是否找出任何弱點",
+    "example": "A: Did they find any weak points during the security audit? B: Yes, two outdated logins.",
+    "exampleZh": "A：他們在資安稽核時發現弱點嗎？ B：有，發現兩個過期的登入端點。"
   },
   "HAVE THEY FOUND ANY OVERHEATING ISSUES": {
     "word": "have they found any overheating issues?",
-    "pos": "phr.",
-    "meaning": "他們有發現任何過熱問題嗎？",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "原句：The engineering team has been conducting rigorous tests on the new battery.（工程團隊一直在對新電池進行嚴格測試"
+    "pos": "sent.",
+    "meaning": "詢問是否發現過熱問題",
+    "example": "A: Have they found any overheating issues in the test batch? B: None after upgrading the fan.",
+    "exampleZh": "A：測試批次有發現任何過熱問題嗎？ B：換裝風扇後就完全沒有了。"
   },
   "HAS BEEN REVIEWING": {
     "word": "has been reviewing",
@@ -205219,11 +205207,11 @@
     "exampleZh": "is widely considered (被廣泛認為)，而紀錄片揭露真相 (shed light on) 是過去已發生的成就，故用 to have shed"
   },
   "VIP": {
-    "word": "vip 貴賓室的使用權限一定是因系統錯誤而被撤銷了。",
+    "word": "VIP",
     "pos": "n.",
-    "meaning": "因系統錯誤而被撤銷了",
-    "example": "🎧 聽一聽，選出正確的意思",
-    "exampleZh": "英文原句：The VIP lounge access must have been revoked due to a system error. (VIP 貴賓室的使用權限一定是因系統錯誤而被撤銷了"
+    "meaning": "貴賓；重要人物",
+    "example": "VIP lounge access was restored once the system glitch cleared.",
+    "exampleZh": "系統故障排除後，貴賓室的使用權限隨即恢復。"
   },
   "HAVE BEEN ANALYZING": {
     "word": "have been analyzing",
@@ -205304,31 +205292,31 @@
   },
   "IT HAS BEEN ALMOST TEN YEARS NOW": {
     "word": "it has been almost ten years now.",
-    "pos": "phr.",
-    "meaning": "已經將近十年了",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "原句：How long have you been paying premiums for this life insurance policy? (你繳這份人壽保險的保費多久了？) 選項 B (已經將近十年了) 最合理"
+    "pos": "sent.",
+    "meaning": "轉眼已經將近十年了",
+    "example": "Since the library reopened downtown, it has been almost ten years now.",
+    "exampleZh": "自從市中心的圖書館重新開館以來，至今已經將近十年了。"
   },
   "THAT IS GOOD TO HEAR SAFETY COMES FIRST": {
     "word": "that is good to hear, safety comes first.",
-    "pos": "phr.",
-    "meaning": "聽到這個真好，安全第一",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "原句：We have been reinforcing the foundation since the heavy rain started. (自從開始下大雨，我們就一直在加固地基"
+    "pos": "sent.",
+    "meaning": "聽到這樣真好，安全第一",
+    "example": "A: We postponed the climb because of high winds. B: That is good to hear, safety comes first.",
+    "exampleZh": "A：因為風太大，我們延後了登山行程。 B：這樣很好，安全第一。"
   },
   "YES THEY HOLD IMMENSE CULTURAL VALUE": {
     "word": "yes, they hold immense cultural value.",
-    "pos": "phr.",
-    "meaning": "是的，它們具有極大的文化價值",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "原句：These historical artifacts are considered to be priceless by experts. (專家認為這些歷史文物是無價之寶"
+    "pos": "sent.",
+    "meaning": "是的，它們擁有極高的文化價值",
+    "example": "A: Should we restore the old murals? B: Yes, they hold immense cultural value.",
+    "exampleZh": "A：我們應該修復那些舊壁畫嗎？ B：是的，它們具有極高的文化價值。"
   },
   "MILLIONS OF FANS WILL BE WATCHING IT": {
     "word": "millions of fans will be watching it.",
-    "pos": "phr.",
-    "meaning": "數百萬球迷將會觀看",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "原句：The championship match is expected to be broadcast live globally. (這場冠軍賽預計將在全球進行實況轉播"
+    "pos": "sent.",
+    "meaning": "數百萬球迷／觀眾將會觀看",
+    "example": "The championship final airs live tonight, and millions of fans will be watching it.",
+    "exampleZh": "冠軍決賽今晚現場轉播，數百萬球迷都將鎖定收看。"
   },
   "HAS BEEN ASSESSING": {
     "word": "has been assessing",
@@ -205473,9 +205461,9 @@
   "TO BE DRIVEN": {
     "word": "to be driven",
     "pos": "phr.",
-    "meaning": "被",
-    "example": "The unprecedented revenue growth is projected to be driven by a new digital infrastructure.",
-    "exampleZh": "繁體中文解說：project (預計) 後方接不定詞 to V，而營收成長是「被」數位基礎設施所驅動，因此需要用不定詞的被動語態 to be p.p."
+    "meaning": "預計由……帶動／驅動（不定詞被動）",
+    "example": "Next year's growth is projected to be driven by renewable energy.",
+    "exampleZh": "明年的成長預計將由再生能源帶動。"
   },
   "TO BE DISTRIBUTED": {
     "word": "to be distributed",
@@ -205543,16 +205531,16 @@
   "TO HAVE BEEN DONATED": {
     "word": "to have been donated",
     "pos": "phr.",
-    "meaning": "被",
-    "example": "The Renaissance masterpiece is rumored to have been donated to the national museum by an anonymous billionaire.",
-    "exampleZh": "繁體中文解說：畫作是「被」捐贈，且由上下文得知捐贈動作應已發生，因此在 is rumored (被謠傳) 後方使用完成式被動 to have been donated"
+    "meaning": "據傳已獲捐贈（完成不定詞被動）",
+    "example": "The painting is believed to have been donated to the museum anonymously.",
+    "exampleZh": "據信這幅畫作是匿名捐贈給博物館的。"
   },
   "SINCE I HIT THAT DEEP POTHOLE YESTERDAY": {
     "word": "since i hit that deep pothole yesterday.",
     "pos": "phr.",
-    "meaning": "自從我昨天撞到那個深坑洞之後",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "英文：How long has this strange vibration been occurring while you drive? 意思：你開車時出現這種奇怪的震動有多久了？回答 B「自從我昨天撞到那個深坑洞之後」最符合邏輯"
+    "meaning": "從我昨天輾過那個深坑洞起",
+    "example": "My front wheel has sounded odd since I hit that deep pothole yesterday.",
+    "exampleZh": "自從昨天壓到那個深坑洞後，我的前輪就一直發出怪聲。"
   },
   "HAS BEEN EXPLORING": {
     "word": "has been exploring",
@@ -205648,9 +205636,9 @@
   "HAS BEEN MONITORING": {
     "word": "has been monitoring",
     "pos": "phr.",
-    "meaning": "主動",
-    "example": "The hospitality group has been monitoring guest complaints regarding the outdated plumbing for months.",
-    "exampleZh": "for months 點出時間的持續性，需使用現在完成進行式"
+    "meaning": "數月來持續追蹤監測（現在完成進行式）",
+    "example": "The service team has been monitoring guest feedback closely for months.",
+    "exampleZh": "客服團隊幾個月來一直密切追蹤旅客回饋。"
   },
   "HAS BEEN SCANNING": {
     "word": "has been scanning",
@@ -205718,9 +205706,9 @@
   "FOR ABOUT THREE DAYS NOW": {
     "word": "for about three days now.",
     "pos": "phr.",
-    "meaning": "說話者詢問",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "說話者詢問：「How long have you been experiencing these side effects after taking the pills?（你吃完藥後經歷這些副作用有多久了？）」最合理的回應是回答時間長度 (A)"
+    "meaning": "至今大約三天了",
+    "example": "A: How long has the AC been noisy? B: For about three days now.",
+    "exampleZh": "A：冷氣發出噪音多久了？ B：大約三天了。"
   },
   "HAS BEEN REVISING": {
     "word": "has been revising",
@@ -205787,52 +205775,52 @@
   },
   "GREAT I WILL WAIT FOR THEIR CALL": {
     "word": "great, i will wait for their call.",
-    "pos": "phr.",
-    "meaning": "太好了，我會等他們的電話",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "正確答案是 D"
+    "pos": "sent.",
+    "meaning": "太好了，我會等他們的來電",
+    "example": "A: Support promised to contact you by noon. B: Great, I will wait for their call.",
+    "exampleZh": "A：客服答應中午前聯繫你。 B：太好了，我會等他們來電。"
   },
   "WE SHOULD POLITELY ASK HIM TO RESEND IT": {
     "word": "we should politely ask him to resend it.",
-    "pos": "phr.",
-    "meaning": "我們應該有禮貌地請他重新發送",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "正確答案是 B"
+    "pos": "sent.",
+    "meaning": "我們應該禮貌地請他重寄一次",
+    "example": "The file arrived corrupted, so we should politely ask him to resend it.",
+    "exampleZh": "檔案收到的時候損毀了，我們應該禮貌地請他重新寄送。"
   },
   "THAT IS A HUGE RELIEF FOR ALL OF US": {
     "word": "that is a huge relief for all of us.",
-    "pos": "phr.",
-    "meaning": "這對我們所有人來說真是鬆了一口氣",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "正確答案是 B"
+    "pos": "sent.",
+    "meaning": "這讓大家終於鬆了一大口氣",
+    "example": "All missing hikers returned safely; that is a huge relief for all of us.",
+    "exampleZh": "所有失聯的登山客都平安回來了，這讓大家終於鬆了一口氣。"
   },
   "HAS ITS TRAJECTORY CHANGED SIGNIFICANTLY": {
     "word": "has its trajectory changed significantly?",
-    "pos": "phr.",
-    "meaning": "它的行進軌跡有大幅改變嗎？",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "正確答案是 B"
+    "pos": "sent.",
+    "meaning": "確認其軌跡是否大幅改變",
+    "example": "Weather stations keep checking whether the storm's trajectory has changed significantly.",
+    "exampleZh": "氣象站持續監測這場風暴的行進軌跡是否明顯改變。"
   },
   "YES IT IS FAR MORE SEVERE THAN PREDICTED": {
     "word": "yes, it is far more severe than predicted.",
-    "pos": "phr.",
-    "meaning": "對，它比預期的要嚴重得多",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "正確答案是 D"
+    "pos": "sent.",
+    "meaning": "是的，情況比預期的嚴重得多",
+    "example": "A: Is the drought affecting harvests? B: Yes, it is far more severe than predicted.",
+    "exampleZh": "A：乾旱有影響收成嗎？ B：有的，比原先預測的嚴重得多。"
   },
   "I AGREE IT WAS DISMISSED FAR TOO QUICKLY": {
     "word": "i agree; it was dismissed far too quickly.",
-    "pos": "phr.",
-    "meaning": "我同意；它被駁回得太快了",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "正確答案是 B"
+    "pos": "sent.",
+    "meaning": "我同意，那項提案／意見被駁回得太倉促了",
+    "example": "A: Her safety concern deserved a proper review. B: I agree; it was dismissed far too quickly.",
+    "exampleZh": "A：她的安全疑慮本來應該獲得完整審查。 B：我同意，那項意見太快就被駁回了。"
   },
   "YES OTHERWISE WE WONT REACH AN AGREEMENT": {
     "word": "yes, otherwise we won't reach an agreement.",
-    "pos": "phr.",
-    "meaning": "對，否則我們將無法達成協議",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "正確答案是 D"
+    "pos": "sent.",
+    "meaning": "是的，否則雙方無法達成協議",
+    "example": "A: Should we compromise on delivery timing? B: Yes, otherwise we won't reach an agreement.",
+    "exampleZh": "A：我們要在交貨時程上各退一步嗎？ B：要，否則雙方達不成協議。"
   },
   "HAVE BEEN ENFORCING": {
     "word": "have been enforcing",
@@ -206025,24 +206013,24 @@
   },
   "YES WE SHOULD PROBABLY SUBMIT MORE PROOF": {
     "word": "yes, we should probably submit more proof.",
-    "pos": "phr.",
-    "meaning": "對，我們可能應該提交更多證明",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "原句：他們一定是因為證據不足而拒絕了申請"
+    "pos": "sent.",
+    "meaning": "是的，我們或許該補充更多證明文件",
+    "example": "A: Will this single receipt satisfy the auditor? B: Yes, we should probably submit more proof.",
+    "exampleZh": "A：光這張收據能讓稽核通過嗎？ B：對，我們最好還是補交更多證明。"
   },
   "I AGREE TRAFFIC WAS BACKED UP FOR MILES": {
     "word": "i agree. traffic was backed up for miles.",
-    "pos": "phr.",
-    "meaning": "我同意。車流回堵了好幾英里",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "原句：通勤者今天早上一定對突如其來的道路封閉感到沮喪"
+    "pos": "sent.",
+    "meaning": "我同意，車流當時回堵了好幾英里",
+    "example": "A: The highway repair caused a massive delay. B: I agree. Traffic was backed up for miles.",
+    "exampleZh": "A：高速公路施工造成大塞車。 B：我同意，車陣當時回堵了好幾英里。"
   },
   "I HOPE THEY APPROVE THE PERMITS QUICKLY": {
     "word": "i hope they approve the permits quickly.",
-    "pos": "phr.",
-    "meaning": "我希望他們能趕快批准許可",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "原句：建築圖紙正在由城市的區劃委員會評估"
+    "pos": "sent.",
+    "meaning": "我希望相關許可證能盡快核准",
+    "example": "Everything is ready on site; I hope they approve the permits quickly.",
+    "exampleZh": "現場一切都已備妥，我希望他們能盡快核發許可證。"
   },
   "WILL HAVE WELCOMED": {
     "word": "will have welcomed",
@@ -206270,10 +206258,10 @@
   },
   "YES HIS AGILITY HERE IS TRULY UNMATCHED": {
     "word": "yes, his agility here is truly unmatched.",
-    "pos": "phr.",
-    "meaning": "是的，他在這裡的敏捷度真的無人能及",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "原句：The reigning champion is perceived to be unbeatable on this specific terrain. (這位衛冕冠軍在這種特定的地形上被認為是不可戰勝的"
+    "pos": "sent.",
+    "meaning": "是的，他在這方面的敏捷反應無人能及",
+    "example": "A: Did you see him handle three crises at once? B: Yes, his agility here is truly unmatched.",
+    "exampleZh": "A：你有看到他一次處理三個危機嗎？ B：有，他的應變敏捷度真是無人能及。"
   },
   "HAS BEEN CLIMBING": {
     "word": "has been climbing",
@@ -206299,9 +206287,9 @@
   "TO HAVE BEEN PROMPTED": {
     "word": "to have been prompted",
     "pos": "phr.",
-    "meaning": "被",
-    "example": "The sudden closure of the popular bakery chain is rumored to have been prompted by a severe pest infestation in their central kitchen.",
-    "exampleZh": "關店謠傳是「被」嚴重的蟲害所引起的"
+    "meaning": "據傳是由……所促使／引發（完成不定詞被動）",
+    "example": "The early recall appears to have been prompted by a battery safety test.",
+    "exampleZh": "這次提前召回似乎是由電池安全測試結果所促使。"
   },
   "THEY SECRETLY RECORD USERS": {
     "word": "they secretly record users.",

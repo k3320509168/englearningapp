@@ -3170,6 +3170,7 @@ html[data-reduce-motion] .wheel-bulbs i { animation: none !important; }
   text-align: left;
 }
 .hud-stage small { white-space: nowrap; }
+.hud-stage .hud-region-total { color: var(--muted); opacity: 0.8; margin-left: 4px; font-size: 10px; }
 .hud-tools { justify-content: flex-end; }
 .hud-top .btn-small { min-width: 44px; min-height: 44px; }
 @media (max-width: 560px) {
@@ -3252,6 +3253,24 @@ html[data-reduce-motion] .wheel-bulbs i { animation: none !important; }
   .is-battle .lesson-word { font-size: clamp(26px, 6vw, 34px); }
   .is-battle .lesson-meaning { font-size: 18px; }
   .is-battle .lesson .check { font-size: 13px; line-height: 1.35; padding-bottom: 4px; }
+  /* 手機打倒怪物後，結算卡在下方視區置中放大，不留大片空白 */
+  .is-battle .hud > .result:not(.summary) {
+    margin-block: auto;
+    padding: 24px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .is-battle .hud > .result:not(.summary) .result-title {
+    margin-bottom: 4px;
+    font-size: 24px;
+  }
+  .is-battle .hud > .result:not(.summary) > .btn {
+    min-width: 210px;
+    min-height: 48px;
+    font-size: 18px;
+  }
 }
 @media (max-width: 560px) {
   .is-battle .hud-top { row-gap: 4px; }
@@ -3291,9 +3310,25 @@ html[data-reduce-motion] .wheel-bulbs i { animation: none !important; }
   html[data-text-scale="large"] .is-battle:has(.vkbd) .game-canvas { max-width: none; }
   .is-battle .vkbd-key { min-height: 44px; }
 }
-.is-battle .answer-panel .options { flex: 1 0 auto; align-content: stretch; }
+.is-battle .answer-panel .options { flex: 0 0 auto; align-content: start; }
 @media (min-width: 1000px) {
-  .is-battle .option-btn { font-size: 18px; line-height: 1.4; }
+  .is-battle .answer-panel {
+    justify-content: safe center;
+    gap: 14px;
+  }
+  .is-battle .question-copy {
+    font-size: clamp(20px, 1.35vw, 25px);
+    line-height: 1.5;
+  }
+  .is-battle .answer-panel .options {
+    gap: 12px;
+  }
+  .is-battle .option-btn {
+    font-size: clamp(19px, 1.3vw, 23px);
+    line-height: 1.4;
+    min-height: 64px;
+    padding: 14px 18px;
+  }
 }
 @media (max-width: 560px) and (min-height: 601px) {
   /* 長篇閱讀多留幾行題文；不壓縮答案字級或點擊範圍。 */

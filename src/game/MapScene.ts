@@ -60,10 +60,13 @@ export default class MapScene extends Phaser.Scene {
       }
     }
 
+    const compact = typeof window !== 'undefined' && window.innerWidth <= 640;
+    const focusIdx = Math.min(unlockedIndex, REGIONS.length - 1);
+
     REGIONS.forEach((region, index) => {
       const { x, y } = NODES[index];
       const locked = index > unlockedIndex;
-      const current = index === unlockedIndex;
+      const current = index === focusIdx;
 
       this.add.image(x, y + 4, 'pedestal').setOrigin(0.5, 0).setScale(5);
       const flagScale = current ? 5.8 : 5;
@@ -80,12 +83,24 @@ export default class MapScene extends Phaser.Scene {
       }
       if (locked) this.add.image(x + 14, y - 36, 'lock').setScale(4);
 
-      // 區域名稱字體：目前區域金色放大加陰影、已通關清爽亮藍、未解鎖暗色
-      const nameColor = locked ? '#64748b' : current ? '#ffd15c' : '#38bdf8';
-      const nameSize = current ? 16 : 14;
-      const nameText = this.add.text(x, y + 50, region.name, textStyle(nameSize, nameColor)).setOrigin(0.5);
-      if (current) {
-        nameText.setShadow(0, 2, '#0b0d1e', 3, true, true);
+      // 手機（<=640px）窄畫布縮放後小字會糊成一團，改只清楚標示目前區域（大字＋高對比底框）；桌機保留全區交錯標示。
+      if (!compact || current) {
+        const nameColor = locked ? '#94a3b8' : current ? '#ffd15c' : '#7dd3fc';
+        const nameSize = compact ? 24 : current ? 20 : 15;
+        const labelX = compact ? Phaser.Math.Clamp(x, 86, width - 86) : x;
+        const labelY = compact ? y + 54 : y + (current ? 52 : index % 2 === 0 ? 54 : 42);
+        const nameText = this.add.text(labelX, labelY, region.name, textStyle(nameSize, nameColor, current ? 5 : 3))
+          .setOrigin(0.5)
+          .setDepth(current ? 5 : 2);
+        if (current) {
+          const padX = compact ? 14 : 10;
+          const padY = compact ? 6 : 4;
+          this.add.rectangle(labelX, labelY, nameText.width + padX * 2, nameText.height + padY * 2, 0x0d0b1a, 0.84)
+            .setStrokeStyle(2, 0xffd15c, 0.95)
+            .setOrigin(0.5)
+            .setDepth(4);
+          nameText.setShadow(0, 2, '#0b0d1e', 3, true, true);
+        }
       }
 
       if (current) {

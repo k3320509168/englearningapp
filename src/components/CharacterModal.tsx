@@ -99,6 +99,7 @@ export default function CharacterModal() {
                   key={c.id}
                   role="radio"
                   aria-checked={draft.classId === c.id}
+                  aria-label={c.name}
                   className={`class-card ${draft.classId === c.id ? 'is-selected' : ''}`}
                   onMouseDown={keepFocus}
                   onClick={() => update({ classId: c.id })}
@@ -141,6 +142,7 @@ export default function CharacterModal() {
                     key={g}
                     role="radio"
                     aria-checked={draft.gender === g}
+                    aria-label={g === 'male' ? '男' : '女'}
                     className={draft.gender === g ? 'is-selected' : ''}
                     onMouseDown={keepFocus}
                     onClick={() => update({ gender: g })}

@@ -1,9 +1,15 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import type { Question } from '../src/game/types';
+import type { Question, VocabEntry } from '../src/game/types';
 
 // 補充正式區域題庫的結構與靜態品質規則。語意、答案合理性與分級由內容審核處理。
+
+const TEMPLATE_VOCAB_EX_RE = /frequently used in practical English|commonly used in everyday English|important expression in English|useful English (?:word|phrase|expression)|This example demonstrates|focus on the usage of|is a useful word|in daily communication|^The word is |🎧|空格中應填入|最適合的回應是/i;
+const TEMPLATE_VOCAB_CORE_RE = /frequently used in practical English|commonly used in everyday English|important expression in English|useful English (?:word|phrase|expression)|This example demonstrates|focus on the usage of|is a useful word|in daily communication|^The word is /i;
+const CJK_LEAD_EX_RE = /^[\u4e00-\u9fff「『（【]/;
+const QUESTION_VOCAB_MEANING_RE = /[?？]|是什麼|怎麼說|怎麼拼|如何表達|什麼意思/;
+const QUIZ_META_VOCAB_MEANING_RE = /此題測試|測試.*理解|空格中|最適合的回應|聽力原文|繁體中文解說|^選\s*[A-D]$|^(?:的|引|被|有|示|標|稱|真|球|出|單數|主動|被動)$/;
 
 const META_LEAK_RE = /\bWait\s*,|\b(?:incorrect based on|loop pattern|assign ans|must be chosen|Oops)\b|選項調整|為符合順序|此處答案為|FIXME|TODO/i;
 const DUP_WORD_RE = /\b([A-Za-z]{2,})\s+\1\b/gi;
@@ -141,6 +147,47 @@ export function auditQuestion(q: Question, loc: string, options: AuditOptions = 
   return errors;
 }
 
+export interface VocabAuditOptions {
+  checkMeaning?: boolean;
+  coreTemplateOnly?: boolean;
+}
+
+export function auditVocabEntry(key: string, entry: VocabEntry, loc: string, options: VocabAuditOptions = {}): string[] {
+  const { checkMeaning = true, coreTemplateOnly = false } = options;
+  const errors: string[] = [];
+  const checkExample = (ex: string | undefined, tag: string) => {
+    if (!ex) return;
+    if (coreTemplateOnly) {
+      if (TEMPLATE_VOCAB_CORE_RE.test(ex)) {
+        errors.push(`${loc} (${tag}): 詞庫例句含機械範本 -> ${ex.slice(0, 60)}`);
+      }
+      return;
+    }
+    if (TEMPLATE_VOCAB_EX_RE.test(ex) || CJK_LEAD_EX_RE.test(ex.trim())) {
+      errors.push(`${loc} (${tag}): 詞庫例句含機械範本或題幹殘留 -> ${ex.slice(0, 60)}`);
+    }
+  };
+  const checkMeaningText = (m: string | undefined, tag: string) => {
+    if (!checkMeaning || !m) return;
+    const trimmed = m.trim();
+    if (QUESTION_VOCAB_MEANING_RE.test(trimmed)) {
+      errors.push(`${loc} (${tag}): 詞庫字義為問句而非釋義 -> ${trimmed}`);
+    } else if (QUIZ_META_VOCAB_MEANING_RE.test(trimmed)) {
+      errors.push(`${loc} (${tag}): 詞庫字義含題庫註記或截斷殘字 -> ${trimmed}`);
+    }
+  };
+
+  checkExample(entry.example, 'example');
+  checkMeaningText(entry.meaning, `meaning:${key}`);
+  for (const [si, sense] of (entry.senses ?? []).entries()) {
+    checkMeaningText(sense.meaning, `senses[${si}].meaning`);
+    for (const [ei, ex] of (sense.examples ?? []).entries()) {
+      checkExample(ex.en, `senses[${si}].examples[${ei}].en`);
+    }
+  }
+  return errors;
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   console.log('=== 正式區域與診斷題庫結構檢查 ===');
   let totalCount = 0;
@@ -182,6 +229,32 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   }
 
   console.log(`已檢查 ${totalCount} 道正式區域題目，以及 ${diagCount} 道診斷測驗題目。`);
+
+  // 檢查全九區詞庫（vocab-r0..vocab-r8）：禁止機械範本例句、問句字義與題庫殘留；另掃描 generated-vocab 的機械範本例句。
+  let vocabCount = 0;
+  for (let r = 0; r <= 8; r++) {
+    const vp = `src/game/questions/bank/vocab-r${r}.json`;
+    try {
+      const vocab = JSON.parse(readFileSync(vp, 'utf-8')) as Record<string, VocabEntry>;
+      for (const [key, entry] of Object.entries(vocab)) {
+        vocabCount++;
+        errors.push(...auditVocabEntry(key, entry, `vocab-r${r}[${key}]`));
+      }
+    } catch (e: unknown) {
+      errors.push(`vocab-r${r}: 無法讀取詞庫檔案 ${e instanceof Error ? e.message : String(e)}`);
+    }
+  }
+  try {
+    const gv = JSON.parse(readFileSync('src/game/questions/generated-vocab.json', 'utf-8')) as Record<string, VocabEntry>;
+    for (const [key, entry] of Object.entries(gv)) {
+      vocabCount++;
+      errors.push(...auditVocabEntry(key, entry, `generated-vocab[${key}]`, { checkMeaning: false, coreTemplateOnly: true }));
+    }
+  } catch (e: unknown) {
+    errors.push(`generated-vocab: 無法讀取詞庫檔案 ${e instanceof Error ? e.message : String(e)}`);
+  }
+
+  console.log(`已檢查 ${vocabCount} 筆詞庫條目（vocab-r0..r8 與 generated-vocab）。`);
   console.log(`發現重大錯誤: ${errors.length} 項`);
 
   if (errors.length > 0) {

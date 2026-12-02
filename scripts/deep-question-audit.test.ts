@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { auditQuestion } from './deep-question-audit';
-import type { Question } from '../src/game/types';
+import { auditQuestion, auditVocabEntry } from './deep-question-audit';
+import type { Question, VocabEntry } from '../src/game/types';
 
 describe('deep-question-audit rules', () => {
   const baseChoice: Question = {
@@ -77,5 +77,33 @@ describe('deep-question-audit rules', () => {
       auditQuestion(diagMissingChoiceExplain, 'diag-choice-no-explain', { requireExplain: diagMissingChoiceExplain.type === 'choice' })
         .some(e => e.includes('缺少 explain 解析')),
     ).toBe(true);
+  });
+
+  it('catches template examples, prompt-leaked examples, and question meanings in vocab entries', () => {
+    const clean: VocabEntry = {
+      pos: 'num.',
+      meaning: '數字 2；兩個',
+      example: 'She has two brothers.',
+      exampleZh: '她有兩個哥哥。',
+    };
+    expect(auditVocabEntry('TWO', clean, 'vocab-clean')).toEqual([]);
+
+    const tpl: VocabEntry = {
+      ...clean,
+      meaning: '數字 2 的英文是什麼？',
+      example: 'The phrase "two" is frequently used in practical English communication.',
+    };
+    const errs = auditVocabEntry('TWO', tpl, 'vocab-tpl');
+    expect(errs.some(e => e.includes('機械範本'))).toBe(true);
+    expect(errs.some(e => e.includes('問句而非釋義'))).toBe(true);
+
+    const promptLeak: VocabEntry = {
+      ...clean,
+      meaning: '此題測試短文理解',
+      example: '🎧 聽到這句話，最適合的回應是？',
+    };
+    const leakErrs = auditVocabEntry('DRIVE', promptLeak, 'vocab-leak');
+    expect(leakErrs.some(e => e.includes('機械範本'))).toBe(true);
+    expect(leakErrs.some(e => e.includes('題庫註記'))).toBe(true);
   });
 });

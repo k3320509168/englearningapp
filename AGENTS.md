@@ -11,26 +11,30 @@ GitHub：`k3320509168/englearningapp`；`main` 會由 GitHub Actions 自動部�
 - **上下文快滿時自己壓縮**（Claude `/compact`；Codex、Antigravity 完成任務後接近極限也要壓縮或開新對話，並先把進度寫進文件）。
 - 目前進度、決策、任務佇列：**`docs/PM_STATUS.md`**（開工必讀）。
 
+## 現行分工（2026-11-28 更新）
+- **Antigravity 是主要程式建構者**：負責實作、修正、回歸測試，以及在自己的工作樹（`/Users/dzzz/agy-worktrees/EngGame`）與分支（目前整合目標 `agy/round5`）完成後合併推送。
+- **Codex 是顧問**：負責技術方案、問題分析、程式審查與獨立驗收（只讀審查）。
+- 分工細節與交接進度見 **`docs/PM_STATUS.md`** 與 **`docs/COLLAB.md`**（開工必讀）。
+
 ## 一定要遵守
 - **一律用繁體中文回覆**，專業術語保留英文。
-- **不准 push 到 `main`、不准部署**，除非使用者明確同意。功能都在分支上做（目前是 `feat/round4`）。
+- **不准 push 到 `main`、不准部署**，除非使用者明確同意。功能都在分支上做（目前是 `agy/round5`）。
 - **不碰金鑰**（`GEMINI_API_KEY`、Supabase 金鑰等）：不讀、不貼、不寫進檔案；需要時請使用者自己輸入。不替使用者登入任何帳號。
 - 上線前一定先在本地 `npm run dev` 實際玩過、測試全過，再由使用者決定是否合併 main。
-- commit 前跑：`npx tsc -b`、`npx vitest run`、`npx eslint src --quiet`。commit 訊息用中文、`feat:`／`fix:`／`docs:` 前綴。
-- 不要兩個人（或兩個 AI）同時改同一個分支。
+- commit 前跑：`npx tsc -b`、`npx vitest run`、`npm run lint`。commit 訊息描述實際改動內容，用中文、`feat:`／`fix:`／`docs:` 前綴，不用誇張字眼。
+- 不要兩個人（或兩個 AI）同時改同一個資料夾或同一個分支；Antigravity 請於 `/Users/dzzz/agy-worktrees/EngGame` 修改，測試完成再合併。
 
 ## 設計原則（使用者定的，最重要）
 - **好玩第一、爽度第二、英文第三。** 英文是讓角色變強、打關更輕鬆的捷徑，遊戲要給人「大方」的感覺。
 - 目標：玩到 C1 區的玩家，英文至少 B2～B2+。
-- 工作方式：細節由 AI 和 Gemini 討論後直接決定；只有大改動、影響整體平衡、明顯不合理或和使用者指令衝突時，才回來問使用者。
-- **分工（2026-10-31）**：Claude 是主要製作者（決策、整合、程式、測試）；ChatGPT（對話「ENG RPG遊戲」）是同事，多外包給它：發想、深入研究、寫題庫與劇本、分析程式問題，並依工作挑合適的模型。
-- **Claude × Codex 協作看板：`docs/COLLAB.md`（分工、檔案負責人、任務、留言板；兩邊開工前都要讀）。**
-- **開發日記與目前有效的最高原則：`docs/DEV_LOG.md`（接手第一份要讀的；「必要的內容」優先於其他文件）。**
+- 工作方式：細節由 AI 討論後直接決定；只有大改動、影響整體平衡、明顯不合理或和使用者指令衝突時，才回來問使用者。
+- **（歷史分工紀錄）** 2026-10-31～11-01 曾由 Claude 當 PM、Codex 主工程師、Antigravity 負責內容與測試、ChatGPT 協助發想與分析；現已由上方 **2026-11-28 最新分工** 取代。
+- **協作看板：`docs/COLLAB.md`（任務紀錄與留言板；開工前先讀）。**
+- **開發日記與目前有效的最高原則：`docs/DEV_LOG.md`。**
 - 完整設計與完成狀態：**`docs/ROUND4_DESIGN.md`**。
-- **三方 AI 分工（2026-11-01）**：Claude 是 PM，Codex 是主工程師，Antigravity（Gemini）負責內容與測試。分工、模型與派工流程見 **`docs/TEAM.md`**，三方開工前都要先讀。
 
 ## 協作方式（給使用者看的白話版）
-- **commit**＝存檔點；**分支**＝工作副本（`main` 是正式版，改了會自動更新網站；`feat/round4` 是第四輪的工作副本，網站看不到）；**push**＝上傳到 GitHub；**clone**＝從 GitHub 下載整個專案；**pull**＝下載別人新推上去的進度。
+- **commit**＝存檔點；**分支**＝工作副本（`main` 是正式版，改了會自動更新網站；`agy/round5` 是目前第五輪開發分支，網站看不到）；**push**＝上傳到 GitHub；**clone**＝從 GitHub 下載整個專案；**pull**＝下載別人新推上去的進度。
 - 程式碼、題庫（`src/game/questions/bank/`）、本文件、設計文件都在 GitHub 上，**不用另外打包**。
 - 不在 GitHub 上的：`D:\Game_q_storege`（出題原始檔備份，題目都已匯入 repo，只有 `pending\` 是還沒審的題目，要的話自己壓縮帶過去）、Claude 記憶檔（重點已寫進本文件）、`node_modules`（`npm install` 會重新產生）。
 - 換手流程：舊電腦 commit → push；新電腦 pull（或第一次 clone）→ 做事 → commit → push。**同一時間只讓一台電腦／一個人改同一個分支。**
@@ -46,11 +50,11 @@ GitHub：`k3320509168/englearningapp`；`main` 會由 GitHub Actions 自動部�
    cd ~
    git clone https://github.com/k3320509168/englearningapp.git
    cd englearningapp
-   git checkout feat/round4
+   git checkout agy/round5
    npm install
    ```
    第一次 push 時 GitHub 會要求登入：建議裝 GitHub Desktop 或 `brew install gh` 再 `gh auth login`，由使用者自己登入。
-3. 確認能跑：`npx vitest run`（應該全過）、`npm run dev`，瀏覽器開 http://localhost:5173/englearningapp/ 。
+3. 確認能跑：`npx vitest run`、`npm run dev`，瀏覽器開 http://localhost:5173/englearningapp/ 。
 4. 安裝 Claude 桌面 App（或 `npm install -g @anthropic-ai/claude-code`），登入帳號，打開 `englearningapp` 資料夾，第一句說：「讀 AGENTS.md 和 docs/ROUND4_DESIGN.md，接著做下一步」。
 5. 要繼續用 Gemini 出題：Chrome 安裝 Claude in Chrome 擴充功能、登入 Gemini，並在 Chrome 設定允許 `gemini.google.com` 自動下載多個檔案。
 6. 之後每次開工前先 `git pull`，收工前 commit 並 push。
@@ -64,9 +68,9 @@ Mac 相容性：遊戲本身、測試、`chat-batch.ts`、`review-batch.ts` 都�
 npm install
 npm run dev                  # 本地預覽 http://localhost:5173/englearningapp/
 npx tsc -b                   # 型別檢查
-npx vitest run               # 測試（目前 283 個全過）
-npx eslint src --quiet
-npm run validate:questions   # 題庫格式檢查
+npx vitest run               # 單元與整合測試（目前 74 檔 / 609 項；見 docs/PM_STATUS.md 最新統計）
+npm run lint                 # ESLint 與題庫／詞庫靜態檢查
+npm run validate:questions   # 題庫格式檢查（15,865 題）
 ```
 
 ## 程式地圖
@@ -114,37 +118,25 @@ npm run validate:questions   # 題庫格式檢查
 - B2+：聽 550/540、說 365/360、讀 499/540、寫 347/360；C1、C2：0。已審 160 題（10-31 起新增的題目還沒審）。
 - 2026-11-01：移除 332 題「閱讀題 desc 只有說明、沒有英文句子」的壞題（所以各區閱讀變少，要補回）；匯入時已自動擋下這種題目（questionPipeline.ts 的 missingStem）。
 
-<<<<<<< HEAD
-**2026-10-31（Mac）**：困難題 Bonus、Combo 遞減曲線、怪物以英雄為基底、行動條分級、技能 CD／點角色施放、隊伍拖拉。細節見 `docs/ROUND4_DESIGN.md` 第 11 節。專案放在 exFAT 外接碟時 macOS 會產生 `._*` 檔，vitest／eslint 會讀到而報錯，先跑 `dot_clean -m .`。
+**2026-10-31（Mac 歷史紀錄）**：困難題 Bonus、Combo 遞減曲線、怪物以英雄為基底、行動條分級、技能 CD／點角色施放、隊伍拖拉。細節見 `docs/ROUND4_DESIGN.md` 第 11 節。專案放在 exFAT 外接碟時 macOS 會產生 `._*` 檔，vitest／eslint 會讀到而報錯，先跑 `dot_clean -m .`。
 
-**2026-10-31 第二批（Mac）**：關卡改成每張 20 小關（1-15 小 BOSS、1-20 大 BOSS）＋獨立區域魔王、各區 5～9 張；最低答題數與終結連擊；取消連擊破甲與 combo 上限，streak 判三星／首領技能／金幣；新手第 1 張上手規格；大 BOSS 平衡、連敗援助、失敗診斷；發音卡死偵測與修正。規格與討論：`docs/STAGE_PLAN.md`（和 ChatGPT「ENG RPG遊戲」六輪討論）、`docs/GEMINI_DISCUSSION.md`。尚未做：知識點跨日排題、守門人封印與區域試煉、12 種 BOSS 機制模組。
+**2026-10-31 第二批（Mac）**：關卡改成每張 20 小關（1-15 小 BOSS、1-20 大 BOSS）＋獨立區域魔王、各區 5～9 張；最低答題數與終結連擊；取消連擊破甲與 combo 上限，streak 判三星／首領技能／金幣；新手第 1 張上手規格；大 BOSS 平衡、連敗援助、失敗診斷；發音卡死偵測與修正。規格與討論：`docs/STAGE_PLAN.md`（和 ChatGPT「ENG RPG遊戲」六輪討論）、`docs/GEMINI_DISCUSSION.md`。
 
-**2026-10-31 第三批（Mac）**：知識點追蹤與跨日排題（`src/game/knowledge.ts`，存檔 v17）、守門人封印＋區域試煉（打倒區域魔王後要通過試煉才開下一區，取代舊的「守門試煉 8/10」）、新手 1-4 技能／1-5 召喚引導、測驗的聽力題自動播放與口說題麥克風。修了一個舊 bug：新玩家沒有存檔時被當成舊玩家（`tutorialDone`、全部提示已看過），新手提示和第一次困難題 ×2 都不會出現。開發模式下 `window.__battle`／`__save`／`__ui` 可在主控台操作 store。eslint／vitest 已設定忽略 `._*`。細節見 `docs/STAGE_PLAN.md` 第 8 節。
+**2026-10-31 第三批（Mac）**：知識點追蹤與跨日排題（`src/game/knowledge.ts`，存檔 v17）、守門人封印＋區域試煉（打倒區域魔王後要通過試煉才開下一區，取代舊的「守門試煉 8/10」）、新手 1-4 技能／1-5 召喚引導、測驗的聽力題自動播放與口說題麥克風。開發模式下 `window.__battle`／`__save`／`__ui` 可在主控台操作 store。eslint／vitest 已設定忽略 `._*`。細節見 `docs/STAGE_PLAN.md` 第 8 節。
 
-**2026-10-31 第四批（Mac）**：文法標籤（`src/game/grammar.ts`、`scripts/tag-grammar.ts`；A1 核心十個考點各 ≥ 6 題，封印加上文法條件）、BOSS 機制模組 M01～M12（`src/game/bossMods.ts`，照 ChatGPT 第八輪分配表）。規格在 `docs/STAGE_PLAN.md` 第 10、11 節。新題目要標文法時：`npx tsx scripts/tag-grammar.ts --region N --write`，逐題確認後把 `grammarReview` 從 pending 改成 approved（或 rejected）。
+**2026-10-31 第四批（Mac）**：文法標籤（`src/game/grammar.ts`、`scripts/tag-grammar.ts`；A1 核心十個考點各 ≥ 6 題，封印加上文法條件）、BOSS 機制模組 M01～M12（`src/game/bossMods.ts`）。規格在 `docs/STAGE_PLAN.md` 第 10、11 節。
 
-**2026-10-31 第五批（Mac）**：戰鬥平衡 v0.9——正確率 90%、不穿裝備就能過關；裝備與轉職是讓英文差一點的玩家也能過的加分。怪物基準、行動條、後期首領、炎魔炸彈、沉默君王封印都有調整，模擬結果在 `docs/STAGE_PLAN.md` 第 12 節。
+**2026-10-31 第五～六批（Mac）**：戰鬥平衡校準、發音不再打斷、口說辨識持續收音、獎勵轉盤、英雄畫面重設計、等級 200 與主角換職業（細節見 `docs/STAGE_PLAN.md` 第 12～15 節）。
 
-**2026-10-31 第六批（Mac，進行中）**：發音不再打斷（Mac Chrome 打斷發音會讓整個瀏覽器卡死）、口說辨識持續收音、獎勵轉盤（第 13 節）、英雄畫面重設計（第 14 節）、等級 200 與主角換職業（第 15 節 P0）。專武、副本獎勵、前置區域「初始逃亡之地」與故事強化（第 15、16 節）還沒做。
+**2026-10-31 第七批（Mac）**：劇情對話框改版、A2／A2+ 劇本與 BOSS 登場台詞、前置區域「失語邊境」（關卡代號 `PRE`，1 張 × 10 關）、自適應程度測驗（`placementTest.ts`、`diag.json`）。
 
-**2026-10-31 第七批（Mac）**：劇情對話框改版（底部像素對話框、打字機）、A2／A2+ 劇本與 BOSS 登場台詞、前置區域「失語邊境」（關卡代號 `PRE`，1 張 × 10 關，新手教學都搬過去，A1 改成正式規則、推薦 Lv5～20，存檔 v19 `prologueDone`）、自適應程度測驗 v1.6（`placementTest.ts`、診斷題 `diag.json` 九級各 22 題、跳級臨時戰力 `placement`）。ChatGPT 是同事：題庫、劇本、規格都外包給它（附件上傳專案文件讓它掌握狀況），Claude 審核整合。
-
-**2026-11-01 第八批（Mac）**：ChatGPT 第二十一輪（`docs/gpt/round21.md`）：Combo 0～100 萬 12 階招式＋七屬性特效、首領處決與追擊加成題（`execute.ts`）、轉職改 Lv30／80／150、十區與 BOSS 音樂（`musicData.ts`）、轉盤／地圖下方／設定／劇情回顧／召喚分頁改版。規格整理在 `docs/STAGE_PLAN.md` 第 18 節。
+**2026-11-01 第八批（Mac）**：Combo 0～100 萬 12 階招式＋七屬性特效、首領處決與追擊加成題（`execute.ts`）、轉職改 Lv30／80／150、十區與 BOSS 音樂（`musicData.ts`）、轉盤／地圖下方／設定／劇情回顧／召喚分頁改版。規格整理在 `docs/STAGE_PLAN.md` 第 18 節。
 
 ## 下一步
-**完整任務清單在 `docs/TASKS.md`（2026-10-31 整理），照清單做、做完打勾。** 以下是較早的紀錄：
+目前最新版本進度與待驗收項目（含實機與人工項目）集中記錄於 **`docs/PM_STATUS.md`** 與 **`docs/QA_EXECUTION_QUEUE.md`**；歷史任務清單見 `docs/TASKS.md`。
 
-### 舊的下一步（2026-10-29）
-1. commit 行動條系統（如果還沒）。
-2. 請 Gemini（Pro）審查整套敵我攻擊機制，調數值：出手頻率、傷害、僧侶治療量、技能使用率、緊張感但不會一下就輸。改完跑測試並本地實玩。
-3. 繼續出題、審題；處理 `D:\Game_q_storege\pending`。
-4. 下一輪：無盡之塔、世界王突襲（語音詠唱）、英雄真名短篇故事、錯誤選項動態抽換。
-=======
-## 下一步（照順序）
-1. 請 Gemini（Pro）審查整套敵我攻擊機制，調數值：出手頻率、傷害、僧侶治療量、技能使用率、緊張感但不會一下就輸。改完跑測試並本地實玩。
-2. 繼續出題、審題；處理 `D:\Game_q_storege\pending`。
-3. 下一輪：無盡之塔、世界王突襲（語音詠唱）、英雄真名短篇故事、錯誤選項動態抽換。
->>>>>>> origin/feat/round4
+1. 上線前由製作人親自實測手機實機觸控與 Safari（含語音／WebSpeech）、真人麥克風收音，以及真實 Supabase 跨裝置同步與 RLS。
+2. 新題目與字卡一律通過 `npm run lint`（含 `deep-question-audit.ts`）與 `npm run validate:questions`。
 
 ## Gemini 聊天室出題流程（需要 Claude in Chrome；Codex 做不到，要人工或改用付費 API）
 - 第一則：`npx tsx scripts/chat-batch.ts prompt --level L --skill S --count 50 --out <暫存>/p.txt`，在 Gemini 頁面插入隱藏 `<input type=file id=__up>` 上傳該檔、讀出文字貼進輸入框送出（要確認對話數真的增加）。

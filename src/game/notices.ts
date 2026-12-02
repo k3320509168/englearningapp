@@ -105,10 +105,15 @@ export function continueTarget(s: Pick<NoticeInput, 'unlockedIndex' | 'prologueD
 export type NextStepAction = 'daily' | 'growth' | 'summon' | 'heroes' | 'review' | 'continue';
 export interface NextStep { icon: string; text: string; action: NextStepAction }
 
-export function nextStep(n: Notices): NextStep {
+export function nextStep(n: Notices, target?: Pick<ContinueTarget, 'kind'> & { stage?: number }): NextStep {
+  // 還沒打過失語邊境第 1 關（P-1）的新玩家：先把注意力指向主線首關，不要一開始就催著去召喚，也避免與「踏上征途」按鈕撞名。
+  if (target?.kind === 'prologue' && target.stage === 0) {
+    return { icon: '⚔️', text: '先挑戰主線第一關「失語邊境 P-1」（點此或上方主按鈕出發）', action: 'continue' };
+  }
+  const preSummonOnboard = target?.kind === 'prologue' && (target.stage ?? 0) <= 4;
   if (n.daily) return { icon: '🎁', text: '有每日獎勵可以領取', action: 'daily' };
   if (n.classAdvance) return { icon: '✨', text: '你可以轉職了！選擇新的職業路線', action: 'growth' };
-  if (n.summon) return { icon: '🔮', text: '召喚券夠十連了，去召喚新英雄', action: 'summon' };
+  if (n.summon && !preSummonOnboard) return { icon: '🔮', text: '召喚券夠十連了，去召喚新英雄', action: 'summon' };
   if (n.forge) return { icon: '⚒️', text: '材料夠了，可以鍛造新裝備', action: 'growth' };
   if (n.gradeUp) return { icon: '★', text: '有同名裝備，可以幫身上的裝備升品階', action: 'growth' };
   if (n.tierUp) return { icon: '🌟', text: '有英雄可以升品階了', action: 'heroes' };

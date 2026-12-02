@@ -35,7 +35,11 @@ export function beginLevel(levelKey: string, fromStage?: number) {
 
   const start = () => useBattleStore.getState().startLevel(levelKey, voiceTransform(), fromStage);
   const region = Math.max(0, LEVELS.indexOf(levelKey));
-  const needsBank = levelKey !== PROLOGUE.id && !isBankLoaded(region);
+  // 跨級螺旋抽題會從 0..region-1 抽取前區題目；跳級玩家開戰時同步補齊尚未載入的前幾區題庫。
+  const missingBanks = levelKey === PROLOGUE.id
+    ? []
+    : Array.from({ length: region + 1 }, (_, i) => i).filter(i => !isBankLoaded(i));
+  const needsBank = missingBanks.length > 0;
   const needsRevisions = !getQuestionRevisions() && hasSavedQuestionRecords(useSaveStore.getState());
   if (!needsBank && !needsRevisions) {
     start();
@@ -60,7 +64,7 @@ export function beginLevel(levelKey: string, fromStage?: number) {
   cancelPendingLevel = finish;
   setLoading(true);
   void Promise.all([
-    needsBank ? loadBank(region) : Promise.resolve(),
+    ...missingBanks.map(idx => loadBank(idx)),
     needsRevisions ? syncSavedQuestionRevisions().catch(() => {}) : Promise.resolve(),
   ]).then(() => {
     if (cancelled) return;

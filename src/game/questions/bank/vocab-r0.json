@@ -3513,23 +3513,23 @@
   "YES PLEASE": {
     "word": "yes, please.",
     "pos": "phr.",
-    "meaning": "好的，麻煩你",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "對方詢問「Do you need help? (需要幫忙嗎？)」，接受協助時可回答「Yes, please. (好的，麻煩你)」"
+    "meaning": "好的，麻煩你（禮貌答應提議）",
+    "example": "A: Would you like some water? B: Yes, please.",
+    "exampleZh": "A：你要喝點水嗎？ B：好的，麻煩你。"
   },
   "NO PROBLEM YOURE WELCOME": {
     "word": "no problem, you're welcome.",
     "pos": "phr.",
-    "meaning": "謝謝你的幫忙",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "對方表達感謝「Thank you for your help. (謝謝你的幫忙)」，最適合的回應是「No problem, you're welcome. (不客氣)」"
+    "meaning": "沒問題，不客氣",
+    "example": "A: Thank you so much for your help! B: No problem, you're welcome.",
+    "exampleZh": "A：非常感謝你的幫忙！ B：沒問題，不客氣。"
   },
   "AT AROUND SIX OCLOCK": {
     "word": "at around six o'clock.",
     "pos": "phr.",
-    "meaning": "大約六點鐘",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "題目詢問到達時間「When will you arrive? (你何時會到達？)」，回答時間點「At around six o'clock. (大約六點鐘)」最正確"
+    "meaning": "大約在六點鐘",
+    "example": "The train usually arrives at around six o'clock.",
+    "exampleZh": "火車通常大約在六點鐘抵達。"
   },
   "MY NAME IS JOHN": {
     "word": "my name is john",
@@ -3547,150 +3547,150 @@
   },
   "I AM A TEACHER": {
     "word": "i am a teacher.",
-    "pos": "phr.",
+    "pos": "sent.",
     "meaning": "我是一名老師",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "詢問職業「What do you do? (你的職業是什麼？)」，回答「I am a teacher. (我是一名老師)」最合適"
+    "example": "I am a teacher at a local high school.",
+    "exampleZh": "我在當地一所高中擔任老師。"
   },
   "YES HERE IT IS": {
     "word": "yes, here it is.",
     "pos": "phr.",
-    "meaning": "有的，在這裡",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "詢問是否有地圖「Do you have a map? (你有地圖嗎？)」，遞出地圖並回答「Yes, here it is. (有的，在這裡)」最自然"
+    "meaning": "是的，就在這裡",
+    "example": "A: Do you have the receipt? B: Yes, here it is.",
+    "exampleZh": "A：你有收據嗎？ B：有的，在這裡。"
   },
   "NO IT IS SUNNY": {
     "word": "no, it is sunny.",
     "pos": "phr.",
-    "meaning": "沒有，現在是晴天",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "詢問天氣「Is it raining outside? (外面在下雨嗎？)」，回答天氣狀況「No, it is sunny. (沒有，現在是晴天)」最合適"
+    "meaning": "不，現在是晴天",
+    "example": "A: Is it raining outside? B: No, it is sunny.",
+    "exampleZh": "A：外面在下雨嗎？ B：沒有，現在是晴天。"
   },
   "IT IS IN JULY": {
     "word": "it is in july.",
-    "pos": "phr.",
-    "meaning": "在七月",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "詢問生日月份/日期「When is your birthday? (你的生日是何時？)」，回答「It is in July. (在七月)」最正確"
+    "pos": "sent.",
+    "meaning": "時間是在七月",
+    "example": "A: When is the summer festival? B: It is in July.",
+    "exampleZh": "A：夏日祭典在什麼時候？ B：在七月。"
   },
   "I LIVE IN KAOHSIUNG": {
     "word": "i live in kaohsiung.",
-    "pos": "phr.",
+    "pos": "sent.",
     "meaning": "我住在高雄",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "詢問居住地「Where do you live? (你住在哪裡？)」，回答「I live in Kaohsiung. (我住在高雄)」最正確"
+    "example": "I live in Kaohsiung near the harbor.",
+    "exampleZh": "我住在高雄港附近。"
   },
   "I TAKE THE MRT": {
     "word": "i take the mrt.",
-    "pos": "phr.",
-    "meaning": "我搭捷運",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "詢問通勤方式「How do you go to work? (你怎麼去上班？)」，回答「I take the MRT. (我搭捷運)」最正確"
+    "pos": "sent.",
+    "meaning": "我搭捷運通勤",
+    "example": "I take the MRT to work every weekday.",
+    "exampleZh": "我每個平日都搭捷運去上班。"
   },
   "NO THANKS": {
     "word": "no, thanks.",
     "pos": "phr.",
-    "meaning": "不用，謝謝",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "詢問是否需要加糖「Do you want some sugar? (你需要一點糖嗎？)」，禮貌回絕「No, thanks. (不用，謝謝)」很自然合適"
+    "meaning": "不用了，謝謝",
+    "example": "A: Would you like a shopping bag? B: No, thanks.",
+    "exampleZh": "A：需要購物袋嗎？ B：不用了，謝謝。"
   },
   "YES A LITTLE BIT": {
     "word": "yes, a little bit.",
     "pos": "phr.",
-    "meaning": "會，會一點點",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "詢問語言能力「Can you speak English? (你會說英文嗎？)」，回答「Yes, a little bit. (會，會一點點)」最合適"
+    "meaning": "會的，懂一點點",
+    "example": "A: Can you speak Japanese? B: Yes, a little bit.",
+    "exampleZh": "A：你會說日文嗎？ B：會，會一點點。"
   },
   "SHE IS MY MANAGER": {
     "word": "she is my manager.",
-    "pos": "phr.",
-    "meaning": "Who is she? (她是誰？)",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "對方詢問「Who is she? (她是誰？)」，回答她的身分「She is my manager. (她是我的經理)」最正確"
+    "pos": "sent.",
+    "meaning": "她是我的主管／經理",
+    "example": "She is my manager, and she leads the marketing team.",
+    "exampleZh": "她是我的主管，負責帶領行銷團隊。"
   },
   "YES IT IS MINE": {
     "word": "yes, it is mine.",
-    "pos": "phr.",
-    "meaning": "是的，它是我的",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "對方詢問「Is this your pen? (這是你的筆嗎？)」，回答「Yes, it is mine. (是的，它是我的)」最正確"
+    "pos": "sent.",
+    "meaning": "是的，這是我的",
+    "example": "A: Is this blue umbrella yours? B: Yes, it is mine.",
+    "exampleZh": "A：這把藍色雨傘是你的嗎？ B：是的，它是我的。"
   },
   "IT IS VERY HOT": {
     "word": "it is very hot.",
-    "pos": "phr.",
-    "meaning": "非常熱",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "對方詢問天氣「How is the weather? (天氣如何？)」，回答天氣狀況「It is very hot. (非常熱)」最正確"
+    "pos": "sent.",
+    "meaning": "天氣非常炎熱",
+    "example": "Please bring water because it is very hot today.",
+    "exampleZh": "今天非常熱，請記得帶水。"
   },
   "IN TEN MINUTES": {
     "word": "in ten minutes.",
     "pos": "phr.",
-    "meaning": "十分鐘後",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "對方詢問抵達時間「When will he arrive? (他何時會抵達？)」，回答時間點「In ten minutes. (十分鐘後)」最正確"
+    "meaning": "在十分鐘後",
+    "example": "The next bus will leave in ten minutes.",
+    "exampleZh": "下一班公車將在十分鐘後發車。"
   },
   "AT ELEVEN OCLOCK": {
     "word": "at eleven o'clock.",
     "pos": "phr.",
-    "meaning": "十一點鐘",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "對方詢問就寢時間「What time do you go to bed? (你幾點上床睡覺？)」，回答時間「At eleven o'clock. (十一點鐘)」最正確"
+    "meaning": "在十一點鐘",
+    "example": "Our team meeting starts at eleven o'clock.",
+    "exampleZh": "我們的團隊會議在十一點鐘開始。"
   },
   "THEY ARE FIFTY DOLLARS": {
     "word": "they are fifty dollars.",
-    "pos": "phr.",
-    "meaning": "它們五十元",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "詢問鞋子的價格「How much are these shoes? (這雙鞋多少錢？)」，回答價格「They are fifty dollars. (它們五十元)」最正確"
+    "pos": "sent.",
+    "meaning": "它們價格是五十元",
+    "example": "A: How much are these apples? B: They are fifty dollars.",
+    "exampleZh": "A：這些蘋果多少錢？ B：它們五十元。"
   },
   "YES LET ME CHECK": {
     "word": "yes, let me check.",
     "pos": "phr.",
-    "meaning": "有的，讓我查一下",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "在商店詢問尺寸「Do you have a small size? (你們有小號的嗎？)」，店員回答「Yes, let me check. (有的，讓我查一下)」最合理"
+    "meaning": "有的，讓我確認一下",
+    "example": "A: Is Mr. Wu in the office today? B: Yes, let me check.",
+    "exampleZh": "A：吳先生今天在辦公室嗎？ B：有的，讓我確認一下。"
   },
   "TAKE BUS NUMBER FIVE": {
     "word": "take bus number five.",
     "pos": "phr.",
-    "meaning": "搭五號公車",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "詢問交通方式「How can I get to the supermarket? (我要怎麼去超市？)」，指示搭乘公車「Take bus number five. (搭五號公車)」最正確"
+    "meaning": "搭乘五號公車",
+    "example": "Take bus number five to get to the train station.",
+    "exampleZh": "搭乘五號公車就可以到火車站。"
   },
   "YES WEAR A COAT": {
     "word": "yes, wear a coat.",
     "pos": "phr.",
     "meaning": "是的，穿件外套吧",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "詢問外面天氣「Is it cold outside? (外面很冷嗎？)」，回答並給予建議「Yes, wear a coat. (是的，穿件外套吧)」最貼切"
+    "example": "A: Is it cold tonight? B: Yes, wear a coat before going out.",
+    "exampleZh": "A：今晚會冷嗎？ B：會的，出門前穿件外套吧。"
   },
   "IT STARTS AT SEVEN": {
     "word": "it starts at seven.",
-    "pos": "phr.",
-    "meaning": "它七點開始",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "詢問電影放映時間「What time is the movie? (電影幾點播？)」，回答時間點「It starts at seven. (它七點開始)」最正確"
+    "pos": "sent.",
+    "meaning": "它在七點開始",
+    "example": "Don't be late for the movie; it starts at seven.",
+    "exampleZh": "看電影別遲到了，它七點開始。"
   },
   "THREE PLEASE": {
     "word": "three, please.",
     "pos": "phr.",
-    "meaning": "請給我三顆",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "詢問數量「How many apples do you want? (你想要幾顆蘋果？)」，回答數字「Three, please. (請給我三顆)」最正確"
+    "meaning": "請給我三個／三份",
+    "example": "A: How many tickets would you like? B: Three, please.",
+    "exampleZh": "A：請問要幾張票？ B：請給我三張。"
   },
   "IT IS FRIDAY": {
     "word": "it is friday.",
-    "pos": "phr.",
-    "meaning": "星期五",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "原句：What day is today?（今天是星期幾？）最適合的回應是 It is Friday. (今天是星期五"
+    "pos": "sent.",
+    "meaning": "今天是星期五",
+    "example": "A: What day is it today? B: It is Friday.",
+    "exampleZh": "A：今天星期幾？ B：今天是星期五。"
   },
   "YES I DO": {
     "word": "yes, i do.",
     "pos": "phr.",
-    "meaning": "的",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "原句：Do you like cats?（你喜歡貓嗎？）最適合的回應是 Yes, I do. (是的，我喜歡"
+    "meaning": "是的，我有／我願意",
+    "example": "A: Do you like classical music? B: Yes, I do.",
+    "exampleZh": "A：你喜歡古典樂嗎？ B：是的，我喜歡。"
   },
   "MORNING": {
     "word": "morning",
@@ -3827,10 +3827,10 @@
   },
   "HOW ARE YOU TODAY": {
     "word": "how are you today",
-    "pos": "phr.",
-    "meaning": "你今天好嗎？",
-    "example": "How are you today.",
-    "exampleZh": "你今天好嗎？"
+    "pos": "sent.",
+    "meaning": "問候語：你今天好嗎",
+    "example": "Hello Amy, how are you today?",
+    "exampleZh": "嗨，艾咪，你今天好嗎？"
   },
   "NICE TO MEET YOU": {
     "word": "nice to meet you",
@@ -3848,10 +3848,10 @@
   },
   "WHERE IS THE RESTROOM": {
     "word": "where is the restroom",
-    "pos": "phr.",
-    "meaning": "洗手間在哪裡？",
-    "example": "Where is the restroom.",
-    "exampleZh": "請問洗手間在哪裡？"
+    "pos": "sent.",
+    "meaning": "詢問洗手間在哪裡",
+    "example": "Excuse me, where is the restroom in this mall?",
+    "exampleZh": "不好意思，這間商場的洗手間在哪裡？"
   },
   "I LIKE HOT COFFEE": {
     "word": "i like hot coffee",
@@ -3863,9 +3863,9 @@
   "HOW MUCH IS THIS": {
     "word": "how much is this",
     "pos": "sent.",
-    "meaning": "這個多少錢？",
-    "example": "How much is this.",
-    "exampleZh": "這個多少錢？"
+    "meaning": "詢問這個多少錢",
+    "example": "Excuse me, how much is this notebook?",
+    "exampleZh": "請問這本筆記本多少錢？"
   },
   "THE CHECK PLEASE": {
     "word": "the check please",
@@ -3876,10 +3876,10 @@
   },
   "CAN YOU HELP ME": {
     "word": "can you help me",
-    "pos": "phr.",
-    "meaning": "你能幫我嗎？",
-    "example": "Can you help me.",
-    "exampleZh": "你能幫我嗎？"
+    "pos": "sent.",
+    "meaning": "請求幫忙：你能幫我嗎",
+    "example": "Excuse me, can you help me carry this box?",
+    "exampleZh": "不好意思，你能幫我搬這個箱子嗎？"
   },
   "I AM BUSY TODAY": {
     "word": "i am busy today",
@@ -3987,10 +3987,10 @@
     "exampleZh": "先行詞 Tom 為男性，對應的男性單數所有格形容詞為 his。"
   },
   "IN A CAF": {
-    "word": "in a café.",
+    "word": "in a café",
     "pos": "phr.",
-    "meaning": "出作者目前在咖啡廳",
-    "example": "【短文理解】[Text Message] Hi Kevin! I am at the café across from the train station. The coffee here is great and they have free Wi-Fi. What time will you arrive?\nQ: Where is the writer right now?",
+    "meaning": "在咖啡廳裡",
+    "example": "Hi Kevin!",
     "exampleZh": "文中第二句「I am at the café across from the train station.」直接指出作者目前在咖啡廳"
   },
   "A CUP OF TEA": {
@@ -4010,29 +4010,29 @@
   "A CLIENT IS VISITING": {
     "word": "a client is visiting.",
     "pos": "phr.",
-    "meaning": "因此大家需要穿著正式服裝接見客戶",
-    "example": "【短文理解】[Email to Team] Dear all, our client from Japan will visit our office at 10:00 a.m. tomorrow. Please wear formal clothes and prepare the new product pictures.\nQ: Why should the workers dress formally tomorrow?",
+    "meaning": "有客戶來訪",
+    "example": "our client from Japan will visit our office at 10:00 a.m.",
     "exampleZh": "信中提到「our client from Japan will visit our office at 10:00 a.m. tomorrow」，因此大家需要穿著正式服裝接見客戶"
   },
   "AT A HOSPITAL": {
     "word": "at a hospital.",
     "pos": "phr.",
-    "meaning": "無法加值的地方",
-    "example": "【短文理解】[Travel Card Note] You can use this travel card for the MRT, city buses, and local trains. You can add money to your card at any convenience store or MRT station.\nQ: Where CANNOT you add money to this card according to the note?",
+    "meaning": "在醫院裡",
+    "example": "You can use this travel card for the MRT, city buses, and local trains.",
     "exampleZh": "文中僅列出便利商店與捷運站可以加值，沒有提到醫院 (hospital)，因此醫院是無法加值的地方"
   },
   "THE WRITER IS SICK": {
     "word": "the writer is sick.",
     "pos": "phr.",
-    "meaning": "頭很痛",
-    "example": "【短文理解】[Text Message] Hi Amy, I cannot go to the gym with you tonight. I have a bad headache, so I want to go to bed early. Let's exercise together next week.\nQ: Why does the writer cancel the gym plan?",
+    "meaning": "寫信的人生病了",
+    "example": "Hi Amy, I cannot go to the gym with you tonight.",
     "exampleZh": "作者提到「I have a bad headache」（頭很痛），說明生病不舒服是取消運動的原因"
   },
   "GO TO THE GARDEN": {
     "word": "go to the garden.",
     "pos": "phr.",
-    "meaning": "文中所指示的行動",
-    "example": "【短文理解】[Sign at the Library] Quiet, please! Do not talk loudly on your mobile phone in the reading area. If you need to make a call, please walk outside to the garden.\nQ: What should people do if they need to speak on the phone?",
+    "meaning": "前往花園",
+    "example": "If you need to make a call, please walk outside to the garden.",
     "exampleZh": "告示最後一句指出「If you need to make a call, please walk outside to the garden.」，因此應前往花園"
   },
   "SPEAKS": {
@@ -4073,50 +4073,50 @@
   "IS THERE": {
     "word": "is there",
     "pos": "phr.",
-    "meaning": "有...嗎？（單數疑問）",
-    "example": "A: Excuse me, is there a post office around here? B: Yes, walk straight and it is on your left.",
-    "exampleZh": "詢問單數名詞 a post office 是否存在，疑問句需倒裝為 Is there...?(A) are there 用於複數名詞。"
+    "meaning": "那裡有……嗎（單數存在問句）",
+    "example": "Excuse me, is there a post office around here?",
+    "exampleZh": "請問這附近有郵局嗎？"
   },
   "ON THE FOURTH FLOOR": {
     "word": "on the fourth floor.",
     "pos": "phr.",
     "meaning": "請使用四樓休息室的機器",
-    "example": "【短文理解】[Office Notice] The second-floor coffee machine is broken today. The repair person will fix it tomorrow morning. In the meantime, please use the machine in the break room on the fourth floor.\nQ: Where can employees get coffee today?",
+    "example": "In the meantime, please use the machine in the break room on the fourth floor.",
     "exampleZh": "告示說明二樓咖啡機故障，臨時方案是「please use the machine in the break room on the fourth floor」（請使用四樓休息室的機器）"
   },
   "EVERY 30 MINUTES": {
     "word": "every 30 minutes.",
     "pos": "phr.",
-    "meaning": "平日班距",
-    "example": "【短文理解】[Bus Timetable Note] Bus Route 5: Bus arrives every 15 minutes on weekdays. On weekends and national holidays, the bus runs once every 30 minutes from 6:00 a.m. to 10:00 p.m.\nQ: How often does Route 5 run on Sunday afternoon?",
+    "meaning": "每三十分鐘",
+    "example": "Bus Route 5: Bus arrives every 15 minutes on weekdays.",
     "exampleZh": "週日屬於週末（weekends），文中明確指出「On weekends... the bus runs once every 30 minutes」，因此為每 30 分鐘一班"
   },
   "TO OSAKA": {
     "word": "to osaka.",
     "pos": "phr.",
     "meaning": "明天我們要搭新幹線去大阪",
-    "example": "【短文理解】[Postcard from Kyoto] Dear Helen, Greetings from Japan! The weather here is cool and sunny. We visited two old temples yesterday and took hundreds of photos. Tomorrow we are taking a bullet train to Osaka. Best, Mark.\nQ: Where will Mark go tomorrow?",
+    "example": "Tomorrow we are taking a bullet train to Osaka.",
     "exampleZh": "明信片中寫道「Tomorrow we are taking a bullet train to Osaka.」（明天我們要搭新幹線去大阪），故選 A"
   },
   "THE STAIRS": {
     "word": "the stairs.",
     "pos": "phr.",
     "meaning": "請走樓梯",
-    "example": "【短文理解】[Company Memo] To all staff: The building elevator will be inspected this Saturday from 9:00 a.m. to 1:00 p.m. During this time, the elevator will stop working. Please use the stairs if you come to the office.\nQ: What should people use to go upstairs on Saturday morning?",
+    "example": "Please use the stairs if you come to the office.",
     "exampleZh": "文中提到電梯停用期間「Please use the stairs if you come to the office.」（請走樓梯），故選 C"
   },
   "HER SALES NUMBERS": {
     "word": "her sales numbers.",
     "pos": "phr.",
-    "meaning": "業務數字",
-    "example": "【短文理解】[Text Message] Hi Tina, our boss said we have to hand in the sales report by 11:30 a.m. today. I am almost done with my part. Can you send me your sales numbers in ten minutes?\nQ: What does the writer need from Tina?",
+    "meaning": "她的銷售業績數字",
+    "example": "Can you send me your sales numbers in ten minutes?",
     "exampleZh": "文中問句明確寫出「Can you send me your sales numbers in ten minutes?」，需要的是業務數字，故選 D"
   },
   "IN THE BLUE BIN": {
     "word": "in the blue bin.",
     "pos": "phr.",
     "meaning": "領取乾淨毛巾的地方",
-    "example": "【短文理解】[Notice at Fitness Center] Clean towels are available at the front counter. Please put used towels into the blue bin next to the shower room after you finish exercising. Thank you for keeping our gym clean.\nQ: Where should members put their towels after exercising?",
+    "example": "Please put used towels into the blue bin next to the shower room after you finish exercising.",
     "exampleZh": "文中指出「put used towels into the blue bin next to the shower room」，毛巾用完應放入藍色收集桶"
   },
   "HEAVY RAIN": {
@@ -4130,7 +4130,7 @@
     "word": "a guest badge.",
     "pos": "phr.",
     "meaning": "取得訪客證證件",
-    "example": "【短文理解】[Office Sign] Welcome to the New Media Department. All visitors must register at the reception desk on the 1st floor and get a guest badge before going up to the 5th floor.\nQ: What must a visitor get on the 1st floor before going upstairs?",
+    "example": "All visitors must register at the reception desk on the 1st floor and get a guest badge before going up to the 5th floor.",
     "exampleZh": "告示最後指明訪客必須「get a guest badge before going up」（取得訪客證證件），故選 D"
   },
   "BREAD": {
@@ -4262,8 +4262,8 @@
   "WHAT TIME IS IT": {
     "word": "what time is it",
     "pos": "sent.",
-    "meaning": "現在幾點了？",
-    "example": "What time is it.",
+    "meaning": "詢問現在幾點",
+    "example": "What time is it right now?",
     "exampleZh": "現在幾點了？"
   },
   "IT IS TWO OCLOCK": {
@@ -4276,9 +4276,9 @@
   "PLEASE OPEN THE WINDOW": {
     "word": "please open the window",
     "pos": "sent.",
-    "meaning": "打開窗戶好嗎？",
-    "example": "Please open the window.",
-    "exampleZh": "打開窗戶好嗎？"
+    "meaning": "請打開窗戶",
+    "example": "It is warm inside; please open the window.",
+    "exampleZh": "裡面有點熱，請打開窗戶。"
   },
   "MY HEAD HURTS": {
     "word": "my head hurts",
@@ -4444,9 +4444,9 @@
   "CAN YOU SPEAK LOUDER": {
     "word": "can you speak louder",
     "pos": "sent.",
-    "meaning": "你能大聲點說嗎？",
-    "example": "Can you speak louder.",
-    "exampleZh": "你能大聲點說嗎？"
+    "meaning": "請求對方說話大聲一點",
+    "example": "Sorry, I can't hear clearly. Can you speak louder?",
+    "exampleZh": "抱歉我聽不清楚，你能說大聲一點嗎？"
   },
   "TAKE THIS AFTER MEALS": {
     "word": "take this after meals",
@@ -4514,9 +4514,9 @@
   "ARE THERE": {
     "word": "are there",
     "pos": "phr.",
-    "meaning": "有...嗎？（複數疑問）",
-    "example": "A: Excuse me, are there any computer labs in this building? B: Yes, there are two on the third floor.",
-    "exampleZh": "修飾複數名詞 computer labs 的存在性疑問句，應將 be 動詞倒裝為 Are there...?(A) is there 用於單數名詞。"
+    "meaning": "那裡有……嗎（複數存在問句）",
+    "example": "Are there any computer labs in this building?",
+    "exampleZh": "這棟大樓裡有電腦教室嗎？"
   },
   "HOBBY": {
     "word": "hobby",
@@ -4552,49 +4552,49 @@
     "word": "in the afternoon.",
     "pos": "phr.",
     "meaning": "午後有雷雨",
-    "example": "【短文理解】[Weather Board] Taipei Weather Today: Morning: Sunny, 26°C. Afternoon: Sudden heavy rain and thunderstorms, 22°C. Evening: Windy and cool, 19°C.\nQ: When are thunderstorms expected today?",
+    "example": "Afternoon: Sudden heavy rain and thunderstorms, 22°C.",
     "exampleZh": "資訊板顯示「Afternoon: Sudden heavy rain and thunderstorms」，午後有雷雨，故選 D"
   },
   "COFFEE CUPS": {
     "word": "coffee cups.",
     "pos": "phr.",
     "meaning": "學習製作自己的咖啡杯",
-    "example": "【短文理解】[Community Center Poster] Weekend Pottery Class: Learn to make your own coffee cups! Every Saturday from 10:00 to 12:00. All clay and tools are included in the fee.\nQ: What do students make in this Saturday class?",
+    "example": "Weekend Pottery Class: Learn to make your own coffee cups!",
     "exampleZh": "海報載明「Learn to make your own coffee cups!」（學習製作自己的咖啡杯），故選 A"
   },
   "SHE PICKED STRAWBERRIES": {
     "word": "she picked strawberries.",
     "pos": "phr.",
     "meaning": "採了一大籃新鮮水果",
-    "example": "【短文理解】[Postcard from Hsinchu] Dear Tina, we visited a strawberry farm in Guanxi this morning! We picked a big basket of fresh fruit and tasted sweet jam. Tomorrow we are visiting the old street. Love, Emily.\nQ: What did Emily do on the farm this morning?",
+    "example": "We picked a big basket of fresh fruit and tasted sweet jam.",
     "exampleZh": "明信片開頭說明拜訪草莓農場，並提到「picked a big basket of fresh fruit」（採了一大籃新鮮水果），故選 B"
   },
   "THREE LOAVES": {
     "word": "three loaves.",
     "pos": "phr.",
     "meaning": "每位顧客限購三條",
-    "example": "【短文理解】[Bakery Sign] Today's Bake: Warm garlic bread comes out of the oven at 11:00 a.m. and 4:30 p.m. Limit of three loaves per customer. Cash and EasyCard accepted.\nQ: How many loaves of garlic bread can one customer buy at most?",
+    "example": "Limit of three loaves per customer.",
     "exampleZh": "告示指明「Limit of three loaves per customer」（每位顧客限購三條），故選 C"
   },
   "WASH THEM IMMEDIATELY": {
     "word": "wash them immediately.",
     "pos": "phr.",
     "meaning": "必須立刻清洗",
-    "example": "【短文理解】[Office Kitchen Notice] Please wash all spoons, mugs, and plates immediately after eating. Do not leave dirty items in the sink overnight. The cleaning team clears the sink every day at 6:00 p.m.\nQ: What should employees do with their dirty mugs after using them?",
+    "example": "Please wash all spoons, mugs, and plates immediately after eating.",
     "exampleZh": "告示第 1 句指示「Please wash all spoons, mugs, and plates immediately after eating」，必須立刻清洗，故選 D"
   },
   "A TUNA SANDWICH": {
     "word": "a tuna sandwich.",
     "pos": "phr.",
     "meaning": "鮪魚三明治",
-    "example": "【短文理解】[Text Message Chain] Mike: 'Hi Sarah, are you coming to lunch with us?' Sarah: 'I have to finish checking this invoice for the boss. Can you bring a tuna sandwich back for me?' Mike: 'Sure, no problem.'\nQ: What does Sarah want Mike to bring for her?",
+    "example": "Can you bring a tuna sandwich back for me?' Mike: 'Sure, no problem.'",
     "exampleZh": "Sarah 詢問「Can you bring a tuna sandwich back for me?」，需要的是鮪魚三明治，故選 A"
   },
   "A SWIMMING CAP": {
     "word": "a swimming cap.",
     "pos": "phr.",
     "meaning": "所有泳客必須戴泳帽",
-    "example": "【短文理解】[School Swimming Pool Rules] Swimming Pool Hours: Monday-Friday 06:00-21:00. Saturday 08:00-18:00. All swimmers must wear a swimming cap and shower before entering the pool.\nQ: What must everyone wear in the pool?",
+    "example": "Swimming Pool Hours: Monday-Friday 06:00-21:00.",
     "exampleZh": "泳池規定「All swimmers must wear a swimming cap」（所有泳客必須戴泳帽），故選 B"
   },
   "HAVE": {
@@ -4650,63 +4650,63 @@
     "word": "before 3:30 p.m.",
     "pos": "phr.",
     "meaning": "圖書館閉館時間",
-    "example": "【短文理解】[School Notice] Dear Students, the school library will close early at 4:00 p.m. this Friday for book cleaning. Please return all borrowed books to the front desk before 3:30 p.m.\nQ: What time must students return their books this Friday?",
+    "example": "Please return all borrowed books to the front desk before 3:30 p.m.",
     "exampleZh": "告示明確指出「Please return all borrowed books to the front desk before 3:30 p.m.」，因此還書截止時間是 3:30 p.m. 前"
   },
   "BRUSHES AND PAPER": {
     "word": "brushes and paper.",
     "pos": "phr.",
     "meaning": "畫筆與畫紙全部免費提供",
-    "example": "【短文理解】[Holiday Activity Poster] Weekend Art Workshop: Learn to paint flowers this Saturday from 2:00 p.m. to 4:00 p.m. Fee: $300 per person. All brushes and paper are provided for free.\nQ: What is provided for free at the workshop?",
+    "example": "All brushes and paper are provided for free.",
     "exampleZh": "海報末句載明「All brushes and paper are provided for free.」（畫筆與畫紙全部免費提供），故選 A"
   },
   "TO THE HOT SPRINGS": {
     "word": "to the hot springs.",
     "pos": "phr.",
     "meaning": "今天去了溫泉",
-    "example": "【短文理解】[Postcard from Yilan] Dear Grandma, we are having a wonderful holiday in Yilan! Yesterday we visited a tea farm, and today we went to the hot springs. The air here is very fresh. Love, Penny.\nQ: Where did Penny go today?",
+    "example": "Yesterday we visited a tea farm, and today we went to the hot springs.",
     "exampleZh": "明信片提到「today we went to the hot springs」（今天去了溫泉），故選 B"
   },
   "LOCK THE FRONT DOOR": {
     "word": "lock the front door.",
     "pos": "phr.",
     "meaning": "最後離開者必須鎖大門",
-    "example": "【短文理解】[Office Notice] Please remember to lock the front door if you are the last person to leave the office in the evening. Also, make sure all lights are switched off.\nQ: What should the last worker do before leaving?",
+    "example": "Please remember to lock the front door if you are the last person to leave the office in the evening.",
     "exampleZh": "告示指出「remember to lock the front door if you are the last person to leave」，最後離開者必須鎖大門，故選 C"
   },
   "FOUR PLAYERS": {
     "word": "four players.",
     "pos": "phr.",
     "meaning": "現在有四個人，還差一位",
-    "example": "【短文理解】[Text Message] Hi David, do you want to play badminton at the sports center this Saturday morning? We have four people now and we need one more player. Let me know today!\nQ: How many players do they have right now?",
+    "example": "We have four people now and we need one more player.",
     "exampleZh": "簡訊提到「We have four people now and we need one more player.」（現在有四個人，還差一位），因此目前有 4 人，選 A"
   },
   "STAY INSIDE THEIR HOMES": {
     "word": "stay inside their homes.",
     "pos": "phr.",
     "meaning": "請安全待在家中",
-    "example": "【短文理解】[Weather Warning Note] Weather Warning: A strong typhoon is coming tomorrow. All schools and office buildings in the city will be closed. Please stay inside your home safely.\nQ: What should people in the city do tomorrow?",
+    "example": "Please stay inside your home safely.",
     "exampleZh": "警報文末提醒「Please stay inside your home safely.」（請安全待在家中），故選 C"
   },
   "REFUND OR EXCHANGE THEM": {
     "word": "refund or exchange them.",
     "pos": "phr.",
     "meaning": "特價品不退不換",
-    "example": "【短文理解】[Clothing Store Sign] Season Clearance Sale: All summer shirts and shorts are 30% off! Sale ends this Sunday. No refunds or exchanges for sale items.\nQ: What can a customer NOT do with the items bought on sale?",
+    "example": "No refunds or exchanges for sale items.",
     "exampleZh": "告示最後一句特別說明「No refunds or exchanges for sale items」（特價品不退不換），因此不能退換貨，選 D"
   },
   "FRESH MILK": {
     "word": "fresh milk.",
     "pos": "phr.",
     "meaning": "鮮奶",
-    "example": "【短文理解】[Postcard from Taitung] Dear Andy, Taitung is very quiet and beautiful. We stayed at a small farm yesterday and drank fresh milk. Tomorrow morning we plan to ride bicycles along the forest path. Best regards, Grace.\nQ: What did Grace drink at the farm yesterday?",
+    "example": "We stayed at a small farm yesterday and drank fresh milk.",
     "exampleZh": "明信片寫道「We stayed at a small farm yesterday and drank fresh milk.」，因此昨天喝的是鮮奶，選 A"
   },
   "ON WEDNESDAY": {
     "word": "on wednesday.",
     "pos": "phr.",
     "meaning": "會員日為每週三",
-    "example": "【短文理解】[Supermarket Member Notice] VIP Member Day is every Wednesday. Members get 10 bonus points for every $100 spent. Points can be used as cash on your next visit.\nQ: On which day can members earn bonus points?",
+    "example": "VIP Member Day is every Wednesday.",
     "exampleZh": "通知首句指明「VIP Member Day is every Wednesday.」（會員日為每週三），故選 B"
   },
   "WALK": {
@@ -4864,9 +4864,9 @@
   "CAN I ORDER NOW": {
     "word": "can i order now",
     "pos": "sent.",
-    "meaning": "我可以點餐了嗎？",
-    "example": "Can i order now.",
-    "exampleZh": "我可以點餐了嗎？"
+    "meaning": "詢問現在是否可以點餐",
+    "example": "Excuse me, we are ready. Can I order now?",
+    "exampleZh": "不好意思，我們選好了，現在可以點餐嗎？"
   },
   "AN ORANGE JUICE PLEASE": {
     "word": "an orange juice please",
@@ -4877,10 +4877,10 @@
   },
   "IS THIS DISH SPICY": {
     "word": "is this dish spicy",
-    "pos": "phr.",
-    "meaning": "這道菜會辣嗎？",
-    "example": "Is this dish spicy.",
-    "exampleZh": "這道菜會辣嗎？"
+    "pos": "sent.",
+    "meaning": "詢問這道菜是否會辣",
+    "example": "Before we order, is this dish spicy?",
+    "exampleZh": "我們點餐前先問一下，這道菜會辣嗎？"
   },
   "WRITES": {
     "word": "writes",
@@ -4891,10 +4891,10 @@
   },
   "THERE": {
     "word": "there",
-    "pos": "n.",
-    "meaning": "有",
-    "example": "there are two birds in the park.",
-    "exampleZh": "There are 表示「有」，後面接複數名詞 two birds，所以選 There。"
+    "pos": "adv./pron.",
+    "meaning": "那裡；存在（there is/are 表示有）",
+    "example": "There are two birds singing in the park.",
+    "exampleZh": "公園裡有兩隻鳥正在唱歌。"
   },
   "SING": {
     "word": "sing",
@@ -4976,23 +4976,23 @@
   "ON THE DESK": {
     "word": "on the desk",
     "pos": "phr.",
-    "meaning": "請把紙放在辦公桌上",
-    "example": "We should focus on the usage of on the desk in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「請把紙放在辦公桌上」的核心用法。"
+    "meaning": "在書桌／辦公桌上",
+    "example": "Please leave the signed papers on the desk.",
+    "exampleZh": "請把簽好的文件放在辦公桌上。"
   },
   "AT THE BANK": {
     "word": "at the bank",
     "pos": "phr.",
-    "meaning": "我現在在銀行",
-    "example": "We should focus on the usage of at the bank in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「我現在在銀行」的核心用法。"
+    "meaning": "在銀行裡",
+    "example": "She is waiting in line at the bank right now.",
+    "exampleZh": "她現在正在銀行排隊。"
   },
   "MILK AND MEAT": {
     "word": "milk and meat",
     "pos": "phr.",
-    "meaning": "牛奶和肉",
-    "example": "We should focus on the usage of milk and meat in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「牛奶和肉」的核心用法。"
+    "meaning": "牛奶和肉類",
+    "example": "Put the milk and meat in the refrigerator right away.",
+    "exampleZh": "請立刻把牛奶和肉放進冰箱。"
   },
   "BLACK": {
     "word": "black",
@@ -5005,22 +5005,22 @@
     "word": "no, it is not.",
     "pos": "phr.",
     "meaning": "週六與週日休息",
-    "example": "【短文理解】[Store Sign] Open Monday to Friday. Closed on Saturday and Sunday.\nQ: Is the store open on Sunday?",
+    "example": "Open Monday to Friday.",
     "exampleZh": "告示寫「Closed on Saturday and Sunday.（週六與週日休息）」，因此週日沒有營業，選 B"
   },
   "A NEW SOFA": {
     "word": "a new sofa",
     "pos": "phr.",
-    "meaning": "沙發",
-    "example": "We should focus on the usage of a new sofa in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「沙發」的核心用法。"
+    "meaning": "一張新沙發",
+    "example": "We bought a new sofa for the living room.",
+    "exampleZh": "我們為客廳買了一張新沙發。"
   },
   "A BLUE PEN": {
     "word": "a blue pen",
     "pos": "phr.",
-    "meaning": "我找不到我的藍筆",
-    "example": "We should focus on the usage of a blue pen in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「我找不到我的藍筆」的核心用法。"
+    "meaning": "一支藍色原子筆",
+    "example": "Could I borrow a blue pen to sign this form?",
+    "exampleZh": "我可以借一支藍筆來簽這張表格嗎？"
   },
   "AM": {
     "word": "am",
@@ -5046,23 +5046,23 @@
   "WE": {
     "word": "we",
     "pos": "pron.",
-    "meaning": "我",
-    "example": "Tom and I are in the same class. we are good friends.",
-    "exampleZh": "Tom and I（湯姆和我）包含「我」，代名詞用 We。"
+    "meaning": "我們（主格代名詞）",
+    "example": "Tom and I are in the same class, and we walk home together.",
+    "exampleZh": "湯姆和我在同一班，我們會一起走回家。"
   },
   "IT": {
     "word": "it",
     "pos": "pron.",
-    "meaning": "人",
-    "example": "Look at the cat! it is very cute.",
-    "exampleZh": "動物（不知道性別時）用 It 代替。"
+    "meaning": "它；牠（第三人稱單數非人稱代名詞）",
+    "example": "Look at that cat! It is sleeping peacefully.",
+    "exampleZh": "你看那隻貓！牠睡得好安穩。"
   },
   "THEY": {
     "word": "they",
-    "pos": "n.",
-    "meaning": "我",
-    "example": "Anna and Ben work here. they are very busy today.",
-    "exampleZh": "Anna and Ben 是兩個人、不包含說話的人，代名詞用 They。"
+    "pos": "pron.",
+    "meaning": "他們；她們；它們",
+    "example": "Anna and Ben work here, and they are very helpful.",
+    "exampleZh": "安娜和班在這裡工作，他們非常熱心幫忙。"
   },
   "GO": {
     "word": "go",
@@ -5109,16 +5109,16 @@
   "WASH THE RICE": {
     "word": "wash the rice",
     "pos": "phr.",
-    "meaning": "請在我回來前幫忙洗米",
-    "example": "We should focus on the usage of wash the rice in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「請在我回來前幫忙洗米」的核心用法。"
+    "meaning": "洗米",
+    "example": "Please wash the rice before I come home to cook dinner.",
+    "exampleZh": "請在我回家煮晚餐前先幫忙洗米。"
   },
   "IN THE GARDEN": {
     "word": "in the garden",
     "pos": "phr.",
-    "meaning": "我們正在花園裡吃大餐",
-    "example": "We should focus on the usage of in the garden in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「我們正在花園裡吃大餐」的核心用法。"
+    "meaning": "在花園裡",
+    "example": "Grandma loves growing tomatoes in the garden.",
+    "exampleZh": "奶奶喜歡在花園裡種番茄。"
   },
   "TOMATOES": {
     "word": "tomatoes",
@@ -5158,9 +5158,9 @@
   "WINDY AND COOL": {
     "word": "windy and cool",
     "pos": "phr.",
-    "meaning": "明天台北將會起風且涼爽",
-    "example": "We should focus on the usage of windy and cool in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「明天台北將會起風且涼爽」的核心用法。"
+    "meaning": "多風且涼爽的",
+    "example": "The weather will be windy and cool tomorrow afternoon.",
+    "exampleZh": "明天下午的天氣將會起風且涼爽。"
   },
   "BLUE": {
     "word": "blue",
@@ -5227,17 +5227,17 @@
   },
   "SEE": {
     "word": "see",
-    "pos": "n.",
-    "meaning": "此題測試助動詞的用法",
-    "example": "Can you see the bank?",
-    "exampleZh": "繁體中文解說：此題測試助動詞的用法。"
+    "pos": "v.",
+    "meaning": "看見；明白",
+    "example": "Can you see the bank across the street?",
+    "exampleZh": "你看得見對街的那間銀行嗎？"
   },
   "DRIVE A CAR": {
     "word": "drive a car",
     "pos": "phr.",
-    "meaning": "此題測試短文理解",
-    "example": "We should focus on the usage of drive a car in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「此題測試短文理解」的核心用法。"
+    "meaning": "開車",
+    "example": "He learned how to drive a car last summer.",
+    "exampleZh": "他去年夏天學會了開車。"
   },
   "READ": {
     "word": "read",
@@ -5263,9 +5263,9 @@
   "A BALL": {
     "word": "a ball",
     "pos": "phr.",
-    "meaning": "此題測試短文細節理解",
-    "example": "We should focus on the usage of a ball in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「此題測試短文細節理解」的核心用法。"
+    "meaning": "一顆球",
+    "example": "The children are playing with a ball in the yard.",
+    "exampleZh": "孩子們正在院子裡玩球。"
   },
   "STILL WATER PLEASE": {
     "word": "still water, please.",
@@ -5362,43 +5362,43 @@
     "word": "sure, no problem.",
     "pos": "phr.",
     "meaning": "當然，沒問題",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "請求對方重述「Could you repeat that? (你可以再說一次嗎？)」，答覆「Sure, no problem. (當然，沒問題)」最禮貌合適"
+    "example": "A: Could you hold the door for me? B: Sure, no problem.",
+    "exampleZh": "A：能幫我扶一下門嗎？ B：當然，沒問題。"
   },
   "AT FIVE THIRTY": {
     "word": "at five thirty.",
     "pos": "phr.",
-    "meaning": "五點半",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "詢問火車發車時間「What time does the train leave? (火車幾點開？)」，回答時間「At five thirty. (五點半)」最正確"
+    "meaning": "在五點半",
+    "example": "The store closes at five thirty every evening.",
+    "exampleZh": "這家店每天傍晚五點半打烊。"
   },
   "ABOUT AN HOUR": {
     "word": "about an hour.",
     "pos": "phr.",
     "meaning": "大約一小時",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "詢問時間長度「How long is the meeting? (會議有多長？)」，回答時間長度「About an hour. (大約一小時)」最正確"
+    "example": "The flight from Taipei to Kaohsiung takes about an hour.",
+    "exampleZh": "從台北飛往高雄大約需要一小時。"
   },
   "THE BLACK ONE": {
     "word": "the black one.",
     "pos": "phr.",
     "meaning": "黑色的那一個",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "詢問哪一個是特定物品「Which one is your bag? (哪一個是你的包包？)」，回答物品特徵「The black one. (黑色的那一個)」最正確"
+    "example": "Both jackets look nice, but I prefer the black one.",
+    "exampleZh": "兩件外套都很好看，但我比較喜歡黑色的那一件。"
   },
   "NO EVERYTHING IS CLEAR": {
     "word": "no, everything is clear.",
-    "pos": "phr.",
+    "pos": "sent.",
     "meaning": "沒有，一切都很清楚",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "會議或解說後詢問「Do you have any questions? (你有任何問題嗎？)」，回答「No, everything is clear. (沒有，一切都很清楚)」最合適"
+    "example": "A: Do you have any questions about the schedule? B: No, everything is clear.",
+    "exampleZh": "A：關於行程還有問題嗎？ B：沒有，一切都很清楚。"
   },
   "RIGHT THIS WAY PLEASE": {
     "word": "right this way, please.",
     "pos": "phr.",
-    "meaning": "請走這邊",
-    "example": "🎧 聽到這句話，最適合的回應是？",
-    "exampleZh": "在餐廳門口詢問「Can we have a table for two? (我們能有兩個人的位子嗎？)」，服務生回答「Right this way, please. (請走這邊)」最標準"
+    "meaning": "請往這邊走",
+    "example": "Your table is ready. Right this way, please.",
+    "exampleZh": "您的座位準備好了，請往這邊走。"
   },
   "BOARDING PASS": {
     "word": "boarding pass",
@@ -5446,14 +5446,14 @@
     "word": "mary.",
     "pos": "adj.",
     "meaning": "瑪麗今天將代替他主持",
-    "example": "【短文理解】[Business Email] Dear Team, John is sick today and cannot lead the marketing meeting at 3 p.m. Mary will take his place today. Please send your weekly reports to Mary before 2 p.m.\nQ: Who will lead the marketing meeting today?",
+    "example": "Mary will take his place today.",
     "exampleZh": "文中明確提到「Mary will take his place today」（瑪麗今天將代替他主持），因此今天由 Mary 主持會議"
   },
   "WRITE THE SUMMARY PAGE": {
     "word": "write the summary page.",
     "pos": "phr.",
     "meaning": "他接下來會去寫總結頁面",
-    "example": "【短文理解】[Text Message Chain] John: 'Hey Lisa, the manager wants us to finish the presentation slides before our 3:00 meeting.' Lisa: 'I already finished the charts. Can you write the summary page?' John: 'Sure, I can do that now.'\nQ: What will John do next?",
+    "example": "Can you write the summary page?' John: 'Sure, I can do that now.'",
     "exampleZh": "Lisa 詢問 John 能否寫總結頁面（Can you write the summary page?），John 回答「Sure, I can do that now.」，表示他接下來會去寫總結頁面，故選 A"
   },
   "HIGH SPEED RAIL": {
@@ -5523,72 +5523,72 @@
   },
   "IS BREAKFAST INCLUDED": {
     "word": "is breakfast included",
-    "pos": "phr.",
-    "meaning": "早餐有包含在房價內嗎？",
-    "example": "Is breakfast included.",
-    "exampleZh": "早餐有包含在房價內嗎？"
+    "pos": "sent.",
+    "meaning": "詢問是否包含早餐",
+    "example": "Excuse me, is breakfast included in the room rate?",
+    "exampleZh": "請問房價有包含早餐嗎？"
   },
   "FOUR ITEMS": {
     "word": "four items.",
     "pos": "phr.",
     "meaning": "一次最多帶四件衣物",
-    "example": "【短文理解】[Clothing Store Sign] Fitting Room Rules: Maximum of four clothing items allowed inside at one time. Please return unbought clothes to the clothing rack outside the fitting room.\nQ: What is the maximum number of items a customer can bring into the fitting room?",
+    "example": "Fitting Room Rules: Maximum of four clothing items allowed inside at one time.",
     "exampleZh": "規定寫明「Maximum of four clothing items allowed inside at one time」（一次最多帶四件衣物），故選 A"
   },
   "PRINT IN BLACK-AND-WHITE": {
     "word": "print in black-and-white.",
     "pos": "phr.",
     "meaning": "請將預設設為黑白列印",
-    "example": "【短文理解】[Notice on Office Printer] Color printing costs $5 per page and requires manager approval. For daily office work, please set your default printer mode to black-and-white.\nQ: What should employees do for daily office printing?",
+    "example": "For daily office work, please set your default printer mode to black-and-white.",
     "exampleZh": "告示提醒日常辦公列印「please set your default printer mode to black-and-white」（請將預設設為黑白列印），故選 B"
   },
   "IN ACTIVITY HALL 2": {
     "word": "in activity hall 2.",
     "pos": "phr.",
     "meaning": "故遇雨改在活動二館",
-    "example": "【短文理解】[Weekend Sports Class Notice] Yoga in the Park: Every Sunday morning from 7:30 to 8:30 on the Sun Lawn. Please bring your own yoga mat and towel. If it rains, the class will move to Activity Hall 2.\nQ: Where will the yoga class be held if it rains on Sunday morning?",
+    "example": "If it rains, the class will move to Activity Hall 2.",
     "exampleZh": "雨天備案載明「If it rains, the class will move to Activity Hall 2」，故遇雨改在活動二館，選 D"
   },
   "AT THE THEATER GATE": {
     "word": "at the theater gate.",
     "pos": "phr.",
     "meaning": "在劇院大門口見面",
-    "example": "【短文理解】[Text Message Chain] Kelly: 'Hi Anna, did you get the tickets for the musical this evening?' Anna: 'Yes, I have two tickets for Row 5. The show starts at 7:30 p.m. Let's meet at the theater gate at 7:00.'\nQ: Where will Kelly and Anna meet this evening?",
+    "example": "Let's meet at the theater gate at 7:00.'",
     "exampleZh": "Anna 提到碰面地點「Let's meet at the theater gate at 7:00」（在劇院大門口見面），故選 A"
   },
   "THE BROWN CONTAINER": {
     "word": "the brown container.",
     "pos": "phr.",
     "meaning": "廚餘必須放入棕色容器",
-    "example": "【短文理解】[Apartment Trash Policy] Kitchen food waste must be placed in the brown container before 9:00 p.m. daily. Plastic bottles and cardboard boxes should be folded and placed in the green recycling bins on Saturday mornings.\nQ: Which container is used for kitchen food waste?",
+    "example": "Kitchen food waste must be placed in the brown container before 9:00 p.m.",
     "exampleZh": "規定明確指出「Kitchen food waste must be placed in the brown container」（廚餘必須放入棕色容器），故選 B"
   },
   "THE SCHOOL SPORTS UNIFORM": {
     "word": "the school sports uniform.",
     "pos": "phr.",
     "meaning": "穿學校運動制服",
-    "example": "【短文理解】[School Field Trip Notice] Annual Zoo Trip: This Friday, buses leave the school gate at 8:30 a.m. and return at 3:30 p.m. Students should pack their own lunch and wear the school sports uniform.\nQ: What should students wear for the zoo trip?",
+    "example": "Students should pack their own lunch and wear the school sports uniform.",
     "exampleZh": "通知提醒學生當天穿著「wear the school sports uniform」（穿學校運動制服），故選 C"
   },
   "WEDNESDAY EVENING": {
     "word": "wednesday evening.",
     "pos": "phr.",
     "meaning": "晚間",
-    "example": "【短文理解】[Community Center Timetable] Morning Yoga: Tuesday & Thursday, 09:00-10:00. English Speaking Club: Wednesday, 19:00-20:30. Weekend Cooking Class: Saturday, 14:00-16:00.\nQ: When can a person attend the English Speaking Club?",
+    "example": "English Speaking Club: Wednesday, 19:00-20:30.",
     "exampleZh": "時程表顯示「English Speaking Club: Wednesday, 19:00-20:30」，19:00 為晚間，故為週三晚上，選 C"
   },
   "IT WAS TOO FOGGY": {
     "word": "it was too foggy.",
     "pos": "phr.",
     "meaning": "霧太大以致看不到太陽",
-    "example": "【短文理解】[Postcard from Alishan] Hi Peter, greeting from Alishan! We woke up at 4:30 a.m. today to watch the sunrise, but it was too foggy and we could not see the sun. However, the mountain forest walk this afternoon was really wonderful! See you soon, Sam.\nQ: Why couldn't Sam see the sunrise this morning?",
+    "example": "today to watch the sunrise, but it was too foggy and we could not see the sun.",
     "exampleZh": "明信片中寫道「it was too foggy and we could not see the sun」（霧太大以致看不到太陽），故選 A"
   },
   "THE 3RD FLOOR": {
     "word": "the 3rd floor.",
     "pos": "phr.",
     "meaning": "古代歷史與禮品店",
-    "example": "【短文理解】[Museum Floor Guide] 1st Floor: Ancient History & Gift Shop. 2nd Floor: Traditional Asian Art. 3rd Floor: Modern Painting & Café. Restrooms are located on every floor next to the elevator.\nQ: On which floor can a visitor find both modern paintings and a café?",
+    "example": "1st Floor: Ancient History & Gift Shop.",
     "exampleZh": "導覽指出三樓配置為「3rd Floor: Modern Painting & Café」，因此現代畫作與咖啡廳均在三樓，選 B"
   },
   "CHEAP": {
@@ -5629,16 +5629,16 @@
   "FEED THE BIRD": {
     "word": "feed the bird",
     "pos": "phr.",
-    "meaning": "要求媽媽做的事情",
-    "example": "We should focus on the usage of feed the bird in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「要求媽媽做的事情」的核心用法。"
+    "meaning": "餵鳥",
+    "example": "Remember to feed the bird before you leave for school.",
+    "exampleZh": "出門上學前別忘了餵鳥。"
   },
   "A NEW MOVIE": {
     "word": "a new movie",
     "pos": "phr.",
-    "meaning": "新電影",
-    "example": "We should focus on the usage of a new movie in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「新電影」的核心用法。"
+    "meaning": "一部新電影",
+    "example": "Let's watch a new movie at the cinema tonight.",
+    "exampleZh": "我們今晚去電影院看一部新電影吧。"
   },
   "MUCH": {
     "word": "much",
@@ -5658,8 +5658,8 @@
     "word": "cheese",
     "pos": "n.",
     "meaning": "起司；乳酪",
-    "example": "This example demonstrates cheese.",
-    "exampleZh": "此例句展示了「本題測試短文細節」。"
+    "example": "I put a slice of cheese on my sandwich.",
+    "exampleZh": "我在三明治裡夾了一片起司。"
   },
   "SPRING": {
     "word": "spring",
@@ -5678,9 +5678,9 @@
   "IN AUTUMN": {
     "word": "in autumn",
     "pos": "phr.",
-    "meaning": "我們去年秋天拜訪了京都",
-    "example": "We should focus on the usage of in autumn in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「我們去年秋天拜訪了京都」的核心用法。"
+    "meaning": "在秋天",
+    "example": "The leaves turn bright red and gold in autumn.",
+    "exampleZh": "樹葉在秋天會轉為鮮紅和金黃色。"
   },
   "SHEEP": {
     "word": "sheep",
@@ -5692,79 +5692,79 @@
   "IN THE BOX": {
     "word": "in the box",
     "pos": "phr.",
-    "meaning": "此題測試細節讀取",
-    "example": "We should focus on the usage of in the box in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「此題測試細節讀取」的核心用法。"
+    "meaning": "在盒子裡面",
+    "example": "Keep all the spare keys in the box on the shelf.",
+    "exampleZh": "把所有備用鑰匙都放在架子上的盒子裡。"
   },
   "A TV": {
     "word": "a tv",
     "pos": "phr.",
-    "meaning": "此題測試否定訊息的理解",
-    "example": "We should focus on the usage of a tv in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「此題測試否定訊息的理解」的核心用法。"
+    "meaning": "一台電視機",
+    "example": "There is a TV on the wall in the hotel room.",
+    "exampleZh": "飯店房間的牆上掛著一台電視機。"
   },
   "NEAR THE DOOR": {
     "word": "near the door",
     "pos": "phr.",
-    "meaning": "此題測試相對位置的理解",
-    "example": "We should focus on the usage of near the door in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「此題測試相對位置的理解」的核心用法。"
+    "meaning": "在門附近",
+    "example": "Please leave your wet umbrella near the door.",
+    "exampleZh": "請把濕雨傘放在門附近。"
   },
   "AT NIGHT": {
     "word": "at night",
     "pos": "phr.",
-    "meaning": "此題測試時間細節",
-    "example": "We should focus on the usage of at night in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「此題測試時間細節」的核心用法。"
+    "meaning": "在夜晚",
+    "example": "This quiet street becomes very lively at night.",
+    "exampleZh": "這條安靜的街道在夜晚會變得非常熱鬧。"
   },
   "BROWN": {
     "word": "brown",
     "pos": "adj.",
-    "meaning": "棕色的",
-    "example": "This example demonstrates brown.",
-    "exampleZh": "此例句展示了「繁體中文解說」。"
+    "meaning": "棕色的；褐色的",
+    "example": "He wears a warm brown jacket in winter.",
+    "exampleZh": "他冬天穿一件保暖的棕色外套。"
   },
   "NOODLES AND FISH": {
     "word": "noodles and fish",
     "pos": "phr.",
-    "meaning": "此題測試食物細節",
-    "example": "We should focus on the usage of noodles and fish in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「此題測試食物細節」的核心用法。"
+    "meaning": "麵食與魚肉",
+    "example": "She ordered a bowl of noodles and fish for dinner.",
+    "exampleZh": "她晚餐點了一碗麵配魚肉。"
   },
   "ON THE TABLE": {
     "word": "on the table",
     "pos": "phr.",
-    "meaning": "令理解",
-    "example": "We should focus on the usage of on the table in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「此題測試指令理解」的核心用法。"
+    "meaning": "在餐桌／桌面上",
+    "example": "Dinner is ready and waiting on the table.",
+    "exampleZh": "晚餐已經準備好放在桌上了。"
   },
   "A HAT": {
     "word": "a hat",
     "pos": "phr.",
-    "meaning": "此題測試購物意圖",
-    "example": "We should focus on the usage of a hat in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「此題測試購物意圖」的核心用法。"
+    "meaning": "一頂帽子",
+    "example": "Put on a hat to protect yourself from the sun.",
+    "exampleZh": "戴上帽子防曬吧。"
   },
   "AT THE SCHOOL": {
     "word": "at the school",
     "pos": "phr.",
-    "meaning": "此題測試時間表查閱能力",
-    "example": "We should focus on the usage of at the school in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「此題測試時間表查閱能力」的核心用法。"
+    "meaning": "在學校裡",
+    "example": "The weekend book fair takes place at the school.",
+    "exampleZh": "週末的書展將在學校舉行。"
   },
   "STUDENTS": {
     "word": "students",
     "pos": "n.",
     "meaning": "學生",
-    "example": "This example demonstrates students.",
-    "exampleZh": "此例句展示了「繁體中文解說」。"
+    "example": "All the students are studying quietly in the library.",
+    "exampleZh": "所有學生都在圖書館裡安靜地讀書。"
   },
   "PLAYED A GAME": {
     "word": "played a game",
     "pos": "phr.",
-    "meaning": "此題測試事件的先後順序",
-    "example": "We should focus on the usage of played a game in modern English.",
-    "exampleZh": "在現代英文語境中應充分掌握「此題測試事件的先後順序」的核心用法。"
+    "meaning": "玩了一場遊戲",
+    "example": "After finishing homework, the kids played a game together.",
+    "exampleZh": "寫完功課後，孩子們一起玩了一場遊戲。"
   },
   "IE": {
     "word": "office",
@@ -6062,9 +6062,9 @@
   },
   "FOLLOW": {
     "pos": "v.",
-    "meaning": "遵循；跟隨",
-    "example": "Please follow the safety guidelines.",
-    "exampleZh": "請遵循安全準則。",
+    "meaning": "跟隨；遵守；追蹤",
+    "example": "Please follow the safety signs along the mountain trail.",
+    "exampleZh": "請沿著山路上的安全標誌前行。",
     "word": "follow"
   },
   "HOT": {
@@ -6237,10 +6237,10 @@
   },
   "NINE": {
     "word": "nine",
-    "pos": "n.",
-    "meaning": "數字 9",
-    "example": "This example demonstrates nine.",
-    "exampleZh": "此例句展示了「數字 9」。"
+    "pos": "num.",
+    "meaning": "數字 9；九",
+    "example": "The bookstore opens at nine in the morning.",
+    "exampleZh": "這間書店早上九點開門。"
   },
   "THANK": {
     "word": "thank you",
@@ -6265,16 +6265,16 @@
   },
   "TWO": {
     "word": "two",
-    "pos": "n.",
-    "meaning": "數字 2 的英文是什麼？",
-    "example": "The phrase \"two\" is frequently used in practical English communication.",
-    "exampleZh": "「two」是在實用英語溝通中經常運用的重要表達。"
+    "pos": "num.",
+    "meaning": "數字 2；兩個",
+    "example": "She has two brothers who live in Taipei.",
+    "exampleZh": "她有兩個住在台北的哥哥。"
   },
   "DOLLARS": {
     "word": "0 dollars",
     "pos": "phr.",
     "meaning": "腳踏車免費",
-    "example": "【短文理解】[Sign] Parking: Cars $50/hour, Taxis $30/hour. Bicycles are free.\nQ: How much does it cost to park a bicycle?",
+    "example": "Parking: Cars $50/hour, Taxis $30/hour.",
     "exampleZh": "告示寫著「Bicycles are free.（腳踏車免費）」，因此費用是 0 元"
   },
   "SORRY": {
@@ -6314,10 +6314,10 @@
   },
   "SIX": {
     "word": "six",
-    "pos": "n.",
-    "meaning": "數字 6",
-    "example": "This example demonstrates six.",
-    "exampleZh": "此例句展示了「數字 6」。"
+    "pos": "num.",
+    "meaning": "數字 6；六",
+    "example": "My father gets off work at six o'clock.",
+    "exampleZh": "我爸爸六點鐘下班。"
   },
   "PHONE": {
     "word": "phone",
@@ -6518,9 +6518,9 @@
   "GOING": {
     "word": "going",
     "pos": "v.",
-    "meaning": "進行、前往",
-    "example": "「I am going to travel to Paris.」請選出正確符合未來式 going to 的選項：",
-    "exampleZh": "be going to 表示未來的計畫。"
+    "meaning": "正要前往（go 的現在分詞）",
+    "example": "We are going to visit the science museum this Saturday.",
+    "exampleZh": "我們這週六要去參觀科學博物館。"
   },
   "FRIEND": {
     "word": "friend",
@@ -6693,16 +6693,16 @@
   "FRIDAY": {
     "word": "friday",
     "pos": "n.",
-    "meaning": "Friday 星期五",
-    "example": "This example demonstrates friday.",
-    "exampleZh": "此例句展示了「Friday 星期五」。"
+    "meaning": "星期五",
+    "example": "Our weekly report is due every Friday afternoon.",
+    "exampleZh": "我們的每週報告要在每週五下午繳交。"
   },
   "LEG": {
     "word": "allege",
-    "pos": "n.",
-    "meaning": "稱",
-    "example": "Allege.",
-    "exampleZh": "在尚未證實前提出某事屬實的指稱。"
+    "pos": "v.",
+    "meaning": "聲稱；斷言；指稱（allege）",
+    "example": "Witnesses allege that the driver ignored the red light.",
+    "exampleZh": "目擊者指稱駕駛忽略了紅燈。"
   },
   "CAT": {
     "word": "cat",
@@ -6736,7 +6736,7 @@
     "word": "saturday.",
     "pos": "n.",
     "meaning": "週三到週五",
-    "example": "【短文】Student Club Fair:\nCome and see over 50 different clubs! The fair will be held in the main square from Wednesday to Friday. Registration for new members opens on Saturday.\nQ: When can students officially join a club?",
+    "example": "Registration for new members opens on Saturday.",
     "exampleZh": "展覽是週三到週五，但新成員的註冊(Registration)是在週六(Saturday)開放，所以週六才能正式加入"
   },
   "WORKING": {
@@ -6790,10 +6790,10 @@
   },
   "BEFORE": {
     "word": "before",
-    "pos": "n.",
-    "meaning": "在...之前",
-    "example": "This example demonstrates before.",
-    "exampleZh": "此例句展示了「在...之前」。"
+    "pos": "prep.",
+    "meaning": "在……之前",
+    "example": "Please wash your hands before eating dinner.",
+    "exampleZh": "吃晚餐前請先洗手。"
   },
   "UMBRELLA": {
     "word": "umbrella",
@@ -6839,10 +6839,10 @@
   },
   "FRESH": {
     "word": "fresh",
-    "pos": "n.",
-    "meaning": "新鮮蔬菜",
-    "example": "This example demonstrates fresh.",
-    "exampleZh": "此例句展示了「新鮮蔬菜」。"
+    "pos": "adj.",
+    "meaning": "新鮮的；清新的",
+    "example": "This market sells fresh fruit and vegetables every morning.",
+    "exampleZh": "這個市場每天早上都賣新鮮蔬果。"
   },
   "LIBRARY": {
     "word": "library",
@@ -7231,10 +7231,10 @@
   },
   "TIMETABLE": {
     "word": "timetable",
-    "pos": "adj.",
-    "meaning": "時刻表",
-    "example": "This example demonstrates timetable.",
-    "exampleZh": "此例句展示了「時刻表」。"
+    "pos": "n.",
+    "meaning": "時刻表；課表",
+    "example": "Check the train timetable before heading to the station.",
+    "exampleZh": "前往車站前先查看火車時刻表。"
   },
   "ROUTE": {
     "word": "route",
@@ -7337,9 +7337,9 @@
   "BOARD": {
     "word": "board",
     "pos": "n./v.",
-    "meaning": "董事會；木板；登機/船",
-    "example": "「你有看到board上的通知嗎？」空格中應填入：",
-    "exampleZh": "此語境充分體現了「【詞彙】board」的實際運用。"
+    "meaning": "木板；公告欄；董事會；登機／登船",
+    "example": "Please check the notice on the board outside the office.",
+    "exampleZh": "請查看辦公室外面公告欄上的通知。"
   },
   "OFFER": {
     "pos": "v./n.",
@@ -7350,10 +7350,10 @@
   },
   "VALID": {
     "word": "valid",
-    "pos": "n.",
-    "meaning": "有效的",
-    "example": "This example demonstrates valid.",
-    "exampleZh": "此例句展示了「有效的」。"
+    "pos": "adj.",
+    "meaning": "有效的；具正當性的",
+    "example": "Make sure your passport is still valid before booking flights.",
+    "exampleZh": "訂機票前請確認你的護照仍然有效。"
   },
   "SCHEDULE": {
     "word": "schedule",
@@ -7371,10 +7371,10 @@
   },
   "DELAYED": {
     "word": "delayed",
-    "pos": "n.",
-    "meaning": "延遲",
-    "example": "This example demonstrates delayed.",
-    "exampleZh": "此例句展示了「延遲；延誤」。"
+    "pos": "adj.",
+    "meaning": "延誤的；延遲的",
+    "example": "Our flight was delayed by thirty minutes due to heavy fog.",
+    "exampleZh": "我們的班機因為濃霧延誤了三十分鐘。"
   },
   "DEPARTURE": {
     "word": "departure",
@@ -7449,9 +7449,9 @@
   "ADMISSION": {
     "word": "admission",
     "pos": "n.",
-    "meaning": "入場費",
-    "example": "This example demonstrates admission.",
-    "exampleZh": "此例句展示了「入場費；入場許可」。"
+    "meaning": "入場費；准許進入",
+    "example": "Museum admission is free for children under twelve.",
+    "exampleZh": "十二歲以下兒童參觀博物館免入場費。"
   },
   "GUIDE": {
     "word": "guide",
@@ -7623,10 +7623,10 @@
   },
   "JOIN": {
     "word": "join",
-    "pos": "n.",
-    "meaning": "加入",
-    "example": "This example demonstrates join.",
-    "exampleZh": "此例句展示了「加入」。"
+    "pos": "v.",
+    "meaning": "加入；參加",
+    "example": "Feel free to join our reading club this Friday.",
+    "exampleZh": "歡迎這週五加入我們的讀書會。"
   },
   "RESCHEDULE": {
     "word": "reschedule",
@@ -7659,9 +7659,9 @@
   "MIDNIGHT": {
     "word": "midnight",
     "pos": "n.",
-    "meaning": "午夜",
-    "example": "This example demonstrates midnight.",
-    "exampleZh": "此例句展示了「午夜」。"
+    "meaning": "午夜十二點",
+    "example": "The online sale ends at midnight tonight.",
+    "exampleZh": "線上特賣會在今晚午夜結束。"
   },
   "COMMUNITY": {
     "word": "community",
@@ -7700,10 +7700,10 @@
   },
   "BAKE": {
     "word": "bake",
-    "pos": "n.",
-    "meaning": "烘焙",
-    "example": "This example demonstrates bake.",
-    "exampleZh": "此例句展示了「烘焙」。"
+    "pos": "v.",
+    "meaning": "烘焙；烤",
+    "example": "We are going to bake chocolate cookies this afternoon.",
+    "exampleZh": "我們今天下午要烤巧克力餅乾。"
   },
   "ACCEPT": {
     "word": "accept",
@@ -7778,9 +7778,9 @@
   "PAINTING": {
     "word": "painting",
     "pos": "n.",
-    "meaning": "畫作",
-    "example": "This example demonstrates painting.",
-    "exampleZh": "此例句展示了「畫作」。"
+    "meaning": "畫作；繪畫",
+    "example": "The colorful painting hangs above the fireplace.",
+    "exampleZh": "那幅色彩繽紛的畫作掛在壁爐上方。"
   },
   "MOVE": {
     "pos": "v.",
@@ -7972,11 +7972,11 @@
     "exampleZh": "森林。"
   },
   "VIP": {
-    "word": "vip 貴賓室的使用權限一定是因系統錯誤而被撤銷了。",
+    "word": "VIP",
     "pos": "n.",
-    "meaning": "因系統錯誤而被撤銷了",
-    "example": "🎧 聽一聽，選出正確的意思",
-    "exampleZh": "英文原句：The VIP lounge access must have been revoked due to a system error. (VIP 貴賓室的使用權限一定是因系統錯誤而被撤銷了"
+    "meaning": "貴賓；重要人物",
+    "example": "VIP lounge access was restored once the system glitch cleared.",
+    "exampleZh": "系統故障排除後，貴賓室的使用權限隨即恢復。"
   },
   "BONUS": {
     "word": "bonus",
@@ -8058,9 +8058,9 @@
   "NEWSPAPER": {
     "word": "newspaper",
     "pos": "n.",
-    "meaning": "我祖父喜歡一邊喝咖啡一邊看早報",
-    "example": "This example demonstrates newspaper.",
-    "exampleZh": "此例句展示了「我祖父喜歡一邊喝咖啡一邊看早報」。"
+    "meaning": "報紙",
+    "example": "My grandfather reads the morning newspaper over coffee.",
+    "exampleZh": "我祖父喜歡一邊喝咖啡一邊看早報。"
   },
   "FRIDGE": {
     "word": "fridge",
@@ -8107,9 +8107,9 @@
   "DEGREES": {
     "word": "degrees",
     "pos": "n.",
-    "meaning": "溫度",
-    "example": "This example demonstrates degrees.",
-    "exampleZh": "此例句展示了「度數（溫度）」。"
+    "meaning": "度數（溫度／角度）",
+    "example": "The temperature rose to thirty degrees Celsius today.",
+    "exampleZh": "今天的氣溫上升到了攝氏三十度。"
   },
   "ELEPHANT": {
     "word": "elephant",
@@ -8519,10 +8519,10 @@
   },
   "CANCELED": {
     "word": "canceled",
-    "pos": "n.",
-    "meaning": "昨天",
-    "example": "「經理昨天canceled了會議，因為她生病了」空格中應填入：",
-    "exampleZh": "此語境充分體現了「昨天」的實際運用。"
+    "pos": "v.",
+    "meaning": "取消（cancel 的過去式）",
+    "example": "The manager canceled yesterday's meeting because she caught a cold.",
+    "exampleZh": "經理因為感冒取消了昨天的會議。"
   },
   "ALREADY": {
     "word": "already",
@@ -8534,9 +8534,9 @@
   "CHART": {
     "word": "chart",
     "pos": "n.",
-    "meaning": "圖表",
-    "example": "This example demonstrates chart.",
-    "exampleZh": "此例句展示了「圖表」。"
+    "meaning": "圖表；曲線圖",
+    "example": "This chart shows our monthly sales growth over the past year.",
+    "exampleZh": "這張圖表呈現過去一年每月的銷售成長。"
   },
   "SUMMARY": {
     "word": "summary",
@@ -8730,16 +8730,16 @@
   "THEATER": {
     "word": "theater",
     "pos": "n.",
-    "meaning": "電影院、劇院",
-    "example": "This example demonstrates theater.",
-    "exampleZh": "此例句展示了「電影院、劇院」。"
+    "meaning": "劇院；電影院",
+    "example": "We arrived at the theater ten minutes before the play began.",
+    "exampleZh": "我們在舞台劇開演前十分鐘抵達劇院。"
   },
   "WASTE": {
     "word": "waste",
-    "pos": "n.",
-    "meaning": "浪費",
-    "example": "This example demonstrates waste.",
-    "exampleZh": "此例句展示了「浪費」。"
+    "pos": "v./n.",
+    "meaning": "浪費；廢棄物",
+    "example": "Turn off unused lights so we do not waste electricity.",
+    "exampleZh": "關掉沒在用的電燈，才不會浪費電。"
   },
   "PLASTIC": {
     "word": "plastic",
@@ -8806,10 +8806,10 @@
   },
   "ADVANCE": {
     "word": "advance",
-    "pos": "n.",
-    "meaning": "事先",
-    "example": "This example demonstrates advance.",
-    "exampleZh": "此例句展示了「事先；提前」。"
+    "pos": "n./v.",
+    "meaning": "預先；前進；提前",
+    "example": "Please book your train seats in advance for the holiday.",
+    "exampleZh": "假期期間請提前預訂火車座位。"
   },
   "TURNED": {
     "word": "turned",
@@ -8848,10 +8848,10 @@
   },
   "MODERN": {
     "word": "modern",
-    "pos": "n.",
-    "meaning": "新博物館好嗎？",
-    "example": "This example demonstrates modern.",
-    "exampleZh": "此例句展示了「新博物館好嗎？」。"
+    "pos": "adj.",
+    "meaning": "現代的；摩登的",
+    "example": "The new museum features a clean, modern glass design.",
+    "exampleZh": "這座新博物館採用簡潔又現代的玻璃設計。"
   },
   "CAMPING": {
     "word": "camping",
@@ -8904,10 +8904,10 @@
   },
   "HELLO": {
     "word": "hello",
-    "pos": "n.",
-    "meaning": "你好",
-    "example": "This example demonstrates hello.",
-    "exampleZh": "此例句展示了「你好」。"
+    "pos": "int.",
+    "meaning": "你好（見面問候語）",
+    "example": "She smiled and said hello to every visitor.",
+    "exampleZh": "她微笑著向每位訪客打招呼說你好。"
   },
   "FE": {
     "word": "influence",
@@ -8939,9 +8939,9 @@
   },
   "PLAYED": {
     "word": "played",
-    "pos": "n.",
-    "meaning": "昨天下午",
-    "example": "「我們昨天下午在新球場上played籃球」空格中應填入：",
-    "exampleZh": "此語境充分體現了「昨天下午」的實際運用。"
+    "pos": "v.",
+    "meaning": "遊玩；演奏；比賽（play 的過去式）",
+    "example": "We played basketball on the new court yesterday afternoon.",
+    "exampleZh": "我們昨天下午在新球場打了籃球。"
   }
 }

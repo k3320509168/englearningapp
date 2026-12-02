@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   checkConflictMarkers,
+  checkCssArchitecture,
   checkDocsConsistency,
   checkRadioA11y,
   checkRuntimeAndTestInvariants,
@@ -137,5 +138,18 @@ describe('lint-invariants', () => {
       dateRolloverSpec: "const beforeMidnight = new Date('2026-11-22T23:59:55+08:00');",
     };
     expect(checkRuntimeAndTestInvariants(bypassed)).toHaveLength(4);
+  });
+
+  it('guards sequential ordered CSS split in src/index.css and forbids mixed @layer rules', () => {
+    const validIndex = `
+      @import "./styles/01-tokens.css";
+      @import "./styles/02-core-ui.css";
+      @import "./styles/03-modes-story.css";
+      @import "./styles/04-layout-c8.css";
+      @import "./styles/05-codex-polish.css";
+    `;
+    expect(checkCssArchitecture(validIndex, { '01-tokens.css': ':root {}' })).toEqual([]);
+    expect(checkCssArchitecture('@import "./styles/04-layout-c8.css";', {})).toHaveLength(1);
+    expect(checkCssArchitecture(validIndex, { '02-core-ui.css': '@layer base { .btn {} }' })).toHaveLength(1);
   });
 });

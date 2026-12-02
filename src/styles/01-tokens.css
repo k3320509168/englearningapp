@@ -1,0 +1,76 @@
+/* =========================================================
+   單字冒險：現代像素風 UI
+   原則：硬邊像素框線、立體按壓按鈕、深藍底＋金色重點色；
+   標題與按鈕用 Pixelify Sans，數字用 Press Start 2P，內文用無襯線中文字型。
+   ========================================================= */
+
+@font-face {
+  font-family: "UiDigits";
+  /* 字型檔跟著遊戲一起打包：Android Chrome 不允許用 local() 取用系統字型，只靠系統字型時會退回像素字（5 看起來像 S） */
+  src: url("@fontsource/roboto/files/roboto-latin-700-normal.woff2") format("woff2"), local("Segoe UI Bold"), local("Arial Bold");
+  font-display: swap;
+  font-weight: 400 900;
+  unicode-range: U+0030-0039;
+}
+
+:root {
+  --bg: #101127;           /* 主背景：深邃夜空 */
+  --bg-2: #161838;
+  --panel: #202448;        /* 視窗：高對比深藍 */
+  --panel-2: #282e5b;
+  --panel-3: #30365f;      /* 卡片：夜光靛藍 */
+  --ink: #090a1a;          /* 像素外框 */
+  --line: #3d4185;
+  --text: #f1f0f8;         /* 主要文字：高清晰柔白 */
+  --muted: #a9b0ce;        /* 次要文字：淡灰藍 */
+  --accent: #ffd15c;       /* 獎勵與重點金 */
+  --accent-dark: #d49f1a;
+  --primary: #4cc9f0;      /* 青 */
+  --primary-dark: #2385b0;
+  --good: #6ee7a8;
+  --good-dark: #2f9e68;
+  --bad: #ff6b81;
+  --bad-dark: #c23a55;
+  --purple: #a78bfa;
+  --px: 3px;               /* 像素框線粗細 */
+  /* 數字一律用清楚的系統字型：像素字的 2 容易看成 8（unicode-range 只替換 0～9） */
+  --font-ui: "UiDigits", "Pixelify Sans", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-num: "Press Start 2P", monospace;
+  /* 英文學習內容（單字、答案、例句）一律用最易讀的無襯線字型，避免像素字 C/O、5/S 混淆 */
+  --font-word: "Segoe UI", "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 600px at 50% -10%, #2a2d6b 0%, transparent 60%),
+    radial-gradient(800px 500px at 100% 100%, #2a1640 0%, transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+}
+button { font: inherit; color: inherit; }
+
+/* 像素外框：實心外框＋上亮下暗的內陰影，讓面板看起來像遊戲 UI */
+.pixel-box,
+.question-card, .feedback, .result, .lesson-card, .modal, .shop-item, .hero-card,
+.codex-card, .buff-card, .assist-banner, .stats div {
+  border: var(--px) solid var(--ink);
+  border-radius: 6px;
+  box-shadow:
+    inset 0 var(--px) 0 rgba(255, 255, 255, 0.07),
+    inset 0 calc(var(--px) * -1) 0 rgba(0, 0, 0, 0.3),
+    0 6px 0 rgba(0, 0, 0, 0.35);
+}
+
+.app {
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  padding: 12px 16px 20px;
+}

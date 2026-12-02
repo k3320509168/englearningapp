@@ -506,6 +506,36 @@ export function checkRuntimeAndTestInvariants(files: {
   return errors;
 }
 
+const EXPECTED_ORDERED_CSS_IMPORTS = [
+  './styles/01-tokens.css',
+  './styles/02-core-ui.css',
+  './styles/03-modes-story.css',
+  './styles/04-layout-c8.css',
+  './styles/05-codex-polish.css',
+];
+
+export function checkCssArchitecture(indexCss: string, styleFiles: Record<string, string>): string[] {
+  const errors: string[] = [];
+  const imports = [...indexCss.matchAll(/@import\s+["']([^"']+)["']\s*;/g)].map(m => m[1]);
+  for (let i = 0; i < EXPECTED_ORDERED_CSS_IMPORTS.length; i++) {
+    if (imports[i] !== EXPECTED_ORDERED_CSS_IMPORTS[i]) {
+      errors.push(
+        `src/index.css: CSS 匯入順序不可打亂（預期第 ${i + 1} 項為 ${EXPECTED_ORDERED_CSS_IMPORTS[i]}，實際為 ${imports[i] ?? '缺少'}）`,
+      );
+      break;
+    }
+  }
+  if (/@layer\b/.test(indexCss)) {
+    errors.push('src/index.css: 禁止混用部分 @layer，以免覆寫無層級舊版 CSS 級聯');
+  }
+  for (const [name, css] of Object.entries(styleFiles)) {
+    if (/@layer\b/.test(css)) {
+      errors.push(`${name}: 禁止於拆分樣式檔混用 @layer，以免破壞級聯順序`);
+    }
+  }
+  return errors;
+}
+
 function collectFiles(rootDir: string, relTargets: string[]): string[] {
   const out: string[] = [];
   const visit = (rel: string) => {
@@ -557,6 +587,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
       dateRolloverSpec: readFileSync(join(root, 'e2e/date-rollover.spec.ts'), 'utf8'),
     }),
   );
+
+  const styleFiles: Record<string, string> = {};
+  for (const rel of collectFiles(root, ['src/styles'])) {
+    styleFiles[rel] = readFileSync(join(root, rel), 'utf8');
+  }
+  errors.push(...checkCssArchitecture(readFileSync(join(root, 'src/index.css'), 'utf8'), styleFiles));
 
   if (errors.length > 0) {
     console.error(`❌ 專案品質不變量檢查失敗（${errors.length} 項）：`);

@@ -652,7 +652,7 @@ function c1Answers() {
 
 async function openBackup(page: Page) {
   await page.getByRole('button', { name: /更多/ }).click();
-  await page.getByRole('menuitem', { name: '⚙️ 設定', exact: true }).click();
+  await page.getByRole('menuitem', { name: '設定', exact: true }).click();
   await page.locator('.settings-tab').filter({ hasText: '存檔帳號' }).click();
   return page.getByRole('dialog', { name: /設定/ });
 }

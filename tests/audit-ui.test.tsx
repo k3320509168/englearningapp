@@ -156,7 +156,7 @@ it('學習卡在mount後新載入詞彙，導航與choice統計正常', async ()
 it('後期角色仍可進程度測驗，到期時標示七天回顧', async () => {
   useSaveStore.setState({ unlockedIndex: 7, prologueDone: true, placement: { level: 8, region: 7, at: 1, verified: true, verifiedAt: 1 } });
   await act(async () => root.render(<MapLevelBar />));
-  await click('📋 7 天回顧到期');
+  await click('7 天回顧到期');
   expect(useUiStore.getState().modal).toBe('placement');
 });
 

@@ -29,6 +29,7 @@ import { useBattleClock } from './useBattleClock';
 import { finishBattle } from '../game/startLevel';
 import { TEN_PULL } from '../game/heroes';
 import EnemyStatus from './EnemyStatus';
+import { PixelIcon } from './ui/PixelIcon';
 
 // 作答介面：電腦用實體鍵盤，手機用螢幕鍵盤與按鈕（RWD）。
 
@@ -146,17 +147,17 @@ export default function BattleHUD() {
   return (
     <section className="hud" aria-live="polite">
       <header className="hud-top">
-        <button className="btn btn-ghost btn-small" onMouseDown={keepFocus} onClick={() => setRetreatAsk(true)} aria-label="撤退回地圖">←<span className="btn-label"> 撤退</span></button>
+        <button className="btn btn-ghost btn-small" onMouseDown={keepFocus} onClick={() => setRetreatAsk(true)} aria-label="撤退回地圖"><PixelIcon name="back" /><span className="btn-label"> 撤退</span></button>
         <span className="hud-stage">
           {stageName}<small> {stageProgress}</small>
           {regionProgress && <small className="hud-region-total">（{regionProgress}）</small>}
-          {shield && <span className="shield-badge" title="護盾：下一次答錯不扣血">🛡️</span>}
+          {shield && <span className="shield-badge" title="護盾：下一次答錯不扣血"><PixelIcon name="shield" /></span>}
         </span>
         <div className="hud-tools">
           <ItemMenu />
-          <button className="btn btn-ghost btn-small" onMouseDown={keepFocus} onClick={() => useBattleStore.getState().openLesson()} disabled={phase !== 'answering'} aria-label="戰前預習">📖</button>
-          <button className="btn btn-ghost btn-small" onMouseDown={keepFocus} onClick={() => say(question.speak)} disabled={!question.speak || phase !== 'answering'} aria-label="播放發音">🔊</button>
-          <button className="btn btn-ghost btn-small" onMouseDown={keepFocus} onClick={() => openModal('settings')} aria-label="設定">⚙️</button>
+          <button className="btn btn-ghost btn-small" onMouseDown={keepFocus} onClick={() => useBattleStore.getState().openLesson()} disabled={phase !== 'answering'} aria-label="戰前預習"><PixelIcon name="codex" /></button>
+          <button className="btn btn-ghost btn-small" onMouseDown={keepFocus} onClick={() => say(question.speak)} disabled={!question.speak || phase !== 'answering'} aria-label="播放發音"><PixelIcon name="speaker" /></button>
+          <button className="btn btn-ghost btn-small" onMouseDown={keepFocus} onClick={() => openModal('settings')} aria-label="設定"><PixelIcon name="settings" /></button>
         </div>
       </header>
       <EnemyStatus />
@@ -269,8 +270,8 @@ function QuestionCard({ question }: { question: Question }) {
       {overflowing && <p className="question-scroll-note">↕ 上下捲動，閱讀完整題目</p>}
       {(listening || blind) && (
         <span className="q-replay">
-          <button className="btn btn-small" onMouseDown={keepFocus} onClick={() => say(question.speak)}>🔊 再聽一次</button>
-          <button className="btn btn-small btn-ghost" onMouseDown={keepFocus} onClick={() => say(question.speak, true)}>🐢 慢速</button>
+          <button className="btn btn-small" onMouseDown={keepFocus} onClick={() => say(question.speak)}><PixelIcon name="speaker" /> 再聽一次</button>
+          <button className="btn btn-small btn-ghost" onMouseDown={keepFocus} onClick={() => say(question.speak, true)}><PixelIcon name="turtle" /> 慢速</button>
           <small className="muted only-desktop">（空白鍵也可以重播）</small>
         </span>
       )}
@@ -502,7 +503,7 @@ function VoiceAnswer({ question }: { question: Question }) {
     <div className="voice">
       {showWord && <p className="voice-word">{(question.speak ?? question.ans).toLowerCase()}</p>}
       <button className={`mic-btn ${listening ? 'is-listening' : ''}`} onMouseDown={keepFocus} onClick={() => recognizer.current?.start()} disabled={listening}>
-        {listening ? '🎤 聆聽中…' : '🎤 點我開始說'}
+        <PixelIcon name="mic" /> {listening ? '聆聽中…' : '點我開始說'}
       </button>
       {error && <p className="voice-error">{error}</p>}
       <p className="kbd-hint">也可以按 Enter 開始錄音</p>
@@ -542,10 +543,10 @@ function FeedbackPanel() {
         {vocab && (<><dt>例句</dt><dd><span className="sentence">{vocab.example}</span><br /><span className="muted">{vocab.exampleZh}</span></dd></>)}
       </dl>
       <div className="feedback-actions">
-        {audioText && <button className="btn" onMouseDown={keepFocus} onClick={() => say(audioText)}>🔊 再聽一次</button>}
-        {audioText && <button className="btn" onMouseDown={keepFocus} onClick={() => say(audioText, true)}>🐢 慢速</button>}
-        {vocab && <button className="btn" onMouseDown={keepFocus} onClick={() => say(vocab.example)}>🔊 例句</button>}
-        {vocab && <button className="btn" onMouseDown={keepFocus} onClick={() => useUiStore.getState().openStudy(vocab.key)}>📖 學這個字</button>}
+        {audioText && <button className="btn" onMouseDown={keepFocus} onClick={() => say(audioText)}><PixelIcon name="speaker" /> 再聽一次</button>}
+        {audioText && <button className="btn" onMouseDown={keepFocus} onClick={() => say(audioText, true)}><PixelIcon name="turtle" /> 慢速</button>}
+        {vocab && <button className="btn" onMouseDown={keepFocus} onClick={() => say(vocab.example)}><PixelIcon name="speaker" /> 例句</button>}
+        {vocab && <button className="btn" onMouseDown={keepFocus} onClick={() => useUiStore.getState().openStudy(vocab.key)}><PixelIcon name="codex" /> 學這個字</button>}
         <button className="btn btn-primary" onMouseDown={keepFocus} onClick={() => useBattleStore.getState().continueAfterFeedback()}>記住了，再試一次 ⏎</button>
       </div>
       <p className="feedback-note">這個字已加入錯題本，之後會再出現讓你複習</p>

@@ -36,9 +36,26 @@
   /* 數字一律用清楚的系統字型：像素字的 2 容易看成 8（unicode-range 只替換 0～9） */
   --font-ui: "UiDigits", "Pixelify Sans", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
   --font-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
-  --font-num: "Press Start 2P", monospace;
+  --font-num: "UiDigits", "Press Start 2P", monospace;
+  --font-num-display: "Press Start 2P", monospace;
   /* 英文學習內容（單字、答案、例句）一律用最易讀的無襯線字型，避免像素字 C/O、5/S 混淆 */
   --font-word: "Segoe UI", "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
+  /* 語義表面與區域主題預設 Tokens（由 src/game/regionTheme.ts 動態覆蓋 --region-*，狀態色維持獨立） */
+  --region-accent: #ffd15c;
+  --region-accent-dark: #b8851a;
+  --region-tint: rgba(255, 209, 92, 0.12);
+  --region-glow: rgba(255, 209, 92, 0.22);
+  --region-canvas-edge: #161838;
+  --surface-slate: #1b1f3a;
+  --surface-slate-2: #24294c;
+  --surface-vellum: #232033;
+  --surface-vellum-inset: #2c2841;
+  --vellum-border: #8f744d;
+  --vellum-ink: #f3ecdc;
+  --vellum-muted: #c5bcd1;
+  --surface-astral: #1a1834;
+  --surface-astral-2: #241f46;
+  --astral-border: #7869b8;
   font-family: var(--font-body);
   color: var(--text);
   background: var(--bg);

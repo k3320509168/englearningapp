@@ -11,6 +11,7 @@ import type { Character } from '../game/character';
 import { avatarDataUrl } from '../game/art/sprites';
 import { sfx } from '../game/sfx';
 import { keepFocus } from './keepFocus';
+import { PixelIcon } from './ui/PixelIcon';
 
 // 主角創建／外觀修改。第一次進入遊戲時不能關閉，建立完才進入新手引導。
 export default function CharacterModal() {
@@ -53,13 +54,14 @@ export default function CharacterModal() {
 
   return (
     <Modal
-      title={isNew ? '✨ 建立你的勇者' : '✨ 主角'}
+      title={isNew ? <><PixelIcon name="seal" /> 王國勇者通行證・建立主角</> : <><PixelIcon name="seal" /> 主角檔案</>}
       onClose={closeModal}
       closable={!isNew}
       wide
+      variant="astral"
       footer={
         <div className="tutorial-actions">
-          <button className="btn btn-ghost" onMouseDown={keepFocus} onClick={randomize}>🎲 隨機</button>
+          <button className="btn btn-ghost" onMouseDown={keepFocus} onClick={randomize}><PixelIcon name="summon" /> 隨機</button>
           <button className="btn btn-primary" onMouseDown={keepFocus} onClick={confirm}>{isNew ? '開始冒險' : '儲存'}</button>
         </div>
       }

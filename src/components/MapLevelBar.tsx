@@ -13,6 +13,7 @@ import { mapName, stageLabel } from '../game/regions';
 import { keepFocus } from './keepFocus';
 import { isPlacementReviewDue } from '../game/placementTest';
 import { SKIPPABLE_REGIONS } from '../game/placement';
+import { PixelIcon } from './ui/PixelIcon';
 
 // 地圖下方（第二十一輪 E4）：大大的「繼續征途」＋一行下一步提示，第二列是一排小按鈕
 // （今天的冒險、副本與挑戰、程度測驗、轉盤）。副本收進「副本與挑戰」視窗，不用往下捲。
@@ -50,12 +51,12 @@ export default function MapLevelBar() {
       <div className="journey">
         {atGate ? (
           <button className="btn btn-primary journey-btn" onMouseDown={keepFocus} onClick={() => useUiStore.getState().openRegion(unlockedIndex)}>
-            <b>🗿 守門人的考驗</b>
+            <b><PixelIcon name="seal" /> 守門人的考驗</b>
             <small>重建封印、挑戰區域試煉，前往「{REGIONS[unlockedIndex + 1]?.name}」</small>
           </button>
         ) : (
           <button className="btn btn-primary journey-btn" onMouseDown={keepFocus} onClick={continueJourney} disabled={levelLoading}>
-            <b>▶ {levelLoading ? '載入區域題庫…' : target.kind === 'golden' ? '挑戰黃金之路' : target.stage > 0 ? '繼續征途' : '踏上征途'}</b>
+            <b><PixelIcon name="play" /> {levelLoading ? '載入區域題庫…' : target.kind === 'golden' ? '挑戰黃金之路' : target.stage > 0 ? '繼續征途' : '踏上征途'}</b>
             <small>{target.kind === 'golden' ? '主線已通關，向沉默魔王證明你的英文'
               : target.kind === 'prologue' ? `${PROLOGUE.name}・${PROLOGUE.maps[0]}・第 P-${target.stage + 1} 關`
               : `${REGIONS[target.regionIdx].name}・${mapName(REGIONS[target.regionIdx].id, target.stage)}・第 ${stageLabel(target.stage, target.regionIdx)} 關`}</small>
@@ -64,7 +65,8 @@ export default function MapLevelBar() {
         {/* 下一步：只佔一行的提示，點了直接去做（新手 P-1 前顯示引導前往踏上征途） */}
         {(classHint || step.action !== 'continue' || (target.kind === 'prologue' && target.stage === 0)) && (
           <button className="next-step" onMouseDown={keepFocus} onClick={doStep}>
-            <span aria-hidden>{classHint ? '⚡' : step.icon}</span><small>下一步</small><span>{classHint ?? step.text}</span>
+            <PixelIcon name={classHint ? 'seal' : step.action === 'review' ? 'pin' : step.action === 'summon' ? 'summon' : 'sword'} />
+            <small>下一步</small><span>{classHint ?? step.text}</span>
           </button>
         )}
       </div>
@@ -73,23 +75,23 @@ export default function MapLevelBar() {
         {daily && (
           <>
             <button className="today-chip" onMouseDown={keepFocus} onClick={() => openModal('daily')} title="今天的冒險（約 5 分鐘）">
-              📅 任務 <b>{tasksDone}/{daily.tasks.length}</b>
+              <PixelIcon name="calendar" /> 任務 <b>{tasksDone}/{daily.tasks.length}</b>
             </button>
             <button className="today-chip" onMouseDown={keepFocus} onClick={() => openModal('review')} title="今天該複習的錯題">
-              📌 複習 <b>{notices.dueMistakes}</b>
+              <PixelIcon name="pin" /> 複習 <b>{notices.dueMistakes}</b>
             </button>
             <button className="today-chip" onMouseDown={keepFocus} onClick={() => openModal('loginReward')} title={`連續登入 ${daily.streak} 天・每日簽到與全勤獎勵`}>
-              🔥 <b>{daily.streak}</b> 天
+              <PixelIcon name="flame" /> <b>{daily.streak}</b> 天
             </button>
           </>
         )}
         <button className="today-chip is-adventure" onMouseDown={keepFocus} onClick={() => openModal('adventure')}>
-          ⚔️ 副本與挑戰
+          <PixelIcon name="sword" /> 副本與挑戰
         </button>
         {/* 前 20 關都可以做程度測驗：英文好的玩家隨時可以跳到後面的區域 */}
         {(
           <button className="today-chip is-placement" onMouseDown={keepFocus} onClick={() => openModal('placement')} title="英文不錯？直接跳到適合你的區域">
-            {reviewDue ? '📋 7 天回顧到期' : '🧭 程度測驗'}
+            <PixelIcon name="compass" /> {reviewDue ? '7 天回顧到期' : '程度測驗'}
           </button>
         )}
         {wheelPending > 0 && (

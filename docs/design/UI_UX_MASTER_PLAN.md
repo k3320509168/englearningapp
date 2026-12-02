@@ -39,3 +39,11 @@
   - `⚙️ 設定` → `設定`（`e2e/caravan.spec.ts`、`e2e/mainline.spec.ts`）
   - 其餘既有模式標題／徽章若保留於 `aria-label` 或對話框標題者（如 `👑 黃金之路`、`護送商隊 🛒`），需與測試契約明確對齊或同步更新。
 - **永久靜態檢查（納入 `npm run lint`）**：由 [scripts/lint-invariants.ts](../../scripts/lint-invariants.ts) 強制檢查 CSS 順序匯入與禁 `@layer`、UI 層零 `Phaser`／`backgrounds.ts` 匯入、CSS 對比率 >= `4.5:1`、Modal focus trap 契約與觸控基準。
+
+## 6. 實機 Chrome 三尺寸驗收與修正紀錄（2026-12-02）
+
+- **建置隔離實測**：`vite build` 產出報表 `index-*.js` gzip **`122.62 kB`**、`index-*.css` gzip **`44.71 kB`**，`phaser.esm`（`357.48 kB` gzip）持續獨立拆包零外洩。
+- **Playwright E2E 回歸**：`caravan`、`date-rollover`、`lazy-recovery`、`mode-entrances`（含 `CloudConflict` 三尺寸）於最後 `Modal`/`CodexModal` 修改後重測 **42 / 42** 通過（此前含 `mainline` 71 項與 `placement-review` 3 項在內之 6 支合計 **116 / 116**）。
+- **實機 Chrome 三尺寸實拍檢核（`375×812`、`1366×768`、`1920×1080`）與修正**：
+  - 檢核地圖主畫面、Twilight Vellum 圖鑑與詞卡彈窗、Astral 召喚星盤與儀式／成果頁、BattleHUD，全數 **`0 pageerror`、`overflowX: false`**。
+  - 由實機截圖立即揪出並修復三項窄螢幕版面細節：(1) 手機圖鑑 `.codex-card` 與 `.codex-card-btn` 雙重框線高度落差、長單字被壓斷成兩行與 `0 條` 統計換行；(2) 圖鑑單字詳情 `.codex-popup-pos` 雙層膠囊底；(3) 手機召喚成果開啟後 `.summon-banner` 因 flex 壓縮造成 `任選 SSR` 重疊 `.summon-actions-card`，改為 `flex: 0 0 auto` 並以 `scrollIntoView(..., { block: 'nearest' })` 保留頂部分頁。

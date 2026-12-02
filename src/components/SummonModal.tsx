@@ -10,6 +10,7 @@ import {
 import { heroDataUrl } from '../game/art/sprites';
 import { sfx } from '../game/sfx';
 import { keepFocus } from './keepFocus';
+import { PixelIcon } from './ui/PixelIcon';
 import {
   ALL_WEAPONS,
   WEAPON_PITY_SSR,
@@ -39,6 +40,8 @@ export default function SummonModal() {
   } = useSaveStore();
   const boughtThisWeek = useSaveStore(s => (s.ticketBuys.week === s.weekly?.week ? s.ticketBuys.count : 0));
   const weaponBoughtThisWeek = useSaveStore(s => (s.weaponTicketBuys?.week === s.weekly?.week ? s.weaponTicketBuys.count : 0));
+  const reduceMotion = useSaveStore(s => s.settings.reduceMotion);
+  const noMotion = reduceMotion || (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
   const { closeModal, openModal } = useUiStore();
   const [results, setResults] = useState<SummonOutcome[] | null>(null);
   const [picking, setPicking] = useState(false);
@@ -47,76 +50,143 @@ export default function SummonModal() {
   const [pool, setPool] = useState<'hero' | 'weapon'>('hero');
   const [showRates, setShowRates] = useState(false);
   const [showWays, setShowWays] = useState(false);
+  const [ritual, setRitual] = useState<{ label: string; word: string; color: string; img?: string; icon?: string } | null>(null);
+  const ritualTimerRef = useRef<number | null>(null);
+
+  const skipRitual = () => {
+    if (ritualTimerRef.current !== null) {
+      window.clearTimeout(ritualTimerRef.current);
+      ritualTimerRef.current = null;
+    }
+    setRitual(null);
+  };
+
+  useEffect(() => () => {
+    if (ritualTimerRef.current !== null) window.clearTimeout(ritualTimerRef.current);
+  }, []);
+
+  useEffect(() => {
+    if (!ritual) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        e.stopPropagation();
+        skipRitual();
+      }
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [ritual]);
+
+  const startRitual = (info: { label: string; word: string; color: string; img?: string; icon?: string }) => {
+    skipRitual();
+    if (noMotion) return;
+    setRitual(info);
+    ritualTimerRef.current = window.setTimeout(() => {
+      ritualTimerRef.current = null;
+      setRitual(null);
+    }, 850);
+  };
 
   const weaponUnlocked = useSaveStore(s => s.bossDown.includes(WEAPON_UNLOCK_REGION) || s.unlockedIndex > WEAPON_UNLOCK_REGION);
   const ssr = useMemo(() => HEROES.filter(h => h.rarity === 'SSR'), []);
   const heroResultsRef = useRef<HTMLElement | null>(null);
   const weaponResultsRef = useRef<HTMLElement | null>(null);
 
-  // 抽卡結果平滑自動滾動，避免上半部操作列被標題欄切半
+  // 抽卡結果自動滾動（減動畫模式改即時定位，且只確保結果區可視，避免把頂部分頁捲走）
   const scrollToTarget = (el: HTMLElement | null) => {
     if (!el) return;
-    const scrollContainer = (el.closest('.modal-body') || el.closest('.modal')) as HTMLElement | null;
-    if (!scrollContainer) return;
-    const containerRect = scrollContainer.getBoundingClientRect();
-    const prev = el.previousElementSibling as HTMLElement | null;
-    const anchor = prev && (el.getBoundingClientRect().bottom - prev.getBoundingClientRect().top <= scrollContainer.clientHeight - 16)
-      ? prev
-      : el;
-    const anchorRect = anchor.getBoundingClientRect();
-    const targetTop = scrollContainer.scrollTop + (anchorRect.top - containerRect.top) - 10;
-    scrollContainer.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+    if (typeof el.scrollIntoView === 'function') {
+      el.scrollIntoView({ behavior: noMotion ? 'auto' : 'smooth', block: 'nearest' });
+    }
   };
 
   // 英雄抽卡結果自動滑動到底部結果區
   useEffect(() => {
-    if (!results || results.length === 0) return;
-    const t1 = setTimeout(() => scrollToTarget(heroResultsRef.current), 60);
-    const t2 = setTimeout(() => scrollToTarget(heroResultsRef.current), 200);
+    if (!results || results.length === 0 || ritual) return;
+    const t1 = setTimeout(() => scrollToTarget(heroResultsRef.current), noMotion ? 0 : 60);
+    const t2 = setTimeout(() => scrollToTarget(heroResultsRef.current), noMotion ? 0 : 200);
     return () => { clearTimeout(t1); clearTimeout(t2); };
-  }, [results]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [results, ritual, noMotion]);
 
   // 專武抽卡結果自動滑動
   useEffect(() => {
-    if (!weaponResults || weaponResults.length === 0) return;
-    const t1 = setTimeout(() => scrollToTarget(weaponResultsRef.current), 60);
-    const t2 = setTimeout(() => scrollToTarget(weaponResultsRef.current), 200);
+    if (!weaponResults || weaponResults.length === 0 || ritual) return;
+    const t1 = setTimeout(() => scrollToTarget(weaponResultsRef.current), noMotion ? 0 : 60);
+    const t2 = setTimeout(() => scrollToTarget(weaponResultsRef.current), noMotion ? 0 : 200);
     return () => { clearTimeout(t1); clearTimeout(t2); };
-  }, [weaponResults]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [weaponResults, ritual, noMotion]);
 
   const pull = (count: number) => {
+    if (ritual) return;
     sfx.summonPull();
     const out = summonHeroes(count);
     if (!out) return;
     setPicking(false);
     setResults(out);
-    if (out.some(r => r.rarity === 'SSR')) sfx.starUp(); else sfx.coin();
+    const rankOrder: Record<string, number> = { N: 0, R: 1, SR: 2, SSR: 3, UR: 4 };
+    const top = [...out].sort((a, b) => (rankOrder[b.rarity] ?? 0) - (rankOrder[a.rarity] ?? 0))[0];
+    if (top) {
+      const topDef = heroDef(top.id);
+      startRitual({
+        label: `${top.rarity} 共鳴顯現`,
+        word: heroWord(topDef),
+        color: RARITY_INFO[top.rarity].color,
+        img: heroDataUrl(top.id, 4),
+      });
+    }
+    if (out.some(r => r.rarity === 'SSR' || r.rarity === 'UR')) sfx.starUp(); else sfx.coin();
     celebrateNew(out);
   };
 
   const pullWeapons = (count: number) => {
+    if (ritual) return;
     sfx.summonPull();
     const out = summonWeapons(count);
     if (!out) return;
     setPickingWeapon(false);
     setWeaponResults(out);
+    const topWp = out.find(r => r.kind === 'weapon') ?? out[0];
+    if (topWp) {
+      startRitual({
+        label: topWp.kind === 'weapon' ? '專屬神兵鍛成' : '鍛爐素材顯現',
+        word: topWp.name,
+        color: topWp.kind === 'weapon' ? '#ffd15c' : '#4cc9f0',
+        icon: topWp.icon,
+      });
+    }
     if (out.some(r => r.kind === 'weapon')) sfx.starUp(); else sfx.coin();
-    out.filter(r => r.kind === 'weapon' && r.isNew).forEach(r => {
-      useUiStore.getState().celebrate({ icon: '⚔️', title: '神兵鍛造完成！', sub: r.name, color: '#ffd15c' });
-    });
+    const newWeapons = out.filter(r => r.kind === 'weapon' && r.isNew);
+    if (newWeapons.length === 1) {
+      useUiStore.getState().celebrate({ icon: '⚔️', title: '神兵鍛造完成！', sub: newWeapons[0].name, color: '#ffd15c' });
+    } else if (newWeapons.length > 1) {
+      useUiStore.getState().celebrate({ icon: '⚔️', title: `鍛成 ${newWeapons.length} 把新神兵！`, sub: newWeapons.map(w => w.name).join('、'), color: '#ffd15c' });
+    }
   };
 
   const celebrateNew = (out: SummonOutcome[]) => {
-    out.filter(r => r.isNew && (r.rarity === 'SSR' || r.rarity === 'UR')).forEach(r => {
-      const h = heroDef(r.id);
+    const newHigh = out.filter(r => r.isNew && (r.rarity === 'SSR' || r.rarity === 'UR'));
+    if (newHigh.length === 1) {
+      const h = heroDef(newHigh[0].id);
       useUiStore.getState().celebrate({
         icon: '🌟',
-        title: `${r.rarity} 英雄登場！`,
+        title: `${newHigh[0].rarity} 英雄登場！`,
         sub: `${heroWord(h)}・${heroTitle(h)}`,
-        img: heroDataUrl(r.id, 4),
-        color: RARITY_INFO[r.rarity].color,
+        img: heroDataUrl(newHigh[0].id, 4),
+        color: RARITY_INFO[newHigh[0].rarity].color,
       });
-    });
+    } else if (newHigh.length > 1) {
+      const firstHero = heroDef(newHigh[0].id);
+      useUiStore.getState().celebrate({
+        icon: '🌟',
+        title: `新傳說英雄齊聚（${newHigh.length} 位）`,
+        sub: newHigh.map(r => heroWord(heroDef(r.id))).join('・'),
+        img: heroDataUrl(firstHero.id, 4),
+        color: RARITY_INFO[newHigh[0].rarity].color,
+      });
+    }
   };
 
   const pick = (id: string) => {
@@ -147,14 +217,28 @@ export default function SummonModal() {
 
   return (
     <>
-      <Modal title="🔮 召喚" onClose={closeModal}>
+      <Modal title={<><PixelIcon name="summon" /> 古代召喚星盤</>} onClose={closeModal} variant="astral">
         <div className="tabs" role="tablist">
-          <button role="tab" aria-selected={pool === 'hero'} className={`tab ${pool === 'hero' ? 'is-active' : ''}`} onMouseDown={keepFocus} onClick={() => setPool('hero')}>🧙 英雄召喚</button>
-          <button role="tab" aria-selected={pool === 'weapon'} className={`tab ${pool === 'weapon' ? 'is-active' : ''}`} onMouseDown={keepFocus} onClick={() => setPool('weapon')}>{weaponUnlocked ? '⚔️' : '🔒'} 專武召喚</button>
+          <button role="tab" aria-selected={pool === 'hero'} className={`tab ${pool === 'hero' ? 'is-active' : ''}`} onMouseDown={keepFocus} onClick={() => setPool('hero')}><PixelIcon name="team" /> 英雄召喚</button>
+          <button role="tab" aria-selected={pool === 'weapon'} className={`tab ${pool === 'weapon' ? 'is-active' : ''}`} onMouseDown={keepFocus} onClick={() => setPool('weapon')}><PixelIcon name={weaponUnlocked ? 'sword' : 'seal'} /> 專武召喚</button>
         </div>
 
         <div className="summon-modal-container">
-        {pool === 'weapon' ? (
+        {ritual ? (
+          <div
+            className="summon-ritual-stage"
+            role="button"
+            tabIndex={0}
+            aria-label="召喚顯現中，點一下或按 Enter 略過"
+            onClick={e => { e.stopPropagation(); skipRitual(); }}
+          >
+            <div className="astral-ring" style={{ borderColor: ritual.color }}>
+              {ritual.img ? <img src={ritual.img} alt="" width={64} height={64} /> : <span style={{ fontSize: 36 }}>{ritual.icon}</span>}
+            </div>
+            <p className="astral-true-name">{ritual.word}</p>
+            <p className="muted" style={{ margin: 0 }}>{ritual.label}・點一下立即揭曉</p>
+          </div>
+        ) : pool === 'weapon' ? (
           !weaponUnlocked ? (
             <>
               <section className="summon-banner is-weapon">
@@ -166,7 +250,7 @@ export default function SummonModal() {
                 </div>
                 <p className="muted">鍛造英雄與主角的專屬神兵。專武擁有獨立攻擊加成與特色被動。</p>
                 
-                <div className="summon-crystal-pills">
+                <div className="summon-crystal-pills summon-weapon-rates">
                   {WEAPON_SUMMON_RATES.map(r => (
                     <span key={r.kind} className="crystal-pill" style={{ '--pill-color': r.color } as CSSProperties}>
                       {r.icon} {r.label} {r.rate}%
@@ -214,7 +298,7 @@ export default function SummonModal() {
                 </div>
                 <p className="muted">鍛造英雄與主角的專屬神兵。專武擁有獨立攻擊加成與特色被動。</p>
                 
-                <div className="summon-crystal-pills">
+                <div className="summon-crystal-pills summon-weapon-rates">
                   {WEAPON_SUMMON_RATES.map(r => (
                     <span key={r.kind} className="crystal-pill" style={{ '--pill-color': r.color } as CSSProperties}>
                       {r.icon} {r.label} {r.rate}%
@@ -330,7 +414,7 @@ export default function SummonModal() {
 
             <div className="summon-actions-card">
               <div className="summon-wallet-row">
-                <span className="ticket-count">🎫 持有召喚券 <b>{tickets}</b></span>
+                <span className="ticket-count"><PixelIcon name="ticket" /> 持有召喚券 <b>{tickets}</b></span>
                 <button
                   className="btn btn-small btn-ghost buy-ticket-btn"
                   onMouseDown={keepFocus}
@@ -338,7 +422,7 @@ export default function SummonModal() {
                   disabled={gold < TICKET_GOLD_PRICE || boughtThisWeek >= TICKET_BUY_WEEKLY}
                   title="每週可在商會用金幣兌換 5 張召喚券"
                 >
-                  用 🪙<b className="num">{TICKET_GOLD_PRICE}</b> 買 1 張（本週 {boughtThisWeek}/{TICKET_BUY_WEEKLY}）
+                  用 <PixelIcon name="coin" /><b className="num">{TICKET_GOLD_PRICE}</b> 買 1 張（本週 {boughtThisWeek}/{TICKET_BUY_WEEKLY}）
                 </button>
                 <button className="summon-rate-btn" onMouseDown={keepFocus} onClick={() => setShowWays(true)}>
                   ⓘ 取得途徑

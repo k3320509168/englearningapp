@@ -68,7 +68,7 @@ Mac 相容性：遊戲本身、測試、`chat-batch.ts`、`review-batch.ts` 都�
 npm install
 npm run dev                  # 本地預覽 http://localhost:5173/englearningapp/
 npx tsc -b                   # 型別檢查
-npx vitest run               # 單元與整合測試（目前 75 檔 / 614 項；見 docs/PM_STATUS.md 最新統計）
+npx vitest run               # 單元與整合測試（目前 78 檔 / 625 項；見 docs/PM_STATUS.md 最新統計）
 npm run lint                 # ESLint 與題庫／詞庫靜態檢查
 npm run validate:questions   # 題庫格式檢查（15,865 題）
 ```

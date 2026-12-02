@@ -6,6 +6,7 @@ import { STORIES, storyRegion, storyTitle } from '../game/story';
 import { PROLOGUE, REGIONS } from '../game/regions';
 import { sfx } from '../game/sfx';
 import { keepFocus } from './keepFocus';
+import { PixelIcon } from './ui/PixelIcon';
 
 // 劇情回顧：全頁畫廊，支援區域分類、關鍵字篩選、未看過章節鎖定提示，以及首次觀看獎勵
 export default function StoryLogModal() {
@@ -70,7 +71,7 @@ export default function StoryLogModal() {
   };
 
   return (
-    <Modal title="📜 冒險史詩・劇情回顧" onClose={closeModal}>
+    <Modal title={<><PixelIcon name="scroll" /> 冒險史詩・劇情回顧</>} onClose={closeModal} variant="vellum">
       <div className="story-header-bar">
         <p className="story-bonus-tip">
           💡 重溫回味劇情的冒險者，首次重溫每一幕皆可獲得 <b>🎟️ 掃蕩券</b>（重要魔王與序章贈 <b>🎫 召喚券</b>）！

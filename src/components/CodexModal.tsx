@@ -1,4 +1,5 @@
-import { useMemo, useState, useEffect, useCallback } from 'react';
+import { useMemo, useState, useEffect, useCallback, useRef } from 'react';
+import type { CSSProperties } from 'react';
 import Modal from './Modal';
 import { useSaveStore } from '../store/saveStore';
 import { useUiStore } from '../store/uiStore';
@@ -6,9 +7,11 @@ import { LEVELS } from '../game/QuestionData';
 import { regionName } from '../game/regions';
 import { codexItems } from '../game/codex';
 import type { CodexItem } from '../game/codex';
+import { themeCssVars, themeForRegionIndex } from '../game/regionTheme';
 import { useSpeak } from './useSpeak';
 import { keepFocus } from './keepFocus';
 import { loadBank, loadBanksFrom } from '../game/questions/bank/loader';
+import { PixelIcon } from './ui/PixelIcon';
 
 type KindFilter = 'all' | 'word' | 'phrase' | 'grammar';
 type StatusFilter = 'all' | 'seen' | 'review' | 'master';
@@ -73,6 +76,12 @@ export default function CodexModal() {
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [selectedItem, setSelectedItem] = useState<CodexItem | null>(null);
   const [loadedVersion, setLoadedVersion] = useState(0);
+  const popupCardRef = useRef<HTMLDivElement>(null);
+  const popupPrevFocusRef = useRef<HTMLElement | null>(null);
+  const codexTheme = useMemo(
+    () => (regionKey === 'PRE' ? themeForRegionIndex(-1, true) : themeForRegionIndex(LEVELS.indexOf(regionKey))),
+    [regionKey],
+  );
 
   // 打開圖鑑時，背景自動預加載所有分區題庫
   useEffect(() => {
@@ -172,10 +181,21 @@ export default function CodexModal() {
     }
   }, [hasNextCard, selectedIndex, filteredItems, say]);
 
-  // 鍵盤左右鍵切換卡片、Esc 優先關閉卡片彈窗
+  // 鍵盤左右鍵切換卡片、Tab 焦點圈限與 Esc 優先關閉卡片彈窗
   useEffect(() => {
+    if (!selectedItem) return;
+    popupPrevFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const cardEl = popupCardRef.current;
+    if (cardEl && !cardEl.contains(document.activeElement)) {
+      const closeBtn = cardEl.querySelector<HTMLElement>('.codex-popup-close-btn') ?? cardEl;
+      closeBtn.focus({ preventScroll: true });
+    }
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (!selectedItem) return;
+      // 若上層另有全域視窗（例如 CloudConflict 或 WordStudy）將圖鑑標記為 inert/aria-hidden，或慶祝遮罩開啟中，不可搶奪鍵盤事件
+      if (!cardEl || document.querySelector('.celebrate')) return;
+      for (let cur: HTMLElement | null = cardEl; cur; cur = cur.parentElement) {
+        if (cur.inert || cur.hasAttribute('inert') || cur.getAttribute('aria-hidden') === 'true') return;
+      }
       if (e.key === 'ArrowLeft') {
         e.preventDefault();
         goPrevCard();
@@ -186,10 +206,30 @@ export default function CodexModal() {
         e.preventDefault();
         e.stopImmediatePropagation();
         setSelectedItem(null);
+      } else if (e.key === 'Tab') {
+        const focusables = [...cardEl.querySelectorAll<HTMLElement>('button:not([disabled]), [tabindex]:not([tabindex="-1"])')].filter(
+          el => !el.hasAttribute('hidden') && !el.closest('[hidden], [inert], [aria-hidden="true"]') && getComputedStyle(el).display !== 'none',
+        );
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active = document.activeElement;
+        if (e.shiftKey && (active === first || !cardEl.contains(active))) {
+          e.preventDefault();
+          last.focus({ preventScroll: true });
+        } else if (!e.shiftKey && (active === last || !cardEl.contains(active))) {
+          e.preventDefault();
+          first.focus({ preventScroll: true });
+        }
       }
     };
     window.addEventListener('keydown', handleKeyDown, true);
-    return () => window.removeEventListener('keydown', handleKeyDown, true);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown, true);
+      if (popupPrevFocusRef.current?.isConnected) {
+        popupPrevFocusRef.current.focus({ preventScroll: true });
+      }
+    };
   }, [selectedItem, goPrevCard, goNextCard]);
 
   const onCardClick = (item: CodexItem) => {
@@ -227,7 +267,17 @@ export default function CodexModal() {
   ];
 
   return (
-    <Modal title="📚 冒險圖鑑" onClose={closeModal} wide>
+    <Modal title={<><PixelIcon name="codex" /> 古代語典・冒險圖鑑</>} onClose={closeModal} wide variant="vellum">
+      <div className="codex-vellum-shell" style={themeCssVars(codexTheme) as CSSProperties}>
+      <div className="codex-restore-strip">
+        <span className="codex-restore-seal">
+          <PixelIcon name="seal" /> {codexTheme.label}・{codexTheme.sealName}
+        </span>
+        <div className="codex-restore-bar" aria-hidden>
+          <div className="codex-restore-fill" style={{ width: `${filteredItems.length ? Math.round((seen / filteredItems.length) * 100) : 0}%` }} />
+        </div>
+        <span className="muted" style={{ fontSize: 12 }}>語典修復 {seen}/{filteredItems.length}</span>
+      </div>
       {/* 區域橫向滑動分頁：涵蓋 Pre-A1 失語之境到 C2 王城 */}
       <div className="tabs tabs-scroll" role="tablist">
         {REGION_TABS.map(tab => (
@@ -383,8 +433,8 @@ export default function CodexModal() {
 
       {/* 獨立彈出的單字／片語／文法詳情卡片 (Popup Card) 支援沉浸式前後切換 */}
       {selectedItem && (
-        <div className="codex-popup-overlay" onClick={() => setSelectedItem(null)}>
-          <div className="codex-popup-card" onClick={e => e.stopPropagation()}>
+        <div className="codex-popup-overlay" role="dialog" aria-modal="true" aria-label={selectedItem.title} onClick={() => setSelectedItem(null)}>
+          <div ref={popupCardRef} tabIndex={-1} className="codex-popup-card" onClick={e => e.stopPropagation()}>
             <div className="codex-popup-header">
               <button
                 className="codex-popup-audio-btn"
@@ -393,7 +443,7 @@ export default function CodexModal() {
                 aria-label="播放發音"
                 disabled={!selectedItem.audio && !selectedItem.title}
               >
-                🔊
+                <PixelIcon name="speaker" size={18} />
               </button>
               <div className="codex-popup-title-box">
                 <h3 className="codex-popup-word">{selectedItem.title}</h3>
@@ -458,7 +508,7 @@ export default function CodexModal() {
                     if (selectedItem.audio) say(selectedItem.audio);
                   }}
                 >
-                  🔊 發音朗讀
+                  <PixelIcon name="speaker" /> 發音朗讀
                 </button>
                 {selectedItem.kind === 'word' && (
                   <button
@@ -471,7 +521,7 @@ export default function CodexModal() {
                     }}
                     title="開啟詳細單字學習卡"
                   >
-                    📖 單字卡
+                    <PixelIcon name="codex" /> 單字卡
                   </button>
                 )}
               </div>
@@ -499,6 +549,7 @@ export default function CodexModal() {
           </div>
         </div>
       )}
+      </div>
     </Modal>
   );
 }

@@ -7,6 +7,7 @@ import { masteryStars } from '../game/progression';
 import Modal from './Modal';
 import { useSpeak } from './useSpeak';
 import { keepFocus } from './keepFocus';
+import { PixelIcon } from './ui/PixelIcon';
 
 // 詞性色彩分類輔助函式
 function getPosClass(pos: string): string {
@@ -134,7 +135,7 @@ export default function WordStudy() {
   };
 
   return (
-    <Modal title="📖 單字學習卡" onClose={close}>
+    <Modal title={<><PixelIcon name="codex" /> 單字學習卡</>} onClose={close} variant="vellum">
       <div className="word-study">
         {/* 頂部單字、發音與操作導航 */}
         <div className="word-study-head">
@@ -144,8 +145,8 @@ export default function WordStudy() {
           </div>
 
           <div className="feedback-actions">
-            <button className="btn btn-small" onMouseDown={keepFocus} onClick={() => say(v.display)}>🔊 發音</button>
-            <button className="btn btn-small" onMouseDown={keepFocus} onClick={() => say(v.display, true)}>🐢 慢速</button>
+            <button className="btn btn-small" onMouseDown={keepFocus} onClick={() => say(v.display)}><PixelIcon name="speaker" /> 發音</button>
+            <button className="btn btn-small" onMouseDown={keepFocus} onClick={() => say(v.display, true)}><PixelIcon name="turtle" /> 慢速</button>
             <button className="btn btn-small btn-ghost copy-btn" onMouseDown={keepFocus} onClick={copyToClipboard} title="複製單字與例句">
               {copied ? '✅ 已複製' : '📋 複製'}
             </button>

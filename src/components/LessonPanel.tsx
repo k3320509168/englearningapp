@@ -6,6 +6,7 @@ import { buildLesson, segmentRange } from '../game/lesson';
 import type { LessonGrammar, LessonWord } from '../game/lesson';
 import { useSpeak } from './useSpeak';
 import { keepFocus } from './keepFocus';
+import { PixelIcon } from './ui/PixelIcon';
 
 // 戰前預習：以卡片一張一張看本區段（10 關）會出現的單字與文法，可隨時跳過
 
@@ -65,7 +66,7 @@ export default function LessonPanel() {
   return (
     <div className="lesson">
       <div className="lesson-head">
-        <p className="lesson-title">📖 戰前情報：第 {from + 1}–{to} 關</p>
+        <p className="lesson-title"><PixelIcon name="codex" /> 戰前情報：第 {from + 1}–{to} 關</p>
         <button className="btn btn-ghost btn-small" onMouseDown={keepFocus} onClick={start}>跳過 ⏭</button>
       </div>
 
@@ -76,12 +77,14 @@ export default function LessonPanel() {
               <p className="lesson-word">{card.word.display} <span className="pos">{card.word.pos}</span></p>
               <p className="lesson-meaning">{card.word.meaning}</p>
               <p className="lesson-example">
-                {card.word.example}
-                {' '}<button className="btn btn-ghost btn-small inline-say" onMouseDown={keepFocus} onClick={() => say(card.word.example)} aria-label="唸出整個例句">🔊 例句</button>
-                <button className="btn btn-ghost btn-small inline-say" onMouseDown={keepFocus} onClick={() => say(card.word.example, true)} aria-label="慢速唸出例句">🐢</button>
+                <span>{card.word.example}</span>
+                <span className="lesson-example-btns">
+                  <button className="btn btn-ghost btn-small inline-say" onMouseDown={keepFocus} onClick={() => say(card.word.example)} aria-label="唸出整個例句"><PixelIcon name="speaker" /> 例句</button>
+                  <button className="btn btn-ghost btn-small inline-say" onMouseDown={keepFocus} onClick={() => say(card.word.example, true)} aria-label="慢速唸出例句"><PixelIcon name="turtle" /> 慢速</button>
+                </span>
               </p>
               <p className="lesson-example-zh">{card.word.exampleZh}</p>
-              <button className="btn btn-ghost btn-small" onMouseDown={keepFocus} onClick={() => useUiStore.getState().openStudy(card.word.key)}>📖 更多詞性與例句</button>
+              <button className="btn btn-ghost btn-small" onMouseDown={keepFocus} onClick={() => useUiStore.getState().openStudy(card.word.key)}><PixelIcon name="codex" /> 更多詞性與例句</button>
             </>
           ) : (
             <>
@@ -112,12 +115,13 @@ export default function LessonPanel() {
           {audioText && (
             <div className="feedback-actions">
               <button className="btn btn-primary" onMouseDown={keepFocus} onClick={() => say(audioText)}>
-                🔊 {card.kind === 'word' ? '單字發音' :
+                <PixelIcon name="speaker" />{' '}
+                {card.kind === 'word' ? '單字發音' :
                     (card.grammar.tag === '聽力' ? '播放聽力原音' :
                      card.grammar.tag === '口說' ? '示範朗讀原音' :
                      card.grammar.tag === '拼寫' ? '拼寫單字發音' : '播放句子')}
               </button>
-              <button className="btn" onMouseDown={keepFocus} onClick={() => say(audioText, true)}>🐢 慢速</button>
+              <button className="btn" onMouseDown={keepFocus} onClick={() => say(audioText, true)}><PixelIcon name="turtle" /> 慢速</button>
             </div>
           )}
         </div>

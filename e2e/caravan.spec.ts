@@ -155,7 +155,7 @@ for (const [width, height] of [[1366, 768], [1920, 1080], [375, 812]]) {
     await page.getByRole('button', { name: '關閉', exact: true }).click();
 
     await page.getByRole('button', { name: /更多/ }).click();
-    await page.getByRole('menuitem', { name: '⚙️ 設定', exact: true }).click();
+    await page.getByRole('menuitem', { name: '設定', exact: true }).click();
     await page.locator('.settings-tab').filter({ hasText: '存檔帳號' }).click();
     await page.getByLabel('選擇備份檔').setInputFiles({
       name: 'isolated-caravan-test.json', mimeType: 'application/json',

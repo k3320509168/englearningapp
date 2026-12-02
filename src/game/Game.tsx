@@ -1,6 +1,8 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import type { CSSProperties } from 'react';
 import { LazyAdventureModal, LazyCaravanModal } from '../components/preloadableModals';
 import type Phaser from 'phaser';
+import { resolveUiTheme, themeCssVars } from './regionTheme';
 import { useBattleStore } from '../store/battleStore';
 import MapToolbar from '../components/MapToolbar';
 import MapLevelBar from '../components/MapLevelBar';
@@ -63,8 +65,23 @@ export default function Game() {
   useLearningEvidenceLifecycle();
   const gameRef = useRef<HTMLDivElement>(null);
   const inBattle = useBattleStore(s => s.active);
-  const battleRegion = useBattleStore(s => s.mode === 'normal' ? s.levelIdx : 8);
+  const battleMode = useBattleStore(s => s.mode);
+  const battleLevelKey = useBattleStore(s => s.levelKey);
+  const battleLevelIdx = useBattleStore(s => s.levelIdx);
+  const battleStageIdx = useBattleStore(s => s.stageIdx);
+  const battleRegion = battleMode === 'normal' ? battleLevelIdx : 8;
   const mapRegion = useSaveStore(s => s.unlockedIndex);
+  const prologueDone = useSaveStore(s => s.prologueDone);
+  const reduceMotion = useSaveStore(s => s.settings.reduceMotion);
+  const uiTheme = resolveUiTheme({
+    inBattle,
+    battleMode,
+    battleLevelKey,
+    battleLevelIdx,
+    battleStageIdx,
+    mapRegionIdx: mapRegion,
+    prologueDone,
+  });
   const modal = useUiStore(s => s.modal);
   const studyWord = useUiStore(s => s.studyWord);
   const [engineState, setEngineState] = useState<'loading' | 'ready' | 'error'>('loading');
@@ -268,7 +285,12 @@ export default function Game() {
   }, [engineRetry]);
 
   return (
-    <div className={`game-shell ${inBattle ? 'is-battle' : 'is-map'}`}>
+    <div
+      className={`game-shell ${inBattle ? 'is-battle' : 'is-map'}`}
+      data-region-theme={uiTheme.id}
+      data-reduce-motion={reduceMotion ? 'true' : undefined}
+      style={themeCssVars(uiTheme) as CSSProperties}
+    >
       {!inBattle && <MapToolbar />}
       <div ref={gameRef} className="game-canvas" />
       {engineState === 'error' && (

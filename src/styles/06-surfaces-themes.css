@@ -1,0 +1,349 @@
+/* =========================================================
+   階段 ②～④：失落王國視覺語法（三大材質／十區共振／像素微圖示／星盤儀式）
+   ========================================================= */
+
+.pixel-icon {
+  display: inline-block;
+  vertical-align: -0.18em;
+  flex-shrink: 0;
+  image-rendering: pixelated;
+}
+
+:where(button, [role="button"], input, select, a, .modal):focus-visible {
+  outline: 2px solid var(--region-accent, var(--accent));
+  outline-offset: 2px;
+}
+
+/* ---------- 區域主題共振外框 ---------- */
+.game-shell {
+  font-variant-numeric: tabular-nums;
+}
+.game-shell .game-canvas {
+  background-color: var(--region-canvas-edge, #161838);
+  border-color: var(--region-accent-dark, #3d4185);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 12px 32px rgba(5, 6, 16, 0.55),
+    0 0 28px var(--region-tint, transparent);
+}
+
+/* ---------- 頂部品牌與區域印記（不影響手機 375px 換行） ---------- */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: 0.04em;
+}
+.region-seal-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-family: var(--font-ui);
+  color: var(--region-accent);
+  background: var(--region-tint);
+  border: 1px solid var(--region-accent-dark);
+  white-space: nowrap;
+}
+@media (max-width: 520px) {
+  .region-seal-pill { display: none; }
+}
+.gold-badge,
+.ticket-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.nav-btn {
+  gap: 5px;
+}
+.nav-btn .pixel-icon {
+  width: 17px;
+  height: 17px;
+}
+
+/* ---------- 主線按鈕與下一步建議（王國石板） ---------- */
+.journey-btn {
+  border-color: var(--ink);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.25),
+    0 4px 0 var(--ink),
+    0 0 22px var(--region-glow, rgba(255, 209, 92, 0.2));
+}
+.journey-btn b,
+.today-chip,
+.next-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.next-step {
+  justify-content: flex-start;
+  background: linear-gradient(180deg, rgba(35, 39, 76, 0.96), rgba(24, 27, 54, 0.96));
+  border-left: 3px solid var(--region-accent, var(--accent));
+}
+.today-chip {
+  background: linear-gradient(180deg, var(--surface-slate-2), var(--surface-slate));
+  border-color: rgba(169, 176, 206, 0.24);
+}
+.today-chip.is-adventure {
+  border-color: var(--region-accent-dark, var(--accent-dark));
+  background: linear-gradient(180deg, #2b274b, #1e1c38);
+}
+
+/* ---------- 王國石板：戰鬥介面與結算區隔 ---------- */
+.is-battle .hud-top {
+  background: linear-gradient(180deg, rgba(32, 36, 72, 0.92), rgba(22, 25, 52, 0.92));
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 2px solid var(--ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.answer-panel .question-card {
+  background: linear-gradient(180deg, var(--surface-slate-2), var(--surface-slate));
+  border-color: var(--ink);
+  border-left: 4px solid var(--region-accent, var(--accent));
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.08),
+    0 6px 16px rgba(6, 7, 18, 0.35);
+}
+.answer-panel .q-tag {
+  background: rgba(16, 17, 39, 0.72);
+  border: 1px solid var(--region-accent-dark);
+  color: var(--region-accent);
+  font-family: var(--font-ui);
+}
+.answer-panel .option-btn {
+  background: linear-gradient(180deg, #252a54, #1c2042);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 3px 0 var(--ink);
+  transition: transform 0.08s ease, border-color 0.12s ease, background 0.12s ease;
+}
+.answer-panel .option-btn:hover:not(:disabled) {
+  border-color: var(--region-accent, var(--accent));
+  background: linear-gradient(180deg, #2d3364, #22274f);
+}
+.answer-panel .option-btn b {
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.is-battle .result:not(.is-fail) {
+  background: linear-gradient(180deg, rgba(40, 44, 86, 0.95), rgba(24, 27, 56, 0.98));
+  border: 2px solid var(--region-accent, var(--accent));
+  box-shadow: 0 0 26px var(--region-glow, rgba(255, 209, 92, 0.2)), inset 0 2px 0 rgba(255, 255, 255, 0.12);
+}
+.hero-slot::before {
+  font-family: var(--font-num-display);
+}
+
+/* ---------- 暗夜羊皮紙（Twilight Vellum）：圖鑑、單字卡、劇情 ---------- */
+.modal.surface-vellum {
+  background: linear-gradient(180deg, var(--surface-vellum-inset), var(--surface-vellum));
+  border-color: var(--vellum-border);
+  color: var(--vellum-ink);
+  box-shadow:
+    inset 0 1px 0 rgba(243, 236, 220, 0.12),
+    0 20px 44px rgba(6, 5, 14, 0.72);
+}
+.modal.surface-vellum .modal-head {
+  background: linear-gradient(180deg, #322b49, #262139);
+  border-bottom: 2px solid var(--vellum-border);
+}
+.modal.surface-vellum .modal-head h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #f6dc9b;
+}
+.modal.surface-vellum .muted {
+  color: var(--vellum-muted);
+}
+.codex-vellum-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.codex-restore-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(18, 16, 29, 0.55);
+  border: 1px solid var(--region-accent-dark, var(--vellum-border));
+}
+.codex-restore-seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--region-accent, #f6dc9b);
+}
+.codex-restore-bar {
+  flex: 1 1 160px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.45);
+}
+.codex-restore-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--region-accent-dark, #b8851a), var(--region-accent, #ffd15c));
+  transition: width 0.2s ease;
+}
+.modal.surface-vellum .codex-card {
+  display: flex;
+  padding: 0;
+  background: #2b2640;
+  border-color: rgba(143, 116, 77, 0.65);
+}
+.modal.surface-vellum .codex-card:hover {
+  border-color: var(--region-accent, #ffd15c);
+}
+.modal.surface-vellum .codex-card-btn {
+  flex: 1 1 auto;
+  height: 100%;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+}
+.modal.surface-vellum .codex-card-btn:hover {
+  transform: none;
+  background: rgba(255, 255, 255, 0.03);
+}
+.modal.surface-vellum .codex-card-top {
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 4px 6px;
+}
+.modal.surface-vellum .codex-card-top .codex-title {
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+.modal.surface-vellum .codex-card-top .unseen-tag,
+.modal.surface-vellum .codex-card-top .review-tag {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.modal.surface-vellum .codex-stat-top {
+  gap: 6px;
+}
+.modal.surface-vellum .codex-stat-val {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.modal.surface-vellum .codex-popup-pos {
+  background: transparent;
+  padding: 0;
+  border: 0;
+}
+.modal.surface-vellum .codex-popup-card {
+  background: linear-gradient(180deg, #2e2944, #221e33);
+  border: 2px solid var(--vellum-border);
+  color: var(--vellum-ink);
+}
+.lesson-example-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  vertical-align: middle;
+  margin-left: 6px;
+}
+
+/* ---------- 真名星盤（Astral Astrolabe）：召喚、建角、真名 ---------- */
+.modal.surface-astral {
+  background: linear-gradient(180deg, var(--surface-astral-2), var(--surface-astral));
+  border-color: var(--astral-border);
+  box-shadow:
+    inset 0 1px 0 rgba(216, 180, 254, 0.14),
+    0 20px 48px rgba(6, 4, 20, 0.78);
+}
+.modal.surface-astral .modal-head {
+  background: linear-gradient(180deg, #2a2452, #1e1a3d);
+  border-bottom: 2px solid var(--astral-border);
+}
+.modal.surface-astral .modal-head h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #f3e8ff;
+}
+.modal.surface-astral .summon-modal-container {
+  flex: 0 0 auto;
+  min-height: auto;
+  justify-content: flex-start;
+}
+.modal.surface-astral .summon-banner,
+.modal.surface-astral .summon-actions-card,
+.modal.surface-astral .summon-results-section {
+  flex: 0 0 auto;
+}
+.summon-ritual-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 220px;
+  padding: 20px 16px;
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(167, 139, 250, 0.24), transparent 62%),
+    #141229;
+  border: 2px solid var(--astral-border);
+  text-align: center;
+  cursor: pointer;
+}
+.astral-ring {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  border: 2px dashed rgba(255, 209, 92, 0.65);
+  box-shadow: 0 0 28px rgba(167, 139, 250, 0.35), inset 0 0 18px rgba(167, 139, 250, 0.25);
+  display: grid;
+  place-items: center;
+  animation: astral-spin 1.1s linear infinite;
+}
+.astral-ring img {
+  image-rendering: pixelated;
+  animation: astral-counter 1.1s linear infinite;
+}
+.astral-true-name {
+  font-family: var(--font-word);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #ffd15c;
+  text-transform: uppercase;
+}
+.summon-weapon-rates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+@keyframes astral-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes astral-counter {
+  to { transform: rotate(-360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .astral-ring,
+  .astral-ring img {
+    animation: none;
+  }
+}
+[data-reduce-motion="true"] .astral-ring,
+[data-reduce-motion="true"] .astral-ring img {
+  animation: none;
+}

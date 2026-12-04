@@ -28,10 +28,103 @@ export interface CodexItem {
   vocabKey?: string;
 }
 
+const VOICE_EXPLAIN_PREFIX_RE = /^口說表達[「『][^」』]+[」』](?:\s*\([^)]*\))?\s*[：:]\s*/;
+const PROMPT_TAG_RE = /^【[^】]+】\s*/;
+const PROMPT_MARKER_RE = /^(?:請先聽發音，?再?拼出(?:英文)?(?:（[^）]*）)?[：:]?\s*|請唸出(?:(?:單字|短句|數字|片語|句子|問句|日常對話|實用語)?[：:]?\s*)?|請拼出(?:單字|數字|片語)?[：:]?\s*|請選出[^：:]*?[：:]\s*)/;
+
+function extractQuotedEnglish(text: string): string {
+  for (const m of text.matchAll(/[「『]([^」』]+)[」』]/g)) {
+    const inner = m[1].trim();
+    if (/[A-Za-z]{2,}/.test(inner) && !/[\u4e00-\u9fa5]/.test(inner)) {
+      return inner;
+    }
+  }
+  return '';
+}
+
+function formatEnglishSentence(raw: string): string {
+  const s = raw.trim();
+  if (!s) return s;
+  if (!/[a-z]/.test(s)) {
+    const words = s.toLowerCase().split(/\s+/);
+    return words
+      .map((w, idx) => {
+        if (w === 'i' || /^i['’]/.test(w)) return 'I' + w.slice(1);
+        if (idx === 0) return w.charAt(0).toUpperCase() + w.slice(1);
+        return w;
+      })
+      .join(' ');
+  }
+  return s.includes(' ') && /^[a-z]/.test(s) ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+}
+
+function stripPromptNoise(raw: string): string {
+  let out = raw.trim();
+  out = out.replace(VOICE_EXPLAIN_PREFIX_RE, '').trim();
+  out = out.replace(/[：:]\s*[「『][A-Za-z0-9\s.,!?'"’()-]+[」』]?[。.]*$/, '').trim();
+  out = out.replace(/[：:]\s*[「『][A-Za-z0-9\s.,!?'"’()-]*$/, '').trim();
+  for (let i = 0; i < 4; i++) {
+    const prev = out;
+    out = out.replace(PROMPT_TAG_RE, '').trim();
+    out = out.replace(PROMPT_MARKER_RE, '').trim();
+    if (out === prev) break;
+  }
+  // 處理「減少」請選出適當的英文單字填入： 之類尾端指示
+  out = out.replace(/^「([^」]+)」\s*請選出.*$/, '$1').trim();
+  out = out.replace(/\s*請選出[^。]*[：:]?$/, '').trim();
+  out = out.replace(/。+$/, '。');
+  return out;
+}
+
 function grammarTitle(q: Question): string {
   const sentence = completedSentence(q);
   if (sentence) return sentence;
-  return q.options?.find(o => o.startsWith(`${q.ans}.`))?.replace(/^[A-D]\.\s*/, '') ?? q.desc;
+  const quoted = extractQuotedEnglish(q.desc);
+  if (quoted) return quoted;
+  const opt = q.options?.find(o => o.startsWith(`${q.ans}.`))?.replace(/^[A-D]\.\s*/, '').trim() ?? '';
+  if (opt && /[A-Za-z]/.test(opt)) return opt;
+  if (q.speak && /[A-Za-z]/.test(q.speak)) return formatEnglishSentence(q.speak);
+  if (q.type !== 'choice' && q.ans && /[A-Za-z]/.test(q.ans)) return formatEnglishSentence(q.ans);
+  return stripPromptNoise(q.desc) || q.desc;
+}
+
+function cleanCodexSubtitle(q: Question, title: string, vMeaning: string | undefined, kind: 'word' | 'phrase' | 'grammar'): string {
+  let sub = vMeaning || (kind === 'grammar' ? (q.explain || q.desc) : questionHint(q)) || '';
+  if (q.type === 'choice' && q.options && (!vMeaning || vMeaning === title)) {
+    const correctOpt = q.options.find(o => o.startsWith(`${q.ans}.`))?.replace(/^[A-D]\.\s*/, '').trim();
+    if (correctOpt && /^[\u4e00-\u9fa5\s；，、]+$/.test(correctOpt)) {
+      sub = correctOpt;
+    }
+  }
+  sub = stripPromptNoise(sub);
+  if (!sub || sub.toLowerCase() === title.toLowerCase()) {
+    const descFallback = stripPromptNoise(q.desc);
+    if (descFallback && /[\u4e00-\u9fa5]/.test(descFallback)) return descFallback;
+  }
+  return sub;
+}
+
+function cleanCodexExample(q: Question, title: string, subtitle: string): string {
+  const rawDesc = q.desc?.trim() ?? '';
+  const descHasPromptNoise = /請唸出|請拼出|請選出/.test(rawDesc);
+  const descClean = stripPromptNoise(rawDesc);
+  const descIsPureMeta = /^關於\s+[A-Za-z0-9_\s'-]+\s*的短文閱讀$/.test(descClean);
+  const completed = completedSentence(q).trim();
+  const speak = q.speak && /[A-Za-z]/.test(q.speak) ? formatEnglishSentence(q.speak) : '';
+  const descHasRealEn = !descHasPromptNoise && !descIsPureMeta && /[A-Za-z]/.test(descClean);
+  const enLine = completed || speak || (descHasRealEn ? descClean : '');
+  const zhLine =
+    !descHasPromptNoise &&
+    /[\u4e00-\u9fa5]/.test(descClean) &&
+    descClean.toLowerCase() !== title.toLowerCase() &&
+    descClean.toLowerCase() !== enLine.toLowerCase() &&
+    descClean !== subtitle
+      ? descClean
+      : '';
+  const lines: string[] = [];
+  if (enLine && (zhLine || enLine.toLowerCase() !== title.toLowerCase())) lines.push(enLine);
+  if (zhLine && !lines.some(line => line.toLowerCase() === zhLine.toLowerCase())) lines.push(zhLine);
+  return lines.join('\n');
 }
 
 
@@ -105,13 +198,14 @@ export function codexItems(
     const title = v?.display || (word ? (isSingleWord ? word.toLowerCase() : word) : grammarTitle(q));
     // 金額、時間等答案仍可出題與複習，圖鑑略過沒有英文字的純數值卡片。
     if (!v && q.type === 'choice' && /^[\p{N}\p{Sc}\s.,:;%+／/−-]+$/u.test(title.trim()) && /\p{N}/u.test(title)) continue;
-    let subtitle = v?.meaning || (kind === 'grammar' ? q.explain || q.desc : questionHint(q)) || '';
-    if (q.type === 'choice' && q.options && (!v?.meaning || v.meaning === title)) {
-      const correctOpt = q.options.find(o => o.startsWith(`${q.ans}.`))?.replace(/^[A-D]\.\s*/, '').trim();
-      if (correctOpt && /^[\u4e00-\u9fa5\s；，、]+$/.test(correctOpt)) {
-        subtitle = correctOpt;
-      }
-    }
+    const subtitle = cleanCodexSubtitle(q, title, v?.meaning, kind);
+    const cleanVZh = v?.exampleZh ? stripPromptNoise(v.exampleZh) : '';
+    const vExample = v
+      ? [v.example?.trim() ?? '', cleanVZh]
+          .filter((line, idx, arr) => Boolean(line) && arr.findIndex(x => x.toLowerCase() === line.toLowerCase()) === idx)
+          .join('\n')
+      : '';
+    const example = v ? vExample : cleanCodexExample(q, title, subtitle);
 
     const item = items.get(id) ?? {
       id,
@@ -119,7 +213,7 @@ export function codexItems(
       title,
       subtitle,
       pos: REVIEWED_POS[title.toUpperCase()] ?? v?.pos ?? (kind === 'phrase' ? 'phr.' : kind === 'grammar' ? 'grammar' : ''),
-      example: v ? `${v.example}\n${v.exampleZh}` : (q.desc && q.desc !== grammarTitle(q) ? `${completedSentence(q) || q.speak || ''}\n${q.desc}` : (completedSentence(q) || '')),
+      example,
       audio: v?.display ?? questionAudio(q) ?? title,
       correct: 0,
       wrong: 0,
@@ -159,13 +253,19 @@ export function codexItems(
           const wrong = (spellStats?.wrong ?? 0) + (voiceStats?.wrong ?? 0);
           const seen = spellStats !== undefined || voiceStats !== undefined;
 
+          const cleanVZh = v.exampleZh ? stripPromptNoise(v.exampleZh) : '';
+          const example = v.example
+            ? [v.example.trim(), cleanVZh]
+                .filter((line, idx, arr) => Boolean(line) && arr.findIndex(x => x.toLowerCase() === line.toLowerCase()) === idx)
+                .join('\n')
+            : '';
           const item: CodexItem = {
             id,
             kind,
             title,
             subtitle: v.meaning || '',
             pos: REVIEWED_POS[title.toUpperCase()] ?? (v.pos || (kind === 'phrase' ? 'phr.' : '')),
-            example: v.example ? `${v.example}\n${v.exampleZh || ''}` : '',
+            example,
             audio: v.word || title,
             correct,
             wrong,

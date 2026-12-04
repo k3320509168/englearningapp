@@ -325,10 +325,11 @@ function BattleHint({ question }: { question: Question }) {
 
   if (!id) return null;
   const hint = HINTS[id];
+  const needsPauseCopy = id !== 'choice';
   return (
     <p className="battle-hint" role="note">
       <span aria-hidden>{hint.icon}</span>
-      <span>{hint.text}<small className="hint-paused">⏸ 計時暫停中，按「知道了」開始</small></span>
+      <span>{hint.text}{needsPauseCopy && <small className="hint-paused">⏸ 計時暫停中，按「知道了」開始</small>}</span>
       <button className="btn btn-ghost btn-small" onMouseDown={keepFocus} onClick={() => markHint(id)}>知道了</button>
     </p>
   );

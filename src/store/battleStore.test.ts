@@ -541,6 +541,12 @@ describe('lesson phase', () => {
     expect(state().stageIdx).toBe(10);
     expect(state().phase).toBe('lesson');
   });
+
+  it('skips blocking lesson card on prologue P-1 even when showLessons is enabled', () => {
+    resetSave({ prologueDone: false, settings: { ...initialSave.settings, showLessons: true } });
+    state().startLevel('PRE', undefined, 0);
+    expect(state().phase).toBe('answering');
+  });
 });
 
 describe('stage progress', () => {

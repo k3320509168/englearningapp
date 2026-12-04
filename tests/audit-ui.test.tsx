@@ -325,3 +325,15 @@ it('匯入舊 C2 備份後可在修煉場答對新版詞組', async () => {
   expect(document.body.textContent).toContain('正確');
   expect(useSaveStore.getState().mistakes['voice:SCARCELY HAD IT TAKEN EFFECT'].box).toBe(1);
 });
+
+it('商隊支線未開始前在地圖顯示徽章，寫入正式 CARAVAN_PREFIX 進度或完成後消失', async () => {
+  const { CARAVAN_STAGES, caravanFlag } = await import('../src/game/caravanScenario');
+  useSaveStore.setState({ storySeen: [], unlockedIndex: 1, prologueDone: true });
+  await act(async () => root.render(<MapLevelBar />));
+  expect(document.querySelector('.chip-sub')?.textContent).toBe('商隊支線');
+
+  await act(async () => {
+    useSaveStore.setState({ storySeen: CARAVAN_STAGES.map(s => caravanFlag(`done:${s}`)) });
+  });
+  expect(document.querySelector('.chip-sub')).toBeNull();
+});

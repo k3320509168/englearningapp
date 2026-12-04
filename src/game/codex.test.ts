@@ -63,4 +63,72 @@ describe('冒險圖鑑（Codex）', () => {
     expect(focusItem?.seen).toBe(true);
     expect(focusItem?.stars).toBeGreaterThan(0);
   });
+
+  it('將口說長句與出題提示剝除乾淨，不在圖鑑標題／釋義露出「請唸出」或題目標籤', () => {
+    addBank(4, {
+      normal: [
+        {
+          type: 'voice',
+          desc: '【職場應對】請唸出向上級提出替代方案的俐落句：「I came up with an alternative solution for the bug.」',
+          ans: 'I CAME UP WITH AN ALTERNATIVE SOLUTION FOR THE BUG',
+          speak: 'I came up with an alternative solution for the bug.',
+          explain: '口說表達「I CAME UP WITH AN ALTERNATIVE SOLUTION FOR THE BUG」(phr.)：【職場應對】請唸出向上級提出替代方案的俐落句：「I came up with an alternative solution for the bug.」。',
+        },
+      ],
+      boss: [
+        {
+          type: 'voice',
+          desc: '請唸出短句：請給我一杯水。',
+          ans: 'A GLASS OF WATER PLEASE',
+          speak: 'a glass of water please',
+          explain: '口說表達「A GLASS OF WATER PLEASE」(phr.)：請唸出短句：請給我一杯水。',
+        },
+      ],
+    });
+
+    const items = codexItems(LEVELS[4], {}, {});
+    const workplace = items.find(it => it.title === 'I came up with an alternative solution for the bug.');
+    expect(workplace).toBeDefined();
+    expect(workplace?.subtitle).toBe('向上級提出替代方案的俐落句');
+    expect(workplace?.subtitle).not.toMatch(/請唸出|口說表達|【/);
+
+    const water = items.find(it => it.title === 'A glass of water please');
+    expect(water).toBeDefined();
+    expect(water?.subtitle).toBe('請給我一杯水。');
+    expect(water?.subtitle).not.toMatch(/請唸出|口說表達/);
+  });
+
+  it('帶有中文標籤的短文理解或短文題不重複輸出相同例句列', () => {
+    addBank(5, {
+      normal: [
+        {
+          type: 'choice',
+          desc: '【短文理解】[商店招牌] Breakfast Set: Bread and milk for 50 dollars. Salad and tea for 60 dollars. Q: How much is the salad and tea?',
+          options: ['A. 50 dollars', 'B. 60 dollars', 'C. 110 dollars', 'D. Free'],
+          ans: 'B',
+          explain: '沙拉和茶 60 元。',
+        },
+      ],
+      boss: [
+        {
+          type: 'choice',
+          desc: '【短文】關於 INTERVIEW 的短文閱讀',
+          speak: 'She felt nervous before the interview.',
+          options: ['A. 緊張的', 'B. 開心的', 'C. 飢餓的', 'D. 疲倦的'],
+          ans: 'A',
+          explain: '面試前她感到緊張。',
+        },
+      ],
+    });
+
+    const items = codexItems(LEVELS[5], {}, {});
+    for (const item of items) {
+      const lines = item.example.split('\n').map(s => s.trim().toLowerCase()).filter(Boolean);
+      expect(new Set(lines).size).toBe(lines.length);
+    }
+    const shop = items.find(it => it.title === '60 dollars');
+    expect(shop?.example).toBe('[商店招牌] Breakfast Set: Bread and milk for 50 dollars. Salad and tea for 60 dollars. Q: How much is the salad and tea?');
+    const interview = items.find(it => it.title.includes('interview'));
+    expect(interview?.example).toBe('She felt nervous before the interview.\n關於 INTERVIEW 的短文閱讀');
+  });
 });

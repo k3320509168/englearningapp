@@ -11,6 +11,7 @@ import { useNotices } from './useNotices';
 import { dailyDef } from '../game/daily';
 import { mapName, stageLabel } from '../game/regions';
 import { keepFocus } from './keepFocus';
+import { CARAVAN_PREFIX } from '../game/caravanScenario';
 import { isPlacementReviewDue } from '../game/placementTest';
 import { SKIPPABLE_REGIONS } from '../game/placement';
 import { PixelIcon } from './ui/PixelIcon';
@@ -32,6 +33,7 @@ export default function MapLevelBar() {
   const atGate = useSaveStore(s => s.bossDown.includes(unlockedIndex)) && unlockedIndex < SKIPPABLE_REGIONS;
   const wheelPending = useSaveStore(s => s.wheelPending);
   const reviewDue = useSaveStore(s => isPlacementReviewDue(s.placement));
+  const caravanUnstarted = !storySeen.some(id => id.startsWith(CARAVAN_PREFIX));
   const step = nextStep(notices, target);
   const { openModal, openGrowth } = useUiStore.getState();
   // 首屏繪製後背景預載副本選單（僅約 2 kB gzip），避免點擊「副本與挑戰」觸發 Suspense 延遲
@@ -86,7 +88,7 @@ export default function MapLevelBar() {
           </>
         )}
         <button className="today-chip is-adventure" onMouseDown={keepFocus} onClick={() => openModal('adventure')}>
-          <PixelIcon name="sword" /> 副本與挑戰
+          <PixelIcon name="sword" /> 副本與挑戰{caravanUnstarted && <span className="chip-sub">商隊支線</span>}
         </button>
         {/* 前 20 關都可以做程度測驗：英文好的玩家隨時可以跳到後面的區域 */}
         {(

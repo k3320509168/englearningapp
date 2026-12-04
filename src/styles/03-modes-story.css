@@ -502,7 +502,7 @@
   0%, 100% { box-shadow: 0 0 0 rgba(255, 205, 75, 0); }
   50% { box-shadow: 0 0 18px rgba(255, 205, 75, 0.55); }
 }
-.next-step { display: flex; align-items: center; gap: 8px; width: 100%; padding: 4px 10px; border: 0; border-left: 4px solid var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--panel)); color: var(--text); font-family: var(--font-body); font-size: 14px; text-align: left; cursor: pointer; }
+.next-step { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 8px 12px; border: 0; border-left: 4px solid var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--panel)); color: var(--text); font-family: var(--font-body); font-size: 14px; text-align: left; cursor: pointer; }
 .next-step:hover { background: color-mix(in srgb, var(--accent) 20%, var(--panel)); }
 .next-step small { color: var(--accent); font-size: 12px; font-weight: 700; }
 
@@ -573,7 +573,6 @@
   .is-battle { gap: 8px; }
   .is-battle .game-canvas { max-width: min(100%, calc(30dvh * 5 / 3)); border-width: 3px; }
   .is-battle .hud { gap: 8px; }
-  .hud-top .btn-small { min-height: 36px; }
   /* 隊伍：一列 4 格小頭像＋血條＋能量 */
   .is-battle .party-bar { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
   .is-battle .member { flex-direction: column; align-items: stretch; gap: 3px; padding: 4px; }
@@ -1035,7 +1034,7 @@ html[data-reduce-motion] .wheel-bulbs i { animation: none !important; }
 
 /* 英雄畫面（第十二輪重設計） */
 .hero-head-actions { display: flex; align-items: center; gap: 8px; }
-.help-btn { min-width: 34px; font-weight: 700; }
+.help-btn { min-width: 44px; min-height: 44px; font-weight: 700; }
 .hero-help { margin: 0; padding: 10px 12px 10px 28px; border: 1px solid rgba(127, 232, 255, 0.35); border-radius: 8px; background: rgba(127, 232, 255, 0.06); font-size: 13px; line-height: 1.7; }
 .party-slot .star-badge { position: relative; z-index: 2; }
 .star-badge { position: relative; display: inline-flex; align-items: center; cursor: pointer; vertical-align: middle; }
@@ -1063,7 +1062,7 @@ html[data-reduce-motion] .wheel-bulbs i { animation: none !important; }
 .hd-train small { font-size: 12px; }
 .hd-tabs { display: flex; gap: 6px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); padding-bottom: 6px; }
 .hd-skills { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.hd-skill { display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 10px; border: 1.5px solid rgba(255, 255, 255, 0.12); border-radius: 6px; background: rgba(255, 255, 255, 0.04); color: var(--text); font: inherit; font-size: 14px; text-align: left; cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease; }
+.hd-skill { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 8px 10px; border: 1.5px solid rgba(255, 255, 255, 0.12); border-radius: 6px; background: rgba(255, 255, 255, 0.04); color: var(--text); font: inherit; font-size: 14px; text-align: left; cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease; }
 .hd-skill:hover { border-color: rgba(255, 205, 75, 0.4); background: rgba(255, 255, 255, 0.07); }
 .hd-skill-tag { flex: none; padding: 2px 8px; border-radius: 4px; background: rgba(127, 232, 255, 0.18); color: #7fe8ff; font-size: 12px; font-weight: 700; letter-spacing: 0.5px; }
 .hd-skill b { flex: none; font-size: 14px; }
@@ -1081,16 +1080,12 @@ html[data-reduce-motion] .wheel-bulbs i { animation: none !important; }
   display: flex;
   align-items: center;
   gap: 6px;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  white-space: nowrap;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
+  flex-wrap: wrap;
+  overflow-x: visible;
   padding-bottom: 2px;
 }
-.hero-filter::-webkit-scrollbar { display: none; }
-.hero-filter .pill { flex-shrink: 0; padding: 4px 9px; }
-.pill { padding: 4px 10px; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 999px; background: transparent; color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+.hero-filter .pill { flex-shrink: 0; min-width: 44px; min-height: 44px; padding: 8px 12px; font-size: 14px; }
+.pill { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 14px; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 999px; background: transparent; color: var(--text); font: inherit; font-size: 14px; cursor: pointer; }
 .pill.is-on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--accent); }
 .summon-entry {
   display: inline-flex;
@@ -1544,7 +1539,7 @@ html[data-reduce-motion] .wheel-bulbs i { animation: none !important; }
 .adventure-reward-pill .reward-desc { color: #fde68a; font-weight: 600; }
 .adventure-card-foot { margin-top: auto; padding-top: 6px; }
 .adventure-btn {
-  width: 100%; min-height: 42px; font-size: 15px; font-weight: 700; letter-spacing: 0.5px;
+  width: 100%; min-height: 44px; font-size: 15px; font-weight: 700; letter-spacing: 0.5px;
   box-shadow: 0 3px 0 #78350f, 0 4px 12px rgba(245, 158, 11, 0.3);
 }
 

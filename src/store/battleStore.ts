@@ -545,8 +545,8 @@ export const useBattleStore = create<BattleState>()((set, get) => {
         : stage.bossMode ? bossMaxHp(stageIdx, s.levelIdx, isFinalBoss ? 'final' : stageInMap(stageIdx) === 20 ? 'boss' : 'gate')
         : stage.kind === 'elite' ? Math.round(monsterMaxHp(stageIdx, s.levelIdx, false, 'elite') * ELITE_HP_MULT)
         : waveMaxHp(stageIdx, s.levelIdx);
-    // 區段開頭，或從中途繼續時，先預習這一段的內容
-    const showLesson = !golden && s.mode !== 'skill' && (stageIdx % SEGMENT_SIZE === 0 || isFirst) && save().settings.showLessons;
+    // 區段開頭（失語邊境第 1 關直接開戰減少新手中斷），或從中途繼續時，先預習這一段的內容
+    const showLesson = !golden && s.mode !== 'skill' && !(isPrologue(s.levelKey) && stageIdx === 0) && (stageIdx % SEGMENT_SIZE === 0 || isFirst) && save().settings.showLessons;
     // 新地圖：combo 與戰績重新計算（combo 只在同一張地圖內延續）
     const newMap = isFirst || (!golden && stageIdx % MAP_SIZE === 0);
     // 每第 5 題是困難題：剛好輪到這一關的第一題時也要出（之後再出這關準備好的題目）

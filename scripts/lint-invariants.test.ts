@@ -1,12 +1,17 @@
 import { readFileSync } from 'node:fs';
 import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
+import { codexItems } from '../src/game/codex';
+import { LEVELS } from '../src/game/QuestionData';
+import { addBankVocab } from '../src/game/vocab';
 import {
   checkConflictMarkers,
   checkCssArchitecture,
   checkCssContrastAndTypography,
+  checkCodexCleanliness,
   checkDocsConsistency,
   checkIconOnlyButtonA11y,
+  checkLayoutAndTouchCss,
   checkModalFocusContract,
   checkRadioA11y,
   checkRuntimeAndTestInvariants,
@@ -627,5 +632,97 @@ describe('lint-invariants', () => {
     expect(tsErrors.some(e => e.includes('strictBuiltinIteratorReturn'))).toBe(true);
     expect(tsErrors.some(e => e.includes('tests/audit-ui.test.tsx'))).toBe(true);
     expect(tsErrors.some(e => e.includes('e2e/mainline.spec.ts'))).toBe(true);
+  });
+
+  it('guards 44px touch targets, codex popup grid header, wrapped hero filters, and 4-column desktop party bar', () => {
+    const validStyles = {
+      'src/styles/02-core-ui.css': readFileSync('src/styles/02-core-ui.css', 'utf8'),
+      'src/styles/03-modes-story.css': readFileSync('src/styles/03-modes-story.css', 'utf8'),
+      'src/styles/04-layout-c8.css': readFileSync('src/styles/04-layout-c8.css', 'utf8'),
+      'src/styles/05-codex-polish.css': readFileSync('src/styles/05-codex-polish.css', 'utf8'),
+    };
+    expect(checkLayoutAndTouchCss(validStyles)).toEqual([]);
+
+    const brokenCss = {
+      '05-codex-polish.css': `
+        .btn-small { min-height: 40px; }
+        .segmented button { min-height: 40px; }
+        .stepper .btn-small { min-width: 36px; min-height: 40px; }
+        .swatch { width: 34px; height: 34px; }
+        .next-step { padding: 4px; }
+        .pill { padding: 4px 10px; }
+        .hero-filter { flex-wrap: nowrap; overflow-x: auto; }
+        .hero-filter .pill { padding: 4px 9px; }
+        .hero-search-input { padding: 6px; }
+        .hero-search-clear { padding: 2px; }
+        .adventure-btn { min-height: 42px; }
+        .codex-popup-header { display: flex; position: relative; }
+        .codex-popup-title-box { flex: 1; }
+        .codex-popup-word { font-size: 22px; }
+        .codex-popup-close-btn { position: absolute; width: 28px; height: 28px; }
+        .codex-popup-main-btns .btn { height: 42px; max-height: 42px; }
+        .codex-popup-nav-btns .btn { height: 38px; max-height: 38px; }
+        @media (min-width: 1000px) {
+          .is-battle .party-bar { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+        }
+      `,
+    };
+    expect(checkLayoutAndTouchCss(brokenCss).length).toBeGreaterThanOrEqual(15);
+
+    // Codex P2 反例：複合選取器與任意 @media（如 1000px、600px、601..1400px）縮水也不得漏檢
+    const cascadeOverrides = {
+      ...validStyles,
+      '99-regression.css': `
+        @media (min-width: 1000px) { .codex-popup-close-btn { width: 28px; height: 28px; } }
+        @media (max-width: 600px) { .hero-filter button.pill { height: 20px; } }
+        @media (min-width: 601px) and (max-width: 1400px) { .codex-popup-close-btn { width: 28px; height: 28px; } }
+      `,
+    };
+    const cascadeErrors = checkLayoutAndTouchCss(cascadeOverrides);
+    expect(cascadeErrors.some(e => e.includes('1000px') && e.includes('codex-popup-close-btn'))).toBe(true);
+    expect(cascadeErrors.some(e => e.includes('600px') && e.includes('hero-filter button.pill'))).toBe(true);
+    expect(cascadeErrors.some(e => e.includes('601px') && e.includes('1400px') && e.includes('codex-popup-close-btn'))).toBe(true);
+  });
+
+  it('forbids prompt instructions, duplicate examples, and raw brackets in codex items across all levels', () => {
+    expect(
+      checkCodexCleanliness({
+        'R4': [{ id: 'g:x', title: 'I came up with an alternative solution.', subtitle: '向上級提出替代方案的俐落句', example: '' }],
+      }),
+    ).toEqual([]);
+
+    const polluted = checkCodexCleanliness({
+      'R4': [
+        {
+          id: 'g:bad',
+          title: '【職場應對】請唸出向上級提出替代方案的俐落句：「I came up with...」',
+          subtitle: '口說表達「...」：請唸出...',
+          example: '\n【短文】Hello',
+        },
+        {
+          id: 'g:dup',
+          title: '60 dollars',
+          subtitle: '60 元',
+          example: 'Breakfast Set: 60 dollars\nBreakfast Set: 60 dollars',
+        },
+      ],
+    });
+    expect(polluted).toHaveLength(4);
+
+    // Codex P2 反例：僅存在分區詞庫 (addBankVocab(vocab, regionIdx)) 的污染條目也必須進 checkCodexCleanliness
+    addBankVocab(
+      {
+        REGION_POLLUTION_TEST: {
+          pos: 'n.',
+          meaning: '【文法】請唸出分區詞庫污染測試',
+          example: 'Region pollution sample.',
+          exampleZh: '分區測試',
+        },
+      },
+      8,
+    );
+    const regionItems = codexItems(LEVELS[8], {}, {});
+    const regionErrors = checkCodexCleanliness({ [LEVELS[8]]: regionItems });
+    expect(regionErrors.some(e => e.includes('word:REGION_POLLUTION_TEST') && e.includes('subtitle'))).toBe(true);
   });
 });

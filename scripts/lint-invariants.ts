@@ -1,10 +1,14 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import ts from 'typescript';
 import type { Question } from '../src/game/types';
 import { checkVoice, normalizeWords, voiceFallback } from '../src/game/battle';
 import { CHANT_SPELLS, checkChant, type ChantSpell } from '../src/game/worldBoss';
+import { LEVELS, addBank } from '../src/game/QuestionData';
+import { addBankVocab } from '../src/game/vocab';
+import { BANK_COUNT, bankFile, bankVocabFile } from '../src/game/questions/bank';
+import { codexItems, type CodexItem } from '../src/game/codex';
 
 const CONFLICT_LINE_RE = /^(?:<{7}\s|={7}\r?$|>{7}\s)/;
 const SCAN_EXTS = new Set(['.ts', '.tsx', '.js', '.mjs', '.cjs', '.json', '.css', '.html', '.md']);
@@ -553,6 +557,7 @@ function stripCssComments(css: string): string {
 interface ParsedCssRule {
   selector: string;
   decls: Array<{ prop: string; value: string }>;
+  media?: string;
 }
 
 function parseCssDeclarations(body: string): Array<{ prop: string; value: string }> {
@@ -598,7 +603,7 @@ function parseCssDeclarations(body: string): Array<{ prop: string; value: string
 function parseCssRuleBlocks(css: string): ParsedCssRule[] {
   const cleaned = stripCssComments(css);
   const rules: ParsedCssRule[] = [];
-  const walk = (chunk: string) => {
+  const walk = (chunk: string, currentMedia?: string) => {
     let i = 0;
     let headerStart = 0;
     let quote: '"' | "'" | null = null;
@@ -641,9 +646,12 @@ function parseCssRuleBlocks(css: string): ParsedCssRule[] {
         }
         const body = chunk.slice(bodyStart, i - 1);
         if (selector.startsWith('@media') || selector.startsWith('@supports') || selector.startsWith('@layer')) {
-          walk(body);
+          const nextMedia = selector.startsWith('@media')
+            ? (currentMedia ? `${currentMedia} and ${selector}` : selector)
+            : currentMedia;
+          walk(body, nextMedia);
         } else if (!selector.startsWith('@')) {
-          rules.push({ selector, decls: parseCssDeclarations(body) });
+          rules.push({ selector, decls: parseCssDeclarations(body), media: currentMedia });
         }
         headerStart = i;
         continue;
@@ -1708,6 +1716,263 @@ export function checkToolingInvariants(
   return errors;
 }
 
+function parsePx(val: string | undefined): number | null {
+  if (!val) return null;
+  const m = val.trim().match(/^(-?\d+(?:\.\d+)?)px(?:\s*!important)?$/i);
+  return m ? Number(m[1]) : null;
+}
+
+function extractLeafCompoundClasses(selector: string): Set<string> {
+  // 去掉偽元素與偽類後取最右側 compound selector，避免 .pill-badge 誤匹配 .pill 或 .hero-filter select 誤匹配 .hero-filter
+  const noPseudo = selector
+    .replace(/::[a-zA-Z0-9_-]+(?:\([^)]*\))?/g, '')
+    .replace(/:(?:hover|focus|focus-visible|active|disabled|visited|checked|first-child|last-child|nth-child\([^)]*\)|not\([^)]*\))/g, '')
+    .trim();
+  if (!noPseudo || /::/.test(selector)) return new Set();
+  const parts = noPseudo.split(/[\s>+~]+/).filter(Boolean);
+  const leaf = parts[parts.length - 1] ?? '';
+  const classes = new Set<string>();
+  for (const m of leaf.matchAll(/\.([a-zA-Z0-9_-]+)/g)) {
+    classes.add(m[1]);
+  }
+  return classes;
+}
+
+export function checkLayoutAndTouchCss(styleFiles: Record<string, string>): string[] {
+  const errors: string[] = [];
+  const baseProps = new Map<string, Map<string, string>>();
+  const desktopProps = new Map<string, Map<string, string>>();
+
+  const applyDecls = (map: Map<string, Map<string, string>>, selector: string, decls: Array<{ prop: string; value: string }>) => {
+    for (const rawSel of selector.split(',')) {
+      const sel = rawSel.trim();
+      if (!sel) continue;
+      let props = map.get(sel);
+      if (!props) {
+        props = new Map<string, string>();
+        map.set(sel, props);
+      }
+      for (const d of decls) props.set(d.prop.toLowerCase(), d.value);
+    }
+  };
+
+  interface TouchTargetSpec {
+    selector: string;
+    matchLeaf: (fullSelector: string, leafClasses: Set<string>, leaf: string) => boolean;
+    minW?: number;
+    minH: number;
+  }
+
+  const touchTargets: TouchTargetSpec[] = [
+    { selector: '.btn-small', matchLeaf: (_s, c) => c.has('btn-small'), minH: 44 },
+    { selector: '.btn-tiny', matchLeaf: (_s, c) => c.has('btn-tiny'), minH: 44 },
+    { selector: '.segmented button', matchLeaf: (s, _c, leaf) => /\.segmented\b/.test(s) && /(?:^|\.)button\b/.test(leaf), minH: 44 },
+    { selector: '.stepper .btn-small', matchLeaf: (s, c) => /\.stepper\b/.test(s) && c.has('btn-small'), minW: 44, minH: 44 },
+    { selector: '.swatch', matchLeaf: (_s, c) => c.has('swatch'), minW: 44, minH: 44 },
+    { selector: '.next-step', matchLeaf: (_s, c) => c.has('next-step'), minH: 44 },
+    { selector: '.pill', matchLeaf: (_s, c) => c.has('pill'), minH: 44 },
+    { selector: '.hero-filter .pill', matchLeaf: (s, c) => /\.hero-filter\b/.test(s) && c.has('pill'), minW: 44, minH: 44 },
+    { selector: '.hero-search-input', matchLeaf: (_s, c) => c.has('hero-search-input'), minH: 44 },
+    { selector: '.hero-search-clear', matchLeaf: (_s, c) => c.has('hero-search-clear'), minW: 44, minH: 44 },
+    { selector: '.hero-docked-btn', matchLeaf: (_s, c) => c.has('hero-docked-btn'), minH: 44 },
+    { selector: '.hero-docked-slot-pill', matchLeaf: (_s, c) => c.has('hero-docked-slot-pill'), minH: 44 },
+    { selector: '.hero-docked-detail-btn', matchLeaf: (_s, c) => c.has('hero-docked-detail-btn'), minH: 44 },
+    { selector: '.hd-skill', matchLeaf: (_s, c) => c.has('hd-skill'), minH: 44 },
+    { selector: '.codex-popup-close-btn', matchLeaf: (_s, c) => c.has('codex-popup-close-btn'), minW: 44, minH: 44 },
+    { selector: '.codex-popup-main-btns .btn', matchLeaf: (s, c) => /\.codex-popup-main-btns\b/.test(s) && c.has('btn'), minH: 44 },
+    { selector: '.codex-popup-nav-btns .btn', matchLeaf: (s, c) => /\.codex-popup-nav-btns\b/.test(s) && c.has('btn'), minH: 44 },
+    { selector: '.adventure-btn', matchLeaf: (_s, c) => c.has('adventure-btn'), minH: 44 },
+    { selector: '.help-btn', matchLeaf: (_s, c) => c.has('help-btn'), minW: 44, minH: 44 },
+  ];
+
+  // 先對每一條規則（含所有非矮橫向螢幕的 @media 與複合選取器）檢查級聯覆寫是否縮水或破壞佈局
+  for (const [, css] of Object.entries(styleFiles).sort(([a], [b]) => a.localeCompare(b))) {
+    for (const rule of parseCssRuleBlocks(css)) {
+      const m = rule.media ?? '';
+      // 僅忽略 <=600px 矮螢幕橫向緊湊版型、列印與動態減弱媒體查詢
+      if (/max-height:\s*(?:580|600)px|prefers-reduced-motion|\bprint\b/i.test(m)) continue;
+
+      if (!m) {
+        applyDecls(baseProps, rule.selector, rule.decls);
+        applyDecls(desktopProps, rule.selector, rule.decls);
+      } else if (/min-width:\s*1000px/.test(m) && !/max-width/.test(m)) {
+        applyDecls(desktopProps, rule.selector, rule.decls);
+      }
+
+      const declMap = new Map<string, string>();
+      for (const d of rule.decls) declMap.set(d.prop.toLowerCase(), d.value);
+
+      for (const rawSel of rule.selector.split(',')) {
+        const sel = rawSel.trim();
+        if (!sel) continue;
+        const leafClasses = extractLeafCompoundClasses(sel);
+        const leafParts = sel.replace(/::[a-zA-Z0-9_-]+.*$/g, '').split(/[\s>+~]+/).filter(Boolean);
+        const leaf = leafParts[leafParts.length - 1] ?? '';
+
+        if (leafClasses.has('codex-popup-close-btn')) {
+          const pos = declMap.get('position');
+          if (pos === 'absolute' || pos === 'fixed') {
+            errors.push(`CSS${m ? ` (${m})` : ''}: ${sel} 不得使用 position: ${pos} 疊壓標題區`);
+          }
+        }
+        if (leafClasses.has('codex-popup-header')) {
+          const disp = declMap.get('display');
+          if (disp && disp !== 'grid') {
+            errors.push(`CSS${m ? ` (${m})` : ''}: ${sel} 不得改用 display: ${disp}（必須維持 grid）`);
+          }
+          const gtc = declMap.get('grid-template-columns');
+          if (gtc !== undefined && !gtc.includes('minmax(0, 1fr)')) {
+            errors.push(`CSS${m ? ` (${m})` : ''}: ${sel} 的 grid-template-columns 必須維持 minmax(0, 1fr)`);
+          }
+        }
+        if (leafClasses.has('hero-filter')) {
+          const fw = declMap.get('flex-wrap');
+          const ox = declMap.get('overflow-x');
+          if (fw === 'nowrap' || ox === 'auto' || ox === 'scroll') {
+            errors.push(`CSS${m ? ` (${m})` : ''}: ${sel} 不得設為不換行或水平裁切捲動（flex-wrap=${fw ?? '-'}, overflow-x=${ox ?? '-'}）`);
+          }
+        }
+        if (leafClasses.has('party-bar') && /\.is-battle\b/.test(sel) && /min-width:\s*1000px/.test(m) && !/max-width/.test(m)) {
+          const gtc = declMap.get('grid-template-columns');
+          if (gtc !== undefined && !gtc.includes('repeat(4')) {
+            errors.push(`CSS (${m}): ${sel} 不得覆寫成非四欄 (${gtc})`);
+          }
+        }
+
+        for (const spec of touchTargets) {
+          if (!spec.matchLeaf(sel, leafClasses, leaf)) continue;
+          const maxH = parsePx(declMap.get('max-height'));
+          const minH = parsePx(declMap.get('min-height'));
+          const h = parsePx(declMap.get('height'));
+          if (maxH !== null && maxH < spec.minH) {
+            errors.push(`CSS${m ? ` (${m})` : ''}: ${sel} 不可用 max-height: ${declMap.get('max-height')} 壓低 ${spec.selector}`);
+          }
+          if (minH !== null && minH < spec.minH) {
+            errors.push(`CSS${m ? ` (${m})` : ''}: ${sel} 不可用 min-height: ${declMap.get('min-height')} 壓低 ${spec.selector}`);
+          }
+          if (h !== null && h < spec.minH && (minH === null || minH < spec.minH)) {
+            errors.push(`CSS${m ? ` (${m})` : ''}: ${sel} 不可直接設定 height: ${declMap.get('height')} (< ${spec.minH}px)`);
+          }
+          if (spec.minW !== undefined) {
+            const maxW = parsePx(declMap.get('max-width'));
+            const minW = parsePx(declMap.get('min-width'));
+            const w = parsePx(declMap.get('width'));
+            if (maxW !== null && maxW < spec.minW) {
+              errors.push(`CSS${m ? ` (${m})` : ''}: ${sel} 不可用 max-width: ${declMap.get('max-width')} 壓窄 ${spec.selector}`);
+            }
+            if (minW !== null && minW < spec.minW) {
+              errors.push(`CSS${m ? ` (${m})` : ''}: ${sel} 不可用 min-width: ${declMap.get('min-width')} 壓窄 ${spec.selector}`);
+            }
+            if (w !== null && w < spec.minW && (minW === null || minW < spec.minW)) {
+              errors.push(`CSS${m ? ` (${m})` : ''}: ${sel} 不可直接設定 width: ${declMap.get('width')} (< ${spec.minW}px)`);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // 1) 長標題詞卡彈窗關閉鍵防重疊契約
+  const popupHead = baseProps.get('.codex-popup-header');
+  if (!popupHead || popupHead.get('display') !== 'grid' || !(popupHead.get('grid-template-columns') ?? '').includes('minmax(0, 1fr)')) {
+    errors.push('CSS: .codex-popup-header 必須使用 grid 並以 minmax(0, 1fr) 與右側預留欄隔離關閉鍵');
+  }
+  const popupTitleBox = baseProps.get('.codex-popup-title-box');
+  if (!popupTitleBox || popupTitleBox.get('min-width') !== '0') {
+    errors.push('CSS: .codex-popup-title-box 必須設定 min-width: 0 以防止長英文字撐破網格');
+  }
+  const popupWord = baseProps.get('.codex-popup-word');
+  const wordWrap = popupWord?.get('overflow-wrap') ?? '';
+  if (wordWrap !== 'anywhere' && wordWrap !== 'break-word') {
+    errors.push('CSS: .codex-popup-word 必須設定 overflow-wrap: anywhere 或 break-word');
+  }
+  const popupClose = baseProps.get('.codex-popup-close-btn');
+  const closePos = popupClose?.get('position');
+  if (closePos === 'absolute' || closePos === 'fixed') {
+    errors.push('CSS: .codex-popup-close-btn 不得使用 position: absolute/fixed 疊壓標題區');
+  }
+
+  // 2) 基準觸控控制項 44px 存在與最低門檻確認
+  for (const spec of touchTargets) {
+    const props = baseProps.get(spec.selector);
+    if (!props) {
+      errors.push(`CSS: 找不到必要觸控目標規則 ${spec.selector}`);
+      continue;
+    }
+    const maxH = parsePx(props.get('max-height'));
+    const h = parsePx(props.get('height'));
+    const minH = parsePx(props.get('min-height'));
+    const effectiveH = Math.max(h ?? 0, minH ?? 0);
+    if ((maxH !== null && maxH < spec.minH) || (h !== null && h < spec.minH && minH === null) || effectiveH < spec.minH) {
+      errors.push(`CSS: ${spec.selector} 高度必須 >= ${spec.minH}px（目前 height=${props.get('height') ?? '-'}, min-height=${props.get('min-height') ?? '-'}, max-height=${props.get('max-height') ?? '-'}）`);
+    }
+    if (spec.minW !== undefined) {
+      const w = parsePx(props.get('width'));
+      const minW = parsePx(props.get('min-width'));
+      const effectiveW = Math.max(w ?? 0, minW ?? 0);
+      if ((w !== null && w < spec.minW && minW === null) || effectiveW < spec.minW) {
+        errors.push(`CSS: ${spec.selector} 寬度必須 >= ${spec.minW}px（目前 width=${props.get('width') ?? '-'}, min-width=${props.get('min-width') ?? '-'}）`);
+      }
+    }
+  }
+
+  // 3) 手機英雄篩選必須換行完整呈現、不可水平滾動裁半
+  const heroFilter = baseProps.get('.hero-filter');
+  if (!heroFilter || heroFilter.get('flex-wrap') !== 'wrap' || heroFilter.get('overflow-x') === 'auto') {
+    errors.push('CSS: .hero-filter 必須設定 flex-wrap: wrap 且不得使用 overflow-x: auto 造成選項裁切');
+  }
+
+  // 4) 1366 桌機戰鬥隊伍列 4 欄對齊（禁止 3+1 斷行）
+  const desktopPartyBar = desktopProps.get('.is-battle .party-bar');
+  const cols = desktopPartyBar?.get('grid-template-columns') ?? '';
+  if (!cols.includes('repeat(4')) {
+    errors.push('CSS: @media (min-width: 1000px) 下的 .is-battle .party-bar 必須設為 repeat(4, ...) 防止 1366x768 斷成 3+1');
+  }
+  return errors;
+}
+
+const CODEX_PROMPT_NOISE_RE = /請唸出|請拼出|請選出|【[^】]+】/;
+const CODEX_SUBTITLE_NOISE_RE = /請唸出|請拼出|請選出|口說表達|【[^】]+】/;
+
+export function checkCodexCleanliness(
+  itemsByLevel: Record<string, Array<Pick<CodexItem, 'id' | 'title' | 'subtitle' | 'example'>>>,
+): string[] {
+  const errors: string[] = [];
+  for (const [levelKey, items] of Object.entries(itemsByLevel)) {
+    for (const item of items) {
+      if (CODEX_PROMPT_NOISE_RE.test(item.title)) {
+        errors.push(`codex[${levelKey}] ${item.id}: title 殘留出題指示 "${item.title}"`);
+      }
+      if (CODEX_SUBTITLE_NOISE_RE.test(item.subtitle)) {
+        errors.push(`codex[${levelKey}] ${item.id}: subtitle 殘留出題模板 "${item.subtitle}"`);
+      }
+      if (item.example.startsWith('\n') || /請唸出|請拼出|請選出/.test(item.example)) {
+        errors.push(`codex[${levelKey}] ${item.id}: example 格式不潔 "${item.example.slice(0, 60)}"`);
+      }
+      const exLines = item.example.split('\n').map(s => s.trim().toLowerCase()).filter(Boolean);
+      if (new Set(exLines).size !== exLines.length) {
+        errors.push(`codex[${levelKey}] ${item.id}: example 出現重複例句行 "${item.example.slice(0, 60)}"`);
+      }
+      if (errors.length >= 25) return errors;
+    }
+  }
+  return errors;
+}
+
+function loadAllCodexItems(root: string): Record<string, CodexItem[]> {
+  for (let i = 0; i < BANK_COUNT; i++) {
+    const qFile = resolve(root, bankFile(i));
+    if (existsSync(qFile)) addBank(i, JSON.parse(readFileSync(qFile, 'utf8')));
+    const vFile = resolve(root, bankVocabFile(i));
+    if (existsSync(vFile)) addBankVocab(JSON.parse(readFileSync(vFile, 'utf8')), i);
+  }
+  const out: Record<string, CodexItem[]> = {};
+  for (const lvl of LEVELS) {
+    out[lvl] = codexItems(lvl, {}, {});
+  }
+  return out;
+}
+
 function loadAllSpeakingSets(root: string): Record<string, Question[]> {
   const out: Record<string, Question[]> = {};
   const bankNames = ['r-pre.json', ...Array.from({ length: 9 }, (_, i) => `r${i}.json`)];
@@ -1825,6 +2090,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
       { basePath: root, configHost: ts.sys, requiredFiles: requiredTsFiles },
     ),
   );
+  errors.push(...checkLayoutAndTouchCss(styleFiles));
+  errors.push(...checkCodexCleanliness(loadAllCodexItems(root)));
   errors.push(
     ...checkSpeakingInvariants({
       questionSets: loadAllSpeakingSets(root),

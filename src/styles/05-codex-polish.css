@@ -515,10 +515,10 @@
   to { opacity: 1; transform: scale(1); }
 }
 .codex-popup-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px;
 }
 .codex-popup-audio-btn {
   width: 44px;
@@ -539,15 +539,16 @@
   background: #433b70;
 }
 .codex-popup-title-box {
-  flex: 1;
+  min-width: 0;
 }
 .codex-popup-word {
   margin: 0;
   font-family: var(--font-word);
-  font-size: 22px;
+  font-size: 21px;
   font-weight: 800;
   color: #fff;
-  line-height: 1.2;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 .codex-popup-phonetic {
   font-size: 13px;
@@ -562,19 +563,19 @@
   border-radius: 4px;
 }
 .codex-popup-close-btn {
-  position: absolute;
-  top: -6px;
-  right: -6px;
-  width: 28px;
-  height: 28px;
-  font-size: 14px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  flex-shrink: 0;
+  font-size: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.08);
-  border: none;
-  color: #aaa;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #d6cfe8;
   cursor: pointer;
 }
 .codex-popup-close-btn:hover {
@@ -652,9 +653,7 @@
 .codex-popup-main-btns .btn {
   flex: 1 1 0;
   min-width: 0;
-  height: 42px;
-  min-height: 42px;
-  max-height: 42px;
+  min-height: 44px;
   white-space: nowrap !important;
   font-weight: 700;
   font-size: 14px;
@@ -673,9 +672,7 @@
 .codex-popup-nav-btns .btn {
   flex: 1 1 0;
   min-width: 0;
-  height: 38px;
-  min-height: 38px;
-  max-height: 38px;
+  min-height: 44px;
   white-space: nowrap !important;
   font-size: 13px;
   display: inline-flex;
@@ -1215,12 +1212,13 @@
 }
 .hero-search-input {
   width: 100%;
-  padding: 6px 28px 6px 10px;
+  min-height: 44px;
+  padding: 10px 48px 10px 12px;
   background: #141733;
   border: 1.5px solid #3c467d;
   border-radius: 6px;
   color: #fff;
-  font-size: 12px;
+  font-size: 14px;
   font-family: var(--font-body);
   outline: none;
   transition: border-color 0.2s;
@@ -1230,13 +1228,21 @@
 }
 .hero-search-clear {
   position: absolute;
-  right: 6px;
+  right: 2px;
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: transparent;
   border: none;
-  color: #8c82ab;
-  font-size: 12px;
+  color: #a9b0ce;
+  font-size: 14px;
   cursor: pointer;
-  padding: 2px 4px;
+  padding: 4px;
+}
+@media (max-width: 600px) {
+  .hero-search-box { max-width: none; flex-basis: 100%; }
 }
 .hero-search-clear:hover {
   color: #fff;

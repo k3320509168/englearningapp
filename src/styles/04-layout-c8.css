@@ -178,6 +178,17 @@
 }
 .is-battle .answer-panel .options { flex: 0 0 auto; align-content: start; }
 @media (min-width: 1000px) {
+  .is-battle .party-bar {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .is-battle .member { min-width: 0; padding: 6px 8px; }
+  .is-battle .member-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
   .is-battle .answer-panel {
     justify-content: safe center;
     gap: 14px;

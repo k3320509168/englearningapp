@@ -9,7 +9,8 @@ import { LEVELS, addBank } from '../src/game/QuestionData';
 import { addBankVocab } from '../src/game/vocab';
 import { BANK_COUNT, bankFile, bankVocabFile } from '../src/game/questions/bank';
 import { codexItems, type CodexItem } from '../src/game/codex';
-import { DRAGON_REGION, EQUIPMENT, RARITY_ORDER, type EquipDef } from '../src/game/equipment';
+import { DRAGON_REGION, EQUIPMENT, RARITY_ORDER, REGION_BOSS_CORE, REGION_BOSS_DRAGON, REGION_BOSS_ORE, enhanceChance, enhanceCost, holyEnhanceCost, type EquipDef, type OwnedEquip } from '../src/game/equipment';
+import { REGION_GOLD } from '../src/game/progression';
 
 const CONFLICT_LINE_RE = /^(?:<{7}\s|={7}\r?$|>{7}\s)/;
 const SCAN_EXTS = new Set(['.ts', '.tsx', '.js', '.mjs', '.cjs', '.json', '.css', '.html', '.md']);
@@ -2094,6 +2095,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   errors.push(...checkLayoutAndTouchCss(styleFiles));
   errors.push(...checkCodexCleanliness(loadAllCodexItems(root)));
   errors.push(...checkEquipmentProgression(EQUIPMENT, DRAGON_REGION));
+  errors.push(...checkEconomyProgression({ regionGold: REGION_GOLD, bossOre: REGION_BOSS_ORE, bossCore: REGION_BOSS_CORE, bossDragon: REGION_BOSS_DRAGON, dragonRegion: DRAGON_REGION }));
   errors.push(
     ...checkSpeakingInvariants({
       questionSets: loadAllSpeakingSets(root),
@@ -2167,6 +2169,64 @@ export function checkEquipmentProgression(equipment: readonly EquipDef[], dragon
           );
         }
       }
+    }
+  }
+  return errors;
+}
+
+export function checkEconomyProgression(input: {
+  regionGold: readonly number[];
+  bossOre: readonly number[];
+  bossCore: readonly number[];
+  bossDragon: readonly number[];
+  dragonRegion: number;
+  enhanceChanceFn?: (item: OwnedEquip) => number;
+  enhanceCostFn?: (item: OwnedEquip) => { gold: number; ore: number };
+  holyEnhanceCostFn?: (item: OwnedEquip) => { gold: number; ore: number };
+}): string[] {
+  const errors: string[] = [];
+  const checkMonotonic = (name: string, arr: readonly number[], minStart: number, minEnd: number) => {
+    if (arr.length !== LEVELS.length) {
+      errors.push(`economy: ${name} 長度必須等於區域數 ${LEVELS.length}（目前 ${arr.length}）`);
+      return;
+    }
+    if (arr[0] < minStart) errors.push(`economy: ${name}[0]=${arr[0]} 不可低於 ${minStart}`);
+    if (arr[arr.length - 1] < minEnd) errors.push(`economy: ${name} 終區值=${arr[arr.length - 1]} 不可低於 ${minEnd}`);
+    for (let i = 1; i < arr.length; i++) {
+      if (arr[i] < arr[i - 1]) {
+        errors.push(`economy: ${name} 在第 ${i} 區倒退（${arr[i]} < ${arr[i - 1]}）`);
+      }
+    }
+  };
+  checkMonotonic('REGION_GOLD', input.regionGold, 1, 6);
+  checkMonotonic('REGION_BOSS_ORE', input.bossOre, 3, 15);
+  checkMonotonic('REGION_BOSS_CORE', input.bossCore, 1, 4);
+  checkMonotonic('REGION_BOSS_DRAGON', input.bossDragon, 0, 2);
+
+  for (let i = 0; i < input.bossDragon.length; i++) {
+    if (i < input.dragonRegion && input.bossDragon[i] !== 0) {
+      errors.push(`economy: REGION_BOSS_DRAGON[${i}]=${input.bossDragon[i]} 早於龍晶掉落區 ${input.dragonRegion}`);
+    }
+    if (i >= input.dragonRegion && input.bossDragon[i] < 1) {
+      errors.push(`economy: REGION_BOSS_DRAGON[${i}]=${input.bossDragon[i]} 在龍晶掉落區後必須 >= 1`);
+    }
+  }
+
+  const chanceFn = input.enhanceChanceFn ?? enhanceChance;
+  const costFn = input.enhanceCostFn ?? enhanceCost;
+  const holyFn = input.holyEnhanceCostFn ?? holyEnhanceCost;
+  let prevChance = 1;
+  for (let plus = 0; plus <= 10; plus++) {
+    const sample: OwnedEquip = { uid: 'test', defId: 'blade_flame', plus };
+    const ch = chanceFn(sample);
+    if (ch <= 0 || ch > 1 || ch > prevChance) {
+      errors.push(`economy: enhanceChance(+${plus})=${ch} 非法或高於前一級 ${prevChance}`);
+    }
+    prevChance = ch;
+    const base = costFn(sample);
+    const holy = holyFn(sample);
+    if (holy.gold > base.gold || holy.ore > base.ore || holy.gold > Math.ceil(base.gold * 0.6)) {
+      errors.push(`economy: holyEnhanceCost(+${plus}) 未提供有效減價（holy=${holy.gold}/${holy.ore}, base=${base.gold}/${base.ore}）`);
     }
   }
   return errors;

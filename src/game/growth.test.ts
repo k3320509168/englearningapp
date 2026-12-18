@@ -188,13 +188,14 @@ describe('裝備品階', () => {
 });
 
 describe('enhance success rate and holy forging', () => {
-  it('can fail after +5, but holy forging always succeeds and blesses the item', () => {
+  it('can fail after +7, keeps ore on fail, and holy forging always succeeds and blesses the item', () => {
     useSaveStore.setState({ ...initialSave, character: DEFAULT_CHARACTER, gold: 99999, materials: { ore: 99 },
-      equipment: [{ uid: 'w1', defId: 'blade_steel', plus: 6 }] });
+      equipment: [{ uid: 'w1', defId: 'blade_steel', plus: 7 }] });
     expect(useSaveStore.getState().enhance('w1', false, () => 0.99)).toBe('fail');
-    expect(useSaveStore.getState().equipment[0].plus).toBe(6);
+    expect(useSaveStore.getState().equipment[0].plus).toBe(7);
+    expect(useSaveStore.getState().materials.ore).toBe(99);
     expect(useSaveStore.getState().enhance('w1', true)).toBe('ok');
-    expect(useSaveStore.getState().equipment[0]).toMatchObject({ plus: 7, blessed: true });
+    expect(useSaveStore.getState().equipment[0]).toMatchObject({ plus: 8, blessed: true });
   });
 });
 
@@ -276,4 +277,39 @@ it('keeps legitimate banks intact across same-version reloads after class reset'
   const once = migrateSave(JSON.parse(JSON.stringify(s)), 21);
   expect(once.player).toEqual(s.player);
   expect(migrateSave(JSON.parse(JSON.stringify(once)), 21).player).toEqual(s.player);
+});
+
+it('scales later-region drops and gold, preserves ore on failed enhance, and halves holy-forge cost', async () => {
+  const { holyEnhanceCost, enhanceCost, enhanceChance, rollDrops } = await import('./equipment');
+  const { REGION_GOLD, goldScale } = await import('./progression');
+  expect(goldScale(0)).toBe(1);
+  expect(goldScale(8)).toBe(REGION_GOLD[8]);
+  expect(rollDrops('boss', 'fire', () => 0.1, 8).ore).toBeGreaterThan(rollDrops('boss', 'fire', () => 0.1, 0).ore);
+  expect(rollDrops('boss', 'fire', () => 0.1, 8).core).toBeGreaterThan(rollDrops('boss', 'fire', () => 0.1, 0).core);
+  expect(rollDrops('boss', 'fire', () => 0.1, 8).dragon).toBeGreaterThan(rollDrops('boss', 'fire', () => 0.1, 5).dragon);
+
+  useSaveStore.setState({ ...structuredClone(initialSave), character: DEFAULT_CHARACTER, gold: 20_000, materials: { ore: 30, core: 10, dragon: 10 } });
+  const sv = () => useSaveStore.getState();
+  expect(sv().forge('blade_training')).toBe(true);
+  useSaveStore.setState(s => ({ equipment: s.equipment.map(e => ({ ...e, plus: 8 })) }));
+  const item = sv().equipment[0];
+  expect(enhanceChance(item)).toBe(0.8);
+  const base = enhanceCost(item);
+  const holy = holyEnhanceCost(item);
+  expect(holy.gold).toBe(Math.ceil(base.gold / 2));
+  expect(holy.ore).toBe(Math.max(1, Math.ceil(base.ore / 2)));
+
+  // 一般強化失敗：只扣金幣，不扣礦石
+  const g0 = sv().gold;
+  const o0 = sv().materials.ore;
+  expect(sv().enhance(item.uid, false, () => 0.99)).toBe('fail');
+  expect(sv().gold).toBe(g0 - base.gold);
+  expect(sv().materials.ore).toBe(o0);
+
+  // 神聖鍛造：半價、必成、獲永久神聖加護
+  expect(sv().enhance(item.uid, true)).toBe('ok');
+  expect(sv().gold).toBe(g0 - base.gold - holy.gold);
+  expect(sv().materials.ore).toBe(o0 - holy.ore);
+  expect(sv().equipment[0].blessed).toBe(true);
+  expect(sv().equipment[0].plus).toBe(9);
 });

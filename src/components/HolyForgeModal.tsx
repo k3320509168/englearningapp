@@ -5,7 +5,7 @@ import { useSaveStore } from '../store/saveStore';
 import { useUiStore } from '../store/uiStore';
 import { LEVELS, getPool } from '../game/QuestionData';
 import { shuffleArray } from '../game/battle';
-import { HOLY_FORGE_QUESTIONS, displayName, enhanceCost, equipDef } from '../game/equipment';
+import { HOLY_FORGE_QUESTIONS, displayName, enhanceCost, equipDef, holyEnhanceCost } from '../game/equipment';
 import type { Question } from '../game/types';
 import { sfx } from '../game/sfx';
 import { keepFocus } from './keepFocus';
@@ -51,13 +51,13 @@ export default function HolyForgeModal() {
 
   if (!item || !def || !character) return <Modal title="✨ 神聖鍛造" onClose={closeModal}><p>找不到這件裝備。</p></Modal>;
   const cost = enhanceCost(item);
+  const holyCost = holyEnhanceCost(item);
   return (
     <Modal title="✨ 神聖鍛造" onClose={back}>
       {!questions && (
         <>
-          <p>答對 {HOLY_FORGE_QUESTIONS} 題英文（目前區域的頭目題），「{displayName(def, character.classId)} +{item.plus}」強化就一定成功，
-            而且得到神聖加護（效果 +10%）。</p>
-          <p className="muted">成功時才扣 🪙{cost.gold}、🪨{cost.ore}；沒有全對不扣任何東西，可以再挑戰。</p>
+          <p>答對 {HOLY_FORGE_QUESTIONS} 題英文（目前區域的頭目題），「{displayName(def, character.classId)} +{item.plus}」享<b>半價強化＋100% 成功</b>{item.blessed ? '' : '，並獲永久神聖加護（效果 +10%）'}。</p>
+          <p className="muted">成功時僅扣 🪙{holyCost.gold}、🪨{holyCost.ore}（比一般強化省 🪙{cost.gold - holyCost.gold}、🪨{cost.ore - holyCost.ore}）；沒有全對不扣任何東西，可以再挑戰。</p>
           <button className="btn btn-primary" onMouseDown={keepFocus} onClick={start} disabled={!bankReady}>{bankReady ? '開始挑戰' : '載入題庫中…'}</button>
         </>
       )}

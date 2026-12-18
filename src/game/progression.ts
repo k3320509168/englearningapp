@@ -411,6 +411,11 @@ export const GOLD = {
   treasureOpen: 60,
 };
 
+// 九區金幣倍率（A1=×1 → C2=×7）：後期顯著提高且避免金幣無限膨脹（經擬人全破模擬校準）
+export const REGION_GOLD = [1, 1.3, 1.6, 2.2, 2.8, 3.6, 4.5, 5.5, 7];
+export const goldScale = (regionIdx: number) =>
+  REGION_GOLD[Math.min(Math.max(0, regionIdx), REGION_GOLD.length - 1)];
+
 export function goldWithBonus(amount: number, stats: PlayerStats): number {
   return Math.round(amount * stats.goldMult);
 }

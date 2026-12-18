@@ -13,7 +13,7 @@ import {
   ADVANCE_REQ, BADGE_COST, MAX_LEVEL, classBufferLimit, bestTier, canAdvance, pathBadgeCost, playerLevelCap, childrenOf, currentClassName, describeMods, nextOptions, xpToNext,
 } from '../game/growth';
 import {
-  DRAGON_REGION, EQUIPMENT, HOLY_FORGE_QUESTIONS, MAX_GRADE, SLOTS, displayName, enhanceChance, gradeMaterial, gradeOf, maxPlus, enhanceCost, equipDef, equipMods, materialIcon, materialName, resolveCost, SELL_RATE, sellValue, sortEquipment,
+  DRAGON_REGION, EQUIPMENT, HOLY_FORGE_QUESTIONS, MAX_GRADE, SLOTS, displayName, enhanceChance, gradeMaterial, gradeOf, maxPlus, enhanceCost, holyEnhanceCost, equipDef, equipMods, materialIcon, materialName, resolveCost, SELL_RATE, sellValue, sortEquipment,
 } from '../game/equipment';
 import type { OwnedEquip } from '../game/equipment';
 import { RARITY_INFO } from '../game/heroes';
@@ -174,8 +174,10 @@ export default function GrowthModal() {
               if (!def) return null;
               const isOn = equipped[def.slot] === item.uid;
               const cost = enhanceCost(item);
+              const holyCost = holyEnhanceCost(item);
               const cap = maxPlus(item);
               const canEnhance = item.plus < cap && gold >= cost.gold && (materials.ore ?? 0) >= cost.ore;
+              const canHolyEnhance = item.plus < cap && gold >= holyCost.gold && (materials.ore ?? 0) >= holyCost.ore;
               const grade = gradeOf(item);
               const hasMaterial = !!gradeMaterial(item, equipment, Object.values(equipped).filter((u): u is string => !!u));
               return (
@@ -191,16 +193,16 @@ export default function GrowthModal() {
                     onClick={() => {
                       const r = sv.enhance(item.uid);
                       if (r === 'ok') sfx.forge();
-                      else if (r === 'fail') { sfx.wrong(); useUiStore.getState().celebrate({ icon: '💨', title: '強化失敗', sub: '材料用掉了，裝備沒事。試試「神聖鍛造」：答對 3 題英文一定成功', color: '#8a8494' }); }
+                      else if (r === 'fail') { sfx.wrong(); useUiStore.getState().celebrate({ icon: '💨', title: '強化失敗', sub: '本次僅扣金幣、礦石保留。改用「神聖鍛造」答對 3 題英文即半價必成！', color: '#8a8494' }); }
                     }}
-                    title={item.plus >= cap ? `已經強化到目前上限 +${cap}${grade < MAX_GRADE ? '（升品階可以提高上限）' : ''}` : `需要 🪙${cost.gold}、🪨${cost.ore}`}>
+                    title={item.plus >= cap ? `已經強化到目前上限 +${cap}${grade < MAX_GRADE ? '（升品階可以提高上限）' : ''}` : `需要 🪙${cost.gold}、🪨${cost.ore}（失敗不扣礦石）`}>
                     {item.plus >= cap ? `MAX +${cap}` : `強化 ${Math.round(enhanceChance(item) * 100)}% 🪙${cost.gold} 🪨${cost.ore}`}
                   </button>
-                  {item.plus < cap && enhanceChance(item) < 1 && (
-                    <button className="btn btn-small" onMouseDown={keepFocus} disabled={!canEnhance}
+                  {item.plus < cap && (
+                    <button className="btn btn-small" onMouseDown={keepFocus} disabled={!canHolyEnhance}
                       onClick={() => useUiStore.getState().openHolyForge(item.uid)}
-                      title={`答對 ${HOLY_FORGE_QUESTIONS} 題英文題，強化一定成功，而且得到神聖加護（效果 +10%）`}>
-                      ✨ 神聖鍛造
+                      title={`答對 ${HOLY_FORGE_QUESTIONS} 題英文：費用減半（🪙${holyCost.gold} 🪨${holyCost.ore}，省 🪙${cost.gold - holyCost.gold} 🪨${cost.ore - holyCost.ore}）、100% 成功${item.blessed ? '' : '，並獲永久 +10% 加護'}`}>
+                      ✨ 神聖鍛造（省 🪙{cost.gold - holyCost.gold}）
                     </button>
                   )}
                   {grade < MAX_GRADE && (

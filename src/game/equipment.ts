@@ -38,18 +38,38 @@ export function materialIcon(id: string): string {
 // 龍晶：極光雪嶺（regionIdx 5）以後才會掉
 export const DRAGON_REGION = 5;
 
+// 各區頭目基準掉落（A1..C2 單調遞增，A1 維持 3/1/0 兼容既有測試）
+export const REGION_BOSS_ORE = [3, 4, 5, 7, 9, 12, 16, 21, 27];
+export const REGION_BOSS_CORE = [1, 1, 1, 2, 2, 3, 4, 5, 6];
+export const REGION_BOSS_DRAGON = [0, 0, 0, 0, 0, 1, 2, 3, 4];
+
 // 打倒怪物的掉落（rand 讓測試可以固定）
 export function rollDrops(kind: 'normal' | 'elite' | 'boss' | 'treasure', el: Element, rand: () => number, regionIdx = 0): Record<string, number> {
+  const r = Math.min(Math.max(0, regionIdx), REGION_BOSS_ORE.length - 1);
+  const bossOre = REGION_BOSS_ORE[r];
+  const bossCore = REGION_BOSS_CORE[r];
+  const bossDragon = REGION_BOSS_DRAGON[r];
+  const crystalBonus = Math.floor(r / 3);
   const drops: Record<string, number> = {};
   const add = (id: string, n: number) => { if (n > 0) drops[id] = (drops[id] ?? 0) + n; };
   switch (kind) {
-    case 'normal': add('ore', rand() < 0.6 ? 1 : 0); break;
-    case 'elite': add('ore', 2); add(crystalOf(el), 1); break;
-    case 'boss': add('ore', 3); add(crystalOf(el), 2); add('core', 1); break;
-    case 'treasure': add('ore', 4); add(crystalOf(ELEMENTS[Math.floor(rand() * ELEMENTS.length)].id), 2); break;
+    case 'normal': add('ore', rand() < 0.6 ? Math.max(1, Math.round(bossOre / 3)) : 0); break;
+    case 'elite':
+      add('ore', Math.max(2, Math.floor(bossOre / 2)));
+      add(crystalOf(el), 1 + Math.floor(r / 4));
+      break;
+    case 'boss':
+      add('ore', bossOre);
+      add(crystalOf(el), 2 + crystalBonus);
+      add('core', bossCore);
+      break;
+    case 'treasure':
+      add('ore', bossOre + 1);
+      add(crystalOf(ELEMENTS[Math.floor(rand() * ELEMENTS.length)].id), 2 + crystalBonus);
+      break;
   }
-  if (regionIdx >= DRAGON_REGION) {
-    if (kind === 'boss') add('dragon', 1);
+  if (r >= DRAGON_REGION) {
+    if (kind === 'boss') add('dragon', bossDragon);
     if (kind === 'elite' && rand() < 0.35) add('dragon', 1);
   }
   return drops;
@@ -212,21 +232,42 @@ export function equipMods(item: OwnedEquip): Partial<Mods> {
   return Object.fromEntries(Object.entries(def.mods).map(([k, v]) => [k, k === 'guardEvery' ? v : (v as number) * scale]));
 }
 
-// 強化成功率（第四輪）：+5 以前一定成功，之後越來越難；失敗只扣材料與金幣，裝備不會壞。
-// 「神聖鍛造」答對 3 題英文題就一定成功，而且第一次成功時裝備得到神聖加護（效果 +10%）。
+// 強化成功率：+6 以前一定成功，之後遞減（失敗只扣金幣不扣礦石，裝備不會壞）。
+// 「神聖鍛造」答對 3 題英文題費用減半、一定成功，且第一次成功時裝備得到神聖加護（效果 +10%）。
 export const BLESS_BONUS = 0.1;
 export const HOLY_FORGE_QUESTIONS = 3;
 export function enhanceChance(item: OwnedEquip): number {
-  if (item.plus < 5) return 1;
-  if (item.plus < 8) return 0.8;
-  if (item.plus < 10) return 0.6;
-  return 0.5;
+  if (item.plus < 7) return 1;
+  if (item.plus === 7) return 0.9;
+  if (item.plus === 8) return 0.8;
+  return 0.7;
 }
+
+const UR_HIGH_ENHANCE_GOLD = [900, 1200, 1500, 1800, 2200];
 
 export function enhanceCost(item: OwnedEquip): { gold: number; ore: number } {
   const def = equipDef(item.defId);
   const r = def ? RARITIES.indexOf(def.rarity) + 1 : 1;
-  return { gold: 50 * (item.plus + 1) * r, ore: item.plus + 1 };
+  if (item.plus < 5) {
+    return { gold: 50 * (item.plus + 1) * r, ore: item.plus + 1 };
+  }
+  const highIdx = item.plus - 5;
+  const urGold = highIdx < UR_HIGH_ENHANCE_GOLD.length
+    ? UR_HIGH_ENHANCE_GOLD[highIdx]
+    : UR_HIGH_ENHANCE_GOLD[UR_HIGH_ENHANCE_GOLD.length - 1] + (highIdx - UR_HIGH_ENHANCE_GOLD.length + 1) * 450;
+  return {
+    gold: Math.round((urGold * r) / 5),
+    ore: Math.max(1, item.plus - 1),
+  };
+}
+
+// 神聖鍛造費用：答對 3 題英文題即享半價必成（第一次額外獲得永久 +10% 加護）
+export function holyEnhanceCost(item: OwnedEquip): { gold: number; ore: number } {
+  const base = enhanceCost(item);
+  return {
+    gold: Math.ceil(base.gold / 2),
+    ore: Math.max(1, Math.ceil(base.ore / 2)),
+  };
 }
 
 // 把配方的「主角屬性結晶」換成實際的結晶

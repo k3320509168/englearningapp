@@ -11,6 +11,7 @@ import {
   checkCssContrastAndTypography,
   checkCodexCleanliness,
   checkDocsConsistency,
+  checkEconomyProgression,
   checkEquipmentProgression,
   checkIconOnlyButtonA11y,
   checkLayoutAndTouchCss,
@@ -740,5 +741,36 @@ describe('lint-invariants', () => {
     expect(errs.some(e => e.includes('flame_armor') && e.includes('稀有度倒置'))).toBe(true);
     expect(errs.some(e => e.includes('flame_armor') && e.includes('價格倒置'))).toBe(true);
     expect(errs.some(e => e.includes('early_dragon_acc') && e.includes('龍晶掉落區'))).toBe(true);
+  });
+
+  it('guards monotonic region gold/drop scaling and holy-forge discount', async () => {
+    const { REGION_GOLD } = await import('../src/game/progression');
+    const { DRAGON_REGION, REGION_BOSS_CORE, REGION_BOSS_DRAGON, REGION_BOSS_ORE } = await import('../src/game/equipment');
+    expect(
+      checkEconomyProgression({
+        regionGold: REGION_GOLD,
+        bossOre: REGION_BOSS_ORE,
+        bossCore: REGION_BOSS_CORE,
+        bossDragon: REGION_BOSS_DRAGON,
+        dragonRegion: DRAGON_REGION,
+      }),
+    ).toEqual([]);
+
+    const bad = checkEconomyProgression({
+      regionGold: [1, 2, 1.5, 3, 4, 5, 6, 7, 5],
+      bossOre: [3, 4, 2, 6, 8, 10, 12, 14, 16],
+      bossCore: [1, 1, 1, 2, 2, 3, 4, 5, 6],
+      bossDragon: [1, 0, 0, 0, 0, 0, 2, 3, 4],
+      dragonRegion: 5,
+      holyEnhanceCostFn: item => enhanceCostMock(item),
+    });
+    function enhanceCostMock(item: { plus: number }) {
+      return { gold: 9999 + item.plus, ore: 99 };
+    }
+    expect(bad.some(e => e.includes('REGION_GOLD'))).toBe(true);
+    expect(bad.some(e => e.includes('REGION_BOSS_ORE'))).toBe(true);
+    expect(bad.some(e => e.includes('REGION_BOSS_DRAGON[0]'))).toBe(true);
+    expect(bad.some(e => e.includes('REGION_BOSS_DRAGON[5]'))).toBe(true);
+    expect(bad.some(e => e.includes('holyEnhanceCost'))).toBe(true);
   });
 });

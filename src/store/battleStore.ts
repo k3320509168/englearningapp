@@ -20,7 +20,7 @@ import { SEGMENT_SIZE } from '../game/lesson';
 import type { AnswerRecord } from '../game/lesson';
 import {
   BOSS_QUESTION_EVERY, ELITE_HP_MULT, ELITE_SHIELD, GOLD, POTION_HEAL, TICKETS, TREASURE_HITS, TREASURE_TIME,
-  BOSS_BONUS_FLOOR, rollBossBonus, computeDamage, goldWithBonus, skillEffect, monsterAttack, monsterElement, monsterGrowth, monsterMaxHp, playerStats,
+  BOSS_BONUS_FLOOR, rollBossBonus, computeDamage, goldScale, goldWithBonus, skillEffect, monsterAttack, monsterElement, monsterGrowth, monsterMaxHp, playerStats,
   BLESSED_COMBO_KEEP, BLESSING_DAMAGE, NORMAL_WAVES, blessingChance, bossMaxHp, waveMaxHp,
   REGION_LEVELS,
 } from '../game/progression';
@@ -821,8 +821,10 @@ export const useBattleStore = create<BattleState>()((set, get) => {
   };
 
   const earn = (amount: number, streak: number) => {
+    const s = get();
+    const regionScale = s.mode === 'normal' ? goldScale(s.levelIdx) : s.mode === 'golden' ? goldScale(goldenTier(s.stageIdx)) : 1;
     const comboBonus = Math.min(1, Math.floor(streak / COMBO_GOLD_STEP) * 0.1);
-    const gold = goldWithBonus(Math.round(amount * (1 + comboBonus)), get().stats);
+    const gold = goldWithBonus(Math.round(amount * regionScale * (1 + comboBonus)), s.stats);
     save().addGold(gold);
     return gold;
   };

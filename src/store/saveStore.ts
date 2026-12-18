@@ -29,7 +29,7 @@ import type { HeroId, SummonCounter, SummonResult } from '../game/heroes';
 import { STAR_TICKETS, countStars, mergeStars } from '../game/stars';
 import { RUSH_PER_DAY, towerReward } from '../game/modes';
 import { BADGE_COST, HERO_LEVEL_CAPS, MAX_LEVEL, addXp, bestTier, canAdvance, classNode, cumulativeXpAtLevel, nextOptions, pathBadgeCost, playerLevelCap, xpScale, xpToNext } from '../game/growth';
-import { MAX_GRADE, SELL_RATE, enhanceChance, enhanceCost, equipDef, rollDrops, gradeMaterial, gradeOf, gradeRefund, maxPlus, resolveCost, sellValue } from '../game/equipment';
+import { MAX_GRADE, SELL_RATE, enhanceChance, enhanceCost, equipDef, holyEnhanceCost, rollDrops, gradeMaterial, gradeOf, gradeRefund, maxPlus, resolveCost, sellValue } from '../game/equipment';
 import type { OwnedEquip, Slot } from '../game/equipment';
 import { TIER_UP_TRIALS, TRIAL_COUNT, TRIAL_SHARDS, TRUE_NAME_REWARD, trialsDone } from '../game/trueName';
 import { applyDailyEvent, claimableMilestones, dailyDef, localDate, refreshDaily, refreshWeekly, streakMilestone, weekStart, weeklyDef } from '../game/daily';
@@ -1101,16 +1101,16 @@ export const useSaveStore = create<SaveData & SaveActions>()(
           });
         },
 
-        // 強化：有成功率；holy（神聖鍛造，答對 3 題英文）一定成功並得到神聖加護
+        // 強化：失敗只扣金幣不扣礦石；holy（神聖鍛造，答對 3 題英文）半價、一定成功並得到永久 +10% 神聖加護
         enhance: (uid, holy = false, rand = Math.random) => {
           const s = get();
           const item = s.equipment.find(e => e.uid === uid);
           if (!item || item.plus >= maxPlus(item)) return false;
-          const cost = enhanceCost(item);
+          const cost = holy ? holyEnhanceCost(item) : enhanceCost(item);
           if ((s.materials.ore ?? 0) < cost.ore || s.gold < cost.gold) return false;
           const success = holy || rand() < enhanceChance(item);
           purchase(cost.gold, st => ({
-            materials: { ...st.materials, ore: st.materials.ore - cost.ore },
+            materials: success ? { ...st.materials, ore: st.materials.ore - cost.ore } : st.materials,
             equipment: success ? st.equipment.map(e => (e.uid === uid ? { ...e, plus: e.plus + 1, ...(holy ? { blessed: true } : {}) } : e)) : st.equipment,
           }));
           return success ? 'ok' : 'fail';

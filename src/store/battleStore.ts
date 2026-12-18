@@ -59,7 +59,7 @@ import { SKILL_BOSS_FIRST_TICKETS, SKILL_BOSS_FIRST_WEAPON_TICKETS, SKILL_BOSS_H
 import type { SkillBossId, SkillBossPool } from '../game/skillBosses';
 import {
   GOLDEN_CLEAR_TICKETS, GOLDEN_LEVEL_KEY, GOLDEN_STAGE_COUNT, GOLDEN_TITLE, createGoldenDecks, generateGoldenStages, goldenMonsterHp, goldenTier,
-  goldenReadingLimit,
+  readingBaseLimit, readingGaugeScale,
 } from '../game/golden';
 import type { MapRunStats } from '../game/stars';
 import { loadGeneratedVocab } from '../game/vocab';
@@ -362,8 +362,13 @@ function pickDueReview(exclude: Question | null, types: string[] | null): Questi
   if (random() >= REVIEW_SHARE) return null;
   const skip = exclude ? knowledgeKey(exclude) : '';
   const { knowledge, codex } = save();
-  for (const key of dueKnowledge(knowledge, Date.now())) {
-    if (key === skip) continue;
+  // 先過濾可出題候選再排序截斷，避免全域前 40 個不可用鍵值壓住當區缺口
+  const candidates = dueKnowledge(knowledge, Date.now(), 40, key => {
+    if (key === skip) return false;
+    const list = reviewIndex.get(key);
+    return !!list && list.some(q => !types || types.includes(q.type));
+  });
+  for (const key of candidates) {
     const list = (reviewIndex.get(key) ?? []).filter(q => !types || types.includes(q.type));
     if (list.length) {
       const preferred = preferReviewContext(key, list, codex);
@@ -487,7 +492,7 @@ export const useBattleStore = create<BattleState>()((set, get) => {
         voiceBonusMs = Math.min(15000, (wordCount - 6) * 1500);
       }
     }
-    const baseLimit = get().mode === 'golden' && displayed ? goldenReadingLimit(displayed) : QUESTION_LIMIT;
+    const baseLimit = displayed ? readingBaseLimit(displayed, get().mode) : QUESTION_LIMIT;
     const limit = baseLimit + focusMs + teamTimeBonus(get().party) + aidMs + voiceBonusMs;
     return { questionLimit: limit, questionLeft: limit, activeAnswerMs: 0, overtime: false };
   };
@@ -1509,7 +1514,7 @@ export const useBattleStore = create<BattleState>()((set, get) => {
     startBattle: () => {
       const s = get();
       if (s.phase !== 'lesson') return;
-      const timer = s.mode === 'golden' ? {} : freshTimer(s.focusMs);
+      const timer = s.mode === 'golden' ? {} : freshTimer(s.focusMs, s.aidTimeMs, s.original ?? undefined, s.question ?? undefined);
       set({ phase: 'answering', questionSeq: s.questionSeq + 1, ...timer });
     },
 
@@ -1539,7 +1544,8 @@ export const useBattleStore = create<BattleState>()((set, get) => {
         if (gaugeActive(s)) {
           const kind = foeKindOf(s.stages[s.stageIdx], s.stageIdx, s.stages.length) ?? 'normal';
           const writing = s.question?.type === 'spell' || s.question?.type === 'fill' || (s.question?.type === 'voice' && (s.question.speak?.split(/\s+/).length ?? 0) > 6);
-          const gauge = s.enemyGauge + (timerMs * (writing ? 0.7 : 1) * gaugeScale(s.levelIdx, s.stageIdx, s.levelKey) * modGaugeMult(s.mods)) / (gaugeSeconds(patternFor(s)!, s.levelIdx, kind) * 1000);
+          const readSlow = readingGaugeScale(s.question, s.mode);
+          const gauge = s.enemyGauge + (timerMs * (writing ? 0.7 : 1) * readSlow * gaugeScale(s.levelIdx, s.stageIdx, s.levelKey) * modGaugeMult(s.mods)) / (gaugeSeconds(patternFor(s)!, s.levelIdx, kind) * 1000);
           if (gauge >= 1) {
             const move = nextMove(s);
             if (move) performMove(move);
@@ -1646,7 +1652,7 @@ export const useBattleStore = create<BattleState>()((set, get) => {
       const question = prepare(s.original);
       const base = {
         phase: 'answering' as const, feedback: null, question, questionSeq: s.questionSeq + 1, retrying: true,
-        isBossQuestion: false, ...freshTimer(s.focusMs),
+        isBossQuestion: false, ...freshTimer(s.focusMs, s.aidTimeMs, s.original, question),
       };
       if (s.wrongStreak >= ASSIST_STREAK) {
         const assist = buildAssist(question, random);

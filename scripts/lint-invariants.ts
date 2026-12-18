@@ -11,9 +11,10 @@ import { BANK_COUNT, bankFile, bankVocabFile } from '../src/game/questions/bank'
 import { codexItems, type CodexItem } from '../src/game/codex';
 import { DRAGON_REGION, EQUIPMENT, MAX_GRADE, RARITY_ORDER, REGION_BOSS_CORE, REGION_BOSS_DRAGON, REGION_BOSS_ORE, enhanceChance, enhanceCost, gradeRefund, holyEnhanceCost, maxPlus, resolveCost, sellValue, type EquipDef, type OwnedEquip } from '../src/game/equipment';
 import { REGION_GOLD } from '../src/game/progression';
-import { GOLDEN_MAX_MILESTONE_TICKETS, GOLDEN_MILESTONES, GOLDEN_STAGE_COUNT, claimableGoldenMilestones } from '../src/game/golden';
+import { GOLDEN_MAX_MILESTONE_TICKETS, GOLDEN_MILESTONES, GOLDEN_STAGE_COUNT, claimableGoldenMilestones, readingBaseLimit, readingGaugeScale } from '../src/game/golden';
 import { SHARD_EXCHANGE_COST, SHARD_EXCHANGE_WEEKLY_MAX, TIER_UP_SHARDS, exchangeableWishShards, reservedShards } from '../src/game/heroes';
-import { STABLE_GAP, TRIAL_PASS, TRIAL_RETAKE_WINDOW_MS, TRIAL_STRICT, applyRetakeScore, canIssueRetake, eligibleRetakeSkill, isStable, retakeAvailable, sanitizeKnowledgeRecord, trialPassed, type TrialRetakeRecord } from '../src/game/knowledge';
+import { STABLE_GAP, TRIAL_PASS, TRIAL_RETAKE_WINDOW_MS, TRIAL_STRICT, applyRetakeScore, canIssueRetake, eligibleRetakeSkill, isStable, retakeAvailable, sanitizeKnowledgeRecord, shouldRecommendSeal, trialPassed, type TrialRetakeRecord } from '../src/game/knowledge';
+import { WEAPON_MAX_LEVEL, WISH_TO_WEAPON_SHARD_RATE, wishForNextWeaponLevel } from '../src/game/weapons';
 
 const CONFLICT_LINE_RE = /^(?:<{7}\s|={7}\r?$|>{7}\s)/;
 const SCAN_EXTS = new Set(['.ts', '.tsx', '.js', '.mjs', '.cjs', '.json', '.css', '.html', '.md']);
@@ -2104,6 +2105,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   errors.push(...checkShardExchange());
   errors.push(...checkSaveBoundaries());
   errors.push(...checkGoldenMilestones());
+  errors.push(...checkReadingTimerInvariants());
+  errors.push(...checkSealRecommendation());
+  errors.push(...checkWeaponShardExchange());
   errors.push(
     ...checkSpeakingInvariants({
       questionSets: loadAllSpeakingSets(root),
@@ -2404,6 +2408,70 @@ export function checkGoldenMilestones(): string[] {
   }
   if (claimableGoldenMilestones(10, [5, 15]).length !== 0) {
     errors.push('goldenMilestones: 紀錄倒退不可重領里程碑');
+  }
+  return errors;
+}
+
+export function checkReadingTimerInvariants(): string[] {
+  const errors: string[] = [];
+  const shortQ: Question = { type: 'choice', skill: 'reading', desc: 'Read: cat.', ans: 'A', options: ['A. a cat', 'B. a dog', 'C. a bird', 'D. a fish'] };
+  const longWords = Array.from({ length: 80 }, (_, i) => `word${i}`).join(' ');
+  const longQ: Question = { type: 'choice', skill: 'reading', desc: `Read: ${longWords}.`, ans: 'A', options: ['A. option one', 'B. option two', 'C. option three', 'D. option four'] };
+  const shortNormal = readingBaseLimit(shortQ, 'normal');
+  const longNormal = readingBaseLimit(longQ, 'normal');
+  const longGolden = readingBaseLimit(longQ, 'golden');
+  if (shortNormal < 20_000 || longNormal <= shortNormal) {
+    errors.push(`readingTimer: 主線閱讀給時必須維持 20s 底限且隨詞數遞增（short=${shortNormal}, long=${longNormal}）`);
+  }
+  if (longNormal < longGolden) {
+    errors.push(`readingTimer: 主線長閱讀給時不可比黃金之路更緊（normal=${longNormal}, golden=${longGolden}）`);
+  }
+  const slow = readingGaugeScale(longQ, 'normal');
+  if (!(slow > 0 && slow < 1)) {
+    errors.push(`readingTimer: 主線長閱讀必須同步放緩敵人行動條（目前 ${slow}）`);
+  }
+  if (readingGaugeScale(shortQ, 'normal') !== 1 || readingGaugeScale(longQ, 'golden') !== 1) {
+    errors.push('readingTimer: 短閱讀與黃金之路行動條倍率應維持 1');
+  }
+  return errors;
+}
+
+export function checkSealRecommendation(): string[] {
+  const errors: string[] = [];
+  const nearPass = { listening: { correct: 7, total: 10 }, reading: { correct: 9, total: 10 }, speaking: { correct: 9, total: 10 }, writing: { correct: 9, total: 10 } };
+  const lowTotal = { listening: { correct: 8, total: 10 }, reading: { correct: 8, total: 10 }, speaking: { correct: 8, total: 10 }, writing: { correct: 8, total: 10 } };
+  const lowSkill = { listening: { correct: 6, total: 10 }, reading: { correct: 10, total: 10 }, speaking: { correct: 10, total: 10 }, writing: { correct: 10, total: 10 } };
+  if (shouldRecommendSeal(nearPass, true, 0)) {
+    errors.push('sealRecommend: 單次接近通過的高標試煉（34/40 且各項 >=7）不應強制推薦放棄');
+  }
+  if (!shouldRecommendSeal(nearPass, true, 2)) {
+    errors.push('sealRecommend: 近期連續 2 次高標失敗應推薦修復封印');
+  }
+  if (!shouldRecommendSeal(lowTotal, true, 0) || !shouldRecommendSeal(lowSkill, true, 0)) {
+    errors.push('sealRecommend: 總分 <=32 或任項 <=6/10 應推薦修復封印');
+  }
+  if (shouldRecommendSeal(lowTotal, false, 5)) {
+    errors.push('sealRecommend: 普通 24 題試煉不應觸發高標導流封印');
+  }
+  return errors;
+}
+
+export function checkWeaponShardExchange(): string[] {
+  const errors: string[] = [];
+  if (WISH_TO_WEAPON_SHARD_RATE !== 1) {
+    errors.push(`weaponShardExchange: 預設匯率應為 1:1（目前 ${WISH_TO_WEAPON_SHARD_RATE}）`);
+  }
+  const f1 = wishForNextWeaponLevel(0, 2, 10);
+  if (f1.need !== 3 || !f1.canFill) {
+    errors.push(`weaponShardExchange: Lv0 缺 3 片且有 10 願望應可補足（目前 ${JSON.stringify(f1)}）`);
+  }
+  const fMax = wishForNextWeaponLevel(WEAPON_MAX_LEVEL, 0, 99);
+  if (fMax.need !== 0 || fMax.canFill) {
+    errors.push('weaponShardExchange: 滿級專武不可提示補足');
+  }
+  const fShort = wishForNextWeaponLevel(0, 0, 2);
+  if (fShort.need !== 5 || fShort.canFill) {
+    errors.push('weaponShardExchange: 願望碎片不足時 canFill 必須為 false');
   }
   return errors;
 }

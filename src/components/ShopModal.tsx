@@ -7,7 +7,7 @@ import { HEROES, SHARD_EXCHANGE_COST, SHARD_EXCHANGE_GOLD, SHARD_EXCHANGE_WEEKLY
 import { MATERIAL_PACK } from '../game/equipment';
 import { classDef } from '../game/character';
 import {
-  ALL_WEAPONS, WEAPON_MAX_LEVEL, WEAPON_TICKET_BUY_WEEKLY, WEAPON_TICKET_GOLD_PRICE, weaponUpgradeCost, weaponAtkMultiplier,
+  ALL_WEAPONS, WEAPON_MAX_LEVEL, WEAPON_TICKET_BUY_WEEKLY, WEAPON_TICKET_GOLD_PRICE, weaponUpgradeCost, weaponAtkMultiplier, wishForNextWeaponLevel,
 } from '../game/weapons';
 import { sfx } from '../game/sfx';
 import { keepFocus } from './keepFocus';
@@ -18,7 +18,7 @@ export default function ShopModal() {
   const {
     gold, upgrades, items, tickets, weaponTickets, weekly, ticketBuys, weaponTicketBuys,
     materialPackBuys, shardExchange, unlockedIndex, heroes, heroShards, heroStars, heroTier, wishShards,
-    buyUpgrade, buyItem, buyTicket, buyWeaponTicket, buyMaterialPack, exchangeHeroShards,
+    buyUpgrade, buyItem, buyTicket, buyWeaponTicket, buyMaterialPack, exchangeHeroShards, exchangeWishForWeaponShard,
     weapons, weaponShards, upgradeWeapon,
   } = sv;
   const currentWeek = weekly?.week ?? '';
@@ -320,6 +320,7 @@ export default function ShopModal() {
                 const cost = weaponUpgradeCost(curLvl);
                 const isMax = curLvl >= WEAPON_MAX_LEVEL;
                 const canUpgrade = isUnlocked && !isMax && cost !== null && gold >= cost.gold && shards >= cost.shards;
+                const wishFill = isUnlocked && !isMax ? wishForNextWeaponLevel(curLvl, shards, wishShards) : { need: 0, canFill: false };
                 const atkBonusPct = Math.round(weaponAtkMultiplier(curLvl) * 100);
                 const ownerName = wp.heroId
                   ? (HEROES.find(h => h.id === wp.heroId)?.meaning ?? wp.heroId)
@@ -354,23 +355,38 @@ export default function ShopModal() {
                       )}
                       {isUnlocked && !isMax && cost && (
                         <div className="cost-line" style={{ marginTop: 2 }}>
-                          下一級消耗：🪙{cost.gold} ｜ 🪓碎片×{cost.shards} {shards < cost.shards && <span className="short">(缺 {cost.shards - shards})</span>}
+                          下一級消耗：🪙{cost.gold} ｜ 🪓碎片×{cost.shards} {shards < cost.shards && <span className="short">(缺 {cost.shards - shards}，持有願望✨{wishShards})</span>}
                         </div>
                       )}
                     </div>
-                    <div className="weapon-forge-actions">
+                    <div className="weapon-forge-actions" style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                       {isUnlocked ? (
-                        <button
-                          className="btn btn-small btn-primary"
-                          onMouseDown={keepFocus}
-                          disabled={!canUpgrade}
-                          onClick={() => {
-                            if (upgradeWeapon(wp.id)) sfx.forge();
-                            else sfx.cantAfford();
-                          }}
-                        >
-                          {isMax ? '★ 已滿級' : '強化神兵'}
-                        </button>
+                        <>
+                          <button
+                            className="btn btn-small btn-primary"
+                            onMouseDown={keepFocus}
+                            disabled={!canUpgrade}
+                            onClick={() => {
+                              if (upgradeWeapon(wp.id)) sfx.forge();
+                              else sfx.cantAfford();
+                            }}
+                          >
+                            {isMax ? '★ 已滿級' : '強化神兵'}
+                          </button>
+                          {!isMax && wishFill.need > 0 && (
+                            <button
+                              className="btn btn-small btn-ghost"
+                              onMouseDown={keepFocus}
+                              disabled={!wishFill.canFill}
+                              onClick={() => {
+                                if (exchangeWishForWeaponShard(wp.id, wishFill.need)) sfx.coin();
+                                else sfx.cantAfford();
+                              }}
+                            >
+                              ✨ 願望補足（{wishFill.need}）
+                            </button>
+                          )}
+                        </>
                       ) : (
                         <button
                           className="btn btn-small btn-ghost"

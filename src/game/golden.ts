@@ -14,12 +14,33 @@ export const GOLDEN_STAGE_COUNT = GOLDEN_STAGES_PER_TIER * GOLDEN_TIERS;
 export const GOLDEN_LEVEL_KEY = 'golden-road';
 export const GOLDEN_FINAL_HP = 50_000; // 沉默魔王：約 15 擊
 
+// 英文詞數計算（共用於黃金之路與一般模式長閱讀動態給時）
+export function englishWordCount(question: Question): number {
+  const text = [question.desc, ...(question.options ?? []).map(option => option.replace(/^[A-D][.)]\s*/, ''))].join(' ');
+  return text.match(/[A-Za-z]+(?:['’–-][A-Za-z]+)*/g)?.length ?? 0;
+}
+
+// 閱讀選擇題基礎給時：
+// - golden：維持每秒 3 詞 + 8 秒
+// - normal：每秒 2.5 詞 + 10 秒（降低慢讀者懲罰；短題維持 20 秒底限）
+export function readingBaseLimit(question: Question, mode: 'normal' | 'golden' | 'skill' = 'normal'): number {
+  if (question.type !== 'choice' || questionSkill(question) !== 'reading') return QUESTION_LIMIT;
+  if (mode === 'skill') return QUESTION_LIMIT;
+  const words = englishWordCount(question);
+  if (mode === 'golden') return Math.max(QUESTION_LIMIT, (Math.ceil(words / 3) + 8) * 1000);
+  return Math.max(QUESTION_LIMIT, (Math.ceil(words / 2.5) + 10) * 1000);
+}
+
+// 主線閱讀題放寬給時後同步放緩敵人行動條，避免閱讀負荷變成額外受擊
+export function readingGaugeScale(question: Question | null | undefined, mode: 'normal' | 'golden' | 'skill'): number {
+  if (!question || mode !== 'normal') return 1;
+  const baseMs = readingBaseLimit(question, mode);
+  return baseMs <= QUESTION_LIMIT ? 1 : Math.min(1, QUESTION_LIMIT / baseMs);
+}
+
 // 每秒 3 詞是配置計時的假設，另保留 8 秒判斷與送出。
 export function goldenReadingLimit(question: Question): number {
-  if (question.type !== 'choice' || questionSkill(question) !== 'reading') return QUESTION_LIMIT;
-  const text = [question.desc, ...(question.options ?? []).map(option => option.replace(/^[A-D][.)]\s*/, ''))].join(' ');
-  const words = text.match(/[A-Za-z]+(?:['’–-][A-Za-z]+)*/g)?.length ?? 0;
-  return Math.max(QUESTION_LIMIT, (Math.ceil(words / 3) + 8) * 1000);
+  return readingBaseLimit(question, 'golden');
 }
 
 export const goldenTier = (stageIdx: number) => Math.min(GOLDEN_TIERS - 1, Math.floor(stageIdx / GOLDEN_STAGES_PER_TIER));

@@ -172,3 +172,67 @@ describe('黃金之路里程碑與純實力道具限制', () => {
     expect(useSaveStore.getState().items.hint).toBe(2);
   });
 });
+
+describe('願望碎片補足專武、動態閱讀給時與封印候選過濾', () => {
+  it('願望碎片 1:1 僅可補足已解鎖且未滿級之專武，並拒絕非正整數與超額', () => {
+    useSaveStore.setState({
+      wishShards: 10,
+      weaponShards: { wp_swordsman: 2 },
+      weapons: { wp_swordsman: { unlocked: true, level: 0 }, wp_mage: { unlocked: false, level: 0 }, wp_archer: { unlocked: true, level: 5 } },
+    });
+    const sv = useSaveStore.getState();
+    expect(sv.exchangeWishForWeaponShard('wp_mage', 1)).toBe(false);
+    expect(sv.exchangeWishForWeaponShard('wp_archer', 1)).toBe(false);
+    expect(sv.exchangeWishForWeaponShard('wp_swordsman', 0)).toBe(false);
+    expect(sv.exchangeWishForWeaponShard('wp_swordsman', 1.5)).toBe(false);
+    expect(sv.exchangeWishForWeaponShard('wp_swordsman', 11)).toBe(false);
+    expect(sv.exchangeWishForWeaponShard('wp_swordsman', 3)).toBe(true);
+    expect(useSaveStore.getState().wishShards).toBe(7);
+    expect(useSaveStore.getState().weaponShards.wp_swordsman).toBe(5);
+  });
+
+  it('startBattle 與 continueAfterFeedback 保留主線長閱讀動態給時', () => {
+    const longDesc = `Read carefully: ${Array.from({ length: 70 }, (_, i) => `token${i}`).join(' ')}.`;
+    const longQ = { type: 'choice' as const, skill: 'reading' as const, desc: longDesc, ans: 'A', options: ['A. one', 'B. two', 'C. three', 'D. four'] };
+    useBattleStore.setState({
+      mode: 'normal',
+      phase: 'lesson',
+      original: longQ,
+      question: longQ,
+      focusMs: 0,
+      aidTimeMs: 0,
+      party: [],
+    });
+    useBattleStore.getState().startBattle();
+    const afterStart = useBattleStore.getState().questionLimit;
+    expect(afterStart).toBeGreaterThan(20_000);
+
+    useBattleStore.setState({ phase: 'feedback', wrongStreak: 0 });
+    useBattleStore.getState().continueAfterFeedback();
+    expect(useBattleStore.getState().questionLimit).toBe(afterStart);
+  });
+
+  it('dueKnowledge 先過濾可出題候選再取上限', async () => {
+    const { dueKnowledge } = await import('./knowledge');
+    const now = 1_000_000;
+    const knowledge: Record<string, { wins: number[]; dueAt: number }> = {};
+    for (let i = 0; i < 50; i++) knowledge[`w:blocked${i}`] = { wins: [0], dueAt: i };
+    knowledge['w:playable'] = { wins: [0, STABLE_GAP], dueAt: 500 };
+    expect(dueKnowledge(knowledge, now, 40)).not.toContain('w:playable');
+    expect(dueKnowledge(knowledge, now, 40, k => k === 'w:playable')).toEqual(['w:playable']);
+  });
+
+  it('sealPracticeQuestions 直接回傳當區未學或缺雙題之封印缺口題目', async () => {
+    const { addBank } = await import('./QuestionData');
+    const { sealPracticeQuestions } = await import('./knowledge');
+    addBank(5, {
+      normal: [
+        { type: 'choice', skill: 'reading', desc: 'Seal gap word?', ans: 'A', speak: 'frostbyte', options: ['A. a', 'B. b', 'C. c', 'D. d'] },
+        { type: 'choice', skill: 'reading', desc: 'Second gap word?', ans: 'A', speak: 'glacierfall', options: ['A. a', 'B. b', 'C. c', 'D. d'] },
+      ],
+      boss: [],
+    });
+    const qs = sealPracticeQuestions(5, {}, 1_000_000, 2, () => 0.1);
+    expect(qs).toHaveLength(2);
+  });
+});

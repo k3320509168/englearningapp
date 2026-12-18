@@ -92,10 +92,15 @@ export function updateKnowledge(prev: KnowledgeRecord | undefined, correct: bool
   return { rec: { wins: next, dueAt: now + REVIEW_AFTER[Math.min(next.length, REVIEW_AFTER.length - 1)], ...(items ? { items } : {}) }, crossDay: next.length >= 2 };
 }
 
-// 到期的知識點：越不熟（成功次數越少）越先，一樣熟的看誰先到期
-export function dueKnowledge(knowledge: Record<string, KnowledgeRecord>, now: number, limit = 40): string[] {
+// 到期的知識點：先過濾可出題候選再排序與截斷（避免不可用鍵值壓住當區缺口）
+export function dueKnowledge(
+  knowledge: Record<string, KnowledgeRecord>,
+  now: number,
+  limit = 40,
+  eligible?: (key: string) => boolean,
+): string[] {
   return Object.entries(knowledge)
-    .filter(([, r]) => r.wins.length > 0 && r.dueAt <= now)
+    .filter(([k, r]) => r.wins.length > 0 && r.dueAt <= now && (!eligible || eligible(k)))
     .sort(([, a], [, b]) => a.wins.length - b.wins.length || a.dueAt - b.dueAt)
     .slice(0, limit)
     .map(([k]) => k);
@@ -356,4 +361,50 @@ export function applyRetakeScore(rec: TrialRetakeRecord, correct: number, total:
     [rec.weakSkill]: { correct, total },
   };
   return { score: next, passed: trialPassed(next, false) };
+}
+
+// 高標試煉智慧導流：高標準未通過時，若總分 <= 32、任一項 <= 6/10 或近期連續失敗 >= 2 次，
+// 優先推薦修復封印改走 24 題普通試煉（保留玩家自行重考高標權限，不降標準、不加冷卻）。
+export function shouldRecommendSeal(score: TrialScore, strict: boolean, recentStrictFails = 0): boolean {
+  if (!strict) return false;
+  if (recentStrictFails >= 2) return true;
+  const total = TRIAL_SKILLS.reduce((sum, s) => sum + (score[s]?.correct ?? 0), 0);
+  if (total <= 32) return true;
+  return TRIAL_SKILLS.some(s => (score[s]?.correct ?? 0) <= 6);
+}
+
+// 當區封印缺口練習：直接選出此區「未學、到期、缺雙題文法或已達跨日間隔」之知識點題目
+export function sealPracticeQuestions(
+  levelIdx: number,
+  knowledge: Record<string, KnowledgeRecord>,
+  now: number,
+  count = 10,
+  rand: () => number = Math.random,
+): Question[] {
+  const index = regionIndex(levelIdx);
+  const buckets: Question[][] = [[], [], [], []];
+  for (const [k, qs] of index.entries()) {
+    if (!k.startsWith('w:') && !k.startsWith('g:')) continue;
+    if (qs.length === 0) continue;
+    const rec = knowledge[k];
+    if (!rec || rec.wins.length === 0) {
+      buckets[0].push(qs[Math.floor(rand() * qs.length)]);
+    } else if (k.startsWith('g:') && new Set(rec.items ?? []).size < 2) {
+      const seenItems = new Set(rec.items ?? []);
+      const fresh = qs.filter(q => !seenItems.has(questionKey(q)));
+      if (fresh.length > 0) buckets[1].push(fresh[Math.floor(rand() * fresh.length)]);
+    } else if (!isStable(rec, k) && rec.dueAt <= now) {
+      buckets[2].push(qs[Math.floor(rand() * qs.length)]);
+    } else if (!isStable(rec, k) && (now - rec.wins[rec.wins.length - 1] >= STABLE_GAP)) {
+      buckets[3].push(qs[Math.floor(rand() * qs.length)]);
+    }
+  }
+  const out: Question[] = [];
+  for (const bucket of buckets) {
+    for (const q of shuffleArray(bucket, rand)) {
+      if (out.length >= count) return out;
+      out.push(q);
+    }
+  }
+  return out;
 }

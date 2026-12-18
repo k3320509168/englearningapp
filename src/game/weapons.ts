@@ -435,6 +435,18 @@ export function weaponUpgradeCost(currentLevel: number): { shards: number; gold:
   return WEAPON_UPGRADE_COSTS[currentLevel] ?? null;
 }
 
+// 願望碎片 1:1 補足已解鎖專武強化碎片（不取代新武器取得，沿用既有貨幣與升級上限）
+export const WISH_TO_WEAPON_SHARD_RATE = 1;
+export function wishForNextWeaponLevel(currentLevel: number, ownShards: number, wishShards: number): { need: number; canFill: boolean } {
+  const cost = weaponUpgradeCost(currentLevel);
+  if (!cost) return { need: 0, canFill: false };
+  const safeOwn = Number.isFinite(ownShards) ? Math.max(0, Math.floor(ownShards)) : 0;
+  const safeWish = Number.isFinite(wishShards) ? Math.max(0, Math.floor(wishShards)) : 0;
+  const missing = Math.max(0, cost.shards - safeOwn);
+  const need = missing * WISH_TO_WEAPON_SHARD_RATE;
+  return { need, canFill: need > 0 && safeWish >= need };
+}
+
 // 取得某位英雄對應的專武定義
 export function weaponForHero(heroId: string): WeaponDef | undefined {
   return SSR_HERO_WEAPONS.find(w => w.heroId === heroId);

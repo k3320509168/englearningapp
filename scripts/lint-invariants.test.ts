@@ -19,13 +19,16 @@ import {
   checkLayoutAndTouchCss,
   checkModalFocusContract,
   checkRadioA11y,
+  checkReadingTimerInvariants,
   checkRuntimeAndTestInvariants,
   checkSaveBoundaries,
+  checkSealRecommendation,
   checkShardExchange,
   checkSpeakingInvariants,
   checkSwAndBuildInvariants,
   checkToolingInvariants,
   checkTrialRetake,
+  checkWeaponShardExchange,
   checkZeroPhaserUiLeak,
 } from './lint-invariants';
 
@@ -785,5 +788,8 @@ describe('lint-invariants', () => {
     expect(checkShardExchange()).toEqual([]);
     expect(checkSaveBoundaries()).toEqual([]);
     expect(checkGoldenMilestones()).toEqual([]);
+    expect(checkReadingTimerInvariants()).toEqual([]);
+    expect(checkSealRecommendation()).toEqual([]);
+    expect(checkWeaponShardExchange()).toEqual([]);
   });
 });

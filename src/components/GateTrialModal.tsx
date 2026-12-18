@@ -9,7 +9,7 @@ import { GATE_LEVEL, canChallengeGate } from '../game/placement';
 import {
   STRICT_TRIALS_PER_DAY, TRIAL_PASS, TRIAL_RETAKE_PRACTICE, TRIAL_SKILLS, TRIAL_STRICT,
   applyRetakeScore, completeRetakeSet, completeTrial, eligibleRetakeSkill, emptyTrialScore,
-  knowledgeKey, regionMastery, retakeAvailable, retakeQuestions, strictTrialWait, trialPassed, trialQuestions,
+  knowledgeKey, regionMastery, retakeAvailable, retakeQuestions, sealPracticeQuestions, shouldRecommendSeal, strictTrialWait, trialPassed, trialQuestions,
 } from '../game/knowledge';
 import type { TrialRetakeRecord, TrialScore } from '../game/knowledge';
 import { questionSkill } from '../game/QuestionData';
@@ -42,7 +42,7 @@ export default function GateTrialModal() {
   const ready = useRegionBankReady(regionIdx);
   const [now, setNow] = useState(() => Date.now());
   const [questions, setQuestions] = useState<Question[] | null>(null);
-  const [mode, setMode] = useState<'trial' | 'practice' | 'retake'>('trial');
+  const [mode, setMode] = useState<'trial' | 'practice' | 'retake' | 'seal'>('trial');
   const [activeRetake, setActiveRetake] = useState<TrialRetakeRecord | null>(null);
   const [round, setRound] = useState(0);
   const [score, setScore] = useState<TrialScore>(emptyTrialScore);
@@ -82,6 +82,8 @@ export default function GateTrialModal() {
     ? applyRetakeScore(activeRetake, score[activeRetake.weakSkill].correct, score[activeRetake.weakSkill].total).score
     : score;
   const displayTotal = TRIAL_SKILLS.reduce((n, s) => n + displayScore[s].correct, 0);
+  const recentStrictFails = (strictTries ?? []).filter(t => now - t < 86_400_000).length;
+  const recommendSeal = !passed && activeStrict && shouldRecommendSeal(displayScore, activeStrict, recentStrictFails);
 
   const start = () => {
     if (!eligible) return;
@@ -127,6 +129,26 @@ export default function GateTrialModal() {
     setRound(r => r + 1);
   };
 
+  const startSealPractice = () => {
+    const at = Date.now();
+    setNow(at);
+    const batch = sealPracticeQuestions(regionIdx, useSaveStore.getState().knowledge, at, 10);
+    if (batch.length === 0) {
+      closeModal();
+      openModal('review');
+      return;
+    }
+    setRetakeError(null);
+    setMode('seal');
+    setActiveRetake(null);
+    setAttemptStrict(false);
+    setQuestions(batch);
+    setScore(emptyTrialScore());
+    setAnswered(0);
+    setHasFallback(false);
+    setRound(r => r + 1);
+  };
+
   const startRetake = () => {
     const rec = useSaveStore.getState().trialRetakes[regionIdx];
     const at = Date.now();
@@ -159,6 +181,10 @@ export default function GateTrialModal() {
     setScore(s);
     setAnswered(answered + 1);
     if (answered + 1 < questions.length) return;
+
+    if (mode === 'seal') {
+      return;
+    }
 
     if (mode === 'practice' && activeRetake) {
       useSaveStore.getState().markRetakePracticed(regionIdx, questions.map(knowledgeKey));
@@ -253,11 +279,22 @@ export default function GateTrialModal() {
           questions={questions}
           label={i => mode === 'practice'
             ? `弱項練習 ${i + 1} / ${questions.length}`
-            : mode === 'retake'
-              ? `單項補考 ${i + 1} / ${questions.length}・答對 ${correct}`
-              : `第 ${i + 1} / ${questions.length} 題・答對 ${correct}`}
+            : mode === 'seal'
+              ? `封印缺口練習 ${i + 1} / ${questions.length}`
+              : mode === 'retake'
+                ? `單項補考 ${i + 1} / ${questions.length}・答對 ${correct}`
+                : `第 ${i + 1} / ${questions.length} 題・答對 ${correct}`}
           onAnswer={onAnswer}
         />
+      ) : mode === 'seal' ? (
+        <>
+          <p className="result-title">🔮 封印缺口練習完成（{TRIAL_SKILLS.reduce((n, s) => n + score[s].correct, 0)} / {questions.length}）</p>
+          <p>本次練習已實際更新封印進度（同一個字或文法需在三個不同日子答對才算穩定）。</p>
+          <div className="tutorial-actions">
+            <button className="btn btn-ghost" onMouseDown={keepFocus} onClick={() => { setQuestions(null); setMode('trial'); }}>返回守門人</button>
+            <button className="btn btn-primary" onMouseDown={keepFocus} onClick={startSealPractice}>再練 10 題缺口</button>
+          </div>
+        </>
       ) : mode === 'practice' && activeRetake ? (
         <>
           <p className="result-title">🎯 弱項練習完成（{score[activeRetake.weakSkill].correct} / {questions.length}）</p>
@@ -309,6 +346,12 @@ export default function GateTrialModal() {
             <button className="btn btn-ghost" onMouseDown={keepFocus} onClick={closeModal}>關閉</button>
             {passed
               ? <button className="btn btn-primary" onMouseDown={keepFocus} onClick={() => openRegion(regionIdx + 1)}>前往「{next?.name}」</button>
+              : recommendSeal ? (
+                <>
+                  <button className="btn btn-ghost" onMouseDown={keepFocus} onClick={start} disabled={wait > 0}>{wait > 0 ? `${Math.ceil(wait / 3600000)} 小時後再試高標` : '再次挑戰高標'}</button>
+                  <button className="btn btn-primary" onMouseDown={keepFocus} onClick={startSealPractice}>🔮 修復封印・練習缺口</button>
+                </>
+              )
               : <button className="btn btn-primary" onMouseDown={keepFocus} onClick={start} disabled={wait > 0}>{wait > 0 ? `${Math.ceil(wait / 3600000)} 小時後再挑戰` : '再挑戰一次'}</button>}
           </div>
         </>

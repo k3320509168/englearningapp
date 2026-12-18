@@ -53,7 +53,9 @@ import {
   WEAPON_TICKET_BUY_WEEKLY,
   WEAPON_TICKET_GOLD_PRICE,
   WEAPON_UNLOCK_REGION,
+  WISH_TO_WEAPON_SHARD_RATE,
   rollWeaponSummon,
+  weaponDef,
   weaponForHero,
   weaponUpgradeCost,
 } from '../game/weapons';
@@ -272,6 +274,7 @@ interface SaveActions {
   addWeaponTickets: (n: number) => void;
   summonWeapons: (count: number, rand?: () => number) => WeaponSummonDrop[] | null;
   upgradeWeapon: (weaponId: string) => boolean;
+  exchangeWishForWeaponShard: (weaponId: string, count: number) => boolean;
   exchangeWeaponSpark: (weaponId: string) => boolean;
   unlockWeapon: (weaponId: string) => void;
   tierUp: (id: HeroId) => boolean;
@@ -1368,6 +1371,22 @@ export const useSaveStore = create<SaveData & SaveActions>()(
             gold: s.gold - cost.gold,
             weaponShards: { ...s.weaponShards, [weaponId]: ownShards - cost.shards },
             weapons: { ...s.weapons, [weaponId]: { ...wp, level: wp.level + 1 } },
+          });
+          return true;
+        },
+
+        // 願望碎片 1:1 補足已解鎖專武強化碎片（不取代新武器取得；未解鎖／滿級／非正整數／不足額皆拒絕）
+        exchangeWishForWeaponShard: (weaponId: string, count: number) => {
+          if (!Number.isInteger(count) || count <= 0) return false;
+          if (!weaponDef(weaponId)) return false;
+          const s = get();
+          const wp = s.weapons[weaponId];
+          if (!wp || !wp.unlocked || wp.level >= WEAPON_MAX_LEVEL) return false;
+          const costWish = count * WISH_TO_WEAPON_SHARD_RATE;
+          if (s.wishShards < costWish) return false;
+          set({
+            wishShards: s.wishShards - costWish,
+            weaponShards: { ...s.weaponShards, [weaponId]: (s.weaponShards[weaponId] ?? 0) + count },
           });
           return true;
         },

@@ -107,11 +107,11 @@ describe('party', () => {
     // 騎士：N 稀有度的劍士（HP ×1.0）；升品階後是 R（×1.12）
     const party = buildParty(['player', 'knight'], ['knight'], { ...DEFAULT_CHARACTER, classId: 'warrior' }, base);
     expect(party.map(m => m.id)).toEqual(['player', 'knight']);
-    expect(party[0].maxHp).toBe(130);
+    expect(party[0].maxHp).toBe(125);
     expect(party[0].skill).toBe('haste');
     expect(party[1].maxHp).toBe(100);
     expect(party[1].name).toBe('KNIGHT');
-    expect(partyHp(party)).toEqual({ hp: 230, maxHp: 230 });
+    expect(partyHp(party)).toEqual({ hp: 225, maxHp: 225 });
     expect(buildParty(['knight'], ['knight'], null, base, { tiers: { knight: 1 } })[0].maxHp).toBe(112);
   });
 

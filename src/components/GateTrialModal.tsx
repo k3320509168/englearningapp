@@ -23,7 +23,7 @@ const SKILL_LABEL: Record<QuestionSkill, string> = { listening: '🎧 聽', read
 // 沒有計時、不會受傷；沒通過沒有損失，可以再挑戰（每次換一批題目）。
 export default function GateTrialModal() {
   const regionIdx = useUiStore(s => s.regionIdx);
-  const { closeModal, openRegion, celebrate } = useUiStore.getState();
+  const { closeModal, openRegion, openModal, celebrate } = useUiStore.getState();
   const { level, knowledge, codex, bossDown, strictTries, skipRegions } = useSaveStore(useShallow(s => ({ level: s.player.level, knowledge: s.knowledge, codex: s.codex, bossDown: s.bossDown, strictTries: s.strictTrials[regionIdx], skipRegions: s.skipRegions })));
   const region = REGIONS[regionIdx];
   const next = REGIONS[regionIdx + 1];
@@ -134,7 +134,25 @@ export default function GateTrialModal() {
             ))}
           </ul>
           {hasFallback && <p className="muted">本次使用拼寫備援，口說未驗證；通關與區域解鎖不受影響。</p>}
-          <p>{passed ? `「${next?.name}」解鎖了！` : '答錯的字已記進錯題本。多複習幾天、讓封印更穩，再來挑戰吧！'}</p>
+          <p>{passed ? `「${next?.name}」解鎖了！` : '答錯的字已記進錯題本。針對下方弱項練習後，再回來挑戰會更輕鬆！'}</p>
+          {!passed && (
+            <div className="codex-empty-tip" style={{ marginBottom: 10 }}>
+              <b>弱項診斷：</b>
+              {TRIAL_SKILLS.filter(s => score[s].correct < rule.each).length > 0
+                ? TRIAL_SKILLS.filter(s => score[s].correct < rule.each)
+                    .map(s => `${SKILL_LABEL[s]} 差 ${rule.each - score[s].correct} 題達標`)
+                    .join('、')
+                : `四項皆達最低標，但總分差 ${rule.total - correct} 題（建議優先補強分數最低的能力）`}
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 8 }}>
+                <button className="btn btn-small btn-ghost" onMouseDown={keepFocus} onClick={() => { closeModal(); openModal('review'); }}>
+                  📚 去複習錯題
+                </button>
+                <button className="btn btn-small btn-ghost" onMouseDown={keepFocus} onClick={() => { closeModal(); openModal('skillBoss'); }}>
+                  ⚔️ 去特訓弱項（領域魔王）
+                </button>
+              </div>
+            </div>
+          )}
           <div className="tutorial-actions">
             <button className="btn btn-ghost" onMouseDown={keepFocus} onClick={closeModal}>關閉</button>
             {passed

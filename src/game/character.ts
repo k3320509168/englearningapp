@@ -31,12 +31,12 @@ export interface ClassDef {
 }
 
 export const CLASSES: ClassDef[] = [
-  { id: 'mage', name: '魔法師', weapon: '法杖', role: '爆發輸出', desc: '傷害最高、血量最低。擅長用屬性相剋打出大爆發。', stats: { hp: 0.8, atk: 1.3, crit: 0.05 } },
-  { id: 'swordsman', name: '劍士', weapon: '長劍', role: '攻守平衡', desc: '各項能力平均，適合第一次玩的人。', stats: { hp: 1.0, atk: 1.0, crit: 0.1 } },
-  { id: 'warrior', name: '戰士', weapon: '戰斧', role: '耐打坦克', desc: '血量最厚，答錯也撐得住，傷害穩定。', stats: { hp: 1.3, atk: 0.85, crit: 0.05 } },
-  { id: 'archer', name: '弓箭手', weapon: '長弓', role: '暴擊射手', desc: '暴擊率最高，連續答對時常常打出會心一擊。', stats: { hp: 0.9, atk: 0.95, crit: 0.2 } },
+  { id: 'mage', name: '魔法師', weapon: '法杖', role: '爆發輸出', desc: '傷害最高、血量最低。擅長用屬性相剋打出大爆發。', stats: { hp: 0.85, atk: 1.15, crit: 0.05 } },
+  { id: 'swordsman', name: '劍士', weapon: '長劍', role: '攻守平衡', desc: '各項能力平均，適合第一次玩的人。', stats: { hp: 1.0, atk: 1.0, crit: 0.12 } },
+  { id: 'warrior', name: '戰士', weapon: '戰斧', role: '耐打坦克', desc: '血量最厚，答錯也撐得住，傷害穩定。', stats: { hp: 1.25, atk: 0.98, crit: 0.06 } },
+  { id: 'archer', name: '弓箭手', weapon: '長弓', role: '暴擊射手', desc: '暴擊率最高，連續答對時常常打出會心一擊。', stats: { hp: 0.95, atk: 0.92, crit: 0.15 } },
   // 第四輪新增：補血與增益，攻擊較低但讓隊伍更不容易倒
-  { id: 'monk', name: '僧侶', weapon: '聖杖', role: '治療增益', desc: '會補血、給隊友增益並保住 combo，攻擊較低但讓隊伍很難倒下。', stats: { hp: 1.1, atk: 0.75, crit: 0.05 } },
+  { id: 'monk', name: '僧侶', weapon: '聖杖', role: '治療增益', desc: '會補血、給隊友增益並保住 combo，攻擊較低但讓隊伍很難倒下。', stats: { hp: 1.1, atk: 0.88, crit: 0.06 } },
 ];
 
 export interface ElementDef {

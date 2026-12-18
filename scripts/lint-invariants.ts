@@ -9,6 +9,7 @@ import { LEVELS, addBank } from '../src/game/QuestionData';
 import { addBankVocab } from '../src/game/vocab';
 import { BANK_COUNT, bankFile, bankVocabFile } from '../src/game/questions/bank';
 import { codexItems, type CodexItem } from '../src/game/codex';
+import { DRAGON_REGION, EQUIPMENT, RARITY_ORDER, type EquipDef } from '../src/game/equipment';
 
 const CONFLICT_LINE_RE = /^(?:<{7}\s|={7}\r?$|>{7}\s)/;
 const SCAN_EXTS = new Set(['.ts', '.tsx', '.js', '.mjs', '.cjs', '.json', '.css', '.html', '.md']);
@@ -2092,6 +2093,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   );
   errors.push(...checkLayoutAndTouchCss(styleFiles));
   errors.push(...checkCodexCleanliness(loadAllCodexItems(root)));
+  errors.push(...checkEquipmentProgression(EQUIPMENT, DRAGON_REGION));
   errors.push(
     ...checkSpeakingInvariants({
       questionSets: loadAllSpeakingSets(root),
@@ -2111,5 +2113,61 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     for (const err of errors) console.error('  -', err);
     process.exit(1);
   }
-  console.log('✓ 專案品質不變量檢查通過（無衝突標記／文件分工一致／a11y／對比字型／零 Phaser 洩漏／CSS 級聯／SW 原子快取／全等級口說防護）');
+  console.log('✓ 專案品質不變量檢查通過（無衝突標記／文件分工一致／a11y／對比字型／零 Phaser 洩漏／CSS 級聯／裝備進度／SW 原子快取／全等級口說防護）');
+}
+
+export function checkEquipmentProgression(equipment: readonly EquipDef[], dragonRegion = DRAGON_REGION): string[] {
+  const errors: string[] = [];
+  const seenIds = new Set<string>();
+  const bySlot = new Map<string, EquipDef[]>();
+
+  for (const item of equipment) {
+    if (seenIds.has(item.id)) {
+      errors.push(`equipment: 重複的裝備 ID "${item.id}"`);
+    }
+    seenIds.add(item.id);
+    if (item.cost.gold <= 0) {
+      errors.push(`equipment[${item.id}]: 金幣價格必須大於 0（目前 ${item.cost.gold}）`);
+    }
+    const reqReg = item.requires?.regionsCleared;
+    if ((item.cost.materials.dragon ?? 0) > 0 && reqReg !== undefined && reqReg < dragonRegion) {
+      errors.push(`equipment[${item.id}]: 需要龍晶材料但 regionsCleared=${reqReg} 早於龍晶掉落區 ${dragonRegion}`);
+    }
+    const list = bySlot.get(item.slot) ?? [];
+    list.push(item);
+    bySlot.set(item.slot, list);
+  }
+
+  for (const [slot, items] of bySlot.entries()) {
+    // 排除純轉職里程碑裝備（如 signature: classTier 2），檢驗所有區域進度裝備
+    const regionItems = items.filter(it => it.requires?.classTier === undefined);
+    for (let i = 0; i < regionItems.length; i++) {
+      for (let j = 0; j < regionItems.length; j++) {
+        if (i === j) continue;
+        const low = regionItems[i];
+        const high = regionItems[j];
+        const lowRank = RARITY_ORDER[low.rarity];
+        const highRank = RARITY_ORDER[high.rarity];
+        const lowReg = low.requires?.regionsCleared ?? 0;
+        const highReg = high.requires?.regionsCleared ?? 0;
+        if (highRank > lowRank) {
+          if (highReg < lowReg) {
+            errors.push(
+              `equipment[${slot}]: 稀有度倒置 — ${high.id} (${high.rarity}, regionsCleared=${highReg}) 早於低稀有度 ${low.id} (${low.rarity}, regionsCleared=${lowReg})`,
+            );
+          }
+          if (high.cost.gold < low.cost.gold) {
+            errors.push(
+              `equipment[${slot}]: 價格倒置 — ${high.id} (${high.rarity}, ${high.cost.gold}g) 便宜於低稀有度 ${low.id} (${low.rarity}, ${low.cost.gold}g)`,
+            );
+          }
+        } else if (highRank === lowRank && highReg > lowReg && high.cost.gold < low.cost.gold) {
+          errors.push(
+            `equipment[${slot}]: 同稀有度後區裝備較便宜 — ${high.id} (req=${highReg}, ${high.cost.gold}g) < ${low.id} (req=${lowReg}, ${low.cost.gold}g)`,
+          );
+        }
+      }
+    }
+  }
+  return errors;
 }

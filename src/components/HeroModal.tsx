@@ -224,6 +224,16 @@ export default function HeroModal() {
                 🔍 找不到符合「{search}」的英雄，試試其他關鍵字或切換「全部」篩選。
               </div>
             )}
+            {list.length === 0 && !search && filter === 'UR' && (
+              <div className="codex-empty-tip">
+                🌟 UR 英雄無法直接抽中，需將任一 <b>SSR</b> 夥伴升至 <b>4★</b>、完成 <b>{TIER_UP_TRIALS}</b> 項真名考驗，並消耗 <b>{TIER_UP_SHARDS.SSR}</b> 枚碎片（可用願望碎片補足）晉升。
+                <div style={{ marginTop: 8 }}>
+                  <button className="btn btn-small btn-primary" onMouseDown={keepFocus} onClick={() => setFilter('SSR')}>
+                    前往查看 SSR 夥伴
+                  </button>
+                </div>
+              </div>
+            )}
             <ul className="hero-tiles">
               {character && filter === 'owned' && !search && (
                 <li>

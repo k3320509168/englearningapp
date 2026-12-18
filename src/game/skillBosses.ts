@@ -28,6 +28,7 @@ export const SKILL_BOSSES: SkillBossDef[] = [
 
 export const skillBossDef = (id: string) => SKILL_BOSSES.find(b => b.id === id);
 export const SKILL_BOSS_FIRST_TICKETS = 5;
+export const SKILL_BOSS_FIRST_WEAPON_TICKETS = 2;
 export const SKILL_BOSS_HITS = 15; // 沒有 combo 時約需答對幾題
 
 // 玩家到達過的區域的所有題目；至少包含前兩個區域，避免題目太少一直重複

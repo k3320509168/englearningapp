@@ -1,12 +1,12 @@
 import { useState, type CSSProperties } from 'react';
 import Modal from './Modal';
-import { useSaveStore } from '../store/saveStore';
+import { TICKET_BUY_WEEKLY, useSaveStore } from '../store/saveStore';
 import { useUiStore } from '../store/uiStore';
 import { ITEMS, UPGRADES, upgradeCost } from '../game/progression';
-import { HEROES } from '../game/heroes';
+import { HEROES, TICKET_GOLD_PRICE } from '../game/heroes';
 import { classDef } from '../game/character';
 import {
-  ALL_WEAPONS, WEAPON_MAX_LEVEL, weaponUpgradeCost, weaponAtkMultiplier,
+  ALL_WEAPONS, WEAPON_MAX_LEVEL, WEAPON_TICKET_BUY_WEEKLY, WEAPON_TICKET_GOLD_PRICE, weaponUpgradeCost, weaponAtkMultiplier,
 } from '../game/weapons';
 import { sfx } from '../game/sfx';
 import { keepFocus } from './keepFocus';
@@ -14,10 +14,13 @@ import { keepFocus } from './keepFocus';
 // 冒險工坊：整合永久升級、戰鬥道具與專武神兵強化（一般裝備鍛造在「成長」鍛造坊）
 export default function ShopModal() {
   const sv = useSaveStore();
-  const { gold, upgrades, items, buyUpgrade, buyItem, weapons, weaponShards, upgradeWeapon } = sv;
+  const { gold, upgrades, items, tickets, weaponTickets, weekly, ticketBuys, weaponTicketBuys, buyUpgrade, buyItem, buyTicket, buyWeaponTicket, weapons, weaponShards, upgradeWeapon } = sv;
+  const currentWeek = weekly?.week ?? '';
+  const heroTicketBought = ticketBuys.week === currentWeek ? ticketBuys.count : 0;
+  const weaponTicketBought = weaponTicketBuys?.week === currentWeek ? weaponTicketBuys.count : 0;
   const { closeModal, shopTab, openShop, openModal } = useUiStore();
   const [tab, setTab] = useState<'upgrades' | 'weapons'>(shopTab === 'weapons' ? 'weapons' : 'upgrades');
-  const [shopSubTab, setShopSubTab] = useState<'upgrades' | 'items'>('upgrades');
+  const [shopSubTab, setShopSubTab] = useState<'upgrades' | 'items' | 'tickets'>('upgrades');
   const [weaponFilter, setWeaponFilter] = useState<'all' | 'protagonist' | 'hero'>('all');
 
   return (
@@ -73,6 +76,13 @@ export default function ShopModal() {
             >
               🧪 戰鬥道具
             </button>
+            <button
+              className={`pill ${shopSubTab === 'tickets' ? 'is-on' : ''}`}
+              onMouseDown={keepFocus}
+              onClick={() => { sfx.click(); setShopSubTab('tickets'); }}
+            >
+              🎟️ 券類兌換
+            </button>
           </div>
 
           {shopSubTab === 'upgrades' ? (
@@ -104,7 +114,7 @@ export default function ShopModal() {
                 );
               })}
             </ul>
-          ) : (
+          ) : shopSubTab === 'items' ? (
             <ul className="shop-list">
               {ITEMS.map(it => (
                 <li key={it.id} className="shop-item">
@@ -126,6 +136,45 @@ export default function ShopModal() {
                   </button>
                 </li>
               ))}
+            </ul>
+          ) : (
+            <ul className="shop-list">
+              <li className="shop-item">
+                <span className="shop-icon" aria-hidden="true">🎫</span>
+                <div className="shop-info">
+                  <b>英雄召喚券 <small className="muted">持有 {tickets} 張</small></b>
+                  <span className="muted">於「召喚」招募新夥伴與累積碎片（本週已購 {heroTicketBought}/{TICKET_BUY_WEEKLY}）</span>
+                </div>
+                <button
+                  className="btn btn-primary btn-small"
+                  onMouseDown={keepFocus}
+                  onClick={() => {
+                    if (buyTicket()) sfx.coin();
+                    else sfx.cantAfford();
+                  }}
+                  disabled={gold < TICKET_GOLD_PRICE || heroTicketBought >= TICKET_BUY_WEEKLY}
+                >
+                  {heroTicketBought >= TICKET_BUY_WEEKLY ? '本週已售罄' : `🪙 ${TICKET_GOLD_PRICE}`}
+                </button>
+              </li>
+              <li className="shop-item">
+                <span className="shop-icon" aria-hidden="true">⚒️</span>
+                <div className="shop-info">
+                  <b>專武召喚券 <small className="muted">持有 {weaponTickets} 張</small></b>
+                  <span className="muted">於「真名鍛爐」抽取主角與 SSR 專屬神兵（本週已購 {weaponTicketBought}/{WEAPON_TICKET_BUY_WEEKLY}）</span>
+                </div>
+                <button
+                  className="btn btn-primary btn-small"
+                  onMouseDown={keepFocus}
+                  onClick={() => {
+                    if (buyWeaponTicket()) sfx.coin();
+                    else sfx.cantAfford();
+                  }}
+                  disabled={gold < WEAPON_TICKET_GOLD_PRICE || weaponTicketBought >= WEAPON_TICKET_BUY_WEEKLY}
+                >
+                  {weaponTicketBought >= WEAPON_TICKET_BUY_WEEKLY ? '本週已售罄' : `🪙 ${WEAPON_TICKET_GOLD_PRICE}`}
+                </button>
+              </li>
             </ul>
           )}
           <p className="muted shop-note">💡 打倒怪獸、通過 Boss 都能獲得金幣；就算體力耗盡，賺到的金幣也會保留。</p>

@@ -55,7 +55,7 @@ import type { ModContext, ModEffects, ModRole, ModState } from '../game/bossMods
 import { grammarName, primaryGrammar } from '../game/grammar';
 import { WHEEL_CHECKPOINTS, wheelKey } from '../game/wheel';
 import { PROLOGUE_STORY_AT, STORIES, bossStoryId, mapStoryId } from '../game/story';
-import { SKILL_BOSS_FIRST_TICKETS, SKILL_BOSS_HITS, SKILL_BOSS_MIN_QUESTIONS, prepareSkillBossPool, skillBossDef, skillBossQuestions } from '../game/skillBosses';
+import { SKILL_BOSS_FIRST_TICKETS, SKILL_BOSS_FIRST_WEAPON_TICKETS, SKILL_BOSS_HITS, SKILL_BOSS_MIN_QUESTIONS, prepareSkillBossPool, skillBossDef, skillBossQuestions } from '../game/skillBosses';
 import type { SkillBossId, SkillBossPool } from '../game/skillBosses';
 import {
   GOLDEN_CLEAR_TICKETS, GOLDEN_LEVEL_KEY, GOLDEN_STAGE_COUNT, GOLDEN_TITLE, createGoldenDecks, generateGoldenStages, goldenMonsterHp, goldenTier,
@@ -847,7 +847,10 @@ export const useBattleStore = create<BattleState>()((set, get) => {
     // 擴充魔王：第一次擊敗得到稱號與召喚券
     if (s.mode === 'skill') {
       const def = skillBossDef(s.skillBoss!)!;
-      if (save().recordSkillBoss(def.id)) save().addTickets(SKILL_BOSS_FIRST_TICKETS);
+      if (save().recordSkillBoss(def.id)) {
+        save().addTickets(SKILL_BOSS_FIRST_TICKETS);
+        save().addWeaponTickets(SKILL_BOSS_FIRST_WEAPON_TICKETS);
+      }
       // 首通獎勵與口說驗證分開；備援首通後仍可用口說重打補稱號。
       if (def.id !== 'speaking' || !s.skillVoiceFallback) save().addTitle(def.title);
       set({ ...patch, phase: 'levelClear' });

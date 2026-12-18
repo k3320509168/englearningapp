@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
 import { codexItems } from '../src/game/codex';
+import { EQUIPMENT, type EquipDef } from '../src/game/equipment';
 import { LEVELS } from '../src/game/QuestionData';
 import { addBankVocab } from '../src/game/vocab';
 import {
@@ -10,6 +11,7 @@ import {
   checkCssContrastAndTypography,
   checkCodexCleanliness,
   checkDocsConsistency,
+  checkEquipmentProgression,
   checkIconOnlyButtonA11y,
   checkLayoutAndTouchCss,
   checkModalFocusContract,
@@ -724,5 +726,19 @@ describe('lint-invariants', () => {
     const regionItems = codexItems(LEVELS[8], {}, {});
     const regionErrors = checkCodexCleanliness({ [LEVELS[8]]: regionItems });
     expect(regionErrors.some(e => e.includes('word:REGION_POLLUTION_TEST') && e.includes('subtitle'))).toBe(true);
+  });
+
+  it('guards all equipment slots against rarity, unlock region, price, and dragon-material inversions', () => {
+    expect(checkEquipmentProgression(EQUIPMENT)).toEqual([]);
+
+    const badGear: EquipDef[] = [
+      { id: 'star_armor', name: '星辰甲', slot: 'armor', rarity: 'SSR', desc: '', mods: { hp: 0.7 }, cost: { gold: 3500, materials: { ore: 20, dragon: 3 } }, requires: { regionsCleared: 7 } },
+      { id: 'flame_armor', name: '熔岩甲', slot: 'armor', rarity: 'UR', desc: '', mods: { hp: 0.9 }, cost: { gold: 3000, materials: { ore: 25, dragon: 2 } }, requires: { regionsCleared: 5 } },
+      { id: 'early_dragon_acc', name: '龍晶飾品', slot: 'accessory', rarity: 'SR', desc: '', mods: { atk: 0.2 }, cost: { gold: 500, materials: { dragon: 1 } }, requires: { regionsCleared: 2 } },
+    ];
+    const errs = checkEquipmentProgression(badGear, 5);
+    expect(errs.some(e => e.includes('flame_armor') && e.includes('稀有度倒置'))).toBe(true);
+    expect(errs.some(e => e.includes('flame_armor') && e.includes('價格倒置'))).toBe(true);
+    expect(errs.some(e => e.includes('early_dragon_acc') && e.includes('龍晶掉落區'))).toBe(true);
   });
 });

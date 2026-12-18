@@ -3,7 +3,7 @@ import Modal from './Modal';
 import { useSaveStore } from '../store/saveStore';
 import { useUiStore } from '../store/uiStore';
 import { useBattleStore } from '../store/battleStore';
-import { SKILL_BOSSES, SKILL_BOSS_FIRST_TICKETS, SKILL_BOSS_MIN_QUESTIONS, prepareSkillBossPool, skillBossCounts, skillBossRegionCount, type SkillBossPool } from '../game/skillBosses';
+import { SKILL_BOSSES, SKILL_BOSS_FIRST_TICKETS, SKILL_BOSS_FIRST_WEAPON_TICKETS, SKILL_BOSS_MIN_QUESTIONS, prepareSkillBossPool, skillBossCounts, skillBossRegionCount, type SkillBossPool } from '../game/skillBosses';
 import { elementDef } from '../game/character';
 import { isSpeechRecognitionSupported } from '../game/speech';
 import { keepFocus } from './keepFocus';
@@ -38,7 +38,7 @@ export default function SkillBossModal() {
 
   return (
     <Modal title="⚔️ 魔王挑戰：聽說讀寫" onClose={closeModal} wide>
-      <p className="muted party-note">四位魔王各自只用一種能力的題目，題庫隨冒險進度擴充，起步涵蓋 A1 與 A2。第一次擊敗可得到稱號與召喚券 🎫 ×{SKILL_BOSS_FIRST_TICKETS}，之後可以一直重複挑戰。</p>
+      <p className="muted party-note">四位魔王各自只用一種能力的題目，題庫隨冒險進度擴充，起步涵蓋 A1 與 A2。第一次擊敗可得到稱號、召喚券 🎫 ×{SKILL_BOSS_FIRST_TICKETS} 與專武券 ⚒️ ×{SKILL_BOSS_FIRST_WEAPON_TICKETS}，之後可以一直重複挑戰。</p>
       <ul className="skill-boss-grid">
         {SKILL_BOSSES.map(b => {
           const el = elementDef(b.element);

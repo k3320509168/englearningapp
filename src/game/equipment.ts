@@ -179,9 +179,9 @@ export const EQUIPMENT: EquipDef[] = [
   { id: 'blade_star', name: '星辰之刃', slot: 'weapon', rarity: 'SSR', desc: '極光雪嶺的星光凝成的刀刃', mods: { atk: 0.7 }, cost: { gold: 3500, materials: { ore: 20, core: 4, dragon: 3 } }, requires: { regionsCleared: 7 } },
   { id: 'armor_star', name: '星辰鎧甲', slot: 'armor', rarity: 'SSR', desc: '映著極光的鎧甲', mods: { hp: 0.7 }, cost: { gold: 3500, materials: { ore: 20, core: 4, dragon: 3 } }, requires: { regionsCleared: 7 } },
   { id: 'acc_star', name: '星辰耳墜', slot: 'accessory', rarity: 'SSR', desc: '聽得見星星的低語', mods: { atk: 0.25, crit: 0.12 }, cost: { gold: 3500, materials: { ore: 20, core: 4, dragon: 3 } }, requires: { regionsCleared: 7 } },
-  { id: 'blade_flame', name: '熔岩魔劍', slot: 'weapon', rarity: 'UR', desc: '在熔岩魔域鍛造的魔劍', mods: { atk: 0.9, critDmg: 0.2 }, cost: { gold: 6000, materials: { ore: 25, core: 6, dragon: 6 } }, requires: { regionsCleared: 5 } },
-  { id: 'armor_flame', name: '熔岩戰甲', slot: 'armor', rarity: 'UR', desc: '連魔王的火焰都擋得住', mods: { hp: 0.9, guardEvery: 12 }, cost: { gold: 6000, materials: { ore: 25, core: 6, dragon: 6 } }, requires: { regionsCleared: 5 } },
-  { id: 'acc_flame', name: '熔岩之心', slot: 'accessory', rarity: 'UR', desc: '還在跳動的熔岩結晶', mods: { atk: 0.3, crit: 0.15, timeMs: 1000 }, cost: { gold: 6000, materials: { ore: 25, core: 6, dragon: 6 } }, requires: { regionsCleared: 5 } },
+  { id: 'blade_flame', name: '熔岩魔劍', slot: 'weapon', rarity: 'UR', desc: '在熔岩魔域鍛造的魔劍', mods: { atk: 0.9, critDmg: 0.2 }, cost: { gold: 6000, materials: { ore: 25, core: 6, dragon: 6 } }, requires: { regionsCleared: 8 } },
+  { id: 'armor_flame', name: '熔岩戰甲', slot: 'armor', rarity: 'UR', desc: '連魔王的火焰都擋得住', mods: { hp: 0.9, guardEvery: 12 }, cost: { gold: 6000, materials: { ore: 25, core: 6, dragon: 6 } }, requires: { regionsCleared: 8 } },
+  { id: 'acc_flame', name: '熔岩之心', slot: 'accessory', rarity: 'UR', desc: '還在跳動的熔岩結晶', mods: { atk: 0.3, crit: 0.15, timeMs: 1000 }, cost: { gold: 6000, materials: { ore: 25, core: 6, dragon: 6 } }, requires: { regionsCleared: 8 } },
   // 屬性護符：用各屬性的結晶打造，每種屬性一個特色
   ...AMULETS,
 ];

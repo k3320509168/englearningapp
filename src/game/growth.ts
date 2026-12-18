@@ -217,8 +217,8 @@ const TREE: Record<ClassId, { first: Branch; second: [SecondWithThird, SecondWit
       first: ['hunter', '狩獵射手', 'Hunter', '暴擊傷害提高', { critDmg: 0.5 }],
       second: [
         [
-          ['sharpshooter', '神射手', 'Sharpshooter', '百發百中', { crit: 0.15, critDmg: 0.2 }],
-          ['deadeye_sniper', '死眼鷹皇', 'Deadeye Sniper', '萬里穿雲，例無虛發', { crit: 0.2, critDmg: 0.35 }],
+          ['sharpshooter', '神射手', 'Sharpshooter', '百發百中', { crit: 0.1, critDmg: 0.15 }],
+          ['deadeye_sniper', '死眼鷹皇', 'Deadeye Sniper', '萬里穿雲，例無虛發', { crit: 0.12, critDmg: 0.2 }],
         ],
         [
           ['demon_hunter', '獵魔人', 'Demon Hunter', '對強敵一擊必殺', { critDmg: 0.6 }],

@@ -372,8 +372,8 @@ export const PROTAGONIST_WEAPONS: WeaponDef[] = [
     icon: '🗡️',
     classId: 'swordsman',
     desc: '凝聚勇者堅定誓言的光輝聖劍。',
-    passiveDesc: '攻擊 +8%，每 4 combo 獲得一次守護',
-    passiveMods: { atk: 0.08, guardEvery: 4 },
+    passiveDesc: '攻擊 +12%，每 4 combo 獲得一次守護',
+    passiveMods: { atk: 0.12, guardEvery: 4 },
   },
   {
     id: 'wp_warrior',
@@ -381,8 +381,8 @@ export const PROTAGONIST_WEAPONS: WeaponDef[] = [
     icon: '🪓',
     classId: 'warrior',
     desc: '粉碎一切阻礙的狂暴破城巨斧。',
-    passiveDesc: '生命 +15%，瀕死傷害爆發 +45%',
-    passiveMods: { hp: 0.15, lowHp: 0.45 },
+    passiveDesc: '生命 +12%，攻擊 +14%，瀕死傷害爆發 +45%',
+    passiveMods: { hp: 0.12, atk: 0.14, lowHp: 0.45 },
   },
   {
     id: 'wp_archer',
@@ -390,8 +390,8 @@ export const PROTAGONIST_WEAPONS: WeaponDef[] = [
     icon: '🏹',
     classId: 'archer',
     desc: '直指天際無影無形的逐風長弓。',
-    passiveDesc: '暴擊率 +10%，首擊傷害 +100%',
-    passiveMods: { crit: 0.1, firstHit: 1.0 },
+    passiveDesc: '暴擊率 +6%，首擊傷害 +60%',
+    passiveMods: { crit: 0.06, firstHit: 0.6 },
   },
   {
     id: 'wp_mage',
@@ -399,8 +399,8 @@ export const PROTAGONIST_WEAPONS: WeaponDef[] = [
     icon: '🔮',
     classId: 'mage',
     desc: '刻劃著星體軌跡與時間禁忌的魔導法杖。',
-    passiveDesc: '答題時間 +2 秒，屬性相剋傷害 +25%',
-    passiveMods: { timeMs: 2000, elementBonus: 0.25 },
+    passiveDesc: '答題時間 +2 秒，屬性相剋傷害 +18%',
+    passiveMods: { timeMs: 2000, elementBonus: 0.18 },
   },
   {
     id: 'wp_monk',
@@ -408,8 +408,8 @@ export const PROTAGONIST_WEAPONS: WeaponDef[] = [
     icon: '✨',
     classId: 'monk',
     desc: '盛滿黎明純潔甘露的奇蹟之杯。',
-    passiveDesc: '全隊思考時間 +2 秒，生命 +10%，每 5 combo 守護一次',
-    passiveMods: { timeMs: 2000, hp: 0.1, guardEvery: 5 },
+    passiveDesc: '全隊思考時間 +2 秒，生命 +10%，攻擊 +10%，每 5 combo 守護一次',
+    passiveMods: { timeMs: 2000, hp: 0.1, atk: 0.1, guardEvery: 5 },
   },
 ];
 

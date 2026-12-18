@@ -14,23 +14,24 @@ import type { StateStorage } from 'zustand/middleware';
 import type { Question } from '../game/types';
 import { questionKey } from '../game/battle';
 import { WHEEL_PRIZES, rollWheel } from '../game/wheel';
-import { STABLE_GAP, STRICT_TRIALS_PER_DAY, knowledgeKey, strictTrialWait, updateKnowledge } from '../game/knowledge';
-import type { KnowledgeRecord } from '../game/knowledge';
+import { STABLE_GAP, STRICT_TRIALS_PER_DAY, TRIAL_RETAKE_WINDOW_MS, TRIAL_SKILLS, canIssueRetake, knowledgeKey, sanitizeKnowledgeRecord, strictTrialWait, updateKnowledge } from '../game/knowledge';
+import type { KnowledgeRecord, TrialRetakeRecord } from '../game/knowledge';
 import { REGION_LEVELS } from '../game/progression';
 // v18 換算等級時用的推薦等級表（之後 A1 改從 Lv5 起，但舊存檔照當時的規則換算）
 const V18_REGION_LEVELS: [number, number][] = [[1, 20], [21, 40], [41, 60], [61, 80], [81, 100], [101, 120], [121, 145], [146, 170], [171, 200]];
 import { ITEMS, SRS_INTERVALS, SRS_MASTERED_BOX, UPGRADES, upgradeCost } from '../game/progression';
 import type { ItemId, UpgradeId } from '../game/progression';
 import {
-  DUPLICATE_SHARDS, MAX_STARS, SPARK_COST, STAR_COSTS, STAR_GOLD, STARTER_TICKETS, TICKET_GOLD_PRICE, TIER_UP_GOLD, TIER_UP_SHARDS,
-  currentRarity, heroDef, isHeroId, summon,
+  DUPLICATE_SHARDS, MAX_STARS, SHARD_EXCHANGE_COST, SHARD_EXCHANGE_GOLD, SHARD_EXCHANGE_WEEKLY_MAX, SPARK_COST, STAR_COSTS, STAR_GOLD, STARTER_TICKETS, TICKET_GOLD_PRICE, TIER_UP_GOLD, TIER_UP_SHARDS,
+  currentRarity, exchangeableWishShards, heroDef, isHeroId, summon,
 } from '../game/heroes';
 import type { HeroId, SummonCounter, SummonResult } from '../game/heroes';
 import { STAR_TICKETS, countStars, mergeStars } from '../game/stars';
 import { RUSH_PER_DAY, towerReward } from '../game/modes';
 import { BADGE_COST, HERO_LEVEL_CAPS, MAX_LEVEL, addXp, bestTier, canAdvance, classNode, cumulativeXpAtLevel, nextOptions, pathBadgeCost, playerLevelCap, xpScale, xpToNext } from '../game/growth';
-import { MAX_GRADE, SELL_RATE, enhanceChance, enhanceCost, equipDef, holyEnhanceCost, rollDrops, gradeMaterial, gradeOf, gradeRefund, maxPlus, resolveCost, sellValue } from '../game/equipment';
+import { MATERIAL_PACK, MAX_GRADE, SELL_RATE, crystalOf, enhanceChance, enhanceCost, equipDef, holyEnhanceCost, rollDrops, gradeMaterial, gradeOf, gradeRefund, maxPlus, resolveCost, sellValue } from '../game/equipment';
 import type { OwnedEquip, Slot } from '../game/equipment';
+import { GOLDEN_MILESTONES, claimableGoldenMilestones } from '../game/golden';
 import { TIER_UP_TRIALS, TRIAL_COUNT, TRIAL_SHARDS, TRUE_NAME_REWARD, trialsDone } from '../game/trueName';
 import { applyDailyEvent, claimableMilestones, dailyDef, localDate, refreshDaily, refreshWeekly, streakMilestone, weekStart, weeklyDef } from '../game/daily';
 import type { DailyEvent, DailyState, WeeklyState } from '../game/daily';
@@ -47,6 +48,7 @@ import { PARTY_MAX } from '../game/party';
 import type { MemberId } from '../game/party';
 import {
   WEAPON_DUPE_SHARDS,
+  WEAPON_MAX_LEVEL,
   WEAPON_SPARK_COST,
   WEAPON_TICKET_BUY_WEEKLY,
   WEAPON_TICKET_GOLD_PRICE,
@@ -61,7 +63,7 @@ import type { WorldBossReward } from '../game/worldBoss';
 
 // 玩家存檔（存在瀏覽器 localStorage）。
 // 修改資料結構時：SAVE_VERSION +1，並在 migrateSave 補上舊版轉換，避免舊存檔壞掉。
-export const SAVE_VERSION = 29;
+export const SAVE_VERSION = 30;
 
 // 錯題本＝間隔重複（SRS）的複習清單：box 越高，下次複習間隔越長
 export interface MistakeRecord {
@@ -174,6 +176,10 @@ interface SaveData {
   // 金幣買召喚券的本週數量；錯題修煉場今天已經給了幾題的金幣
   ticketBuys: { week: string; count: number };
   weaponTicketBuys: { week: string; count: number };
+  materialPackBuys: { week: string; count: number };
+  shardExchange: { week: string; count: number };
+  trialRetakes: Record<number, TrialRetakeRecord>;
+  goldenMilestonesClaimed: number[];
   trainingGoldDay: string;
   trainingGoldCount: number;
   wheelPending: number;
@@ -240,6 +246,10 @@ interface SaveActions {
   // 轉一次：回傳抽中的獎品序號（沒有轉盤機會時是 -1）
   spinWheel: (rand?: () => number) => number;
   recordStrictTrial: (regionIdx: number, at: number) => boolean;
+  saveTrialRetake: (regionIdx: number, rec: TrialRetakeRecord) => void;
+  markRetakePracticed: (regionIdx: number, extraExcludedKeys: readonly string[]) => boolean;
+  consumeTrialRetake: (regionIdx: number, at: number) => TrialRetakeRecord | null;
+  clearTrialRetake: (regionIdx: number) => void;
   updateSettings: (patch: Partial<Settings>) => void;
   setTutorialDone: (done: boolean) => void;
   finishPrologue: () => void;
@@ -254,6 +264,8 @@ interface SaveActions {
   addTickets: (n: number) => void;
   buyTicket: () => boolean;
   buyWeaponTicket: () => boolean;
+  buyMaterialPack: () => boolean;
+  exchangeHeroShards: (id: HeroId, wishCount: number) => boolean;
   earnTrainingGold: () => number;
   summonHeroes: (count: number, rand?: () => number) => SummonOutcome[] | null;
   exchangeSpark: (id: HeroId) => SummonOutcome | null;
@@ -359,6 +371,10 @@ export const initialSave: SaveData = {
   wheelClaimed: [],
   ticketBuys: { week: '', count: 0 },
   weaponTicketBuys: { week: '', count: 0 },
+  materialPackBuys: { week: '', count: 0 },
+  shardExchange: { week: '', count: 0 },
+  trialRetakes: {},
+  goldenMilestonesClaimed: [],
   trainingGoldDay: '',
   trainingGoldCount: 0,
   wheelPending: 0,
@@ -455,12 +471,14 @@ export function conform<T>(fallback: T, value: unknown): T {
 // 第四輪之前的 6 個區域在新順序中的位置（第 6 個 = 全部通關）
 const OLD_REGION_TO_NEW = [0, 1, 3, 5, 7, 8, 9];
 
-// 付碎片：先用這位英雄自己的碎片，不夠的用願望碎片補；付不起回傳 null
+// 付碎片：先用這位英雄自己的碎片，不夠的用願望碎片補；付不起或成本不合法回傳 null
 function payShards(s: SaveData, id: HeroId, need: number): Partial<SaveData> | null {
-  const own = s.heroShards[id] ?? 0;
+  if (!Number.isInteger(need) || need < 0) return null;
+  const own = Number.isFinite(s.heroShards[id]) ? Math.max(0, Math.floor(s.heroShards[id])) : 0;
+  const wish = Number.isFinite(s.wishShards) ? Math.max(0, Math.floor(s.wishShards)) : 0;
   const fromWish = Math.max(0, need - own);
-  if (fromWish > s.wishShards) return null;
-  return { heroShards: { ...s.heroShards, [id]: own - (need - fromWish) }, wishShards: s.wishShards - fromWish };
+  if (fromWish > wish) return null;
+  return { heroShards: { ...s.heroShards, [id]: own - (need - fromWish) }, wishShards: wish - fromWish };
 }
 export const SWEEP_PER_STREAK = 3;
 export const SWEEP_STREAK = 5;
@@ -608,12 +626,19 @@ export function migrateSave(persisted: unknown, version: number): SaveData {
     }
   }
   migrated.heroShards = counts(migrated.heroShards);
-  migrated.heroTier = counts(migrated.heroTier);
-  migrated.heroStars = counts(migrated.heroStars);
-  migrated.heroLevel = counts(migrated.heroLevel, 1);
-  migrated.weaponShards = counts(migrated.weaponShards);
+  const intCounts = (rec: Record<string, number>, min = 0, max = Number.MAX_SAFE_INTEGER) => Object.fromEntries(Object.entries(rec)
+    .filter(([, v]) => typeof v === 'number' && Number.isFinite(v))
+    .map(([k, v]) => [k, Math.min(max, Math.max(min, Math.floor(v)))]));
+  migrated.heroShards = intCounts(migrated.heroShards, 0);
+  migrated.heroTier = intCounts(migrated.heroTier, 0, 1);
+  migrated.heroStars = intCounts(migrated.heroStars, 0, MAX_STARS);
+  migrated.heroLevel = intCounts(migrated.heroLevel, 1, MAX_LEVEL);
+  migrated.weaponShards = intCounts(migrated.weaponShards, 0);
+  migrated.wishShards = Math.max(0, Math.floor(migrated.wishShards));
   migrated.weapons = Object.fromEntries(
-    Object.entries(migrated.weapons ?? {}).filter(([, wp]) => isPlainObject(wp) && typeof wp.level === 'number' && typeof wp.unlocked === 'boolean')
+    Object.entries(migrated.weapons ?? {})
+      .filter(([, wp]) => isPlainObject(wp) && typeof wp.level === 'number' && Number.isFinite(wp.level) && typeof wp.unlocked === 'boolean')
+      .map(([k, wp]) => [k, { unlocked: wp.unlocked, level: Math.min(WEAPON_MAX_LEVEL, Math.max(0, Math.floor(wp.level))) }])
   );
   if (!isPlainObject(migrated.weaponCounter)) migrated.weaponCounter = { sinceSsr: 0, spark: 0 };
   else {
@@ -665,7 +690,8 @@ export function migrateSave(persisted: unknown, version: number): SaveData {
   migrated.codex = Object.fromEntries(Object.entries(migrated.codex).filter(([, c]) => isPlainObject(c) && isPlainObject(c.question)));
   migrated.knowledge = Object.fromEntries(Object.entries(migrated.knowledge)
     .filter(([, r]) => isPlainObject(r) && Array.isArray(r.wins) && r.wins.every(Number.isFinite) && Number.isFinite(r.dueAt)
-      && (r.items === undefined || (Array.isArray(r.items) && r.items.every(i => typeof i === 'string')))));
+      && (r.items === undefined || (Array.isArray(r.items) && r.items.every(i => typeof i === 'string'))))
+    .map(([k, r]) => [k, sanitizeKnowledgeRecord(k, r)]));
   // 保留修訂詞彙的學習進度與已保存的錯題／圖鑑；若補丁尚未在首屏載入，改由背景載入後呼叫 reconcileRevisions 就地套用。
   const patcher = getQuestionRevisions();
   if (patcher) {
@@ -710,8 +736,56 @@ export function migrateSave(persisted: unknown, version: number): SaveData {
   if (migrated.heroes.length === 0) migrated.heroes = ['knight'];
   migrated.party = migrated.party.filter(id => id === 'player' || migrated.heroes.includes(id));
   if (migrated.party.length === 0) migrated.party = [migrated.character ? 'player' : migrated.heroes[0]];
-  migrated.equipment = migrated.equipment.filter(e => isPlainObject(e) && typeof e.uid === 'string' && !!equipDef(e.defId));
+  const seenUids = new Set<string>();
+  migrated.equipment = migrated.equipment.filter(e => {
+    if (!isPlainObject(e) || typeof e.uid !== 'string' || !e.uid || seenUids.has(e.uid) || !equipDef(e.defId)) return false;
+    seenUids.add(e.uid);
+    return true;
+  }).map(e => {
+    const grade = Number.isFinite(e.grade) ? Math.min(MAX_GRADE, Math.max(0, Math.floor(e.grade!))) : 0;
+    const cap = maxPlus({ ...e, grade, plus: 0 });
+    const plus = Number.isFinite(e.plus) ? Math.min(cap, Math.max(0, Math.floor(e.plus))) : 0;
+    return { ...e, grade, plus, blessed: Boolean(e.blessed) };
+  });
   migrated.equipped = Object.fromEntries(Object.entries(migrated.equipped).filter(([, uid]) => migrated.equipment.some(e => e.uid === uid)));
+  migrated.materialPackBuys = {
+    week: typeof migrated.materialPackBuys?.week === 'string' ? migrated.materialPackBuys.week : '',
+    count: Number.isFinite(migrated.materialPackBuys?.count) ? Math.max(0, Math.floor(migrated.materialPackBuys.count)) : 0,
+  };
+  migrated.shardExchange = {
+    week: typeof migrated.shardExchange?.week === 'string' ? migrated.shardExchange.week : '',
+    count: Number.isFinite(migrated.shardExchange?.count) ? Math.max(0, Math.floor(migrated.shardExchange.count)) : 0,
+  };
+  const validMilestoneStages = new Set(GOLDEN_MILESTONES.map(m => m.stage));
+  const rawClaimed = Array.isArray(migrated.goldenMilestonesClaimed)
+    ? migrated.goldenMilestonesClaimed.filter(n => Number.isInteger(n) && validMilestoneStages.has(n))
+    : [];
+  const legacyClaimed = version < 30
+    ? GOLDEN_MILESTONES.filter(m => migrated.goldenBest >= m.stage).map(m => m.stage)
+    : [];
+  migrated.goldenMilestonesClaimed = [...new Set([...rawClaimed, ...legacyClaimed])].sort((a, b) => a - b);
+  migrated.trialRetakes = Object.fromEntries(
+    Object.entries(isPlainObject(migrated.trialRetakes) ? migrated.trialRetakes : {})
+      .filter(([rk, rec]) => {
+        const idx = Number(rk);
+        if (!Number.isInteger(idx) || idx < 0 || idx >= REGIONS.length) return false;
+        if (!isPlainObject(rec)) return false;
+        if (!TRIAL_SKILLS.includes(rec.weakSkill as (typeof TRIAL_SKILLS)[number])) return false;
+        if (!['eligible', 'practiced', 'consumed'].includes(String(rec.status))) return false;
+        if (!Number.isFinite(rec.createdAt) || !Number.isFinite(rec.expiresAt)) return false;
+        if (typeof rec.speakingVerified !== 'boolean') return false;
+        if (!Array.isArray(rec.excludedKeys) || !isPlainObject(rec.score)) return false;
+        return TRIAL_SKILLS.every(sk => {
+          const item = (rec.score as Record<string, unknown>)[sk];
+          return isPlainObject(item) && Number.isInteger(item.correct) && Number.isInteger(item.total)
+            && (item.correct as number) >= 0 && (item.total as number) >= 0 && (item.correct as number) <= (item.total as number);
+        });
+      })
+      .map(([rk, rec]) => [Number(rk), {
+        ...(rec as unknown as TrialRetakeRecord),
+        excludedKeys: [...new Set((rec as unknown as TrialRetakeRecord).excludedKeys.filter(k => typeof k === 'string' && k.length > 0))].slice(-256),
+      }])
+  );
   // v21：舊版已通關或跳級略過的主線不重發新首通池；不撤銷任何進度。
   if (version < 21) {
     migrated.firstClearXpClaimed = { ...migrated.firstClearXpClaimed };
@@ -873,6 +947,51 @@ export const useSaveStore = create<SaveData & SaveActions>()(
           set({ strictTrials: { ...strictTrials, [regionIdx]: [...tries, at].slice(-STRICT_TRIALS_PER_DAY) } });
           return true;
         },
+        saveTrialRetake: (regionIdx, rec) => set(s => {
+          const prev = s.trialRetakes[regionIdx];
+          // 滾動 24h 限制：已消耗資格一律從實際開考時間 usedAt 起算 24h；未消耗則維持原資格視窗
+          if (!canIssueRetake(prev, rec.createdAt)) return {};
+          return {
+            trialRetakes: {
+              ...s.trialRetakes,
+              [regionIdx]: {
+                ...rec,
+                excludedKeys: [...new Set(rec.excludedKeys)].slice(-256),
+                expiresAt: rec.createdAt + TRIAL_RETAKE_WINDOW_MS,
+              },
+            },
+          };
+        }),
+        markRetakePracticed: (regionIdx, extraExcludedKeys) => {
+          const s = get();
+          const prev = s.trialRetakes[regionIdx];
+          if (!prev || prev.status !== 'eligible') return false;
+          set({
+            trialRetakes: {
+              ...s.trialRetakes,
+              [regionIdx]: {
+                ...prev,
+                status: 'practiced',
+                excludedKeys: [...new Set([...prev.excludedKeys, ...extraExcludedKeys])].slice(-256),
+              },
+            },
+          });
+          return true;
+        },
+        consumeTrialRetake: (regionIdx, at) => {
+          const s = get();
+          const prev = s.trialRetakes[regionIdx];
+          if (!prev || prev.status !== 'practiced' || at >= prev.expiresAt) return null;
+          const consumed: TrialRetakeRecord = { ...prev, status: 'consumed', usedAt: at, expiresAt: at + TRIAL_RETAKE_WINDOW_MS };
+          set({ trialRetakes: { ...s.trialRetakes, [regionIdx]: consumed } });
+          return consumed;
+        },
+        clearTrialRetake: (regionIdx) => set(s => {
+          if (!(regionIdx in s.trialRetakes)) return {};
+          const next = { ...s.trialRetakes };
+          delete next[regionIdx];
+          return { trialRetakes: next };
+        }),
         grantWheel: (key) => {
           if (get().wheelClaimed.includes(key)) return false;
           set(s => ({ wheelClaimed: [...s.wheelClaimed, key], wheelPending: s.wheelPending + 1 }));
@@ -1347,7 +1466,23 @@ export const useSaveStore = create<SaveData & SaveActions>()(
           return true;
         },
 
-        recordGolden: (stagesReached) => set(s => ({ goldenBest: Math.max(s.goldenBest, stagesReached) })),
+        recordGolden: (stagesReached) => set(s => {
+          const safeReached = Number.isFinite(stagesReached) ? Math.max(0, Math.floor(stagesReached)) : 0;
+          const nextBest = Math.max(s.goldenBest, safeReached);
+          const newly = claimableGoldenMilestones(nextBest, s.goldenMilestonesClaimed);
+          if (newly.length === 0) return nextBest === s.goldenBest ? {} : { goldenBest: nextBest };
+          const bonusTickets = newly.reduce((sum, m) => sum + m.tickets, 0);
+          const nextTitles = [...s.titles];
+          for (const m of newly) {
+            if (!nextTitles.includes(m.badge)) nextTitles.push(m.badge);
+          }
+          return {
+            goldenBest: nextBest,
+            tickets: s.tickets + bonusTickets,
+            titles: nextTitles,
+            goldenMilestonesClaimed: [...new Set([...s.goldenMilestonesClaimed, ...newly.map(m => m.stage)])].sort((a, b) => a - b),
+          };
+        }),
 
         addTitle: (title) => {
           if (get().titles.includes(title)) return false;
@@ -1407,6 +1542,50 @@ export const useSaveStore = create<SaveData & SaveActions>()(
           return purchase(WEAPON_TICKET_GOLD_PRICE, s => ({
             weaponTickets: (s.weaponTickets ?? 0) + 1,
             weaponTicketBuys: { week, count: bought + 1 },
+          }));
+        },
+        // 素材補給包：到達龍晶區後開放，每週最多 MATERIAL_PACK.weeklyLimit 包
+        buyMaterialPack: () => {
+          get().ensureDaily();
+          const st = get();
+          if (!st.character || st.unlockedIndex < MATERIAL_PACK.unlockRegion) return false;
+          const week = st.weekly?.week ?? '';
+          const buys = st.materialPackBuys ?? { week: '', count: 0 };
+          const bought = buys.week === week ? buys.count : 0;
+          if (bought >= MATERIAL_PACK.weeklyLimit) return false;
+          const ownCrystal = crystalOf(st.character.element);
+          return purchase(MATERIAL_PACK.gold, s => ({
+            materials: {
+              ...s.materials,
+              core: (s.materials.core ?? 0) + MATERIAL_PACK.core,
+              dragon: (s.materials.dragon ?? 0) + MATERIAL_PACK.dragon,
+              [ownCrystal]: (s.materials[ownCrystal] ?? 0) + MATERIAL_PACK.crystalOwn,
+            },
+            materialPackBuys: { week, count: bought + 1 },
+          }));
+        },
+        // 溢出碎片兌換願望碎片：僅允許使用扣除升星／晉升剩餘需求後的餘額，全局每週上限 30 枚
+        exchangeHeroShards: (id, wishCount) => {
+          get().ensureDaily();
+          if (!Number.isInteger(wishCount) || wishCount <= 0) return false;
+          const st = get();
+          if (!st.heroes.includes(id)) return false;
+          const def = heroDef(id);
+          if (def.id !== id) return false;
+          const rate = SHARD_EXCHANGE_COST[def.rarity];
+          if (rate <= 0) return false;
+          const week = st.weekly?.week ?? '';
+          const ex = st.shardExchange ?? { week: '', count: 0 };
+          const used = ex.week === week ? ex.count : 0;
+          if (used + wishCount > SHARD_EXCHANGE_WEEKLY_MAX) return false;
+          const maxWish = exchangeableWishShards(id, true, st.heroShards[id] ?? 0, st.heroStars[id] ?? 0, st.heroTier[id] ?? 0);
+          if (wishCount > maxWish) return false;
+          const spendShards = wishCount * rate;
+          const spendGold = wishCount * SHARD_EXCHANGE_GOLD;
+          return purchase(spendGold, s => ({
+            heroShards: { ...s.heroShards, [id]: Math.max(0, Math.floor(s.heroShards[id] ?? 0) - spendShards) },
+            wishShards: s.wishShards + wishCount,
+            shardExchange: { week, count: used + wishCount },
           }));
         },
         // 錯題修煉場：每天前 TRAINING_GOLD_MAX 題答對，每題 TRAINING_GOLD 金幣
@@ -1617,7 +1796,7 @@ export const useSaveStore = create<SaveData & SaveActions>()(
         tutorialDone: s.tutorialDone, gold: s.gold, upgrades: s.upgrades, items: s.items, heroes: s.heroes, party: s.party,
         tickets: s.tickets, summonCounter: s.summonCounter, weaponTickets: s.weaponTickets, weapons: s.weapons, weaponShards: s.weaponShards, weaponCounter: s.weaponCounter, heroShards: s.heroShards, heroTier: s.heroTier,
         heroStars: s.heroStars, wishShards: s.wishShards, shardQuizDay: s.shardQuizDay, rushDay: s.rushDay, rushRuns: s.rushRuns, xpAllowanceDay: s.xpAllowanceDay, xpAllowanceGold: s.xpAllowanceGold, xpAllowanceRemainder: s.xpAllowanceRemainder, towerFloor: s.towerFloor,
-        sweepTickets: s.sweepTickets, wheelClaimed: s.wheelClaimed, ticketBuys: s.ticketBuys, weaponTicketBuys: s.weaponTicketBuys, trainingGoldDay: s.trainingGoldDay, trainingGoldCount: s.trainingGoldCount, wheelPending: s.wheelPending, wheelDry: s.wheelDry, trainingDay: s.trainingDay, trainingGiven: s.trainingGiven,
+        sweepTickets: s.sweepTickets, wheelClaimed: s.wheelClaimed, ticketBuys: s.ticketBuys, weaponTicketBuys: s.weaponTicketBuys, materialPackBuys: s.materialPackBuys, shardExchange: s.shardExchange, trialRetakes: s.trialRetakes, goldenMilestonesClaimed: s.goldenMilestonesClaimed, trainingGoldDay: s.trainingGoldDay, trainingGoldCount: s.trainingGoldCount, wheelPending: s.wheelPending, wheelDry: s.wheelDry, trainingDay: s.trainingDay, trainingGiven: s.trainingGiven,
         mapStars: s.mapStars, bestStage: s.bestStage, storySeen: s.storySeen, storyRewardClaimed: s.storyRewardClaimed,
         player: s.player, classPaths: s.classPaths, homeClass: s.homeClass, classBadges: s.classBadges, heroLevel: s.heroLevel, materials: s.materials, equipment: s.equipment, equipped: s.equipped,
         trueName: s.trueName, trueNameRewarded: s.trueNameRewarded, goldenBest: s.goldenBest, titles: s.titles, worldBossRewardWeek: s.worldBossRewardWeek, daily: s.daily, weekly: s.weekly, skillBossCleared: s.skillBossCleared, hintsSeen: s.hintsSeen, learningEvidence: s.learningEvidence, openAssessments: s.openAssessments,

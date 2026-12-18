@@ -52,7 +52,8 @@ for (const [width, height] of viewports) {
     const golden = page.getByRole('dialog', { name: '👑 黃金之路', exact: true });
     const begin = () => golden.getByRole('button', { name: '踏上黃金之路', exact: true }).click();
     await open();
-    await expect(golden).toContainText('首次通關');
+    await expect(golden).toContainText('極限挑戰');
+    await expect(golden).toContainText('首次全破');
     await begin();
     await expect(golden.getByRole('button', { name: '載入九區題庫…' })).toBeDisabled();
     await page.screenshot({ path: testInfo.outputPath('golden-loading.png'), animations: 'disabled', timeout: 3000 });
@@ -142,7 +143,7 @@ for (const [width, height] of viewports) {
     expect(hardQuestionStages.size).toBeGreaterThan(1);
     expect(sentinelAnswer).toBe(false);
     await expect(page.getByText(/黃金之路通關！/)).toBeVisible();
-    expect(await readSave(page)).toMatchObject({ goldenBest: 45, tickets: 12, player: { xp: 0 } });
+    expect(await readSave(page)).toMatchObject({ goldenBest: 45, tickets: 16, player: { xp: 0 }, goldenMilestonesClaimed: [5, 15, 25, 35] });
     await page.screenshot({ path: testInfo.outputPath('golden-first-clear.png'), animations: 'disabled' });
     await ending.click();
     const story = page.getByRole('dialog', { name: '故事' });
@@ -157,7 +158,7 @@ for (const [width, height] of viewports) {
     await open();
     await expect(page.getByRole('dialog', { name: '👑 黃金之路' })).toContainText('已通關');
     const saved = await readSave(page);
-    expect(saved).toMatchObject({ goldenBest: 45, tickets: 12 });
+    expect(saved).toMatchObject({ goldenBest: 45, tickets: 16, goldenMilestonesClaimed: [5, 15, 25, 35] });
     expect(saved.titles).toContain('掌握古代咒語的超時空勇者');
     expect(saved.storySeen).toContain('golden-ending');
   });

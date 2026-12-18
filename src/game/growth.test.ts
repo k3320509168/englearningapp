@@ -143,12 +143,26 @@ describe('retroactive EXP', () => {
 });
 
 describe('賣出裝備', () => {
-  it('退還打造與強化投入的 65%', async () => {
-    const { sellValue } = await import('./equipment');
-    // 見習之刃：🪙100、礦石 3；強化到 +2 再花 🪙50+100、礦石 1+2
-    const v = sellValue({ uid: 'x', defId: 'blade_training', plus: 2 }, 'fire');
-    expect(v.gold).toBe(Math.floor(250 * 0.65));
-    expect(v.materials).toEqual({ ore: Math.floor(6 * 0.65) });
+  it('退還打造與神聖半價強化投入的 65%（防半價強化→出售套利）', async () => {
+    const { sellValue, holyEnhanceCost, equipDef } = await import('./equipment');
+    const item = { uid: 'x', defId: 'blade_training', plus: 2 };
+    const c0 = holyEnhanceCost({ ...item, plus: 0 });
+    const c1 = holyEnhanceCost({ ...item, plus: 1 });
+    const def = equipDef('blade_training')!;
+    const v = sellValue(item, 'fire');
+    expect(v.gold).toBe(Math.floor((def.cost.gold + c0.gold + c1.gold) * 0.65));
+    expect(v.materials).toEqual({ ore: Math.floor((def.cost.materials.ore! + c0.ore + c1.ore) * 0.65) });
+    // 全程神聖強化到 +10 後賣出絕不可倒賺
+    let spendGold = def.cost.gold;
+    let spendOre = def.cost.materials.ore!;
+    for (let p = 0; p < 10; p++) {
+      const h = holyEnhanceCost({ uid: 'x', defId: 'blade_training', plus: p });
+      spendGold += h.gold;
+      spendOre += h.ore;
+    }
+    const v10 = sellValue({ uid: 'x', defId: 'blade_training', plus: 10 }, 'fire');
+    expect(v10.gold).toBeLessThanOrEqual(spendGold);
+    expect(v10.materials.ore ?? 0).toBeLessThanOrEqual(spendOre);
   });
 });
 
@@ -171,7 +185,7 @@ describe('裝備品階', () => {
     // 素材：沒穿在身上、品階與強化最低的同名裝備
     const all = [base, { uid: 'b', defId: 'blade_training', plus: 3 }, { uid: 'c', defId: 'blade_training', plus: 1 }, { uid: 'd', defId: 'armor_cloth', plus: 0 }];
     expect(gradeMaterial(base, all, ['a', 'c'])?.uid).toBe('b');
-    expect(gradeRefund({ uid: 'b', defId: 'blade_training', plus: 3 })).toBe(Math.floor((1 + 2 + 3) * 0.65));
+    expect(gradeRefund({ uid: 'b', defId: 'blade_training', plus: 3 })).toBe(Math.floor((1 + 1 + 2) * 0.65));
     // 升過品階的裝備賣出時，打造成本按份數計算
     expect(sellValue({ ...base, grade: 1 }, 'fire').gold).toBe(Math.floor(200 * 0.65));
     expect(rollDrops('boss', 'fire', () => 0.1, 4).dragon).toBeUndefined();

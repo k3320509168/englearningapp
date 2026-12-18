@@ -68,7 +68,7 @@ Mac 相容性：遊戲本身、測試、`chat-batch.ts`、`review-batch.ts` 都�
 npm install
 npm run dev                  # 本地預覽 http://localhost:5173/englearningapp/
 npx tsc -b                   # 型別檢查（含 src、tests、e2e 與主動審核腳本）
-npx vitest run               # 單元與整合測試（目前 79 檔 / 646 項；見 docs/PM_STATUS.md 最新統計）
+npx vitest run               # 單元與整合測試（目前 80 檔 / 655 項；見 docs/PM_STATUS.md 最新統計）
 npm run lint                 # 全專案零警告 ESLint（--max-warnings=0）與題庫／詞庫靜態檢查
 npm run validate:questions   # 題庫格式檢查（15,865 題）
 ```
@@ -76,7 +76,7 @@ npm run validate:questions   # 題庫格式檢查（15,865 題）
 ## 程式地圖
 | 位置 | 內容 |
 |---|---|
-| `src/store/saveStore.ts` | 存檔（Zustand persist，`SAVE_VERSION` 18）。新欄位要加進 `partialize`；`migrateSave` 用 `conform` 補預設值 |
+| `src/store/saveStore.ts` | 存檔（Zustand persist，`SAVE_VERSION` 30）。新欄位要加進 `partialize`；`migrateSave` 用 `conform` 與邊界清洗補預設值 |
 | `src/store/battleStore.ts` | 戰鬥邏輯：答題、傷害、combo、首領破甲、魔王技能、天賦、連攜技、波次、**敵人行動條** |
 | `src/store/uiStore.ts` | 視窗（`ModalName`） |
 | `src/game/MainScene.ts`、`MapScene.ts` | Phaser 場景，訂閱 store 變化做動畫 |

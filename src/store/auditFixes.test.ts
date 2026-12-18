@@ -178,7 +178,7 @@ it('C1 凌日測光法舊題更新為正式題庫版本並保留錯題進度', a
   expect(saved.mistakes[questionKey(fixedFallback)].question).toEqual(fixedFallback);
   expect(saved.mistakes[fallbackKey]).toBeUndefined();
   expect(saved.knowledge).toEqual({ [newKnowledgeKey]: previousKnowledge });
-  const newKnowledge = { wins: [20, 30], dueAt: 300 };
+  const newKnowledge = { wins: [20, 20 + 20 * 3600_000], dueAt: 300 };
   const both = migrateSave({ ...saved, knowledge: { [oldKnowledgeKey]: previousKnowledge, [newKnowledgeKey]: newKnowledge } }, SAVE_VERSION);
   expect(both.knowledge).toEqual({ [newKnowledgeKey]: newKnowledge });
 

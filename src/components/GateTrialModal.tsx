@@ -6,8 +6,12 @@ import { useSaveStore } from '../store/saveStore';
 import { useUiStore } from '../store/uiStore';
 import { REGIONS } from '../game/regions';
 import { GATE_LEVEL, canChallengeGate } from '../game/placement';
-import { STRICT_TRIALS_PER_DAY, TRIAL_PASS, TRIAL_SKILLS, TRIAL_STRICT, completeTrial, emptyTrialScore, regionMastery, strictTrialWait, trialPassed, trialQuestions } from '../game/knowledge';
-import type { TrialScore } from '../game/knowledge';
+import {
+  STRICT_TRIALS_PER_DAY, TRIAL_PASS, TRIAL_RETAKE_PRACTICE, TRIAL_SKILLS, TRIAL_STRICT,
+  applyRetakeScore, completeRetakeSet, completeTrial, eligibleRetakeSkill, emptyTrialScore,
+  knowledgeKey, regionMastery, retakeAvailable, retakeQuestions, strictTrialWait, trialPassed, trialQuestions,
+} from '../game/knowledge';
+import type { TrialRetakeRecord, TrialScore } from '../game/knowledge';
 import { questionSkill } from '../game/QuestionData';
 import { questionKey } from '../game/battle';
 import { useRegionBankReady } from './useRegionBankReady';
@@ -24,16 +28,27 @@ const SKILL_LABEL: Record<QuestionSkill, string> = { listening: '🎧 聽', read
 export default function GateTrialModal() {
   const regionIdx = useUiStore(s => s.regionIdx);
   const { closeModal, openRegion, openModal, celebrate } = useUiStore.getState();
-  const { level, knowledge, codex, bossDown, strictTries, skipRegions } = useSaveStore(useShallow(s => ({ level: s.player.level, knowledge: s.knowledge, codex: s.codex, bossDown: s.bossDown, strictTries: s.strictTrials[regionIdx], skipRegions: s.skipRegions })));
+  const { level, knowledge, codex, bossDown, strictTries, retakeRec, skipRegions } = useSaveStore(useShallow(s => ({
+    level: s.player.level,
+    knowledge: s.knowledge,
+    codex: s.codex,
+    bossDown: s.bossDown,
+    strictTries: s.strictTrials[regionIdx],
+    retakeRec: s.trialRetakes[regionIdx],
+    skipRegions: s.skipRegions,
+  })));
   const region = REGIONS[regionIdx];
   const next = REGIONS[regionIdx + 1];
   const ready = useRegionBankReady(regionIdx);
   const [now, setNow] = useState(() => Date.now());
   const [questions, setQuestions] = useState<Question[] | null>(null);
+  const [mode, setMode] = useState<'trial' | 'practice' | 'retake'>('trial');
+  const [activeRetake, setActiveRetake] = useState<TrialRetakeRecord | null>(null);
   const [round, setRound] = useState(0);
   const [score, setScore] = useState<TrialScore>(emptyTrialScore);
   const [answered, setAnswered] = useState(0);
   const [incomplete, setIncomplete] = useState(false);
+  const [retakeError, setRetakeError] = useState<string | null>(null);
   const [hasFallback, setHasFallback] = useState(false);
   const [attemptStrict, setAttemptStrict] = useState<boolean | null>(null);
 
@@ -45,6 +60,7 @@ export default function GateTrialModal() {
   const wait = strict ? strictTrialWait(strictTries, now) : 0;
   const eligible = beaten || canChallengeGate(regionIdx, level);
   const allowed = eligible && wait === 0;
+  const canRetake = ready && !strict && retakeAvailable(retakeRec, now);
 
   useEffect(() => {
     if (wait <= 0) return;
@@ -52,8 +68,20 @@ export default function GateTrialModal() {
     return () => window.clearTimeout(timer);
   }, [now, wait]);
   const done = questions !== null && answered >= questions.length;
-  const passed = done && trialPassed(score, activeStrict);
-  const correct = TRIAL_SKILLS.reduce((n, s) => n + score[s].correct, 0);
+  const passed = mode === 'trial'
+    ? done && trialPassed(score, activeStrict)
+    : mode === 'retake' && activeRetake !== null && done
+      ? applyRetakeScore(activeRetake, score[activeRetake.weakSkill].correct, score[activeRetake.weakSkill].total).passed
+      : false;
+  const correct = mode === 'trial'
+    ? TRIAL_SKILLS.reduce((n, s) => n + score[s].correct, 0)
+    : activeRetake
+      ? score[activeRetake.weakSkill].correct
+      : 0;
+  const displayScore = mode === 'retake' && activeRetake
+    ? applyRetakeScore(activeRetake, score[activeRetake.weakSkill].correct, score[activeRetake.weakSkill].total).score
+    : score;
+  const displayTotal = TRIAL_SKILLS.reduce((n, s) => n + displayScore[s].correct, 0);
 
   const start = () => {
     if (!eligible) return;
@@ -66,12 +94,60 @@ export default function GateTrialModal() {
       return;
     }
     setIncomplete(false);
+    setRetakeError(null);
     if (strict && !useSaveStore.getState().recordStrictTrial(regionIdx, at)) return;
+    setMode('trial');
+    setActiveRetake(null);
     setAttemptStrict(strict);
     setQuestions(batch);
     setScore(emptyTrialScore());
     setAnswered(0);
     setHasFallback(false);
+    setRound(r => r + 1);
+  };
+
+  const startPractice = () => {
+    const rec = useSaveStore.getState().trialRetakes[regionIdx];
+    const at = Date.now();
+    setNow(at);
+    if (!rec || !retakeAvailable(rec, at) || rec.status !== 'eligible') return;
+    const batch = retakeQuestions(regionIdx, rec.weakSkill, rec.excludedKeys, TRIAL_RETAKE_PRACTICE);
+    if (!completeRetakeSet(batch, rec.weakSkill, TRIAL_RETAKE_PRACTICE, rec.excludedKeys)) {
+      setRetakeError('這一項的全新練習題目不足，請直接重考完整試煉。');
+      return;
+    }
+    setRetakeError(null);
+    setMode('practice');
+    setActiveRetake(rec);
+    setAttemptStrict(false);
+    setQuestions(batch);
+    setScore(emptyTrialScore());
+    setAnswered(0);
+    setHasFallback(false);
+    setRound(r => r + 1);
+  };
+
+  const startRetake = () => {
+    const rec = useSaveStore.getState().trialRetakes[regionIdx];
+    const at = Date.now();
+    setNow(at);
+    if (!rec || !retakeAvailable(rec, at) || rec.status !== 'practiced') return;
+    const batch = retakeQuestions(regionIdx, rec.weakSkill, rec.excludedKeys, TRIAL_PASS.perSkill);
+    if (!completeRetakeSet(batch, rec.weakSkill, TRIAL_PASS.perSkill, rec.excludedKeys)) {
+      setRetakeError('這一項的全新補考題目不足，請直接重考完整試煉（補考資格未消耗）。');
+      return;
+    }
+    // 原子消耗資格後才開考：關閉或重載不可洗題重抽
+    const consumed = useSaveStore.getState().consumeTrialRetake(regionIdx, at);
+    if (!consumed) return;
+    setRetakeError(null);
+    setMode('retake');
+    setActiveRetake(consumed);
+    setAttemptStrict(false);
+    setQuestions(batch);
+    setScore(emptyTrialScore());
+    setAnswered(0);
+    setHasFallback(!consumed.speakingVerified);
     setRound(r => r + 1);
   };
 
@@ -82,8 +158,33 @@ export default function GateTrialModal() {
     const s = { ...score, [skill]: { correct: score[skill].correct + (ok ? 1 : 0), total: score[skill].total + 1 } };
     setScore(s);
     setAnswered(answered + 1);
-    if (answered + 1 >= questions.length && trialPassed(s, activeStrict)) {
+    if (answered + 1 < questions.length) return;
+
+    if (mode === 'practice' && activeRetake) {
+      useSaveStore.getState().markRetakePracticed(regionIdx, questions.map(knowledgeKey));
+      return;
+    }
+
+    if (mode === 'retake' && activeRetake) {
+      const outcome = applyRetakeScore(activeRetake, s[activeRetake.weakSkill].correct, s[activeRetake.weakSkill].total);
+      if (outcome.passed) {
+        const verifiedSpeaking = activeRetake.speakingVerified && !hasFallback && !viaSpelling;
+        useSaveStore.getState().clearTrialRetake(regionIdx);
+        skipRegions(regionIdx + 1);
+        useSaveStore.getState().verifyPlacement(regionIdx, verifiedSpeaking);
+        celebrate({
+          icon: '🗿',
+          title: '單項補考通過！',
+          sub: `守門人讓開了道路${verifiedSpeaking ? '' : '（口說未驗證）'}${next ? `，「${next.name}」已解鎖` : ''}`,
+          color: '#ffcd4b',
+        });
+      }
+      return;
+    }
+
+    if (trialPassed(s, activeStrict)) {
       const verifiedSpeaking = !hasFallback && !viaSpelling;
+      useSaveStore.getState().clearTrialRetake(regionIdx);
       skipRegions(regionIdx + 1);
       useSaveStore.getState().verifyPlacement(regionIdx, verifiedSpeaking);
       celebrate({
@@ -92,6 +193,20 @@ export default function GateTrialModal() {
         sub: `守門人讓開了道路${verifiedSpeaking ? '' : '（口說未驗證）'}${next ? `，「${next.name}」已解鎖` : ''}`,
         color: '#ffcd4b',
       });
+    } else if (!activeStrict) {
+      const weakSkill = eligibleRetakeSkill(s, false);
+      if (weakSkill) {
+        const at = Date.now();
+        useSaveStore.getState().saveTrialRetake(regionIdx, {
+          score: s,
+          weakSkill,
+          excludedKeys: [...new Set(questions.map(knowledgeKey))],
+          speakingVerified: !hasFallback && !viaSpelling,
+          createdAt: at,
+          expiresAt: at + 86_400_000,
+          status: 'eligible',
+        });
+      }
     }
   };
 
@@ -115,21 +230,52 @@ export default function GateTrialModal() {
           {wait > 0 && <p>高標準試煉每 24 小時最多挑戰 {STRICT_TRIALS_PER_DAY} 次，約 <b>{Math.ceil(wait / 3600000)}</b> 小時後可以再來；完成封印後就沒有這個限制，標準也比較低。</p>}
           {!beaten && !canChallengeGate(regionIdx, level) && <p>主角達到 <b>Lv {GATE_LEVEL[regionIdx]}</b> 才能跳級挑戰（目前 Lv {level}）；或打倒這一區的魔王後再來。</p>}
           {incomplete && <p role="alert">這一區目前無法湊齊四種能力的試煉題目，請稍後再試；這次沒有扣除挑戰次數。</p>}
+          {canRetake && retakeRec && (
+            <div className="codex-empty-tip" style={{ marginBottom: 10 }}>
+              <b>🎯 單項補考資格保留中：</b>僅 <b>{SKILL_LABEL[retakeRec.weakSkill]}</b> 尚未達標（其餘三項與總分已達標）。
+              <span className="muted"> 先完成 {TRIAL_RETAKE_PRACTICE} 題無損練習，再以全新 {TRIAL_PASS.perSkill} 題整組替換該項成績（每 24 小時限一次）。</span>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 8 }}>
+                {retakeRec.status === 'eligible'
+                  ? <button className="btn btn-small btn-primary" onMouseDown={keepFocus} onClick={startPractice}>🎯 步驟 1：練習 {TRIAL_RETAKE_PRACTICE} 題</button>
+                  : <button className="btn btn-small btn-primary" onMouseDown={keepFocus} onClick={startRetake}>🎯 步驟 2：開始單項補考（{TRIAL_PASS.perSkill} 題）</button>}
+              </div>
+            </div>
+          )}
+          {retakeError && <p role="alert">{retakeError}</p>}
           <div className="tutorial-actions">
             <button className="btn btn-ghost" onMouseDown={keepFocus} onClick={closeModal}>先不要</button>
             <button className="btn btn-primary" onMouseDown={keepFocus} onClick={start} disabled={!allowed}>開始試煉</button>
           </div>
         </>
       ) : !done ? (
-        <QuizRunner key={round} questions={questions} label={i => `第 ${i + 1} / ${questions.length} 題・答對 ${correct}`} onAnswer={onAnswer} />
+        <QuizRunner
+          key={round}
+          questions={questions}
+          label={i => mode === 'practice'
+            ? `弱項練習 ${i + 1} / ${questions.length}`
+            : mode === 'retake'
+              ? `單項補考 ${i + 1} / ${questions.length}・答對 ${correct}`
+              : `第 ${i + 1} / ${questions.length} 題・答對 ${correct}`}
+          onAnswer={onAnswer}
+        />
+      ) : mode === 'practice' && activeRetake ? (
+        <>
+          <p className="result-title">🎯 弱項練習完成（{score[activeRetake.weakSkill].correct} / {questions.length}）</p>
+          <p>這 {questions.length} 題練習不計入補考成績，題目也不會重複出現在補考中。準備好就開始 <b>{SKILL_LABEL[activeRetake.weakSkill]}</b> 單項補考（{TRIAL_PASS.perSkill} 題須至少答對 {TRIAL_PASS.each} 題，且總分 ≥ {TRIAL_PASS.total}）。</p>
+          {retakeError && <p role="alert">{retakeError}</p>}
+          <div className="tutorial-actions">
+            <button className="btn btn-ghost" onMouseDown={keepFocus} onClick={() => { setQuestions(null); setMode('trial'); }}>稍後再補考</button>
+            <button className="btn btn-primary" onMouseDown={keepFocus} onClick={startRetake}>開始單項補考（{TRIAL_PASS.perSkill} 題）</button>
+          </div>
+        </>
       ) : (
         <>
-          <p className="result-title">{passed ? '🗿 試煉通過！' : '試煉未通過'}</p>
-          <p>答對 <b>{correct}</b> / {questions.length} 題（需要 {rule.total} 題、每種至少 {rule.each} 題）</p>
+          <p className="result-title">{passed ? (mode === 'retake' ? '🗿 補考通過！' : '🗿 試煉通過！') : (mode === 'retake' ? '補考未通過' : '試煉未通過')}</p>
+          <p>答對 <b>{displayTotal}</b> / {TRIAL_SKILLS.length * rule.perSkill} 題（需要 {rule.total} 題、每種至少 {rule.each} 題）</p>
           <ul className="trial-skills">
             {TRIAL_SKILLS.map(s => (
-              <li key={s} className={score[s].total === rule.perSkill && score[s].correct >= rule.each ? 'met' : ''}>
-                {SKILL_LABEL[s]} {score[s].correct} / {score[s].total}
+              <li key={s} className={displayScore[s].total === rule.perSkill && displayScore[s].correct >= rule.each ? 'met' : ''}>
+                {SKILL_LABEL[s]} {displayScore[s].correct} / {displayScore[s].total}
               </li>
             ))}
           </ul>
@@ -138,12 +284,17 @@ export default function GateTrialModal() {
           {!passed && (
             <div className="codex-empty-tip" style={{ marginBottom: 10 }}>
               <b>弱項診斷：</b>
-              {TRIAL_SKILLS.filter(s => score[s].correct < rule.each).length > 0
-                ? TRIAL_SKILLS.filter(s => score[s].correct < rule.each)
-                    .map(s => `${SKILL_LABEL[s]} 差 ${rule.each - score[s].correct} 題達標`)
+              {TRIAL_SKILLS.filter(s => displayScore[s].correct < rule.each).length > 0
+                ? TRIAL_SKILLS.filter(s => displayScore[s].correct < rule.each)
+                    .map(s => `${SKILL_LABEL[s]} 差 ${rule.each - displayScore[s].correct} 題達標`)
                     .join('、')
-                : `四項皆達最低標，但總分差 ${rule.total - correct} 題（建議優先補強分數最低的能力）`}
+                : `四項皆達最低標，但總分差 ${rule.total - displayTotal} 題（建議優先補強分數最低的能力）`}
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 8 }}>
+                {mode === 'trial' && canRetake && retakeRec?.status === 'eligible' && (
+                  <button className="btn btn-small btn-primary" onMouseDown={keepFocus} onClick={startPractice}>
+                    🎯 弱項練習→單項補考（{SKILL_LABEL[retakeRec.weakSkill]}）
+                  </button>
+                )}
                 <button className="btn btn-small btn-ghost" onMouseDown={keepFocus} onClick={() => { closeModal(); openModal('review'); }}>
                   📚 去複習錯題
                 </button>
@@ -151,6 +302,7 @@ export default function GateTrialModal() {
                   ⚔️ 去特訓弱項（領域魔王）
                 </button>
               </div>
+              {retakeError && <p role="alert" style={{ marginTop: 6 }}>{retakeError}</p>}
             </div>
           )}
           <div className="tutorial-actions">

@@ -287,10 +287,20 @@ export function gradeMaterial(item: OwnedEquip, all: OwnedEquip[], equippedUids:
     .sort((a, b) => gradeOf(a) - gradeOf(b) || a.plus - b.plus)[0];
 }
 
-// 素材件強化過的礦石，退還 65%
+// 素材補給包：到達龍晶區後於冒險工坊每週限購 2 包，提供後期魔核／龍晶／屬性結晶穩定金幣出口
+export const MATERIAL_PACK = {
+  gold: 12000,
+  core: 6,
+  dragon: 3,
+  crystalOwn: 6,
+  weeklyLimit: 2,
+  unlockRegion: DRAGON_REGION,
+} as const;
+
+// 素材件強化過的礦石，依最低合法投入（神聖鍛造半價）退還 65%，避免半價強化→拆解／出售套利
 export function gradeRefund(material: OwnedEquip): number {
   let ore = 0;
-  for (let p = 0; p < material.plus; p++) ore += enhanceCost({ ...material, plus: p }).ore;
+  for (let p = 0; p < material.plus; p++) ore += holyEnhanceCost({ ...material, plus: p }).ore;
   return Math.floor(ore * SELL_RATE);
 }
 
@@ -305,7 +315,7 @@ export function displayName(def: EquipDef, cls: ClassId): string {
 }
 
 // ---------- 賣出 ----------
-// 沒有裝備在身上的裝備可以賣掉，退還打造與強化時投入的 65%（金幣與素材都退）
+// 沒有裝備在身上的裝備可以賣掉，退還打造與強化（統一依神聖半價成本防套利）投入的 65%
 export const SELL_RATE = 0.65;
 
 export function sellValue(item: OwnedEquip, element: Element): { gold: number; materials: Record<string, number> } {
@@ -316,7 +326,7 @@ export function sellValue(item: OwnedEquip, element: Element): { gold: number; m
   let gold = def.cost.gold * copies;
   const materials = Object.fromEntries(Object.entries(resolveCost(def, element)).map(([k, v]) => [k, v * copies]));
   for (let p = 0; p < item.plus; p++) {
-    const c = enhanceCost({ ...item, plus: p });
+    const c = holyEnhanceCost({ ...item, plus: p });
     gold += c.gold;
     materials.ore = (materials.ore ?? 0) + c.ore;
   }

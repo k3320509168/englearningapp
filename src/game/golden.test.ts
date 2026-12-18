@@ -120,7 +120,7 @@ describe('golden road', () => {
     // 平衡檢查：完美通關不該需要太多題
     expect(answers).toBeLessThan(150);
     expect([...verifiedReadingTiers]).toEqual([7, 8]);
-    const tickets = initialSave.tickets + GOLDEN_CLEAR_TICKETS;
+    const tickets = initialSave.tickets + GOLDEN_CLEAR_TICKETS + 4; // 4 個里程碑（第 5/15/25/35 關）各 +1 券
     expect(useSaveStore.getState().tickets).toBe(tickets);
 
     st().startGoldenRoad();

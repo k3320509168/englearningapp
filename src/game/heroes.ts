@@ -492,6 +492,31 @@ export const STAR_BONUS = 0.08;
 export const STAR_GOLD = (stars: number) => 500 * (stars + 1);
 export const TIER_UP_GOLD: Record<Rarity, number> = { N: 200, R: 400, SR: 800, SSR: 1500, UR: 0 };
 
+// 溢出碎片兌換願望碎片（不砍英雄券；僅限扣除該英雄剩餘升星與晉升需求後的餘額）
+export const SHARD_EXCHANGE_COST: Record<Rarity, number> = { N: 20, R: 16, SR: 10, SSR: 5, UR: 0 };
+export const SHARD_EXCHANGE_GOLD = 100;
+export const SHARD_EXCHANGE_WEEKLY_MAX = 30;
+
+export function reservedShards(id: HeroId, stars: number, tier: number): number {
+  const def = HEROES.find(h => h.id === id);
+  if (!def || tier >= 1) return 0;
+  const safeStars = Number.isInteger(stars) ? Math.min(MAX_STARS, Math.max(0, stars)) : 0;
+  if (def.rarity === 'SSR') {
+    const starNeed = STAR_COSTS.slice(safeStars).reduce((sum, n) => sum + n, 0);
+    return starNeed + TIER_UP_SHARDS.SSR;
+  }
+  return TIER_UP_SHARDS[def.rarity];
+}
+
+export function exchangeableWishShards(id: HeroId, owned: boolean, heroShards: number, stars: number, tier: number): number {
+  const def = HEROES.find(h => h.id === id);
+  if (!def || !owned) return 0;
+  const rate = SHARD_EXCHANGE_COST[def.rarity];
+  if (rate <= 0 || !Number.isFinite(heroShards) || heroShards <= 0) return 0;
+  const excess = Math.max(0, Math.floor(heroShards) - reservedShards(id, stars, tier));
+  return Math.floor(excess / rate);
+}
+
 export interface SummonCounter {
   sinceSsr: number; // 距離上次 SSR 已經抽了幾次
   spark: number;    // 累積點數

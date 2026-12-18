@@ -9,8 +9,11 @@ import { LEVELS, addBank } from '../src/game/QuestionData';
 import { addBankVocab } from '../src/game/vocab';
 import { BANK_COUNT, bankFile, bankVocabFile } from '../src/game/questions/bank';
 import { codexItems, type CodexItem } from '../src/game/codex';
-import { DRAGON_REGION, EQUIPMENT, RARITY_ORDER, REGION_BOSS_CORE, REGION_BOSS_DRAGON, REGION_BOSS_ORE, enhanceChance, enhanceCost, holyEnhanceCost, type EquipDef, type OwnedEquip } from '../src/game/equipment';
+import { DRAGON_REGION, EQUIPMENT, MAX_GRADE, RARITY_ORDER, REGION_BOSS_CORE, REGION_BOSS_DRAGON, REGION_BOSS_ORE, enhanceChance, enhanceCost, gradeRefund, holyEnhanceCost, maxPlus, resolveCost, sellValue, type EquipDef, type OwnedEquip } from '../src/game/equipment';
 import { REGION_GOLD } from '../src/game/progression';
+import { GOLDEN_MAX_MILESTONE_TICKETS, GOLDEN_MILESTONES, GOLDEN_STAGE_COUNT, claimableGoldenMilestones } from '../src/game/golden';
+import { SHARD_EXCHANGE_COST, SHARD_EXCHANGE_WEEKLY_MAX, TIER_UP_SHARDS, exchangeableWishShards, reservedShards } from '../src/game/heroes';
+import { STABLE_GAP, TRIAL_PASS, TRIAL_RETAKE_WINDOW_MS, TRIAL_STRICT, applyRetakeScore, canIssueRetake, eligibleRetakeSkill, isStable, retakeAvailable, sanitizeKnowledgeRecord, trialPassed, type TrialRetakeRecord } from '../src/game/knowledge';
 
 const CONFLICT_LINE_RE = /^(?:<{7}\s|={7}\r?$|>{7}\s)/;
 const SCAN_EXTS = new Set(['.ts', '.tsx', '.js', '.mjs', '.cjs', '.json', '.css', '.html', '.md']);
@@ -2096,6 +2099,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   errors.push(...checkCodexCleanliness(loadAllCodexItems(root)));
   errors.push(...checkEquipmentProgression(EQUIPMENT, DRAGON_REGION));
   errors.push(...checkEconomyProgression({ regionGold: REGION_GOLD, bossOre: REGION_BOSS_ORE, bossCore: REGION_BOSS_CORE, bossDragon: REGION_BOSS_DRAGON, dragonRegion: DRAGON_REGION }));
+  errors.push(...checkEquipmentRefunds(EQUIPMENT));
+  errors.push(...checkTrialRetake());
+  errors.push(...checkShardExchange());
+  errors.push(...checkSaveBoundaries());
+  errors.push(...checkGoldenMilestones());
   errors.push(
     ...checkSpeakingInvariants({
       questionSets: loadAllSpeakingSets(root),
@@ -2228,6 +2236,174 @@ export function checkEconomyProgression(input: {
     if (holy.gold > base.gold || holy.ore > base.ore || holy.gold > Math.ceil(base.gold * 0.6)) {
       errors.push(`economy: holyEnhanceCost(+${plus}) 未提供有效減價（holy=${holy.gold}/${holy.ore}, base=${base.gold}/${base.ore}）`);
     }
+  }
+  return errors;
+}
+
+export function checkEquipmentRefunds(equipment: readonly EquipDef[]): string[] {
+  const errors: string[] = [];
+  for (const def of equipment) {
+    for (let grade = 0; grade <= MAX_GRADE; grade++) {
+      const cap = maxPlus({ uid: 't', defId: def.id, plus: 0, grade });
+      const copies = 1 + grade;
+      let holyGold = 0;
+      let holyOre = 0;
+      for (let plus = 0; plus <= cap; plus++) {
+        const item: OwnedEquip = { uid: 't', defId: def.id, plus, grade };
+        const minGoldIn = def.cost.gold * copies + holyGold;
+        const baseMats = resolveCost(def, 'fire');
+        const minMatsIn: Record<string, number> = Object.fromEntries(Object.entries(baseMats).map(([k, v]) => [k, v * copies]));
+        minMatsIn.ore = (minMatsIn.ore ?? 0) + holyOre;
+
+        const sold = sellValue(item, 'fire');
+        if (sold.gold > minGoldIn) {
+          errors.push(`refund[${def.id} g${grade} +${plus}]: 賣出金幣 ${sold.gold} 超過最低合法投入 ${minGoldIn}（套利漏洞）`);
+        }
+        for (const [k, v] of Object.entries(sold.materials)) {
+          if (v > (minMatsIn[k] ?? 0)) {
+            errors.push(`refund[${def.id} g${grade} +${plus}]: 賣出素材 ${k}=${v} 超過最低合法投入 ${minMatsIn[k] ?? 0}（套利漏洞）`);
+          }
+        }
+        const gRef = gradeRefund(item);
+        if (gRef > holyOre) {
+          errors.push(`refund[${def.id} g${grade} +${plus}]: 升階退礦 ${gRef} 超過神聖最低礦石投入 ${holyOre}`);
+        }
+        const step = holyEnhanceCost(item);
+        holyGold += step.gold;
+        holyOre += step.ore;
+      }
+    }
+  }
+  return errors;
+}
+
+export function checkTrialRetake(): string[] {
+  const errors: string[] = [];
+  if (TRIAL_PASS.total !== 18 || TRIAL_PASS.each !== 4 || TRIAL_PASS.perSkill !== 6) {
+    errors.push(`trialRetake: 普通試煉標準不可更動（目前 ${TRIAL_PASS.total}/${TRIAL_PASS.each}/${TRIAL_PASS.perSkill}）`);
+  }
+  if (TRIAL_STRICT.total !== 36 || TRIAL_STRICT.each !== 8 || TRIAL_STRICT.perSkill !== 10) {
+    errors.push(`trialRetake: 高標準試煉標準不可更動（目前 ${TRIAL_STRICT.total}/${TRIAL_STRICT.each}/${TRIAL_STRICT.perSkill}）`);
+  }
+  const oneWeak = { listening: { correct: 3, total: 6 }, reading: { correct: 5, total: 6 }, speaking: { correct: 5, total: 6 }, writing: { correct: 5, total: 6 } };
+  if (eligibleRetakeSkill(oneWeak, false) !== 'listening') {
+    errors.push('trialRetake: 總分 18 且恰一項 3/6 應允許該項補考');
+  }
+  if (eligibleRetakeSkill(oneWeak, true) !== null) {
+    errors.push('trialRetake: 高標準試煉不可開放單項補考');
+  }
+  const tooLow = { listening: { correct: 1, total: 6 }, reading: { correct: 6, total: 6 }, speaking: { correct: 6, total: 6 }, writing: { correct: 5, total: 6 } };
+  if (eligibleRetakeSkill(tooLow, false) !== null) {
+    errors.push('trialRetake: 弱項 1/6 不可開放單項補考');
+  }
+  const twoWeak = { listening: { correct: 3, total: 6 }, reading: { correct: 3, total: 6 }, speaking: { correct: 6, total: 6 }, writing: { correct: 6, total: 6 } };
+  if (eligibleRetakeSkill(twoWeak, false) !== null) {
+    errors.push('trialRetake: 兩項未達標不可開放單項補考');
+  }
+  const rec: TrialRetakeRecord = {
+    score: oneWeak, weakSkill: 'listening', excludedKeys: ['k1'], speakingVerified: false, createdAt: 0, expiresAt: 1000, status: 'practiced',
+  };
+  const failReplace = applyRetakeScore(rec, 3, 6);
+  const passReplace = applyRetakeScore(rec, 4, 6);
+  if (failReplace.passed || !passReplace.passed || passReplace.score.reading.correct !== 5) {
+    errors.push('trialRetake: 替換弱項分數後未正確重算 trialPassed');
+  }
+  if (trialPassed(oneWeak, false)) {
+    errors.push('trialRetake: 原弱項未達標分數不可通過試煉');
+  }
+  if (retakeAvailable({ ...rec, status: 'consumed' }, 100) || retakeAvailable(rec, 1000)) {
+    errors.push('trialRetake: 已消耗或已過期資格不可再使用');
+  }
+  const usedLate: TrialRetakeRecord = { ...rec, status: 'consumed', createdAt: 0, expiresAt: TRIAL_RETAKE_WINDOW_MS, usedAt: TRIAL_RETAKE_WINDOW_MS - 3600_000 };
+  if (canIssueRetake(usedLate, TRIAL_RETAKE_WINDOW_MS + 60_000)) {
+    errors.push('trialRetake: 補考冷卻必須自 usedAt 起算完整 24 小時（不可自 createdAt 起算）');
+  }
+  if (!canIssueRetake(usedLate, usedLate.usedAt! + TRIAL_RETAKE_WINDOW_MS)) {
+    errors.push('trialRetake: 距離 usedAt 滿 24 小時後應允許重新取得補考資格');
+  }
+  return errors;
+}
+
+export function checkShardExchange(): string[] {
+  const errors: string[] = [];
+  if (SHARD_EXCHANGE_WEEKLY_MAX !== 30) {
+    errors.push(`shardExchange: 週上限應維持 30（目前 ${SHARD_EXCHANGE_WEEKLY_MAX}）`);
+  }
+  if (!(SHARD_EXCHANGE_COST.N >= SHARD_EXCHANGE_COST.R && SHARD_EXCHANGE_COST.R >= SHARD_EXCHANGE_COST.SR && SHARD_EXCHANGE_COST.SR >= SHARD_EXCHANGE_COST.SSR && SHARD_EXCHANGE_COST.SSR > 0)) {
+    errors.push('shardExchange: 原生稀有度兌換率必須 N >= R >= SR >= SSR > 0');
+  }
+  if (reservedShards('phoenix', 0, 0) !== 240 + TIER_UP_SHARDS.SSR) {
+    errors.push(`shardExchange: 未升星未晉升 SSR 應保留 390 片（目前 ${reservedShards('phoenix', 0, 0)}）`);
+  }
+  if (reservedShards('phoenix', 4, 0) !== TIER_UP_SHARDS.SSR) {
+    errors.push(`shardExchange: 4★ 未晉升 SSR 應保留 ${TIER_UP_SHARDS.SSR} 片`);
+  }
+  if (exchangeableWishShards('phoenix', true, 390, 0, 0) !== 0) {
+    errors.push('shardExchange: 剛好等於保留量的 SSR 不可兌換溢出碎片');
+  }
+  if (exchangeableWishShards('phoenix', true, 400, 0, 0) !== 2) {
+    errors.push('shardExchange: 超出保留量 10 片的 SSR 應可換 2 枚願望碎片');
+  }
+  if (exchangeableWishShards('phoenix', true, Number.NaN, 0, 0) !== 0 || exchangeableWishShards('phoenix', true, -50, 0, 0) !== 0) {
+    errors.push('shardExchange: NaN 或負數碎片不可兌換');
+  }
+  return errors;
+}
+
+export function checkSaveBoundaries(): string[] {
+  const errors: string[] = [];
+  if (isStable({ wins: [1, 1, 1], dueAt: 0 }, 'w:apple')) {
+    errors.push('saveBoundaries: 同日重複時間戳不可判定為跨日穩定');
+  }
+  const spaced = [0, STABLE_GAP, STABLE_GAP * 2];
+  if (!isStable({ wins: spaced, dueAt: 0 }, 'w:apple')) {
+    errors.push('saveBoundaries: 合法間隔 3 次的單字應判定為穩定');
+  }
+  if (isStable({ wins: spaced, dueAt: 0 }, 'g:be_verb')) {
+    errors.push('saveBoundaries: 缺少 2 題不同 items 的文法紀錄不可判定為穩定');
+  }
+  if (!isStable({ wins: spaced, dueAt: 0, items: ['q1', 'q2'] }, 'g:be_verb')) {
+    errors.push('saveBoundaries: 間隔合法且含 2 題不同 items 的文法紀錄應判定為穩定');
+  }
+  const cleaned = sanitizeKnowledgeRecord('g:be_verb', { wins: [100, 200, STABLE_GAP + 100], dueAt: Number.NaN });
+  if (cleaned.wins.length !== 2 || !Number.isFinite(cleaned.dueAt) || !Array.isArray(cleaned.items)) {
+    errors.push('saveBoundaries: sanitizeKnowledgeRecord 未正確清除同日偽紀錄與 NaN dueAt');
+  }
+  if (isStable({ wins: [-144000000, -72000000, 0], dueAt: 0 }, 'w:apple')) {
+    errors.push('saveBoundaries: 負數時間戳不可判定為跨日穩定');
+  }
+  const negClean = sanitizeKnowledgeRecord('w:apple', { wins: [-144000000, 10.5, STABLE_GAP + 100], dueAt: -1.5 });
+  if (negClean.wins.length !== 1 || negClean.wins[0] !== STABLE_GAP + 100 || negClean.dueAt !== 0) {
+    errors.push('saveBoundaries: sanitizeKnowledgeRecord 必須清除負數與小數時間戳及 dueAt');
+  }
+  return errors;
+}
+
+export function checkGoldenMilestones(): string[] {
+  const errors: string[] = [];
+  if (GOLDEN_MAX_MILESTONE_TICKETS > 4) {
+    errors.push(`goldenMilestones: 新增里程碑總券數不可超過 4（目前 ${GOLDEN_MAX_MILESTONE_TICKETS}）`);
+  }
+  const expectedStages = [5, 15, 25, 35];
+  const actualStages = GOLDEN_MILESTONES.map(m => m.stage);
+  if (actualStages.length !== expectedStages.length || actualStages.some((st, i) => st !== expectedStages[i])) {
+    errors.push(`goldenMilestones: 里程碑關卡必須精確為 [${expectedStages.join(',')}]（目前 [${actualStages.join(',')}]）`);
+  }
+  let prev = 0;
+  for (const m of GOLDEN_MILESTONES) {
+    if (m.stage <= prev || m.stage >= GOLDEN_STAGE_COUNT) {
+      errors.push(`goldenMilestones: 里程碑關卡 ${m.stage} 必須嚴格遞增且小於 ${GOLDEN_STAGE_COUNT}`);
+    }
+    prev = m.stage;
+  }
+  if (claimableGoldenMilestones(4, []).length !== 0) {
+    errors.push('goldenMilestones: 第 4 關不可領取第 5 關里程碑');
+  }
+  if (claimableGoldenMilestones(15, []).length !== 2 || claimableGoldenMilestones(15, [5, 15]).length !== 0) {
+    errors.push('goldenMilestones: 跳過多里程碑或已領重複判定錯誤');
+  }
+  if (claimableGoldenMilestones(10, [5, 15]).length !== 0) {
+    errors.push('goldenMilestones: 紀錄倒退不可重領里程碑');
   }
   return errors;
 }

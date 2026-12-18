@@ -1705,7 +1705,7 @@ export const useBattleStore = create<BattleState>()((set, get) => {
         // 護盾：下一次答錯（或超時）不扣血，combo 也不會中斷
         set({ shield: true, comboGuard: true, event: nextEvent('guard') });
       } else {
-        if (s.assist) return;
+        if (s.mode === 'golden' || s.assist) return;
         const assist = buildAssist(s.question, random);
         const useful = assist.hiddenOptions.length > 0 || assist.revealed !== '' || assist.showWord;
         if (!useful || !save().consumeItem('hint')) return;

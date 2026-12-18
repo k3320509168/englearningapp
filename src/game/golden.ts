@@ -55,3 +55,18 @@ export function goldenMonsterHp(stageIdx: number, stage: Stage): number {
 export const GOLDEN_TITLE = '掌握古代咒語的超時空勇者';
 export const MAIN_TITLE = '語言守護者';
 export const GOLDEN_CLEAR_TICKETS = 10;
+
+// 黃金之路極限挑戰里程碑：保留一錯即死、不加存點；首達第 5/15/25/35 關發放徽章稱號與少量英雄券
+export const GOLDEN_MILESTONES: readonly { stage: number; tickets: number; badge: string }[] = [
+  { stage: 5, tickets: 1, badge: '黃金新星' },
+  { stage: 15, tickets: 1, badge: '黃金先鋒' },
+  { stage: 25, tickets: 1, badge: '黃金勇者' },
+  { stage: 35, tickets: 1, badge: '黃金傳奇' },
+];
+export const GOLDEN_MAX_MILESTONE_TICKETS = GOLDEN_MILESTONES.reduce((sum, m) => sum + m.tickets, 0);
+
+export function claimableGoldenMilestones(bestReached: number, claimed: readonly number[]) {
+  const safeBest = Number.isFinite(bestReached) ? Math.max(0, Math.floor(bestReached)) : 0;
+  const seen = new Set(claimed);
+  return GOLDEN_MILESTONES.filter(m => safeBest >= m.stage && !seen.has(m.stage));
+}

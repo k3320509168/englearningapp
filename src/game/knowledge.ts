@@ -43,9 +43,34 @@ export function knowledgeKey(q: Question): string {
   return word ? `w:${word.toLowerCase().replace(/\s+/g, ' ')}` : `q:${questionKey(q)}`;
 }
 
-export const isLearned = (r?: KnowledgeRecord) => !!r && r.wins.length > 0;
-// 文法要至少 2 道不同的題（避免只背熟同一題）
-export const isStable = (r?: KnowledgeRecord) => !!r && r.wins.length >= STABLE_WINS && (!r.items || new Set(r.items).size >= 2);
+export function validStableWins(wins: readonly number[]): number[] {
+  const kept: number[] = [];
+  for (const t of wins) {
+    if (!Number.isInteger(t) || t < 0) continue;
+    if (kept.length === 0 || t - kept[kept.length - 1] >= STABLE_GAP) {
+      kept.push(t);
+    }
+  }
+  return kept.slice(-MAX_WINS);
+}
+
+export function sanitizeKnowledgeRecord(key: string, r: KnowledgeRecord): KnowledgeRecord {
+  const wins = validStableWins(r.wins);
+  const dueAt = Number.isInteger(r.dueAt) && r.dueAt >= 0 ? r.dueAt : 0;
+  const items = Array.isArray(r.items)
+    ? [...new Set(r.items.filter(i => typeof i === 'string' && i.length > 0))].slice(-MAX_WINS)
+    : (key.startsWith('g:') ? [] : undefined);
+  return items !== undefined ? { wins, dueAt, items } : { wins, dueAt };
+}
+
+export const isLearned = (r?: KnowledgeRecord) => !!r && r.wins.some(t => Number.isInteger(t) && t >= 0);
+// 文法要至少 2 道不同的題（避免只背熟同一題）；跨日成功必須彼此間隔 >= STABLE_GAP
+export function isStable(r?: KnowledgeRecord, key?: string): boolean {
+  if (!r) return false;
+  if (validStableWins(r.wins).length < STABLE_WINS) return false;
+  const requiresTwoItems = key?.startsWith('g:') || r.items !== undefined;
+  return !requiresTwoItems || new Set(r.items ?? []).size >= 2;
+}
 
 // 作答後更新知識點；回傳 null 表示沒有變化。crossDay：這次是「跨日成功」（第 2 次以後算數的答對），給封印能量
 // item：文法題傳入這一題的 key，記錄成功來自哪些題
@@ -106,9 +131,10 @@ export interface GrammarProgress { id: string; items: number; learned: boolean; 
 export function regionGrammar(levelIdx: number, knowledge: Record<string, KnowledgeRecord>): GrammarProgress[] {
   const index = regionIndex(levelIdx);
   return (GRAMMAR_TAGS[levelIdx] ?? []).filter(t => t.core).map(t => {
-    const r = knowledge[`g:${t.id}`];
-    const items = index.get(`g:${t.id}`)?.length ?? 0;
-    return { id: t.id, items, learned: isLearned(r), stable: isStable(r), counted: items >= MIN_GRAMMAR_ITEMS };
+    const key = `g:${t.id}`;
+    const r = knowledge[key];
+    const items = index.get(key)?.length ?? 0;
+    return { id: t.id, items, learned: isLearned(r), stable: isStable(r, key), counted: items >= MIN_GRAMMAR_ITEMS };
   });
 }
 
@@ -132,12 +158,12 @@ export function regionMastery(levelIdx: number, knowledge: Record<string, Knowle
   let pool = 0, learned = 0, stable = 0, due = 0;
   for (const k of index.keys()) {
     const r = knowledge[k];
-    if (k.startsWith('g:') && isLearned(r) && !isStable(r) && r.dueAt <= now) due++;
+    if (k.startsWith('g:') && isLearned(r) && !isStable(r, k) && r.dueAt <= now) due++;
     if (!k.startsWith('w:')) continue;
     pool++;
     if (!isLearned(r)) continue;
     learned++;
-    if (isStable(r)) stable++;
+    if (isStable(r, k)) stable++;
     else if (r.dueAt <= now) due++;
   }
   const { learn, stable: stableTarget } = sealTargets(levelIdx, pool);
@@ -230,4 +256,104 @@ export function trialPassed(score: TrialScore, strict: boolean): boolean {
   })) return false;
   return TRIAL_SKILLS.reduce((sum, skill) => sum + score[skill].correct, 0) >= rule.total
     && TRIAL_SKILLS.every(skill => score[skill].correct >= rule.each);
+}
+
+// ---------- 守門試煉：針對練習 → 單項補考 ----------
+// 僅限普通 24 題試煉：完整作答、總分 >= 18、恰有一項分數為 2/6 或 3/6、其餘皆 >= 4/6。
+// 先無損練習 3 題，再整組替換該項的 6 題（難度 1/2/3 各 2 題，排除原試卷與練習知識點）重新呼叫 trialPassed(next, false)。
+// 每區滾動 24 小時最多一次；進入補考前原子消耗資格，重載不可重抽。
+export const TRIAL_RETAKE_PRACTICE = 3;
+export const TRIAL_RETAKE_WINDOW_MS = DAY;
+
+export type TrialRetakeStatus = 'eligible' | 'practiced' | 'consumed';
+
+export interface TrialRetakeRecord {
+  score: TrialScore;
+  weakSkill: QuestionSkill;
+  excludedKeys: string[];
+  speakingVerified: boolean;
+  createdAt: number;
+  expiresAt: number;
+  status: TrialRetakeStatus;
+  usedAt?: number;
+}
+
+export function eligibleRetakeSkill(score: TrialScore, strict: boolean): QuestionSkill | null {
+  if (strict) return null;
+  if (!TRIAL_SKILLS.every(s => {
+    const it = score[s];
+    return it && it.total === TRIAL_PASS.perSkill
+      && Number.isInteger(it.correct) && it.correct >= 0 && it.correct <= it.total;
+  })) return null;
+  const total = TRIAL_SKILLS.reduce((sum, s) => sum + score[s].correct, 0);
+  if (total < TRIAL_PASS.total) return null;
+  const failing = TRIAL_SKILLS.filter(s => score[s].correct < TRIAL_PASS.each);
+  if (failing.length !== 1) return null;
+  const weak = failing[0];
+  return score[weak].correct >= 2 && score[weak].correct <= 3 ? weak : null;
+}
+
+export function canIssueRetake(prev: TrialRetakeRecord | undefined, at: number): boolean {
+  if (!prev) return true;
+  if (prev.status === 'consumed') {
+    const cooldownEnd = (prev.usedAt ?? prev.createdAt) + TRIAL_RETAKE_WINDOW_MS;
+    return at >= cooldownEnd;
+  }
+  return at >= prev.expiresAt;
+}
+
+export function retakeAvailable(rec: TrialRetakeRecord | undefined, now: number): boolean {
+  if (!rec) return false;
+  if (rec.status === 'consumed') return false;
+  return now < rec.expiresAt;
+}
+
+export function retakeQuestions(
+  levelIdx: number,
+  skill: QuestionSkill,
+  excludedKeys: readonly string[],
+  count: number,
+  rand: () => number = Math.random,
+): Question[] {
+  const excluded = new Set(excludedKeys);
+  const index = regionIndex(levelIdx);
+  const list = [...index.values()].flat().filter(q => questionSkill(q) === skill && !excluded.has(knowledgeKey(q)));
+  const tiers = ([1, 2, 3] as const).map(d => shuffleArray(list.filter(q => questionDifficulty(q) === d), rand));
+  const used = new Set<string>();
+  const out: Question[] = [];
+  while (out.length < count && tiers.some(t => t.length > 0)) {
+    for (const tier of tiers) {
+      if (out.length >= count) break;
+      while (tier.length > 0) {
+        const q = tier.shift()!;
+        const k = knowledgeKey(q);
+        if (used.has(k)) continue;
+        used.add(k);
+        out.push(q);
+        break;
+      }
+    }
+  }
+  return shuffleArray(out, rand);
+}
+
+export function completeRetakeSet(questions: readonly Question[], skill: QuestionSkill, count: number, excludedKeys: readonly string[]): boolean {
+  if (questions.length !== count) return false;
+  const excluded = new Set(excludedKeys);
+  const keys = new Set<string>();
+  for (const q of questions) {
+    if (questionSkill(q) !== skill) return false;
+    const k = knowledgeKey(q);
+    if (excluded.has(k) || keys.has(k)) return false;
+    keys.add(k);
+  }
+  return true;
+}
+
+export function applyRetakeScore(rec: TrialRetakeRecord, correct: number, total: number): { score: TrialScore; passed: boolean } {
+  const next: TrialScore = {
+    ...rec.score,
+    [rec.weakSkill]: { correct, total },
+  };
+  return { score: next, passed: trialPassed(next, false) };
 }

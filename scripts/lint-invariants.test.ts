@@ -13,14 +13,19 @@ import {
   checkDocsConsistency,
   checkEconomyProgression,
   checkEquipmentProgression,
+  checkEquipmentRefunds,
+  checkGoldenMilestones,
   checkIconOnlyButtonA11y,
   checkLayoutAndTouchCss,
   checkModalFocusContract,
   checkRadioA11y,
   checkRuntimeAndTestInvariants,
+  checkSaveBoundaries,
+  checkShardExchange,
   checkSpeakingInvariants,
   checkSwAndBuildInvariants,
   checkToolingInvariants,
+  checkTrialRetake,
   checkZeroPhaserUiLeak,
 } from './lint-invariants';
 
@@ -772,5 +777,13 @@ describe('lint-invariants', () => {
     expect(bad.some(e => e.includes('REGION_BOSS_DRAGON[0]'))).toBe(true);
     expect(bad.some(e => e.includes('REGION_BOSS_DRAGON[5]'))).toBe(true);
     expect(bad.some(e => e.includes('holyEnhanceCost'))).toBe(true);
+  });
+
+  it('guards equipment refunds, trial retake rules, shard exchange, save boundaries, and golden milestones', () => {
+    expect(checkEquipmentRefunds(EQUIPMENT)).toEqual([]);
+    expect(checkTrialRetake()).toEqual([]);
+    expect(checkShardExchange()).toEqual([]);
+    expect(checkSaveBoundaries()).toEqual([]);
+    expect(checkGoldenMilestones()).toEqual([]);
   });
 });

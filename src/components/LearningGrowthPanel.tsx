@@ -24,7 +24,7 @@ export default function LearningGrowthPanel() {
   const knowledgeList = Object.values(knowledge);
   const learnedCount = knowledgeList.filter(isLearned).length;
   const crossDayCount = knowledgeList.filter(record => record.wins.length >= 2).length;
-  const stableCount = knowledgeList.filter(isStable).length;
+  const stableCount = Object.entries(knowledge).filter(([k, r]) => isStable(r, k)).length;
   const { trackedObjectives, shiftedObjectives } = crossContextStats(codex);
   const openMet = openAssessments.filter(a => a.verdict === 'met').length;
   const openNotMet = openAssessments.filter(a => a.verdict === 'not_met').length;

@@ -3,7 +3,8 @@ import Modal from './Modal';
 import { TICKET_BUY_WEEKLY, useSaveStore } from '../store/saveStore';
 import { useUiStore } from '../store/uiStore';
 import { ITEMS, UPGRADES, upgradeCost } from '../game/progression';
-import { HEROES, TICKET_GOLD_PRICE } from '../game/heroes';
+import { HEROES, SHARD_EXCHANGE_COST, SHARD_EXCHANGE_GOLD, SHARD_EXCHANGE_WEEKLY_MAX, TICKET_GOLD_PRICE, exchangeableWishShards, heroDef, reservedShards } from '../game/heroes';
+import { MATERIAL_PACK } from '../game/equipment';
 import { classDef } from '../game/character';
 import {
   ALL_WEAPONS, WEAPON_MAX_LEVEL, WEAPON_TICKET_BUY_WEEKLY, WEAPON_TICKET_GOLD_PRICE, weaponUpgradeCost, weaponAtkMultiplier,
@@ -14,14 +15,32 @@ import { keepFocus } from './keepFocus';
 // 冒險工坊：整合永久升級、戰鬥道具與專武神兵強化（一般裝備鍛造在「成長」鍛造坊）
 export default function ShopModal() {
   const sv = useSaveStore();
-  const { gold, upgrades, items, tickets, weaponTickets, weekly, ticketBuys, weaponTicketBuys, buyUpgrade, buyItem, buyTicket, buyWeaponTicket, weapons, weaponShards, upgradeWeapon } = sv;
+  const {
+    gold, upgrades, items, tickets, weaponTickets, weekly, ticketBuys, weaponTicketBuys,
+    materialPackBuys, shardExchange, unlockedIndex, heroes, heroShards, heroStars, heroTier, wishShards,
+    buyUpgrade, buyItem, buyTicket, buyWeaponTicket, buyMaterialPack, exchangeHeroShards,
+    weapons, weaponShards, upgradeWeapon,
+  } = sv;
   const currentWeek = weekly?.week ?? '';
   const heroTicketBought = ticketBuys.week === currentWeek ? ticketBuys.count : 0;
   const weaponTicketBought = weaponTicketBuys?.week === currentWeek ? weaponTicketBuys.count : 0;
+  const materialPackBought = materialPackBuys?.week === currentWeek ? materialPackBuys.count : 0;
+  const shardExchanged = shardExchange?.week === currentWeek ? shardExchange.count : 0;
+  const shardRemain = Math.max(0, SHARD_EXCHANGE_WEEKLY_MAX - shardExchanged);
   const { closeModal, shopTab, openShop, openModal } = useUiStore();
   const [tab, setTab] = useState<'upgrades' | 'weapons'>(shopTab === 'weapons' ? 'weapons' : 'upgrades');
-  const [shopSubTab, setShopSubTab] = useState<'upgrades' | 'items' | 'tickets'>('upgrades');
+  const [shopSubTab, setShopSubTab] = useState<'upgrades' | 'items' | 'tickets' | 'shards'>('upgrades');
   const [weaponFilter, setWeaponFilter] = useState<'all' | 'protagonist' | 'hero'>('all');
+  const exchangeableHeroes = heroes
+    .map(id => {
+      const def = heroDef(id);
+      const own = heroShards[id] ?? 0;
+      const keep = reservedShards(id, heroStars[id] ?? 0, heroTier[id] ?? 0);
+      const canMake = exchangeableWishShards(id, true, own, heroStars[id] ?? 0, heroTier[id] ?? 0);
+      return { id, def, own, keep, canMake, rate: SHARD_EXCHANGE_COST[def.rarity] };
+    })
+    .filter(x => x.rate > 0 && x.canMake > 0)
+    .sort((a, b) => b.canMake - a.canMake);
 
   return (
     <Modal title="⚒️ 冒險工坊" onClose={closeModal} wide>
@@ -81,7 +100,14 @@ export default function ShopModal() {
               onMouseDown={keepFocus}
               onClick={() => { sfx.click(); setShopSubTab('tickets'); }}
             >
-              🎟️ 券類兌換
+              🎟️ 券類／補給
+            </button>
+            <button
+              className={`pill ${shopSubTab === 'shards' ? 'is-on' : ''}`}
+              onMouseDown={keepFocus}
+              onClick={() => { sfx.click(); setShopSubTab('shards'); }}
+            >
+              ✨ 碎片兌換
             </button>
           </div>
 
@@ -137,7 +163,7 @@ export default function ShopModal() {
                 </li>
               ))}
             </ul>
-          ) : (
+          ) : shopSubTab === 'tickets' ? (
             <ul className="shop-list">
               <li className="shop-item">
                 <span className="shop-icon" aria-hidden="true">🎫</span>
@@ -175,7 +201,84 @@ export default function ShopModal() {
                   {weaponTicketBought >= WEAPON_TICKET_BUY_WEEKLY ? '本週已售罄' : `🪙 ${WEAPON_TICKET_GOLD_PRICE}`}
                 </button>
               </li>
+              <li className="shop-item">
+                <span className="shop-icon" aria-hidden="true">📦</span>
+                <div className="shop-info">
+                  <b>素材補給包 <small className="muted">魔核×{MATERIAL_PACK.core}・龍晶×{MATERIAL_PACK.dragon}・屬性結晶×{MATERIAL_PACK.crystalOwn}</small></b>
+                  <span className="muted">
+                    {unlockedIndex < MATERIAL_PACK.unlockRegion
+                      ? `通過第 ${MATERIAL_PACK.unlockRegion} 區（解鎖龍晶區）後開放`
+                      : `後期鍛造穩定補給（本週已購 ${materialPackBought}/${MATERIAL_PACK.weeklyLimit}）`}
+                  </span>
+                </div>
+                <button
+                  className="btn btn-primary btn-small"
+                  onMouseDown={keepFocus}
+                  onClick={() => {
+                    if (buyMaterialPack()) sfx.coin();
+                    else sfx.cantAfford();
+                  }}
+                  disabled={unlockedIndex < MATERIAL_PACK.unlockRegion || gold < MATERIAL_PACK.gold || materialPackBought >= MATERIAL_PACK.weeklyLimit}
+                >
+                  {unlockedIndex < MATERIAL_PACK.unlockRegion
+                    ? '未解鎖'
+                    : materialPackBought >= MATERIAL_PACK.weeklyLimit
+                      ? '本週已售罄'
+                      : `🪙 ${MATERIAL_PACK.gold}`}
+                </button>
+              </li>
             </ul>
+          ) : (
+            <>
+              <p className="muted" style={{ margin: '0 0 8px' }}>
+                持有願望碎片 <b>✨ {wishShards}</b> ｜ 本週額度 <b>{shardExchanged} / {SHARD_EXCHANGE_WEEKLY_MAX}</b>（僅可使用扣除升星／晉升保留量後的溢出碎片；每換 1 枚需 🪙 {SHARD_EXCHANGE_GOLD}）。
+              </p>
+              {exchangeableHeroes.length === 0 ? (
+                <div className="codex-empty-tip">
+                  目前沒有可兌換的溢出英雄碎片。匯率：N {SHARD_EXCHANGE_COST.N}片 / R {SHARD_EXCHANGE_COST.R}片 / SR {SHARD_EXCHANGE_COST.SR}片 / SSR {SHARD_EXCHANGE_COST.SSR}片 → 願望碎片 ×1。
+                </div>
+              ) : (
+                <ul className="shop-list">
+                  {exchangeableHeroes.map(({ id, def, own, keep, canMake, rate }) => {
+                    const batch = Math.min(canMake, shardRemain, Math.floor(gold / SHARD_EXCHANGE_GOLD));
+                    return (
+                      <li key={id} className="shop-item">
+                        <span className="shop-icon" aria-hidden="true">✨</span>
+                        <div className="shop-info">
+                          <b>{def.meaning}（{def.id.toUpperCase()}）<small className="muted">{def.rarity} ・ 每 {rate} 片換 1</small></b>
+                          <span className="muted">持有 {own} 片（保留 {keep} 片），可換 {canMake} 枚願望碎片</span>
+                        </div>
+                        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                          <button
+                            className="btn btn-primary btn-small"
+                            onMouseDown={keepFocus}
+                            disabled={shardRemain < 1 || gold < SHARD_EXCHANGE_GOLD}
+                            onClick={() => {
+                              if (exchangeHeroShards(id, 1)) sfx.coin();
+                              else sfx.cantAfford();
+                            }}
+                          >
+                            換 1（🪙{SHARD_EXCHANGE_GOLD}）
+                          </button>
+                          {batch > 1 && (
+                            <button
+                              className="btn btn-ghost btn-small"
+                              onMouseDown={keepFocus}
+                              onClick={() => {
+                                if (exchangeHeroShards(id, batch)) sfx.coin();
+                                else sfx.cantAfford();
+                              }}
+                            >
+                              換 {batch}
+                            </button>
+                          )}
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </>
           )}
           <p className="muted shop-note">💡 打倒怪獸、通過 Boss 都能獲得金幣；就算體力耗盡，賺到的金幣也會保留。</p>
         </>

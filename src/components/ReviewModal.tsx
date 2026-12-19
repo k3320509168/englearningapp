@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Modal from './Modal';
 import { dueMistakes, SWEEP_DAILY_MAX, SWEEP_PER_STREAK, SWEEP_STREAK, useSaveStore } from '../store/saveStore';
 import { useUiStore } from '../store/uiStore';
@@ -7,6 +7,9 @@ import { answerLabel } from '../game/answerLabel';
 import { questionKey } from '../game/battle';
 import { revisedQuestion } from '../game/questionRevisions';
 import { continueJourney } from '../game/startLevel';
+import { memoryExpeditionQuestions, rescueRewardFor } from '../game/knowledge';
+import { loadBank } from '../game/questions/bank/loader';
+import { LEVELS } from '../game/QuestionData';
 import { useSpeak } from './useSpeak';
 import QuizRunner from './QuizRunner';
 import type { Question } from '../game/types';
@@ -41,8 +44,69 @@ export default function ReviewModal() {
   const [round, setRound] = useState(0);
   const [trainDone, setTrainDone] = useState(false);
   const [trainStats, setTrainStats] = useState({ answered: 0, correct: 0 });
+  // 每日記憶遠征（solC）：6 題跨技能連刷（閱讀→聽力→書寫→口說→聽力→閱讀），每日領獎上限 1 次
+  const [expedition, setExpedition] = useState<Question[] | null>(null);
+  const [expLoading, setExpLoading] = useState(false);
+  const [expRound, setExpRound] = useState(0);
+  const [expResult, setExpResult] = useState<{ ok: number; total: number; rewardText: string } | null>(null);
+  const expIdxRef = useRef(0);
+  const expOkRef = useRef(0);
+  const expReqRef = useRef(0);
+  const mountedRef = useRef(true);
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      expReqRef.current += 1;
+    };
+  }, []);
+
+  const expeditionClaimedToday = useSaveStore(s => {
+    const today = new Date().toDateString();
+    return s.expeditionRewards.day === today && s.expeditionRewards.keys.includes('memory-exp');
+  });
+
+  const startExpedition = async () => {
+    if (expLoading) return;
+    const reqId = ++expReqRef.current;
+    setExpLoading(true);
+    try {
+      const safeRegion = Math.max(0, Math.min(LEVELS.length - 1, useSaveStore.getState().unlockedIndex));
+      await loadBank(safeRegion);
+      if (!mountedRef.current || reqId !== expReqRef.current) return;
+      const qs = memoryExpeditionQuestions(safeRegion);
+      if (!qs.length) return;
+      expIdxRef.current = 0;
+      expOkRef.current = 0;
+      setExpRound(n => n + 1);
+      setExpResult(null);
+      setExpedition(qs);
+    } finally {
+      if (mountedRef.current && reqId === expReqRef.current) setExpLoading(false);
+    }
+  };
+
+  const onExpeditionAnswer = (correct: boolean) => {
+    if (correct) expOkRef.current += 1;
+    expIdxRef.current += 1;
+    if (!expedition || expIdxRef.current < expedition.length) return;
+    const ok = expOkRef.current;
+    const total = expedition.length;
+    const rw = rescueRewardFor(ok);
+    const granted = useSaveStore.getState().claimExpeditionReward('memory-exp', rw.gold, rw.ore);
+    setExpResult({
+      ok,
+      total,
+      rewardText: granted
+        ? `獲得今日遠征寶箱：🪙 ${rw.gold}、⛏️ 礦石×${rw.ore}！`
+        : '今天的遠征寶箱已領取，自由複習不限次！',
+    });
+    sfx.victory();
+  };
 
   const startTraining = () => {
+    expReqRef.current += 1;
+    setExpLoading(false);
     const currentTime = Date.now();
     const currentMistakes = useSaveStore.getState().mistakes;
     const currentDue = dueMistakes(currentMistakes, currentTime, 10);
@@ -79,6 +143,45 @@ export default function ReviewModal() {
       sfx.victory();
     }
   };
+
+  const closeExpedition = () => {
+    expReqRef.current += 1;
+    setExpLoading(false);
+    setExpedition(null);
+  };
+
+  if (expedition) {
+    return (
+      <Modal title="🧠 每日記憶遠征" onClose={closeModal}>
+        {!expResult ? (
+          <>
+            <p className="muted">6 題依序練習「閱讀 → 聽力 → 書寫 → 口說 → 聽力 → 閱讀」，每天可領 1 次寶箱（自由練習不限次；不改試煉與封印標準）。</p>
+            <QuizRunner key={`exp-${expRound}`} questions={expedition} label={i => `第 ${i + 1} / ${expedition.length} 題`} onAnswer={onExpeditionAnswer} lastLabel="開啟遠征寶箱" />
+            <div className="tutorial-actions">
+              <button className="btn btn-ghost" onMouseDown={keepFocus} onClick={closeExpedition}>返回今日複習</button>
+            </div>
+          </>
+        ) : (
+          <div className="tower-result-card">
+            <div className="tower-result-header is-victory">
+              <span className="tower-result-icon">🧠</span>
+              <h3>記憶遠征完成！</h3>
+              <p>本次作答：答對 {expResult.ok} / {expResult.total} 題</p>
+            </div>
+            <p className="muted" style={{ textAlign: 'center', margin: '8px 0' }}>{expResult.rewardText}</p>
+            <div className="tower-actions-row">
+              <button className="btn btn-primary" onMouseDown={keepFocus} disabled={expLoading} onClick={() => void startExpedition()}>
+                🔄 再練一輪（6 題）
+              </button>
+              <button className="btn btn-secondary" onMouseDown={keepFocus} onClick={closeExpedition}>
+                返回今日複習
+              </button>
+            </div>
+          </div>
+        )}
+      </Modal>
+    );
+  }
 
   if (training) {
     return (
@@ -123,11 +226,22 @@ export default function ReviewModal() {
       {/* 頂部極簡引導與錯題修煉場按鈕 */}
       <div className="review-header-row">
         <p className="review-lead">💡 到期錯題可在這裡或戰鬥中複習；依間隔安排跨日答對，才算掌握。</p>
-        {total > 0 && (
-          <button className="btn btn-secondary btn-small review-train-btn" onMouseDown={keepFocus} onClick={startTraining} title={`每連對 ${SWEEP_STREAK} 題最多得 ${SWEEP_PER_STREAK} 張掃蕩券，每天上限 ${SWEEP_DAILY_MAX} 張`}>
-            🥋 {due.length > 0 ? '進入修煉場' : '自由修煉錯題（最多 10 題）'}
+        <div className="review-header-actions">
+          <button
+            className="btn btn-primary btn-small review-train-btn"
+            onMouseDown={keepFocus}
+            disabled={expLoading}
+            onClick={() => void startExpedition()}
+            title="6 題跨技能連刷（閱讀→聽力→書寫→口說），每天可領 1 次寶箱"
+          >
+            {expLoading ? '載入中…' : expeditionClaimedToday ? '🧠 自由記憶遠征（6 題）' : '🧠 每日記憶遠征（領寶箱）'}
           </button>
-        )}
+          {total > 0 && (
+            <button className="btn btn-secondary btn-small review-train-btn" onMouseDown={keepFocus} disabled={expLoading} onClick={startTraining} title={`每連對 ${SWEEP_STREAK} 題最多得 ${SWEEP_PER_STREAK} 張掃蕩券，每天上限 ${SWEEP_DAILY_MAX} 張`}>
+              🥋 {due.length > 0 ? '進入修煉場' : '自由修煉錯題（最多 10 題）'}
+            </button>
+          )}
+        </div>
       </div>
 
       {due.length === 0 ? (

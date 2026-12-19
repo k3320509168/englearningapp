@@ -25,6 +25,7 @@ import { useUiStore } from '../store/uiStore';
 import { keepFocus } from './keepFocus';
 
 // 結算畫面：Boss 後（區段結算）、全區通關、體力耗盡時顯示
+let gentlePromptDismissed = false;
 
 export default function SummaryPanel() {
   const skillVoiceFallback = useBattleStore(s => s.skillVoiceFallback);
@@ -47,6 +48,9 @@ export default function SummaryPanel() {
   const unlockedNext = useSaveStore(s => s.unlockedIndex > levelIdx) || !needsSeal(levelIdx);
   const { nextStage, exitToMap, retryLevel } = useBattleStore.getState();
   const claimExpeditionReward = useSaveStore(s => s.claimExpeditionReward);
+  const gentlePace = useSaveStore(s => Boolean(s.settings.gentlePace));
+  const updateSettings = useSaveStore(s => s.updateSettings);
+  const [gentleHidden, setGentleHidden] = useState(gentlePromptDismissed);
   const [rescueQs, setRescueQs] = useState<Question[] | null>(null);
   const [rescueDone, setRescueDone] = useState<{ ok: number; total: number; rewardText: string } | null>(null);
   const rescueIdxRef = useRef(0);
@@ -223,6 +227,16 @@ export default function SummaryPanel() {
       )}
       {rescueDone && (
         <p className="rune-gain">🧭 弱點遠征完成：{rescueDone.ok}/{rescueDone.total}！{rescueDone.rewardText}</p>
+      )}
+      {phase === 'gameOver' && !golden && !skillDef && !prologue && !gentlePace && !gentleHidden && !rescueQs && (
+        <div className="first-summon" role="note" aria-label="寬容節奏模式建議">
+          <span aria-hidden>🐢</span>
+          <p>想多一點思考時間嗎？開啟寬容節奏，答題時間更充裕、敵人行動更慢，獎勵不變（可隨時在設定切回）。</p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+            <button className="btn btn-primary btn-small" onMouseDown={keepFocus} onClick={() => updateSettings({ gentlePace: true })}>開啟寬容節奏</button>
+            <button className="btn btn-ghost btn-small" onMouseDown={keepFocus} onClick={() => { gentlePromptDismissed = true; setGentleHidden(true); }}>暫不開啟</button>
+          </div>
+        </div>
       )}
 
       <div className="feedback-actions">

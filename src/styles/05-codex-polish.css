@@ -3,21 +3,43 @@
    ============================================================ */
 .review-header-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px 12px;
   margin-bottom: 12px;
   padding: 8px 12px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 8px;
 }
+.review-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
 .review-lead {
   margin: 0;
   font-size: 13px;
   color: var(--accent);
   line-height: 1.4;
-  flex: 1;
+  flex: 1 1 200px;
+}
+@media (max-width: 600px) {
+  .review-header-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .review-lead {
+    flex: none;
+  }
+  .review-header-actions {
+    width: 100%;
+  }
+  .review-header-actions .review-train-btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
 }
 .review-train-btn {
   display: inline-flex;

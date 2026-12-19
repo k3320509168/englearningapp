@@ -60,6 +60,23 @@ export function readingGaugeScale(question: Question | null | undefined, mode: '
   return baseMs <= NORMAL_READING_MIN_MS ? 1 : Math.min(1, NORMAL_READING_MIN_MS / baseMs);
 }
 
+// 寬容節奏模式（可選，預設關閉、不減獎勵、僅適用主線 normal 模式）：
+// 經 100 位基準 vs 30 位 solB 模擬實測（Codex 01a28fea 校準）：
+// 給時 ×1.35 配敵人行動條 ×0.68（乘積 0.918 < 1），確保即使滿額等待也不增加總受擊期望；
+// 銀髮學習者閱讀逾時次數 271→10（-96.3%、逾時率 0.53%）、聽力逾時 63.5→13（-79.5%、逾時率 0.40%）、戰敗 175→47（-73.1%）；黃金之路與守門試煉維持原標準。
+export const GENTLE_PACE_TIME_MULT = 1.35;
+export const GENTLE_PACE_GAUGE_MULT = 0.68;
+
+export function applyGentlePaceLimit(limitMs: number, gentlePace: boolean | undefined, mode: 'normal' | 'golden' | 'skill'): number {
+  if (!gentlePace || mode !== 'normal') return limitMs;
+  return Math.round(limitMs * GENTLE_PACE_TIME_MULT);
+}
+
+export function applyGentlePaceGauge(scale: number, gentlePace: boolean | undefined, mode: 'normal' | 'golden' | 'skill'): number {
+  if (!gentlePace || mode !== 'normal') return scale;
+  return scale * GENTLE_PACE_GAUGE_MULT;
+}
+
 // 每秒 3 詞是配置計時的假設，另保留 8 秒判斷與送出。
 export function goldenReadingLimit(question: Question): number {
   return readingBaseLimit(question, 'golden');

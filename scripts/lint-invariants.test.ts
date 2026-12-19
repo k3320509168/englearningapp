@@ -14,6 +14,7 @@ import {
   checkEconomyProgression,
   checkEquipmentProgression,
   checkEquipmentRefunds,
+  checkGentlePaceAndExpedition,
   checkGoldenMilestones,
   checkIconOnlyButtonA11y,
   checkLayoutAndTouchCss,
@@ -790,6 +791,14 @@ describe('lint-invariants', () => {
     expect(checkShardExchange()).toEqual([]);
     expect(checkSaveBoundaries()).toEqual([]);
     expect(checkGoldenMilestones()).toEqual([]);
+    const battleStoreTs = readFileSync('src/store/battleStore.ts', 'utf8');
+    const saveStoreTs = readFileSync('src/store/saveStore.ts', 'utf8');
+    expect(checkGentlePaceAndExpedition({ battleStoreTs, saveStoreTs })).toEqual([]);
+    const badWiring = checkGentlePaceAndExpedition({ battleStoreTs: '', saveStoreTs: 'expeditionRewards?.keys.slice(0, 128)' });
+    expect(badWiring.some(e => e.includes('applyGentlePaceLimit'))).toBe(true);
+    expect(badWiring.some(e => e.includes('截斷'))).toBe(true);
+    expect(badWiring.some(e => e.includes('partialize'))).toBe(true);
+    expect(badWiring.some(e => e.includes('gentlePace(saveStore.ts)'))).toBe(true);
     expect(checkReadingTimerInvariants()).toEqual([]);
     expect(checkSealRecommendation()).toEqual([]);
     expect(checkWeaponShardExchange()).toEqual([]);

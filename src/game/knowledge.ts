@@ -408,3 +408,69 @@ export function sealPracticeQuestions(
   }
   return out;
 }
+
+// 單機卡關救援與記憶遠征（經 Monte Carlo A/B/C 實測＋Codex 01a28fea 審查）：
+// - 弱點遠征：4 題弱項＋2 題同區跨技能情境題（絕不改寫 trialPassed / sealMet 旗標）
+// - 記憶遠征：6 題串起閱讀／聽力／書寫／口說跨情境複習
+// - 獎勵上限：單次金幣 <= 450、礦石 <= 1，且同卡點／每日遠征在 saveStore 鎖定每日最多領取一次，避免故意刷敗
+export const EXPEDITION_SIZE = 6;
+export const EXPEDITION_REWARD_GOLD_CAP = 450;
+export const EXPEDITION_REWARD_ORE_CAP = 1;
+
+export function rescueRewardFor(okCount: number): { gold: number; ore: number } {
+  const safeOk = Number.isFinite(okCount) ? Math.max(0, Math.min(EXPEDITION_SIZE, Math.floor(okCount))) : 0;
+  return {
+    gold: Math.min(EXPEDITION_REWARD_GOLD_CAP, 150 + safeOk * 35),
+    ore: Math.min(EXPEDITION_REWARD_ORE_CAP, 1),
+  };
+}
+
+export function weaknessExpeditionQuestions(
+  levelIdx: number,
+  weakSkill: QuestionSkill,
+  count = EXPEDITION_SIZE,
+  rand: () => number = Math.random,
+): Question[] {
+  const all = [...regionIndex(levelIdx).values()].flat();
+  if (all.length === 0) return [];
+  const weakPool = shuffleArray(all.filter(q => questionSkill(q) === weakSkill), rand);
+  const crossPool = shuffleArray(all.filter(q => questionSkill(q) !== weakSkill), rand);
+  const used = new Set<string>();
+  const out: Question[] = [];
+  const pickFrom = (pool: Question[], limit: number) => {
+    for (const q of pool) {
+      if (out.length >= limit) break;
+      const k = knowledgeKey(q);
+      if (used.has(k)) continue;
+      used.add(k);
+      out.push(q);
+    }
+  };
+  const weakTarget = Math.min(count, Math.max(1, count - 2));
+  pickFrom(weakPool, weakTarget);
+  pickFrom(crossPool, count);
+  pickFrom(weakPool, count);
+  pickFrom(shuffleArray(all, rand), count);
+  return out;
+}
+
+export function memoryExpeditionQuestions(
+  levelIdx: number,
+  rand: () => number = Math.random,
+): Question[] {
+  const all = [...regionIndex(levelIdx).values()].flat();
+  if (all.length === 0) return [];
+  const order: QuestionSkill[] = ['reading', 'listening', 'writing', 'speaking', 'listening', 'reading'];
+  const pools = new Map<QuestionSkill, Question[]>();
+  for (const sk of TRIAL_SKILLS) pools.set(sk, shuffleArray(all.filter(q => questionSkill(q) === sk), rand));
+  const used = new Set<string>();
+  const out: Question[] = [];
+  for (const sk of order) {
+    const src = pools.get(sk) ?? [];
+    const pick = src.find(q => !used.has(knowledgeKey(q))) ?? all.find(q => !used.has(knowledgeKey(q)));
+    if (!pick) continue;
+    used.add(knowledgeKey(pick));
+    out.push(pick);
+  }
+  return out;
+}

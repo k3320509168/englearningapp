@@ -123,6 +123,10 @@ export default function SettingsModal() {
               <input type="checkbox" checked={settings.reduceMotion} onChange={e => updateSettings({ reduceMotion: e.target.checked })} />
               減少動態效果（不震動、不閃光，適合容易頭暈的人）
             </label>
+            <label className="check">
+              <input type="checkbox" checked={Boolean(settings.gentlePace)} onChange={e => updateSettings({ gentlePace: e.target.checked })} />
+              寬容節奏模式（主線給時 ×1.35、敵人行動條 ×0.68，不減獎勵；黃金之路與守門試煉維持原標準）
+            </label>
               <p className="muted">鍵盤：選擇題按 A～D、Enter 下一步、Esc 關閉視窗或撤退；拼寫題直接打字。</p>
             </section>
           )}

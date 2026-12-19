@@ -96,6 +96,7 @@ export interface Settings {
   textScale: number;        // 文字大小（1 = 標準）
   voiceName?: string;       // 發音用的語音（空白 = 自動選最清楚的）
   slowRate?: number;        // 慢速按鈕的語速（和正常語速分開設定）
+  gentlePace?: boolean;     // 寬容節奏模式（主線給時 ×1.35、行動條 ×0.68，預設關閉且不減獎勵）
 }
 
 export interface PlacementRecord {
@@ -182,6 +183,7 @@ interface SaveData {
   shardExchange: { week: string; count: number };
   trialRetakes: Record<number, TrialRetakeRecord>;
   goldenMilestonesClaimed: number[];
+  expeditionRewards: { day: string; keys: string[] };
   trainingGoldDay: string;
   trainingGoldCount: number;
   wheelPending: number;
@@ -311,6 +313,7 @@ interface SaveActions {
   // 完成一項真名考驗，第一次完成時送碎片；回傳是否第一次完成
   completeTrial: (id: HeroId, trialIdx: number) => boolean;
   recordGolden: (stagesReached: number) => void;
+  claimExpeditionReward: (rewardKey: string, gold: number, ore?: number) => boolean;
   ensureDaily: () => void;
   trackDaily: (event: DailyEvent, amount?: number) => void;
   claimDaily: (id: string) => boolean;
@@ -378,6 +381,7 @@ export const initialSave: SaveData = {
   shardExchange: { week: '', count: 0 },
   trialRetakes: {},
   goldenMilestonesClaimed: [],
+  expeditionRewards: { day: '', keys: [] },
   trainingGoldDay: '',
   trainingGoldCount: 0,
   wheelPending: 0,
@@ -767,6 +771,18 @@ export function migrateSave(persisted: unknown, version: number): SaveData {
     ? GOLDEN_MILESTONES.filter(m => migrated.goldenBest >= m.stage).map(m => m.stage)
     : [];
   migrated.goldenMilestonesClaimed = [...new Set([...rawClaimed, ...legacyClaimed])].sort((a, b) => a - b);
+  if (isPlainObject(migrated.settings)) {
+    migrated.settings = {
+      ...migrated.settings,
+      gentlePace: migrated.settings.gentlePace === true,
+    };
+  }
+  migrated.expeditionRewards = {
+    day: typeof migrated.expeditionRewards?.day === 'string' ? migrated.expeditionRewards.day : '',
+    keys: Array.isArray(migrated.expeditionRewards?.keys)
+      ? [...new Set(migrated.expeditionRewards.keys.filter((k): k is string => typeof k === 'string' && k.length > 0))]
+      : [],
+  };
   migrated.trialRetakes = Object.fromEntries(
     Object.entries(isPlainObject(migrated.trialRetakes) ? migrated.trialRetakes : {})
       .filter(([rk, rec]) => {
@@ -1503,6 +1519,23 @@ export const useSaveStore = create<SaveData & SaveActions>()(
           };
         }),
 
+        claimExpeditionReward: (rewardKey, gold, ore = 0) => {
+          const cleanKey = rewardKey.trim();
+          if (!cleanKey) return false;
+          const today = new Date().toDateString();
+          const cur = get().expeditionRewards;
+          const keys = cur.day === today ? cur.keys : [];
+          if (keys.includes(cleanKey)) return false;
+          const safeGold = Number.isFinite(gold) ? Math.max(0, Math.min(450, Math.floor(gold))) : 0;
+          const safeOre = Number.isFinite(ore) ? Math.max(0, Math.min(1, Math.floor(ore))) : 0;
+          set(s => ({
+            gold: s.gold + safeGold,
+            materials: safeOre > 0 ? { ...s.materials, ore: (s.materials.ore ?? 0) + safeOre } : s.materials,
+            expeditionRewards: { day: today, keys: [...keys, cleanKey] },
+          }));
+          return true;
+        },
+
         addTitle: (title) => {
           if (get().titles.includes(title)) return false;
           set(s => ({ titles: [...s.titles, title] }));
@@ -1815,7 +1848,7 @@ export const useSaveStore = create<SaveData & SaveActions>()(
         tutorialDone: s.tutorialDone, gold: s.gold, upgrades: s.upgrades, items: s.items, heroes: s.heroes, party: s.party,
         tickets: s.tickets, summonCounter: s.summonCounter, weaponTickets: s.weaponTickets, weapons: s.weapons, weaponShards: s.weaponShards, weaponCounter: s.weaponCounter, heroShards: s.heroShards, heroTier: s.heroTier,
         heroStars: s.heroStars, wishShards: s.wishShards, shardQuizDay: s.shardQuizDay, rushDay: s.rushDay, rushRuns: s.rushRuns, xpAllowanceDay: s.xpAllowanceDay, xpAllowanceGold: s.xpAllowanceGold, xpAllowanceRemainder: s.xpAllowanceRemainder, towerFloor: s.towerFloor,
-        sweepTickets: s.sweepTickets, wheelClaimed: s.wheelClaimed, ticketBuys: s.ticketBuys, weaponTicketBuys: s.weaponTicketBuys, materialPackBuys: s.materialPackBuys, shardExchange: s.shardExchange, trialRetakes: s.trialRetakes, goldenMilestonesClaimed: s.goldenMilestonesClaimed, trainingGoldDay: s.trainingGoldDay, trainingGoldCount: s.trainingGoldCount, wheelPending: s.wheelPending, wheelDry: s.wheelDry, trainingDay: s.trainingDay, trainingGiven: s.trainingGiven,
+        sweepTickets: s.sweepTickets, wheelClaimed: s.wheelClaimed, ticketBuys: s.ticketBuys, weaponTicketBuys: s.weaponTicketBuys, materialPackBuys: s.materialPackBuys, shardExchange: s.shardExchange, trialRetakes: s.trialRetakes, goldenMilestonesClaimed: s.goldenMilestonesClaimed, expeditionRewards: s.expeditionRewards, trainingGoldDay: s.trainingGoldDay, trainingGoldCount: s.trainingGoldCount, wheelPending: s.wheelPending, wheelDry: s.wheelDry, trainingDay: s.trainingDay, trainingGiven: s.trainingGiven,
         mapStars: s.mapStars, bestStage: s.bestStage, storySeen: s.storySeen, storyRewardClaimed: s.storyRewardClaimed,
         player: s.player, classPaths: s.classPaths, homeClass: s.homeClass, classBadges: s.classBadges, heroLevel: s.heroLevel, materials: s.materials, equipment: s.equipment, equipped: s.equipped,
         trueName: s.trueName, trueNameRewarded: s.trueNameRewarded, goldenBest: s.goldenBest, titles: s.titles, worldBossRewardWeek: s.worldBossRewardWeek, daily: s.daily, weekly: s.weekly, skillBossCleared: s.skillBossCleared, hintsSeen: s.hintsSeen, learningEvidence: s.learningEvidence, openAssessments: s.openAssessments,

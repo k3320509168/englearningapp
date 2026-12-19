@@ -253,4 +253,74 @@ describe('願望碎片補足專武、動態閱讀給時與封印候選過濾', (
     expect(readingGaugeScale(longListen, 'normal')).toBeLessThan(1);
     expect(readingGaugeScale(longListen, 'golden')).toBe(1);
   });
+
+  it('gentlePace 與弱點／記憶遠征：乘積 < 1、不影響黃金之路與試煉、同卡點每日最多領獎一次', async () => {
+    const { GENTLE_PACE_GAUGE_MULT, GENTLE_PACE_TIME_MULT, applyGentlePaceGauge, applyGentlePaceLimit } = await import('./golden');
+    const { memoryExpeditionQuestions, rescueRewardFor, weaknessExpeditionQuestions } = await import('./knowledge');
+    const { addBank } = await import('./QuestionData');
+
+    expect(GENTLE_PACE_TIME_MULT * GENTLE_PACE_GAUGE_MULT).toBeLessThan(1);
+    expect(applyGentlePaceLimit(25_000, true, 'normal')).toBe(33_750);
+    expect(applyGentlePaceLimit(25_000, true, 'golden')).toBe(25_000);
+    expect(applyGentlePaceLimit(25_000, true, 'skill')).toBe(25_000);
+    expect(applyGentlePaceGauge(1, true, 'normal')).toBe(0.68);
+    expect(applyGentlePaceGauge(1, true, 'golden')).toBe(1);
+
+    // 每日同卡點獎勵上限與防刷敗驗證
+    useSaveStore.setState({ gold: 1000, materials: {}, expeditionRewards: { day: '', keys: [] } });
+    const rw = rescueRewardFor(99);
+    expect(rw.gold).toBeLessThanOrEqual(450);
+    expect(rw.ore).toBeLessThanOrEqual(1);
+    expect(useSaveStore.getState().claimExpeditionReward('rescue:r0:5', 9999, 99)).toBe(true);
+    expect(useSaveStore.getState().gold).toBe(1450);
+    expect(useSaveStore.getState().materials.ore).toBe(1);
+    // 同日重複領取必須拒絕
+    expect(useSaveStore.getState().claimExpeditionReward('rescue:r0:5', 200, 1)).toBe(false);
+    expect(useSaveStore.getState().gold).toBe(1450);
+    // 不同卡點可領一次
+    expect(useSaveStore.getState().claimExpeditionReward('rescue:r0:6', 200, 1)).toBe(true);
+    expect(useSaveStore.getState().gold).toBe(1650);
+    // Codex P2 回歸：同日領取 130 個不同卡點後執行 migrateSave 重載，絕不可截斷防重領鍵
+    for (let i = 0; i < 130; i++) {
+      expect(useSaveStore.getState().claimExpeditionReward(`rescue:r1:${i}`, 150, 0)).toBe(true);
+    }
+    const reloaded = migrateSave(
+      { ...useSaveStore.getState(), settings: { ...useSaveStore.getState().settings, gentlePace: 'false' as unknown as boolean } },
+      SAVE_VERSION,
+    );
+    expect(reloaded.settings.gentlePace).toBe(false);
+    expect(reloaded.expeditionRewards.keys).toContain('rescue:r1:129');
+    useSaveStore.setState({ expeditionRewards: reloaded.expeditionRewards });
+    expect(useSaveStore.getState().claimExpeditionReward('rescue:r1:129', 150, 1)).toBe(false);
+    // battleStore 整合驗證：開啟 gentlePace 後僅放大主線 normal 計時，不動 golden
+    const shortQ = { type: 'choice' as const, skill: 'reading' as const, desc: 'Cat?', ans: 'A', options: ['A. cat', 'B. dog', 'C. bird', 'D. fish'] };
+    useSaveStore.setState({ settings: { ...useSaveStore.getState().settings, gentlePace: true } });
+    useBattleStore.setState({ mode: 'normal', phase: 'lesson', original: shortQ, question: shortQ, focusMs: 0, aidTimeMs: 0, party: [] });
+    useBattleStore.getState().startBattle();
+    expect(useBattleStore.getState().questionLimit).toBe(33_750);
+    useBattleStore.setState({ mode: 'skill', phase: 'lesson', original: shortQ, question: shortQ, focusMs: 0, aidTimeMs: 0, party: [], questionLimit: 0 });
+    useBattleStore.getState().startBattle();
+    expect(useBattleStore.getState().questionLimit).toBe(20_000);
+    useBattleStore.setState({ mode: 'golden', phase: 'lesson', original: shortQ, question: shortQ, focusMs: 0, aidTimeMs: 0, party: [], questionLimit: 20_000 });
+    useBattleStore.getState().startBattle();
+    expect(useBattleStore.getState().questionLimit).toBe(20_000);
+
+    addBank(6, {
+      normal: [
+        { type: 'choice', skill: 'listening', desc: 'L1', speak: 'alpha beta', ans: 'A', options: ['A. a', 'B. b', 'C. c', 'D. d'] },
+        { type: 'choice', skill: 'listening', desc: 'L2', speak: 'gamma delta', ans: 'A', options: ['A. a', 'B. b', 'C. c', 'D. d'] },
+        { type: 'choice', skill: 'listening', desc: 'L3', speak: 'epsilon zeta', ans: 'A', options: ['A. a', 'B. b', 'C. c', 'D. d'] },
+        { type: 'choice', skill: 'listening', desc: 'L4', speak: 'eta theta', ans: 'A', options: ['A. a', 'B. b', 'C. c', 'D. d'] },
+        { type: 'choice', skill: 'reading', desc: 'R1 sentence', ans: 'A', options: ['A. a', 'B. b', 'C. c', 'D. d'] },
+        { type: 'choice', skill: 'reading', desc: 'R2 sentence', ans: 'A', options: ['A. a', 'B. b', 'C. c', 'D. d'] },
+        { type: 'spell', skill: 'writing', desc: 'W1', ans: 'APPLE' },
+        { type: 'voice', skill: 'speaking', desc: 'S1', ans: 'GOOD MORNING', speak: 'good morning' },
+      ],
+      boss: [],
+    });
+    const weakSet = weaknessExpeditionQuestions(6, 'listening', 6, () => 0.2);
+    expect(weakSet).toHaveLength(6);
+    const memSet = memoryExpeditionQuestions(6, () => 0.3);
+    expect(memSet).toHaveLength(6);
+  });
 });

@@ -1,7 +1,7 @@
 import { openClassAdvance } from './openClassAdvance';
 import { classAdvanceMessage } from '../game/growth';
 import { BonusOffer } from './BattleHUD';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { useBattleStore } from '../store/battleStore';
 import { summarize } from '../game/lesson';
@@ -10,12 +10,14 @@ import { answerLabel } from '../game/answerLabel';
 import { useSpeak } from './useSpeak';
 import { MAP_SIZE, REGIONS, mapIndexOf, regionOf } from '../game/regions';
 import { isPrologue, stageInMap } from '../game/stageLayout';
-import { needsSeal } from '../game/knowledge';
+import { needsSeal, rescueRewardFor, weaknessExpeditionQuestions } from '../game/knowledge';
 import { starConditions } from '../game/stars';
 import { finishBattle } from '../game/startLevel';
 import { useSaveStore } from '../store/saveStore';
 import { GOLDEN_CLEAR_TICKETS, GOLDEN_TITLE, MAIN_TITLE } from '../game/golden';
-import { LEVELS } from '../game/QuestionData';
+import { LEVELS, questionSkill } from '../game/QuestionData';
+import type { Question, QuestionSkill } from '../game/types';
+import QuizRunner from './QuizRunner';
 import { skillBossDef } from '../game/skillBosses';
 import { materialIcon, materialName } from '../game/equipment';
 import { TEN_PULL } from '../game/heroes';
@@ -44,7 +46,38 @@ export default function SummaryPanel() {
   const golden = mode === 'golden';
   const unlockedNext = useSaveStore(s => s.unlockedIndex > levelIdx) || !needsSeal(levelIdx);
   const { nextStage, exitToMap, retryLevel } = useBattleStore.getState();
+  const claimExpeditionReward = useSaveStore(s => s.claimExpeditionReward);
+  const [rescueQs, setRescueQs] = useState<Question[] | null>(null);
+  const [rescueDone, setRescueDone] = useState<{ ok: number; total: number; rewardText: string } | null>(null);
+  const rescueIdxRef = useRef(0);
+  const rescueOkRef = useRef(0);
   const say = useSpeak();
+
+  const detectWeakSkill = (): QuestionSkill => {
+    const counts: Record<QuestionSkill, { bad: number; total: number }> = {
+      listening: { bad: 0, total: 0 },
+      reading: { bad: 0, total: 0 },
+      speaking: { bad: 0, total: 0 },
+      writing: { bad: 0, total: 0 },
+    };
+    for (const a of answers) {
+      const sk = questionSkill(a.question);
+      counts[sk].total++;
+      if (!a.correct) counts[sk].bad++;
+    }
+    return (['listening', 'reading', 'speaking', 'writing'] as QuestionSkill[])
+      .sort((x, y) => (counts[y].bad / Math.max(1, counts[y].total)) - (counts[x].bad / Math.max(1, counts[x].total)))[0];
+  };
+
+  const startRescue = () => {
+    const safeRegion = Math.max(0, Math.min(LEVELS.length - 1, levelIdx));
+    const qs = weaknessExpeditionQuestions(safeRegion, detectWeakSkill(), 6);
+    if (qs.length === 0) return;
+    rescueIdxRef.current = 0;
+    rescueOkRef.current = 0;
+    setRescueDone(null);
+    setRescueQs(qs);
+  };
   const ref = useRef<HTMLDivElement>(null);
   // 結算出現時捲到畫面中，手機或小螢幕上才不會漏看。
   // 先等最後一擊與倒下動畫播完再捲，不然手機上會直接跳走、看不到打在 Boss 身上的那一下
@@ -162,12 +195,45 @@ export default function SummaryPanel() {
         </section>
       )}
 
+      {rescueQs && (
+        <section className="summary-section" aria-label="弱點遠征補強">
+          <p className="summary-label">🧭 6 題弱點遠征（4 弱項＋2 跨技能；不改試煉與封印標準）</p>
+          <QuizRunner
+            questions={rescueQs}
+            label={i => `第 ${i + 1} / ${rescueQs.length} 題`}
+            lastLabel="領取補給"
+            onAnswer={ok => {
+              if (ok) rescueOkRef.current += 1;
+              rescueIdxRef.current += 1;
+              if (rescueIdxRef.current < rescueQs.length) return;
+              const finalOk = rescueOkRef.current;
+              const total = rescueQs.length;
+              const rw = rescueRewardFor(finalOk);
+              const granted = claimExpeditionReward(`rescue:${levelKey}:${stageIdx}`, rw.gold, rw.ore);
+              setRescueDone({
+                ok: finalOk,
+                total,
+                rewardText: granted ? `獲得 🪙 ${rw.gold}、⛏️ 礦石×${rw.ore}，可以立即重新挑戰！` : '今日此關卡補給已領取（練習不限次），可以立即重新挑戰！',
+              });
+              setRescueQs(null);
+            }}
+          />
+          <button className="btn btn-ghost btn-small" onMouseDown={keepFocus} onClick={() => setRescueQs(null)}>先結束練習</button>
+        </section>
+      )}
+      {rescueDone && (
+        <p className="rune-gain">🧭 弱點遠征完成：{rescueDone.ok}/{rescueDone.total}！{rescueDone.rewardText}</p>
+      )}
+
       <div className="feedback-actions">
         {phase !== 'gameOver' && <BonusOffer />}
         {phase === 'summary' && <button className="btn btn-primary" onMouseDown={keepFocus} onClick={nextStage}>繼續冒險 ⏎</button>}
         {phase === 'levelClear' && <button className="btn btn-primary" onMouseDown={keepFocus} onClick={finishBattle}>回到世界地圖 ⏎</button>}
         {phase === 'gameOver' && (
           <>
+            {!golden && !skillDef && !prologue && !rescueQs && (
+              <button className="btn" onMouseDown={keepFocus} onClick={startRescue}>🧭 6 題弱點遠征</button>
+            )}
             <button className="btn btn-primary" onMouseDown={keepFocus} onClick={retryLevel}>重新挑戰</button>
             <button className="btn" onMouseDown={keepFocus} onClick={exitToMap}>回地圖</button>
           </>

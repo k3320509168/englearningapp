@@ -59,7 +59,7 @@ import { SKILL_BOSS_FIRST_TICKETS, SKILL_BOSS_FIRST_WEAPON_TICKETS, SKILL_BOSS_H
 import type { SkillBossId, SkillBossPool } from '../game/skillBosses';
 import {
   GOLDEN_CLEAR_TICKETS, GOLDEN_LEVEL_KEY, GOLDEN_STAGE_COUNT, GOLDEN_TITLE, createGoldenDecks, generateGoldenStages, goldenMonsterHp, goldenTier,
-  readingBaseLimit, readingGaugeScale,
+  readingBaseLimit, readingGaugeScale, applyGentlePaceLimit, applyGentlePaceGauge,
 } from '../game/golden';
 import type { MapRunStats } from '../game/stars';
 import { loadGeneratedVocab } from '../game/vocab';
@@ -493,7 +493,8 @@ export const useBattleStore = create<BattleState>()((set, get) => {
       }
     }
     const baseLimit = displayed ? readingBaseLimit(displayed, get().mode) : QUESTION_LIMIT;
-    const limit = baseLimit + focusMs + teamTimeBonus(get().party) + aidMs + voiceBonusMs;
+    const pacedBase = applyGentlePaceLimit(baseLimit, save().settings.gentlePace, get().mode);
+    const limit = pacedBase + focusMs + teamTimeBonus(get().party) + aidMs + voiceBonusMs;
     return { questionLimit: limit, questionLeft: limit, activeAnswerMs: 0, overtime: false };
   };
 
@@ -1544,7 +1545,7 @@ export const useBattleStore = create<BattleState>()((set, get) => {
         if (gaugeActive(s)) {
           const kind = foeKindOf(s.stages[s.stageIdx], s.stageIdx, s.stages.length) ?? 'normal';
           const writing = s.question?.type === 'spell' || s.question?.type === 'fill' || (s.question?.type === 'voice' && (s.question.speak?.split(/\s+/).length ?? 0) > 6);
-          const readSlow = readingGaugeScale(s.question, s.mode);
+          const readSlow = applyGentlePaceGauge(readingGaugeScale(s.question, s.mode), save().settings.gentlePace, s.mode);
           const gauge = s.enemyGauge + (timerMs * (writing ? 0.7 : 1) * readSlow * gaugeScale(s.levelIdx, s.stageIdx, s.levelKey) * modGaugeMult(s.mods)) / (gaugeSeconds(patternFor(s)!, s.levelIdx, kind) * 1000);
           if (gauge >= 1) {
             const move = nextMove(s);

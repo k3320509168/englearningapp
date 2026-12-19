@@ -11,9 +11,9 @@ import { BANK_COUNT, bankFile, bankVocabFile } from '../src/game/questions/bank'
 import { codexItems, type CodexItem } from '../src/game/codex';
 import { DRAGON_REGION, EQUIPMENT, MAX_GRADE, RARITY_ORDER, REGION_BOSS_CORE, REGION_BOSS_DRAGON, REGION_BOSS_ORE, enhanceChance, enhanceCost, gradeRefund, holyEnhanceCost, maxPlus, resolveCost, sellValue, type EquipDef, type OwnedEquip } from '../src/game/equipment';
 import { REGION_GOLD } from '../src/game/progression';
-import { GOLDEN_MAX_MILESTONE_TICKETS, GOLDEN_MILESTONES, GOLDEN_STAGE_COUNT, NORMAL_READING_MIN_MS, claimableGoldenMilestones, listeningBaseLimit, readingBaseLimit, readingGaugeScale } from '../src/game/golden';
+import { GOLDEN_MAX_MILESTONE_TICKETS, GOLDEN_MILESTONES, GOLDEN_STAGE_COUNT, GENTLE_PACE_GAUGE_MULT, GENTLE_PACE_TIME_MULT, NORMAL_READING_MIN_MS, applyGentlePaceGauge, applyGentlePaceLimit, claimableGoldenMilestones, listeningBaseLimit, readingBaseLimit, readingGaugeScale } from '../src/game/golden';
 import { SHARD_EXCHANGE_COST, SHARD_EXCHANGE_WEEKLY_MAX, TIER_UP_SHARDS, exchangeableWishShards, reservedShards } from '../src/game/heroes';
-import { STABLE_GAP, TRIAL_PASS, TRIAL_RETAKE_WINDOW_MS, TRIAL_STRICT, applyRetakeScore, canIssueRetake, eligibleRetakeSkill, isStable, retakeAvailable, sanitizeKnowledgeRecord, shouldRecommendSeal, trialPassed, type TrialRetakeRecord } from '../src/game/knowledge';
+import { EXPEDITION_REWARD_GOLD_CAP, EXPEDITION_REWARD_ORE_CAP, EXPEDITION_SIZE, STABLE_GAP, TRIAL_PASS, TRIAL_RETAKE_WINDOW_MS, TRIAL_STRICT, applyRetakeScore, canIssueRetake, eligibleRetakeSkill, isStable, rescueRewardFor, retakeAvailable, sanitizeKnowledgeRecord, shouldRecommendSeal, trialPassed, type TrialRetakeRecord } from '../src/game/knowledge';
 import { WEAPON_MAX_LEVEL, WISH_TO_WEAPON_SHARD_RATE, wishForNextWeaponLevel } from '../src/game/weapons';
 
 const CONFLICT_LINE_RE = /^(?:<{7}\s|={7}\r?$|>{7}\s)/;
@@ -2114,6 +2114,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   errors.push(...checkSaveBoundaries());
   errors.push(...checkGoldenMilestones());
   errors.push(...checkReadingTimerInvariants());
+  errors.push(
+    ...checkGentlePaceAndExpedition({
+      battleStoreTs: readFileSync(join(root, 'src/store/battleStore.ts'), 'utf8'),
+      saveStoreTs: readFileSync(join(root, 'src/store/saveStore.ts'), 'utf8'),
+    }),
+  );
   errors.push(...checkSealRecommendation());
   errors.push(...checkWeaponShardExchange());
   const speechTs = readFileSync(join(root, 'src/game/speech.ts'), 'utf8');
@@ -2787,6 +2793,56 @@ export function checkMarkdownCharts(filePath: string, content: string): string[]
     const hasCjkXAxis = /^\s*x-axis\s[^\n]*[\u4E00-\u9FFF]/m.test(body);
     if (hasNamedSeries || hasXAxisTitle || hasCjkXAxis) {
       errors.push(`${filePath}:${line}: 專案預覽器相容性限制：Mermaid xychart-beta 含具名系列、座標標題或中文 x-axis 時可能渲染成空白圖表，請改用已檢視的 PNG 圖表`);
+    }
+  }
+  return errors;
+}
+
+// 經 100 位基準 + solA/solB/solC 各 30 位擬人模擬與 Codex 01a28fea 校準之不變量：
+// 1) gentlePace 給時倍率 × 行動條倍率必須 < 1（防滿額等待受擊反升之 1.08× 陷阱）
+// 2) gentlePace 嚴禁影響黃金之路與技能挑戰模式
+// 3) 弱點遠征單次獎勵必須嚴守防刷敗上限（gold <= 450, ore <= 1）
+export function checkGentlePaceAndExpedition(wiring?: { battleStoreTs: string; saveStoreTs: string }): string[] {
+  const errors: string[] = [];
+  if (!(GENTLE_PACE_TIME_MULT > 1 && GENTLE_PACE_GAUGE_MULT > 0 && GENTLE_PACE_GAUGE_MULT < 1)) {
+    errors.push(`gentlePace: 倍率範圍異常（time=${GENTLE_PACE_TIME_MULT}, gauge=${GENTLE_PACE_GAUGE_MULT}）`);
+  }
+  const product = GENTLE_PACE_TIME_MULT * GENTLE_PACE_GAUGE_MULT;
+  if (!(product < 1)) {
+    errors.push(`gentlePace: 給時×行動條乘積必須 < 1（目前 ${product.toFixed(3)}），否則滿額等待受擊期望反會上升`);
+  }
+  if (applyGentlePaceLimit(25_000, true, 'golden') !== 25_000 || applyGentlePaceLimit(25_000, true, 'skill') !== 25_000) {
+    errors.push('gentlePace: 不可影響黃金之路或技能挑戰計時');
+  }
+  if (applyGentlePaceGauge(1, true, 'golden') !== 1 || applyGentlePaceGauge(1, true, 'skill') !== 1) {
+    errors.push('gentlePace: 不可影響黃金之路或技能挑戰行動條');
+  }
+  if (applyGentlePaceLimit(25_000, false, 'normal') !== 25_000 || applyGentlePaceGauge(1, false, 'normal') !== 1) {
+    errors.push('gentlePace: 預設關閉時不可改變主線數值');
+  }
+  const maxRw = rescueRewardFor(EXPEDITION_SIZE);
+  const negRw = rescueRewardFor(-5);
+  if (maxRw.gold > EXPEDITION_REWARD_GOLD_CAP || maxRw.ore > EXPEDITION_REWARD_ORE_CAP || EXPEDITION_REWARD_GOLD_CAP > 450 || EXPEDITION_REWARD_ORE_CAP > 1) {
+    errors.push(`expedition: 弱點遠征獎勵不可超過防刷敗上限（目前 ${JSON.stringify(maxRw)}）`);
+  }
+  if (negRw.gold < 0 || negRw.ore < 0) {
+    errors.push('expedition: 負答對數不可產生異常獎勵');
+  }
+  if (wiring) {
+    if (!wiring.battleStoreTs.includes('applyGentlePaceLimit(') || !wiring.battleStoreTs.includes('applyGentlePaceGauge(')) {
+      errors.push('gentlePace(battleStore.ts): 必須實際呼叫 applyGentlePaceLimit() 與 applyGentlePaceGauge()');
+    }
+    if (!/expeditionRewards:\s*s\.expeditionRewards/.test(wiring.saveStoreTs)) {
+      errors.push('expedition(saveStore.ts): partialize 必須持久化 expeditionRewards');
+    }
+    if (/expeditionRewards\??\.keys[\s\S]{0,120}\.slice\(/.test(wiring.saveStoreTs)) {
+      errors.push('expedition(saveStore.ts): migrateSave 不可截斷 expeditionRewards.keys，否則重載後可重領獎勵');
+    }
+    if (!/keys\.includes\(cleanKey\)/.test(wiring.saveStoreTs) || !/Math\.min\(450,/.test(wiring.saveStoreTs) || !/Math\.min\(1,/.test(wiring.saveStoreTs)) {
+      errors.push('expedition(saveStore.ts): claimExpeditionReward 必須保留當日去重與 gold<=450 / ore<=1 發獎上限');
+    }
+    if (!/gentlePace:\s*migrated\.settings\.gentlePace\s*===\s*true/.test(wiring.saveStoreTs)) {
+      errors.push('gentlePace(saveStore.ts): migrateSave 必須將 gentlePace 嚴格清洗為 boolean（防損壞字串 "false" 誤開）');
     }
   }
   return errors;

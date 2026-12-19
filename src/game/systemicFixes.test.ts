@@ -191,7 +191,7 @@ describe('願望碎片補足專武、動態閱讀給時與封印候選過濾', (
     expect(useSaveStore.getState().weaponShards.wp_swordsman).toBe(5);
   });
 
-  it('startBattle 與 continueAfterFeedback 保留主線長閱讀動態給時', () => {
+  it('startBattle 與 continueAfterFeedback 保留主線長閱讀動態給時（依 1.6 詞/秒 + 14s、底限 25s）', () => {
     const longDesc = `Read carefully: ${Array.from({ length: 70 }, (_, i) => `token${i}`).join(' ')}.`;
     const longQ = { type: 'choice' as const, skill: 'reading' as const, desc: longDesc, ans: 'A', options: ['A. one', 'B. two', 'C. three', 'D. four'] };
     useBattleStore.setState({
@@ -205,7 +205,7 @@ describe('願望碎片補足專武、動態閱讀給時與封印候選過濾', (
     });
     useBattleStore.getState().startBattle();
     const afterStart = useBattleStore.getState().questionLimit;
-    expect(afterStart).toBeGreaterThan(20_000);
+    expect(afterStart).toBeGreaterThanOrEqual(55_000);
 
     useBattleStore.setState({ phase: 'feedback', wrongStreak: 0 });
     useBattleStore.getState().continueAfterFeedback();

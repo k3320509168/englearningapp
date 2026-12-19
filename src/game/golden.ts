@@ -21,21 +21,25 @@ export function englishWordCount(question: Question): number {
 }
 
 // 閱讀選擇題基礎給時：
-// - golden：維持每秒 3 詞 + 8 秒
-// - normal：每秒 2.5 詞 + 10 秒（降低慢讀者懲罰；短題維持 20 秒底限）
+// - golden：維持每秒 3 詞 + 8 秒（極限挑戰）
+// - normal：以對應等級程度普通（約 65～70% 通過率）EFL 學習者為基準，每秒 1.6 詞 + 14 秒、底限 25 秒
+export const NORMAL_READING_MIN_MS = 25_000;
+export const NORMAL_READING_WPS = 1.6;
+export const NORMAL_READING_BASE_SEC = 14;
+
 export function readingBaseLimit(question: Question, mode: 'normal' | 'golden' | 'skill' = 'normal'): number {
   if (question.type !== 'choice' || questionSkill(question) !== 'reading') return QUESTION_LIMIT;
   if (mode === 'skill') return QUESTION_LIMIT;
   const words = englishWordCount(question);
   if (mode === 'golden') return Math.max(QUESTION_LIMIT, (Math.ceil(words / 3) + 8) * 1000);
-  return Math.max(QUESTION_LIMIT, (Math.ceil(words / 2.5) + 10) * 1000);
+  return Math.max(NORMAL_READING_MIN_MS, (Math.ceil(words / NORMAL_READING_WPS) + NORMAL_READING_BASE_SEC) * 1000);
 }
 
-// 主線閱讀題放寬給時後同步放緩敵人行動條，避免閱讀負荷變成額外受擊
+// 主線閱讀題放寬給時後（超過標準 25s 的長閱讀）同步放緩敵人行動條，避免閱讀負荷變成額外受擊
 export function readingGaugeScale(question: Question | null | undefined, mode: 'normal' | 'golden' | 'skill'): number {
   if (!question || mode !== 'normal') return 1;
   const baseMs = readingBaseLimit(question, mode);
-  return baseMs <= QUESTION_LIMIT ? 1 : Math.min(1, QUESTION_LIMIT / baseMs);
+  return baseMs <= NORMAL_READING_MIN_MS ? 1 : Math.min(1, NORMAL_READING_MIN_MS / baseMs);
 }
 
 // 每秒 3 詞是配置計時的假設，另保留 8 秒判斷與送出。

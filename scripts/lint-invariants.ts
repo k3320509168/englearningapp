@@ -11,7 +11,7 @@ import { BANK_COUNT, bankFile, bankVocabFile } from '../src/game/questions/bank'
 import { codexItems, type CodexItem } from '../src/game/codex';
 import { DRAGON_REGION, EQUIPMENT, MAX_GRADE, RARITY_ORDER, REGION_BOSS_CORE, REGION_BOSS_DRAGON, REGION_BOSS_ORE, enhanceChance, enhanceCost, gradeRefund, holyEnhanceCost, maxPlus, resolveCost, sellValue, type EquipDef, type OwnedEquip } from '../src/game/equipment';
 import { REGION_GOLD } from '../src/game/progression';
-import { GOLDEN_MAX_MILESTONE_TICKETS, GOLDEN_MILESTONES, GOLDEN_STAGE_COUNT, claimableGoldenMilestones, readingBaseLimit, readingGaugeScale } from '../src/game/golden';
+import { GOLDEN_MAX_MILESTONE_TICKETS, GOLDEN_MILESTONES, GOLDEN_STAGE_COUNT, NORMAL_READING_MIN_MS, claimableGoldenMilestones, readingBaseLimit, readingGaugeScale } from '../src/game/golden';
 import { SHARD_EXCHANGE_COST, SHARD_EXCHANGE_WEEKLY_MAX, TIER_UP_SHARDS, exchangeableWishShards, reservedShards } from '../src/game/heroes';
 import { STABLE_GAP, TRIAL_PASS, TRIAL_RETAKE_WINDOW_MS, TRIAL_STRICT, applyRetakeScore, canIssueRetake, eligibleRetakeSkill, isStable, retakeAvailable, sanitizeKnowledgeRecord, shouldRecommendSeal, trialPassed, type TrialRetakeRecord } from '../src/game/knowledge';
 import { WEAPON_MAX_LEVEL, WISH_TO_WEAPON_SHARD_RATE, wishForNextWeaponLevel } from '../src/game/weapons';
@@ -2420,8 +2420,8 @@ export function checkReadingTimerInvariants(): string[] {
   const shortNormal = readingBaseLimit(shortQ, 'normal');
   const longNormal = readingBaseLimit(longQ, 'normal');
   const longGolden = readingBaseLimit(longQ, 'golden');
-  if (shortNormal < 20_000 || longNormal <= shortNormal) {
-    errors.push(`readingTimer: 主線閱讀給時必須維持 20s 底限且隨詞數遞增（short=${shortNormal}, long=${longNormal}）`);
+  if (shortNormal < NORMAL_READING_MIN_MS || longNormal <= shortNormal) {
+    errors.push(`readingTimer: 主線閱讀給時必須維持 ${NORMAL_READING_MIN_MS / 1000}s 底限且隨詞數遞增（short=${shortNormal}, long=${longNormal}）`);
   }
   if (longNormal < longGolden) {
     errors.push(`readingTimer: 主線長閱讀給時不可比黃金之路更緊（normal=${longNormal}, golden=${longGolden}）`);

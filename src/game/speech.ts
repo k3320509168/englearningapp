@@ -95,7 +95,7 @@ export function speakableText(text: string): string {
 // - 每一句都用新的 utterance，唸完之前一直保留參考（被回收的話 Chrome 的事件會不見、佇列跟著卡住）。
 // - 收不到「唸完」的通知時，依句子長度估計時間，到了就當作唸完、繼續下一句；完全沒有任何事件才通知畫面。
 export interface SpeechLifecycle { onStart: (estimatedDurationMs: number) => void; onEnd: () => void }
-interface SpeakRequest { lifecycle?: SpeechLifecycle; text: string; rate: number; volume: number; slow: boolean; voiceName?: string; slowRate: number }
+interface SpeakRequest { key: string; lifecycle?: SpeechLifecycle; text: string; rate: number; volume: number; slow: boolean; voiceName?: string; slowRate: number }
 let playing: SpeechSynthesisUtterance | null = null;
 let queued: SpeakRequest | null = null;
 const keepAlive = new Set<SpeechSynthesisUtterance>();
@@ -118,7 +118,10 @@ function setJammed(value: boolean) {
 // 瀏覽器規定頁面被點過之前不能發音（例如一進戰鬥就自動唸題目）：被擋下的那一句，等第一次點擊或按鍵時補唸
 let blocked: { replay: () => void; at: number } | null = null;
 const BLOCKED_REPLAY_MS = 10_000;
+const STALL_GRACE_MS = 2500;
 let lastPlayStart = 0;
+let lastActivityAt = 0;
+let playingExpectedMs = 8000;
 
 if (typeof window !== 'undefined') {
   const replay = () => {
@@ -155,18 +158,28 @@ function play(r: SpeakRequest) {
   if (voice) u.voice = voice;
   u.rate = r.slow ? r.slowRate : r.rate;
   u.volume = r.volume;
-  lastPlayStart = Date.now();
+  const startedAt = Date.now();
+  lastPlayStart = startedAt;
+  lastActivityAt = startedAt;
+  playingExpectedMs = estimateMs(text, u.rate);
+  const hardCapMs = playingExpectedMs * 2 + 5000;
   playing = u;
   keepAlive.add(u);
   // 發音時壓低背景音樂，唸完再恢復
   duckMusic(true);
   // Mac Chrome 有時不觸發 onstart，但有在唸：開始、字詞邊界、結束任一個事件都算「有聲音」
   let alive = false;
-  const heard = () => { alive = true; setJammed(false); };
+  let timer: number | undefined;
+  const heard = () => {
+    alive = true;
+    if (playing === u) lastActivityAt = Date.now();
+    setJammed(false);
+  };
   let done = false;
   const finish = () => {
     if (done) return;
     done = true;
+    if (timer !== undefined) window.clearTimeout?.(timer);
     r.lifecycle?.onEnd();
     keepAlive.delete(u);
     if (playing !== u) return;
@@ -176,6 +189,7 @@ function play(r: SpeakRequest) {
   };
   let started = false;
   const startedPlaying = () => {
+    if (done || playing !== u) return;
     heard();
     if (started) return;
     started = true;
@@ -183,21 +197,38 @@ function play(r: SpeakRequest) {
   };
   u.onstart = startedPlaying;
   u.onboundary = startedPlaying;
-  u.onend = () => { heard(); finish(); };
+  u.onend = () => {
+    if (done || playing !== u) return;
+    heard();
+    finish();
+  };
   u.onerror = (e: SpeechSynthesisErrorEvent) => {
-    // 頁面還沒被點過，瀏覽器不讓發音：等第一次點擊時補唸
-    if (e?.error === 'not-allowed') blocked = { replay: () => speak(r.text, r.rate, r.volume, r.slow, r.voiceName, r.slowRate, r.lifecycle), at: Date.now() };
+    if (done || playing !== u) return;
+    // 頁面還沒被點過，瀏覽器不讓發音：只清掉同一個請求的防連點鍵，避免遲到錯誤干擾新請求
+    if (e?.error === 'not-allowed') {
+      if (lastRequest.key === r.key) lastRequest = { key: '', at: 0 };
+      blocked = { replay: () => speak(r.text, r.rate, r.volume, r.slow, r.voiceName, r.slowRate, r.lifecycle), at: Date.now() };
+    }
     finish();
   };
   synth.speak(u);
   // 和 main 版一樣：speak 之後 resume（Mac Chrome 引擎停在暫停時需要；沒暫停時沒有作用）
   synth.resume();
-  window.setTimeout(() => {
-    if (done) return;
+  const checkWatchdog = () => {
+    if (done || playing !== u) return;
+    const now = Date.now();
+    const elapsed = now - startedAt;
+    const idleMs = now - lastActivityAt;
+    // 若仍在持續回報 onboundary 且未超過硬上限，順延檢查避免腰斬正在唸的長句
+    if (alive && idleMs < STALL_GRACE_MS && elapsed < hardCapMs) {
+      timer = window.setTimeout(checkWatchdog, STALL_GRACE_MS);
+      return;
+    }
     // 一直沒有任何事件：通知畫面（聽力題改顯示英文）。不取消，直接當作唸完，讓下一句可以送出
     if (!alive && !blocked) setJammed(true);
     finish();
-  }, estimateMs(text, u.rate));
+  };
+  timer = window.setTimeout(checkWatchdog, playingExpectedMs);
 }
 
 // rate：正常語速；slowRate：慢速語速（兩個分開設定，調其中一個不會影響另一個）
@@ -213,9 +244,10 @@ export function speak(text: string, rate = 1, volume = 1, slow = false, voiceNam
   const now = Date.now();
   if (key === lastRequest.key && now - lastRequest.at < REPEAT_IGNORE_MS) return;
   lastRequest = { key, at: now };
-  const request = { text, rate, volume, slow, voiceName, slowRate, lifecycle };
-  // 長時間遊玩看門狗自愈：若前一句標記 playing 已超過 5.5 秒，但瀏覽器語音事件遺失，強制解鎖自愈
-  if (playing && Date.now() - lastPlayStart > 5500) {
+  const request: SpeakRequest = { key, text, rate, volume, slow, voiceName, slowRate, lifecycle };
+  // 長時間遊玩看門狗自愈：以最後活躍時間搭配估計時長（含緩衝）判斷是否真的失聯，避免腰斬活躍中的長句／慢速播放
+  const watchdogMs = Math.max(8000, playingExpectedMs + STALL_GRACE_MS);
+  if (playing && Date.now() - Math.max(lastPlayStart, lastActivityAt) > watchdogMs) {
     playing = null;
     keepAlive.clear();
     duckMusic(false);

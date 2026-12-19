@@ -235,4 +235,22 @@ describe('願望碎片補足專武、動態閱讀給時與封印候選過濾', (
     const qs = sealPracticeQuestions(5, {}, 1_000_000, 2, () => 0.1);
     expect(qs).toHaveLength(2);
   });
+
+  it('長聽力題（對齊 r8#1606 約 43 詞）動態放寬給時並同步放緩敵人行動條', async () => {
+    const { listeningBaseLimit, readingBaseLimit, readingGaugeScale } = await import('./golden');
+    const longSpeak = Array.from({ length: 43 }, (_, i) => `term${i}`).join(' ');
+    const longListen = {
+      type: 'choice' as const,
+      skill: 'listening' as const,
+      desc: 'Listen carefully and choose the best summary.',
+      speak: `${longSpeak}.`,
+      ans: 'A',
+      options: ['A. Summary one with detail', 'B. Summary two with detail', 'C. Summary three with detail', 'D. Summary four with detail'],
+    };
+    const ms = listeningBaseLimit(longListen);
+    expect(ms).toBeGreaterThanOrEqual(40_000);
+    expect(readingBaseLimit(longListen, 'normal')).toBe(ms);
+    expect(readingGaugeScale(longListen, 'normal')).toBeLessThan(1);
+    expect(readingGaugeScale(longListen, 'golden')).toBe(1);
+  });
 });

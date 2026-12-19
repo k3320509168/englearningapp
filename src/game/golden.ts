@@ -14,28 +14,46 @@ export const GOLDEN_STAGE_COUNT = GOLDEN_STAGES_PER_TIER * GOLDEN_TIERS;
 export const GOLDEN_LEVEL_KEY = 'golden-road';
 export const GOLDEN_FINAL_HP = 50_000; // 沉默魔王：約 15 擊
 
-// 英文詞數計算（共用於黃金之路與一般模式長閱讀動態給時）
+// 英文詞數計算（共用於黃金之路、一般模式長閱讀與長聽力動態給時）
 export function englishWordCount(question: Question): number {
   const text = [question.desc, ...(question.options ?? []).map(option => option.replace(/^[A-D][.)]\s*/, ''))].join(' ');
   return text.match(/[A-Za-z]+(?:['’–-][A-Za-z]+)*/g)?.length ?? 0;
 }
 
-// 閱讀選擇題基礎給時：
+function countWordsText(text: string): number {
+  return text.match(/[A-Za-z]+(?:['’–-][A-Za-z]+)*/g)?.length ?? 0;
+}
+
+// 閱讀／聽力選擇題基礎給時：
 // - golden：維持每秒 3 詞 + 8 秒（極限挑戰）
-// - normal：以對應等級程度普通（約 65～70% 通過率）EFL 學習者為基準，每秒 1.6 詞 + 14 秒、底限 25 秒
+// - normal 閱讀：以對應等級程度普通（約 65～70% 通過率）EFL 學習者為基準，每秒 1.6 詞 + 14 秒、底限 25 秒
+// - normal 聽力：納入音訊播放時間（speak 詞數 / 1.8）＋選項閱讀（option 詞數 / 2.2）＋思考緩衝 12 秒，底限 25 秒
 export const NORMAL_READING_MIN_MS = 25_000;
 export const NORMAL_READING_WPS = 1.6;
 export const NORMAL_READING_BASE_SEC = 14;
+export const NORMAL_LISTENING_SPEAK_WPS = 1.8;
+export const NORMAL_LISTENING_OPT_WPS = 2.2;
+export const NORMAL_LISTENING_BASE_SEC = 12;
+
+export function listeningBaseLimit(question: Question): number {
+  if (questionSkill(question) !== 'listening') return QUESTION_LIMIT;
+  const speakWords = countWordsText(question.speak ?? '');
+  const optWords = countWordsText((question.options ?? []).map(o => o.replace(/^[A-D][.)]\s*/, '')).join(' '));
+  const sec = Math.ceil(speakWords / NORMAL_LISTENING_SPEAK_WPS) + Math.ceil(optWords / NORMAL_LISTENING_OPT_WPS) + NORMAL_LISTENING_BASE_SEC;
+  return Math.max(NORMAL_READING_MIN_MS, sec * 1000);
+}
 
 export function readingBaseLimit(question: Question, mode: 'normal' | 'golden' | 'skill' = 'normal'): number {
-  if (question.type !== 'choice' || questionSkill(question) !== 'reading') return QUESTION_LIMIT;
+  const sk = questionSkill(question);
   if (mode === 'skill') return QUESTION_LIMIT;
+  if (sk === 'listening' && mode === 'normal') return listeningBaseLimit(question);
+  if (question.type !== 'choice' || sk !== 'reading') return QUESTION_LIMIT;
   const words = englishWordCount(question);
   if (mode === 'golden') return Math.max(QUESTION_LIMIT, (Math.ceil(words / 3) + 8) * 1000);
   return Math.max(NORMAL_READING_MIN_MS, (Math.ceil(words / NORMAL_READING_WPS) + NORMAL_READING_BASE_SEC) * 1000);
 }
 
-// 主線閱讀題放寬給時後（超過標準 25s 的長閱讀）同步放緩敵人行動條，避免閱讀負荷變成額外受擊
+// 主線閱讀／聽力題放寬給時後（超過標準 25s 的長題）同步放緩敵人行動條，避免聽讀負荷變成額外受擊
 export function readingGaugeScale(question: Question | null | undefined, mode: 'normal' | 'golden' | 'skill'): number {
   if (!question || mode !== 'normal') return 1;
   const baseMs = readingBaseLimit(question, mode);

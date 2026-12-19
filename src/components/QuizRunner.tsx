@@ -36,7 +36,6 @@ export default function QuizRunner({ questions, label, onAnswer, lastLabel = '�
   const [listening, setListening] = useState(false);
   const recordAnswer = useSaveStore(s => s.recordAnswer);
   const voiceAsSpelling = useSaveStore(s => s.settings.voiceAsSpelling);
-  const autoSpeak = useSaveStore(s => s.settings.autoSpeak);
   const say = useSpeak();
   const raw = questions[idx];
   const canVoice = isSpeechRecognitionSupported() && !forceSpelling && !voiceAsSpelling && typed !== idx;
@@ -96,9 +95,9 @@ export default function QuizRunner({ questions, label, onAnswer, lastLabel = '�
     if (q.speak) say(q.speak);
   };
 
-  // 聽力題：出題時自動播放
+  // 聽力題：題目只有聲音，不管 autoSpeak 設定為何，出題時都一定要自動播放（對齊 BattleHUD）
   useEffect(() => {
-    if (listeningQ && autoSpeak) requestAudio();
+    if (listeningQ) requestAudio();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [idx]);
 

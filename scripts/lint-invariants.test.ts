@@ -17,6 +17,8 @@ import {
   checkGoldenMilestones,
   checkIconOnlyButtonA11y,
   checkLayoutAndTouchCss,
+  checkListeningInvariants,
+  checkMarkdownCharts,
   checkModalFocusContract,
   checkRadioA11y,
   checkReadingTimerInvariants,
@@ -791,5 +793,69 @@ describe('lint-invariants', () => {
     expect(checkReadingTimerInvariants()).toEqual([]);
     expect(checkSealRecommendation()).toEqual([]);
     expect(checkWeaponShardExchange()).toEqual([]);
+  });
+
+  it('guards listening playback safeguards, QuizRunner auto-play, dynamic timer, and bans broken Mermaid xychart-beta', () => {
+    const speechTs = readFileSync('src/game/speech.ts', 'utf8');
+    const quizRunnerTsx = readFileSync('src/components/QuizRunner.tsx', 'utf8');
+    expect(checkListeningInvariants({ questionSets: {}, speechTs, quizRunnerTsx })).toEqual([]);
+
+    const bad = checkListeningInvariants({
+      questionSets: {
+        'r0.json': [
+          { type: 'choice', skill: 'listening', desc: 'Listen', speak: 'Hello 中文漏出', ans: 'A', options: ['A. a', 'B. b'] },
+          { type: 'choice', skill: 'listening', desc: 'Listen', speak: '', ans: 'A', options: ['A. a', 'B. b'] },
+        ],
+      },
+      speechTs: 'if (playing && Date.now() - lastPlayStart > 5500) {}',
+      quizRunnerTsx: 'useEffect(() => { if (autoSpeak && listeningQ) requestAudio(); }, [idx]);',
+    });
+    expect(bad.some(e => e.includes('5500ms'))).toBe(true);
+    expect(bad.some(e => e.includes('u.onerror'))).toBe(true);
+    expect(bad.some(e => e.includes('autoSpeak'))).toBe(true);
+    expect(bad.some(e => e.includes('包含中文'))).toBe(true);
+    expect(bad.some(e => e.includes('缺少有效英文'))).toBe(true);
+
+    // Codex P2 全數真實原始碼反例：真實 QuizRunner 改 false &&、watchdog 0 &&、onerror || 改 &&、void lastRequest、內層監聽器不可遮蔽
+    const mutatedQr = quizRunnerTsx.replace('if (listeningQ) requestAudio();', 'if (false && listeningQ) requestAudio();');
+    expect(checkListeningInvariants({ questionSets: {}, speechTs, quizRunnerTsx: mutatedQr }).some(e => e.includes('QuizRunner.tsx'))).toBe(true);
+    const earlyRetQr = 'useEffect(() => { return; if (listeningQ) requestAudio(); }, [idx]);';
+    expect(checkListeningInvariants({ questionSets: {}, speechTs, quizRunnerTsx: earlyRetQr }).some(e => e.includes('QuizRunner.tsx'))).toBe(true);
+    const innerAutoQr = 'useEffect(() => { if (listeningQ) { if (autoSpeak) requestAudio(); } }, [idx]);';
+    expect(checkListeningInvariants({ questionSets: {}, speechTs, quizRunnerTsx: innerAutoQr }).some(e => e.includes('QuizRunner.tsx'))).toBe(true);
+    const unusedHelperQr = 'useEffect(() => { if (listeningQ) { const unused = () => requestAudio(); } }, [idx]);';
+    expect(checkListeningInvariants({ questionSets: {}, speechTs, quizRunnerTsx: unusedHelperQr }).some(e => e.includes('QuizRunner.tsx'))).toBe(true);
+    const zeroWatchdog = speechTs.replace('if (playing && Date.now()', 'if (0 && playing && Date.now()');
+    expect(checkListeningInvariants({ questionSets: {}, speechTs: zeroWatchdog, quizRunnerTsx }).some(e => e.includes('watchdogMs'))).toBe(true);
+    const onErrIdx = speechTs.indexOf('u.onerror =');
+    const guardIdx = speechTs.indexOf('if (done || playing !== u) return;', onErrIdx);
+    const commentedGuard = speechTs.slice(0, guardIdx) + '// if (done || playing !== u) return;' + speechTs.slice(guardIdx + 'if (done || playing !== u) return;'.length);
+    expect(checkListeningInvariants({ questionSets: {}, speechTs: commentedGuard, quizRunnerTsx }).some(e => e.includes('u.onerror'))).toBe(true);
+    const andGuard = speechTs.slice(0, guardIdx) + 'if (done && playing !== u) return;' + speechTs.slice(guardIdx + 'if (done || playing !== u) return;'.length);
+    expect(checkListeningInvariants({ questionSets: {}, speechTs: andGuard, quizRunnerTsx }).some(e => e.includes('u.onerror'))).toBe(true);
+    const earlyBlockQr = quizRunnerTsx.replace('if (listeningQ) requestAudio();', 'if (listeningQ) { return; requestAudio(); }');
+    expect(checkListeningInvariants({ questionSets: {}, speechTs, quizRunnerTsx: earlyBlockQr }).some(e => e.includes('QuizRunner.tsx'))).toBe(true);
+    const wrappedWatchdog = speechTs.replace(
+      'if (playing && Date.now() - Math.max(lastPlayStart, lastActivityAt) > watchdogMs) {',
+      'if (false) { if (playing && Date.now() - Math.max(lastPlayStart, lastActivityAt) > watchdogMs) {',
+    ).replace('if (playing) { queued = request; return; }', '} if (playing) { queued = request; return; }');
+    expect(checkListeningInvariants({ questionSets: {}, speechTs: wrappedWatchdog, quizRunnerTsx }).some(e => e.includes('watchdogMs'))).toBe(true);
+    const earlyRetSpeak = speechTs.replace(
+      'const watchdogMs = Math.max(8000, playingExpectedMs + STALL_GRACE_MS);',
+      'const watchdogMs = Math.max(8000, playingExpectedMs + STALL_GRACE_MS); return;',
+    );
+    expect(checkListeningInvariants({ questionSets: {}, speechTs: earlyRetSpeak, quizRunnerTsx }).some(e => e.includes('watchdogMs'))).toBe(true);
+    const earlyRetOnErr = speechTs.slice(0, guardIdx + 'if (done || playing !== u) return;'.length) + ' return;' + speechTs.slice(guardIdx + 'if (done || playing !== u) return;'.length);
+    expect(checkListeningInvariants({ questionSets: {}, speechTs: earlyRetOnErr, quizRunnerTsx }).some(e => e.includes('u.onerror'))).toBe(true);
+    const voidReset = speechTs.replace("lastRequest = { key: '', at: 0 };", 'void lastRequest;');
+    expect(checkListeningInvariants({ questionSets: {}, speechTs: voidReset, quizRunnerTsx }).some(e => e.includes('u.onerror'))).toBe(true);
+
+    const brokenSeries = '```mermaid\nxychart-beta\n  x-axis ["A1", "A2"]\n  line "遊戲時數" [1, 2]\n```';
+    const brokenTitle = '```mermaid\nxychart-beta\n  x-axis "Level" ["A1", "A2"]\n  line [1, 2]\n```';
+    const validAscii = '```mermaid\nxychart-beta\n  x-axis ["A1", "A2"]\n  line [1, 2]\n```';
+    expect(checkMarkdownCharts('report.md', brokenSeries)).toHaveLength(1);
+    expect(checkMarkdownCharts('report.md', brokenTitle)).toHaveLength(1);
+    expect(checkMarkdownCharts('report.md', validAscii)).toEqual([]);
+    expect(checkMarkdownCharts('report.md', '```mermaid\nflowchart LR\n  A["開始"] --> B["結束"]\n```')).toEqual([]);
   });
 });

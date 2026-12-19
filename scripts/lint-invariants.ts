@@ -5,13 +5,13 @@ import ts from 'typescript';
 import type { Question } from '../src/game/types';
 import { checkVoice, normalizeWords, voiceFallback } from '../src/game/battle';
 import { CHANT_SPELLS, checkChant, type ChantSpell } from '../src/game/worldBoss';
-import { LEVELS, addBank } from '../src/game/QuestionData';
+import { LEVELS, addBank, questionSkill } from '../src/game/QuestionData';
 import { addBankVocab } from '../src/game/vocab';
 import { BANK_COUNT, bankFile, bankVocabFile } from '../src/game/questions/bank';
 import { codexItems, type CodexItem } from '../src/game/codex';
 import { DRAGON_REGION, EQUIPMENT, MAX_GRADE, RARITY_ORDER, REGION_BOSS_CORE, REGION_BOSS_DRAGON, REGION_BOSS_ORE, enhanceChance, enhanceCost, gradeRefund, holyEnhanceCost, maxPlus, resolveCost, sellValue, type EquipDef, type OwnedEquip } from '../src/game/equipment';
 import { REGION_GOLD } from '../src/game/progression';
-import { GOLDEN_MAX_MILESTONE_TICKETS, GOLDEN_MILESTONES, GOLDEN_STAGE_COUNT, NORMAL_READING_MIN_MS, claimableGoldenMilestones, readingBaseLimit, readingGaugeScale } from '../src/game/golden';
+import { GOLDEN_MAX_MILESTONE_TICKETS, GOLDEN_MILESTONES, GOLDEN_STAGE_COUNT, NORMAL_READING_MIN_MS, claimableGoldenMilestones, listeningBaseLimit, readingBaseLimit, readingGaugeScale } from '../src/game/golden';
 import { SHARD_EXCHANGE_COST, SHARD_EXCHANGE_WEEKLY_MAX, TIER_UP_SHARDS, exchangeableWishShards, reservedShards } from '../src/game/heroes';
 import { STABLE_GAP, TRIAL_PASS, TRIAL_RETAKE_WINDOW_MS, TRIAL_STRICT, applyRetakeScore, canIssueRetake, eligibleRetakeSkill, isStable, retakeAvailable, sanitizeKnowledgeRecord, shouldRecommendSeal, trialPassed, type TrialRetakeRecord } from '../src/game/knowledge';
 import { WEAPON_MAX_LEVEL, WISH_TO_WEAPON_SHARD_RATE, wishForNextWeaponLevel } from '../src/game/weapons';
@@ -1979,7 +1979,7 @@ function loadAllCodexItems(root: string): Record<string, CodexItem[]> {
   return out;
 }
 
-function loadAllSpeakingSets(root: string): Record<string, Question[]> {
+function loadAllQuestionSets(root: string, includeFilter: (q: Question) => boolean): Record<string, Question[]> {
   const out: Record<string, Question[]> = {};
   const bankNames = ['r-pre.json', ...Array.from({ length: 9 }, (_, i) => `r${i}.json`)];
   for (const name of bankNames) {
@@ -1998,11 +1998,19 @@ function loadAllSpeakingSets(root: string): Record<string, Question[]> {
   >;
   for (const [levelKey, deck] of Object.entries(generated)) {
     const combined = [...(deck.normal ?? []), ...(deck.boss ?? [])];
-    if (combined.some(q => q.type === 'voice')) {
+    if (combined.some(includeFilter)) {
       out[`src/game/questions/generated.json#${levelKey}`] = combined;
     }
   }
   return out;
+}
+
+function loadAllSpeakingSets(root: string): Record<string, Question[]> {
+  return loadAllQuestionSets(root, q => q.type === 'voice');
+}
+
+function loadAllListeningSets(root: string): Record<string, Question[]> {
+  return loadAllQuestionSets(root, q => questionSkill(q) === 'listening');
 }
 
 function collectFiles(rootDir: string, relTargets: string[]): string[] {
@@ -2108,14 +2116,26 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   errors.push(...checkReadingTimerInvariants());
   errors.push(...checkSealRecommendation());
   errors.push(...checkWeaponShardExchange());
+  const speechTs = readFileSync(join(root, 'src/game/speech.ts'), 'utf8');
+  const quizRunnerTsx = readFileSync(join(root, 'src/components/QuizRunner.tsx'), 'utf8');
+  errors.push(
+    ...checkListeningInvariants({
+      questionSets: loadAllListeningSets(root),
+      speechTs,
+      quizRunnerTsx,
+    }),
+  );
+  for (const rel of collectFiles(root, ['docs']).filter(p => p.endsWith('.md'))) {
+    errors.push(...checkMarkdownCharts(rel, readFileSync(join(root, rel), 'utf8')));
+  }
   errors.push(
     ...checkSpeakingInvariants({
       questionSets: loadAllSpeakingSets(root),
       chantSpells: CHANT_SPELLS,
-      speechTs: readFileSync(join(root, 'src/game/speech.ts'), 'utf8'),
+      speechTs,
       speakingHotkeyTs: readFileSync(join(root, 'src/components/speakingHotkey.ts'), 'utf8'),
       battleHudTsx: readFileSync(join(root, 'src/components/BattleHUD.tsx'), 'utf8'),
-      quizRunnerTsx: readFileSync(join(root, 'src/components/QuizRunner.tsx'), 'utf8'),
+      quizRunnerTsx,
       trueNameModalTsx: readFileSync(join(root, 'src/components/TrueNameModal.tsx'), 'utf8'),
       worldBossModalTsx: readFileSync(join(root, 'src/components/WorldBossModal.tsx'), 'utf8'),
       modalTsx,
@@ -2127,7 +2147,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     for (const err of errors) console.error('  -', err);
     process.exit(1);
   }
-  console.log('✓ 專案品質不變量檢查通過（無衝突標記／文件分工一致／a11y／對比字型／零 Phaser 洩漏／CSS 級聯／裝備進度／SW 原子快取／全等級口說防護）');
+  console.log('✓ 專案品質不變量檢查通過（無衝突標記／文件分工一致／a11y／對比字型／零 Phaser 洩漏／CSS 級聯／裝備進度／SW 原子快取／全等級口說與聽力防護／圖表格式）');
 }
 
 export function checkEquipmentProgression(equipment: readonly EquipDef[], dragonRegion = DRAGON_REGION): string[] {
@@ -2472,6 +2492,302 @@ export function checkWeaponShardExchange(): string[] {
   const fShort = wishForNextWeaponLevel(0, 0, 2);
   if (fShort.need !== 5 || fShort.canFill) {
     errors.push('weaponShardExchange: 願望碎片不足時 canFill 必須為 false');
+  }
+  return errors;
+}
+
+export function checkListeningInvariants(input: {
+  questionSets: Record<string, Question[]>;
+  speechTs: string;
+  quizRunnerTsx: string;
+}): string[] {
+  const errors: string[] = [];
+
+  // 1) AST 檢查 speech.ts：禁止寫死 5500ms 看門狗，並驗證 playing/lastActivityAt 看門狗與受 playing!==u 保護的 not-allowed 條件重置
+  const speechSf = ts.createSourceFile('src/game/speech.ts', input.speechTs, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
+  let hasHardcoded5500Watchdog = false;
+  let hasDynamicWatchdogIf = false;
+  let hasGuardedNotAllowedReset = false;
+
+  const mentionsIdentifier = (n: ts.Node, name: string): boolean => {
+    let found = false;
+    walkAst(n, c => {
+      if (ts.isIdentifier(c) && c.text === name) found = true;
+    });
+    return found;
+  };
+
+  const isAlwaysFalse = (n: ts.Expression): boolean => {
+    if (ts.isParenthesizedExpression(n)) return isAlwaysFalse(n.expression);
+    if (
+      n.kind === ts.SyntaxKind.FalseKeyword ||
+      n.kind === ts.SyntaxKind.NullKeyword ||
+      (ts.isIdentifier(n) && n.text === 'undefined') ||
+      (ts.isNumericLiteral(n) && Number(n.text) === 0) ||
+      (ts.isStringLiteral(n) && n.text === '')
+    ) {
+      return true;
+    }
+    if (ts.isPrefixUnaryExpression(n) && n.operator === ts.SyntaxKind.ExclamationToken && n.operand.kind === ts.SyntaxKind.TrueKeyword) return true;
+    if (ts.isBinaryExpression(n) && n.operatorToken.kind === ts.SyntaxKind.AmpersandAmpersandToken) {
+      return isAlwaysFalse(n.left) || isAlwaysFalse(n.right);
+    }
+    return false;
+  };
+
+  const hasGtWatchdog = (n: ts.Node): boolean => {
+    if (ts.isParenthesizedExpression(n)) return hasGtWatchdog(n.expression);
+    if (ts.isBinaryExpression(n) && n.operatorToken.kind === ts.SyntaxKind.AmpersandAmpersandToken) {
+      return hasGtWatchdog(n.left) || hasGtWatchdog(n.right);
+    }
+    return (
+      ts.isBinaryExpression(n) &&
+      n.operatorToken.kind === ts.SyntaxKind.GreaterThanToken &&
+      ts.isIdentifier(n.right) &&
+      n.right.text === 'watchdogMs'
+    );
+  };
+
+  const isPlayingNotU = (n: ts.Expression): boolean => {
+    if (ts.isParenthesizedExpression(n)) return isPlayingNotU(n.expression);
+    return (
+      ts.isBinaryExpression(n) &&
+      n.operatorToken.kind === ts.SyntaxKind.ExclamationEqualsEqualsToken &&
+      ((n.left.getText(speechSf) === 'playing' && n.right.getText(speechSf) === 'u') ||
+        (n.left.getText(speechSf) === 'u' && n.right.getText(speechSf) === 'playing'))
+    );
+  };
+
+  const isDoneOrPlayingNotU = (n: ts.Expression): boolean => {
+    if (ts.isParenthesizedExpression(n)) return isDoneOrPlayingNotU(n.expression);
+    if (!ts.isBinaryExpression(n) || n.operatorToken.kind !== ts.SyntaxKind.BarBarToken) return false;
+    const isDone = (e: ts.Expression) => (ts.isParenthesizedExpression(e) ? e.expression : e).getText(speechSf) === 'done';
+    return (isDone(n.left) && isPlayingNotU(n.right)) || (isPlayingNotU(n.left) && isDone(n.right));
+  };
+
+  const returnsEarly = (stmt: ts.Statement): boolean => {
+    if (ts.isReturnStatement(stmt)) return true;
+    if (ts.isBlock(stmt)) return stmt.statements.length > 0 && ts.isReturnStatement(stmt.statements[0]);
+    return false;
+  };
+
+  const isLastRequestReset = (stmt: ts.Statement): boolean => {
+    const check = (s: ts.Statement): boolean => {
+      if (ts.isBlock(s)) return s.statements.some(check);
+      if (!ts.isExpressionStatement(s)) return false;
+      const e = s.expression;
+      if (!ts.isBinaryExpression(e) || e.operatorToken.kind !== ts.SyntaxKind.EqualsToken) return false;
+      if (e.left.getText(speechSf) !== 'lastRequest') return false;
+      if (!ts.isObjectLiteralExpression(e.right)) return false;
+      let emptyKey = false;
+      let zeroAt = false;
+      for (const p of e.right.properties) {
+        if (!ts.isPropertyAssignment(p)) continue;
+        const name = p.name.getText(speechSf);
+        if (name === 'key' && ts.isStringLiteral(p.initializer) && p.initializer.text === '') emptyKey = true;
+        if (name === 'at' && ts.isNumericLiteral(p.initializer) && Number(p.initializer.text) === 0) zeroAt = true;
+      }
+      return emptyKey && zeroAt;
+    };
+    return check(stmt);
+  };
+
+  // 只檢查 speak() 頂層陳述（避免被包在 if (false) 內）與 u.onerror 頂層結構
+  const isPlayingAndGtWatchdog = (expr: ts.Expression): boolean => {
+    if (ts.isParenthesizedExpression(expr)) return isPlayingAndGtWatchdog(expr.expression);
+    if (isAlwaysFalse(expr)) return false;
+    if (!ts.isBinaryExpression(expr) || expr.operatorToken.kind !== ts.SyntaxKind.AmpersandAmpersandToken) return false;
+    const isPlaying = (e: ts.Expression) => (ts.isParenthesizedExpression(e) ? e.expression : e).getText(speechSf) === 'playing';
+    return (isPlaying(expr.left) && hasGtWatchdog(expr.right)) || (hasGtWatchdog(expr.left) && isPlaying(expr.right));
+  };
+
+  walkAst(speechSf, node => {
+    if (ts.isIfStatement(node)) {
+      const exprText = node.expression.getText(speechSf);
+      if (ts.isBinaryExpression(node.expression) && exprText.includes('lastPlayStart') && /\b5500\b/.test(exprText)) {
+        hasHardcoded5500Watchdog = true;
+      }
+    }
+    if (
+      ts.isFunctionDeclaration(node) &&
+      node.name?.text === 'speak' &&
+      node.body
+    ) {
+      for (const stmt of node.body.statements) {
+        if (ts.isReturnStatement(stmt)) break;
+        if (ts.isIfStatement(stmt) && isPlayingAndGtWatchdog(stmt.expression)) {
+          hasDynamicWatchdogIf = true;
+        }
+      }
+    }
+    if (
+      ts.isBinaryExpression(node) &&
+      ts.isPropertyAccessExpression(node.left) &&
+      node.left.name.text === 'onerror' &&
+      ts.isArrowFunction(node.right) &&
+      ts.isBlock(node.right.body)
+    ) {
+      const stmts = node.right.body.statements;
+      const first = stmts[0];
+      const hasFirstGuard =
+        !!first &&
+        ts.isIfStatement(first) &&
+        isDoneOrPlayingNotU(first.expression) &&
+        returnsEarly(first.thenStatement);
+
+      let hasKeyedReset = false;
+      for (let i = 1; i < stmts.length; i++) {
+        const s = stmts[i];
+        if (ts.isReturnStatement(s)) break;
+        if (!ts.isIfStatement(s) || isAlwaysFalse(s.expression)) continue;
+        if (!s.expression.getText(speechSf).includes('not-allowed')) continue;
+        const innerStmts = ts.isBlock(s.thenStatement) ? s.thenStatement.statements : [s.thenStatement];
+        for (const sub of innerStmts) {
+          if (ts.isReturnStatement(sub)) break;
+          if (!ts.isIfStatement(sub) || isAlwaysFalse(sub.expression)) continue;
+          const cond = sub.expression;
+          if (
+            ts.isBinaryExpression(cond) &&
+            cond.operatorToken.kind === ts.SyntaxKind.EqualsEqualsEqualsToken &&
+            cond.left.getText(speechSf) === 'lastRequest.key' &&
+            cond.right.getText(speechSf) === 'r.key' &&
+            isLastRequestReset(sub.thenStatement)
+          ) {
+            hasKeyedReset = true;
+          }
+        }
+      }
+      if (hasFirstGuard && hasKeyedReset) hasGuardedNotAllowedReset = true;
+    }
+  });
+  if (hasHardcoded5500Watchdog || !hasDynamicWatchdogIf) {
+    errors.push('listening(speech.ts): speak() 頂層必須以 playing && ... > watchdogMs（動態估計時長）作為有效看門狗條件，不可寫死 5500ms 或停用');
+  }
+  if (!hasGuardedNotAllowedReset) {
+    errors.push('listening(speech.ts): u.onerror 首行必須檢查 if (done || playing !== u) return，並僅在 lastRequest.key === r.key 時以 { key: \'\', at: 0 } 重置去重鍵');
+  }
+
+  // 2) AST 檢查 QuizRunner.tsx：只檢查 useEffect 頂層可達陳述（不進入嵌套箭頭函式／按鍵監聽），遇 return 立即中止
+  const qrSf = ts.createSourceFile('src/components/QuizRunner.tsx', input.quizRunnerTsx, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  let hasUnconditionalListeningAutoPlay = false;
+  let hasAutoSpeakGate = false;
+
+  const isDirectRequestAudioCall = (stmt: ts.Statement): boolean => {
+    if (ts.isBlock(stmt)) {
+      for (const s of stmt.statements) {
+        if (ts.isReturnStatement(s)) return false;
+        if (isDirectRequestAudioCall(s)) return true;
+      }
+      return false;
+    }
+    return (
+      ts.isExpressionStatement(stmt) &&
+      ts.isCallExpression(stmt.expression) &&
+      ts.isIdentifier(stmt.expression.expression) &&
+      stmt.expression.expression.text === 'requestAudio'
+    );
+  };
+
+  walkAst(qrSf, node => {
+    if (
+      ts.isCallExpression(node) &&
+      ts.isIdentifier(node.expression) &&
+      node.expression.text === 'useEffect' &&
+      node.arguments[0] &&
+      ts.isArrowFunction(node.arguments[0]) &&
+      ts.isBlock(node.arguments[0].body)
+    ) {
+      for (const stmt of node.arguments[0].body.statements) {
+        if (ts.isReturnStatement(stmt)) break;
+        if (!ts.isIfStatement(stmt)) continue;
+        const cond = stmt.expression;
+        if (isAlwaysFalse(cond)) continue;
+        const isListeningExact = (ts.isParenthesizedExpression(cond) ? cond.expression : cond).getText(qrSf) === 'listeningQ';
+        if (mentionsIdentifier(cond, 'listeningQ') && mentionsIdentifier(cond, 'autoSpeak')) {
+          hasAutoSpeakGate = true;
+          continue;
+        }
+        if (isListeningExact && isDirectRequestAudioCall(stmt.thenStatement)) {
+          hasUnconditionalListeningAutoPlay = true;
+        }
+      }
+    }
+  });
+  if (hasAutoSpeakGate || !hasUnconditionalListeningAutoPlay) {
+    errors.push('listening(QuizRunner.tsx): 必須在 useEffect 中於 listeningQ 條件下直接呼叫 requestAudio()，且不可受 autoSpeak 限制');
+  }
+
+  // 3) 動態給時與敵人行動條縮放不變量
+  const shortListen: Question = {
+    type: 'choice',
+    skill: 'listening',
+    desc: 'Listen and choose.',
+    speak: 'Good morning.',
+    ans: 'A',
+    options: ['A. 早安', 'B. 晚安', 'C. 謝謝', 'D. 再見'],
+  };
+  const longListenWords = Array.from({ length: 43 }, (_, i) => `word${i}`).join(' ');
+  const longListen: Question = {
+    type: 'choice',
+    skill: 'listening',
+    desc: 'Listen carefully.',
+    speak: `${longListenWords}.`,
+    ans: 'A',
+    options: ['A. option one', 'B. option two', 'C. option three', 'D. option four'],
+  };
+  if (listeningBaseLimit(shortListen) < NORMAL_READING_MIN_MS) {
+    errors.push(`listening(golden.ts): 短聽力題基礎給時不可低於 ${NORMAL_READING_MIN_MS}ms`);
+  }
+  const longMs = listeningBaseLimit(longListen);
+  if (longMs < 40_000 || readingBaseLimit(longListen, 'normal') !== longMs) {
+    errors.push(`listening(golden.ts): 43 詞長聽力題必須動態放寬給時至 >= 40000ms（目前 ${longMs}ms）`);
+  }
+  if (readingGaugeScale(shortListen, 'normal') !== 1) {
+    errors.push('listening(golden.ts): 短聽力題敵人行動條倍率應維持 1');
+  }
+  const longGauge = readingGaugeScale(longListen, 'normal');
+  if (!(longGauge > 0 && longGauge < 1)) {
+    errors.push(`listening(golden.ts): 長聽力題必須同步放緩敵人行動條（目前 ${longGauge}）`);
+  }
+
+  // 4) 全題庫聽力題靜態健檢（涵蓋 r-pre、r0..r8、diag、generated）
+  for (const [source, list] of Object.entries(input.questionSets)) {
+    list.forEach((q, idx) => {
+      if (questionSkill(q) !== 'listening') return;
+      const sp = (q.speak ?? '').trim();
+      if (/[\u4E00-\u9FFF]/.test(sp)) {
+        errors.push(`listening(${source}#${idx}): 聽力題 speak 不可包含中文 -> ${sp.slice(0, 40)}`);
+      }
+      if (!sp || !/[A-Za-z]/.test(sp)) {
+        errors.push(`listening(${source}#${idx}): 聽力題缺少有效英文 speak 音訊文本`);
+        return;
+      }
+      if (/_{2,}|\bTODO\b|\bTBD\b|\{\{/.test(sp)) {
+        errors.push(`listening(${source}#${idx}): 聽力題 speak 含佔位符 -> ${sp.slice(0, 40)}`);
+      }
+      if (q.type === 'choice' && (!q.options || q.options.length < 2 || q.options.some(o => !o.trim()))) {
+        errors.push(`listening(${source}#${idx}): 聽力選擇題缺少有效選項`);
+      }
+    });
+  }
+
+  return errors;
+}
+
+export function checkMarkdownCharts(filePath: string, content: string): string[] {
+  const errors: string[] = [];
+  const blockRe = /```mermaid\s*\n([\s\S]*?)```/g;
+  let match: RegExpExecArray | null;
+  while ((match = blockRe.exec(content)) !== null) {
+    const body = match[1];
+    if (!/\bxychart-beta\b/.test(body)) continue;
+    const line = content.slice(0, match.index).split(/\r?\n/).length;
+    const hasNamedSeries = /^\s*(?:line|bar)\s+["']/m.test(body);
+    const hasXAxisTitle = /^\s*x-axis\s+["']/m.test(body);
+    const hasCjkXAxis = /^\s*x-axis\s[^\n]*[\u4E00-\u9FFF]/m.test(body);
+    if (hasNamedSeries || hasXAxisTitle || hasCjkXAxis) {
+      errors.push(`${filePath}:${line}: 專案預覽器相容性限制：Mermaid xychart-beta 含具名系列、座標標題或中文 x-axis 時可能渲染成空白圖表，請改用已檢視的 PNG 圖表`);
+    }
   }
   return errors;
 }

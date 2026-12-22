@@ -17,7 +17,7 @@ import {
 } from '../game/equipment';
 import type { OwnedEquip } from '../game/equipment';
 import { RARITY_INFO } from '../game/heroes';
-import { buildMember, playerMods } from '../game/party';
+import { buildMember } from '../game/party';
 import { CLASS_SKILL, SKILLS, skillDesc, playerStats } from '../game/progression';
 import { avatarDataUrl } from '../game/art/sprites';
 import { sfx } from '../game/sfx';
@@ -47,8 +47,8 @@ export default function GrowthModal() {
   };
 
   const growth = { level: player.level, classPath: player.classPath, equipped: equippedItems };
-  const member = buildMember('player', character, playerStats({ upgrades }), { growth });
-  const mods = playerMods(growth);
+  const member = buildMember('player', character, playerStats({ upgrades }), { growth, weapons: sv.weapons });
+  const mods = member.mods;
   const cls = classDef(character.classId);
   // 等級上限看所有職業裡轉得最高的那一個
   const levelCap = playerLevelCap(bestTier({ ...sv.classPaths, current: player.classPath }));

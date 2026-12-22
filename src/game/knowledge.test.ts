@@ -270,3 +270,18 @@ describe('明示詞彙與篇章知識點', () => {
     expect(knowledgeKey({type:'spell',desc:'請拼出：書',ans:'BOOK',speak:'book'})).toBe('w:book');
   });
 });
+
+describe('文法穩定度去重保護', () => {
+  it('連續答對同一道已達標文法題時，不會把另一題擠出導致退回未穩定', () => {
+    const gap = 21 * 3600_000;
+    let rec = updateKnowledge(undefined, true, true, 1000, 'q:A')!.rec;
+    rec = updateKnowledge(rec, true, true, 1000 + gap, 'q:B')!.rec;
+    rec = updateKnowledge(rec, true, true, 1000 + gap * 2, 'q:B')!.rec;
+    expect(isStable(rec, 'g:be_verb')).toBe(true);
+    for (let i = 3; i <= 6; i++) {
+      rec = updateKnowledge(rec, true, true, 1000 + gap * i, 'q:B')!.rec;
+    }
+    expect(isStable(rec, 'g:be_verb')).toBe(true);
+    expect(new Set(rec.items).size).toBe(2);
+  });
+});

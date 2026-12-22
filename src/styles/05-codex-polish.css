@@ -395,6 +395,7 @@
    ============================================================ */
 .codex-kind-bar {
   display: flex;
+  flex: 0 0 auto;
   gap: 8px;
   margin: 8px 0;
   overflow-x: auto;

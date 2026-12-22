@@ -82,13 +82,16 @@ export function updateKnowledge(prev: KnowledgeRecord | undefined, correct: bool
     // 答錯：等可以再算數的時候（離上次成功 20 小時）就排進複習
     return { rec: { ...prev, dueAt: Math.min(prev.dueAt, last + STABLE_GAP) }, crossDay: false };
   }
+  // 文法紀錄去重後再截斷，避免連續重複答對同一題把另一道不同題擠掉而退回未穩定
+  const appendUniqueItem = (list: string[] | undefined, nextItem: string) =>
+    [...(list ?? []).filter(k => k !== nextItem), nextItem].slice(-MAX_WINS);
   // 文法：今天已經算過一次，但換了一道沒成功過的題，也記下來（之後才湊得到 2 道不同的題）
   if (item && prev && last !== undefined && now - last < STABLE_GAP && counted && !(prev.items ?? []).includes(item)) {
-    return { rec: { ...prev, items: [...(prev.items ?? []), item].slice(-MAX_WINS) }, crossDay: false };
+    return { rec: { ...prev, items: appendUniqueItem(prev.items, item) }, crossDay: false };
   }
   if (!counted || (last !== undefined && now - last < STABLE_GAP)) return null;
   const next = [...wins, now].slice(-MAX_WINS);
-  const items = item ? [...(prev?.items ?? []), item].slice(-MAX_WINS) : prev?.items;
+  const items = item ? appendUniqueItem(prev?.items, item) : prev?.items;
   return { rec: { wins: next, dueAt: now + REVIEW_AFTER[Math.min(next.length, REVIEW_AFTER.length - 1)], ...(items ? { items } : {}) }, crossDay: next.length >= 2 };
 }
 

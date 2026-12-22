@@ -887,3 +887,40 @@ describe('C3：處決不代替實際傷害', () => {
     expect(state().mods.every(m => m.phase !== 'active' && m.phase !== 'idle')).toBe(true);
   });
 });
+
+describe('小數關卡與題型反射換題保護', () => {
+  it('startLevel 遇到小數 fromStage 時會無條件捨去且不拋例外', () => {
+    expect(() => state().startLevel(LEVELS[0], undefined, 0.5)).not.toThrow();
+    expect(state().stageIdx).toBe(0);
+    expect(['answering', 'lesson']).toContain(state().phase);
+  });
+
+  it('M05 題型反射換題會以新題重設倒數時間，並保留極寒限制', () => {
+    state().startLevel(LEVELS[5], undefined, 14);
+    useBattleStore.setState({
+      phase: 'answering',
+      modChoice: ['reading'],
+      questionLimit: 12000,
+      questionLeft: 5000,
+      activeAnswerMs: 7000,
+      frostLeft: 0,
+    });
+    state().chooseModSkill('reading');
+    expect(state().questionLimit).toBeGreaterThanOrEqual(25000);
+    expect(state().questionLeft).toBe(state().questionLimit);
+    expect(state().activeAnswerMs).toBe(0);
+
+    // 極寒生效時不可被 M05 換題洗掉限時
+    useBattleStore.setState({
+      phase: 'answering',
+      modChoice: ['reading'],
+      frostLeft: 2,
+      aidTimeMs: 0,
+      questionLimit: 8000,
+      questionLeft: 4000,
+    });
+    state().chooseModSkill('reading');
+    expect(state().questionLimit).toBe(8000);
+    expect(state().questionLeft).toBe(8000);
+  });
+});

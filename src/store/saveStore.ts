@@ -654,9 +654,19 @@ export function migrateSave(persisted: unknown, version: number): SaveData {
       spark: Math.max(0, Number(migrated.weaponCounter.spark) || 0),
     };
   }
-  migrated.levelProgress = counts(migrated.levelProgress);
+  migrated.levelProgress = intCounts(migrated.levelProgress, 0);
   if (version >= 1 && version < 15) migrated.unlockedIndex = OLD_REGION_TO_NEW[Math.min(6, Math.max(0, Math.floor(migrated.unlockedIndex)))];
-  migrated.bestStage = counts(migrated.bestStage);
+  migrated.bestStage = intCounts(migrated.bestStage, 0);
+  migrated.strictTrials = Object.fromEntries(
+    Object.entries(isPlainObject(migrated.strictTrials) ? migrated.strictTrials : {})
+      .filter(([, arr]) => Array.isArray(arr))
+      .map(([k, arr]) => [k, (arr as unknown[]).filter((n): n is number => typeof n === 'number' && Number.isFinite(n)).slice(-STRICT_TRIALS_PER_DAY)])
+  );
+  migrated.trueName = Object.fromEntries(
+    Object.entries(isPlainObject(migrated.trueName) ? migrated.trueName : {})
+      .filter(([, arr]) => Array.isArray(arr))
+      .map(([k, arr]) => [k, Array.from({ length: TRIAL_COUNT }, (_, i) => (arr as unknown[])[i] === true)])
+  ) as SaveData['trueName'];
   if (version >= 1 && version < 16) {
     const remap = (rec: Record<string, number>) => Object.fromEntries(Object.entries(rec).map(([id, p]) => {
       const last = regionStageCount(Math.max(0, REGIONS.findIndex(r => r.id === id))) - 1;

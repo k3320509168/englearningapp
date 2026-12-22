@@ -196,3 +196,23 @@ it('C1 凌日測光法舊題更新為正式題庫版本並保留錯題進度', a
   useSaveStore.getState().reconcileRevisions();
   expect(useSaveStore.getState().codex).toBe(snapCodex);
 });
+
+it('migrateSave 會清洗畸形 strictTrials、trueName 與小數關卡進度', () => {
+  const saved = migrateSave({
+    ...initialSave,
+    strictTrials: { '0': {} as unknown as number[], '1': [100, 'bad' as unknown as number, NaN, 200] },
+    trueName: {
+      knight: {} as unknown as boolean[],
+      eclipse: [true, 'false' as unknown as boolean, 0 as unknown as boolean, true] as unknown as boolean[],
+    },
+    levelProgress: { 'A1 入門 (120-224分)': 0.5 },
+    bestStage: { 'A1 入門 (120-224分)': 2.7 },
+  }, SAVE_VERSION);
+
+  expect(saved.strictTrials['0']).toBeUndefined();
+  expect(saved.strictTrials['1']).toEqual([100, 200]);
+  expect(saved.trueName.knight).toBeUndefined();
+  expect(saved.trueName.eclipse).toEqual([true, false, false, true, false]);
+  expect(saved.levelProgress['A1 入門 (120-224分)']).toBe(0);
+  expect(saved.bestStage['A1 入門 (120-224分)']).toBe(2);
+});

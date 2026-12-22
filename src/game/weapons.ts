@@ -17,6 +17,8 @@ export interface WeaponDef {
   desc: string;
   passiveDesc: string;
   passiveMods: Partial<Mods>;
+  /** true 時 passiveMods.hp 會套用給整支隊伍（不會對持有者重複計算） */
+  teamHp?: boolean;
 }
 
 export const SSR_HERO_WEAPONS: WeaponDef[] = [
@@ -55,6 +57,7 @@ export const SSR_HERO_WEAPONS: WeaponDef[] = [
     desc: '散發著純淨聖光護佑全隊的誓約之盾。',
     passiveDesc: '全隊生命 +15%，每 5 combo 獲得一次神聖守護',
     passiveMods: { hp: 0.15, guardEvery: 5 },
+    teamHp: true,
   },
   {
     id: 'wp_valor',
@@ -118,6 +121,7 @@ export const SSR_HERO_WEAPONS: WeaponDef[] = [
     desc: '銘刻騎士八大美德的百戰重長槍。',
     passiveDesc: '全隊生命 +12%，每 4 combo 獲得守護',
     passiveMods: { hp: 0.12, guardEvery: 4 },
+    teamHp: true,
   },
   {
     id: 'wp_solitude',
@@ -154,6 +158,7 @@ export const SSR_HERO_WEAPONS: WeaponDef[] = [
     desc: '堅定如山岳磐石的重裝誓言大劍。',
     passiveDesc: '全隊生命 +15%，攻擊 +5%',
     passiveMods: { hp: 0.15, atk: 0.05 },
+    teamHp: true,
   },
   // ===== 23 把 SSR 專屬神兵 =====
   {
@@ -182,6 +187,7 @@ export const SSR_HERO_WEAPONS: WeaponDef[] = [
     desc: '千錘百煉、歷經歲月長河洗禮的神聖誓約劍。',
     passiveDesc: '全隊生命 +15%，每 5 combo 獲得守護',
     passiveMods: { hp: 0.15, guardEvery: 5 },
+    teamHp: true,
   },
   {
     id: 'wp_apocalypse',
@@ -209,6 +215,7 @@ export const SSR_HERO_WEAPONS: WeaponDef[] = [
     desc: '記錄著群星運轉與天界秩序的聖光之書。',
     passiveDesc: '全隊生命 +15%，思考時間 +2 秒',
     passiveMods: { hp: 0.15, timeMs: 2000 },
+    teamHp: true,
   },
   {
     id: 'wp_immortal',
@@ -236,6 +243,7 @@ export const SSR_HERO_WEAPONS: WeaponDef[] = [
     desc: '熾天使熾烈羽翼化作的神聖救贖權杖。',
     passiveDesc: '全隊生命 +18%，思考時間 +2 秒',
     passiveMods: { hp: 0.18, timeMs: 2000 },
+    teamHp: true,
   },
   {
     id: 'wp_chronicle',
@@ -254,6 +262,7 @@ export const SSR_HERO_WEAPONS: WeaponDef[] = [
     desc: '洞悉宇宙真諦、超脫凡俗的靈悟聖器。',
     passiveDesc: '光屬性傷害 +28%，全隊生命 +10%',
     passiveMods: { elementBonus: 0.28, hp: 0.1 },
+    teamHp: true,
   },
   {
     id: 'wp_resonance',
@@ -308,6 +317,7 @@ export const SSR_HERO_WEAPONS: WeaponDef[] = [
     desc: '激盪千層怒濤、席捲深淵的海皇神戟。',
     passiveDesc: '全隊生命 +15%，首擊傷害 +60%',
     passiveMods: { hp: 0.15, firstHit: 0.6 },
+    teamHp: true,
   },
   {
     id: 'wp_behemoth',
@@ -317,6 +327,7 @@ export const SSR_HERO_WEAPONS: WeaponDef[] = [
     desc: '以遠古大地巨獸堅韌骨甲鍛造的無敵重盾。',
     passiveDesc: '全隊生命 +20%，攻擊 +5%',
     passiveMods: { hp: 0.2, atk: 0.05 },
+    teamHp: true,
   },
   {
     id: 'wp_colossus',
@@ -326,6 +337,7 @@ export const SSR_HERO_WEAPONS: WeaponDef[] = [
     desc: '巍峨如遠古鋼鐵泰坦身軀的不可撼動巨壁。',
     passiveDesc: '全隊生命 +18%，每 4 combo 獲得守護',
     passiveMods: { hp: 0.18, guardEvery: 4 },
+    teamHp: true,
   },
   {
     id: 'wp_archangel',
@@ -335,6 +347,7 @@ export const SSR_HERO_WEAPONS: WeaponDef[] = [
     desc: '執掌天界至高天罰與救贖的大天使長聖杖。',
     passiveDesc: '光屬性傷害 +30%，全隊生命 +12%',
     passiveMods: { elementBonus: 0.3, hp: 0.12 },
+    teamHp: true,
   },
   {
     id: 'wp_paragon',

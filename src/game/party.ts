@@ -65,6 +65,10 @@ export const PLAYER_BASE_MULT = 1.45;
 const skillEnergy = (id: SkillId) => ({ energy: SKILLS[id].opening ? SKILLS[id].cost : 0, energyMax: SKILLS[id].cost });
 
 export function buildMember(id: MemberId, character: Character | null, stats: PlayerStats, opts: PartyOptions = {}): Member {
+  return buildMemberWithAura(id, character, stats, opts, 0);
+}
+
+function buildMemberWithAura(id: MemberId, character: Character | null, stats: PlayerStats, opts: PartyOptions, extraHp: number): Member {
   if (id === 'player') {
     const c = character!;
     const cls = classDef(c.classId);
@@ -73,6 +77,7 @@ export function buildMember(id: MemberId, character: Character | null, stats: Pl
     if (classWp && opts.weapons?.[classWp.id]?.unlocked) {
       mods = combineMods(mods, weaponCombinedMods(classWp, opts.weapons[classWp.id].level));
     }
+    if (extraHp > 0) mods = combineMods(mods, { hp: extraHp });
     const base = opts.growth ? PLAYER_BASE_MULT : 1; // 黃金之路只用最基礎的主角
     const maxHp = Math.round(stats.maxHp * cls.stats.hp * base * (1 + mods.hp));
     return {
@@ -91,10 +96,11 @@ export function buildMember(id: MemberId, character: Character | null, stats: Pl
   if (heroWp && opts.weapons?.[heroWp.id]?.unlocked) {
     mods = combineMods(mods, weaponCombinedMods(heroWp, opts.weapons[heroWp.id].level));
   }
+  if (extraHp > 0) mods = combineMods(mods, { hp: extraHp });
   const maxHp = Math.round(stats.maxHp * hs.hp * (1 + mods.hp));
   return {
     id, name: heroWord(h), element: h.element, maxHp, hp: maxHp,
-    atk: BASE_DAMAGE * stats.atkMult * hs.atk * (1 + mods.atk), crit: hs.crit,
+    atk: BASE_DAMAGE * stats.atkMult * hs.atk * (1 + mods.atk), crit: hs.crit + mods.crit,
     skill: heroSkill(h), skillPower: heroSkillPower(h, opts.tiers?.[id] ?? 0), ...skillEnergy(heroSkill(h)), mods, classId: h.classId,
     talent: heroTalent(h.id),
   };
@@ -103,7 +109,15 @@ export function buildMember(id: MemberId, character: Character | null, stats: Pl
 export function buildParty(
   ids: MemberId[], owned: HeroId[], character: Character | null, stats: PlayerStats, opts: PartyOptions = {},
 ): Member[] {
-  return normalizeParty(ids, owned, character !== null).map(id => buildMember(id, character, stats, opts));
+  const norm = normalizeParty(ids, owned, character !== null);
+  const teamHpOf = (id: MemberId) => {
+    const wp = id === 'player'
+      ? (character ? weaponForClass(character.classId) : undefined)
+      : weaponForHero(id);
+    return wp && opts.weapons?.[wp.id]?.unlocked && wp.teamHp ? (wp.passiveMods.hp ?? 0) : 0;
+  };
+  const totalTeamHp = norm.reduce((sum, id) => sum + teamHpOf(id), 0);
+  return norm.map(id => buildMemberWithAura(id, character, stats, opts, totalTeamHp - teamHpOf(id)));
 }
 
 // 隊伍共用的被動：每題多出的時間（加總）、守護間隔（最短）

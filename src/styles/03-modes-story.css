@@ -1340,6 +1340,7 @@ html[data-reduce-motion] .wheel-bulbs i { animation: none !important; }
   flex-direction: column;
   gap: 8px;
   margin-bottom: 12px;
+  flex-shrink: 0;
 }
 .story-stats-row {
   display: flex;
@@ -1362,6 +1363,7 @@ html[data-reduce-motion] .wheel-bulbs i { animation: none !important; }
 }
 .story-search-input {
   flex: 0 1 240px;
+  min-height: 44px;
   padding: 6px 12px;
   border: 1px solid #3c447a;
   border-radius: 6px;
@@ -1375,15 +1377,24 @@ html[data-reduce-motion] .wheel-bulbs i { animation: none !important; }
 }
 .story-tabs-scroll {
   display: flex;
+  align-items: center;
+  flex: 0 0 auto;
   gap: 6px;
   overflow-x: auto;
   padding-bottom: 8px;
   margin-bottom: 14px;
+  min-height: 52px;
   scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
 }
 .story-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-height: 44px;
   white-space: nowrap;
-  padding: 5px 12px;
+  padding: 6px 14px;
   font-size: 13px;
   border: 1px solid #323864;
   border-radius: 6px;

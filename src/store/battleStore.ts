@@ -1460,7 +1460,8 @@ export const useBattleStore = create<BattleState>()((set, get) => {
         answers: [], wrongStreak: 0, shield: false, comboGuard: false, amplifyLeft: 0, charge: 1, critLeft: 0, relay: null, chain: [], runGold: 0, runRunes: 0, runXp: 0, runDrops: {},
       });
       const saved = save().levelProgress[levelKey] ?? 0;
-      const start = Math.min(Math.max(0, fromStage ?? saved), get().stages.length - 1);
+      const rawStart = fromStage ?? saved;
+      const start = Math.min(Math.max(0, Number.isFinite(rawStart) ? Math.floor(rawStart) : 0), get().stages.length - 1);
       // 人生第一場戰鬥（圖鑑還是空的）：前幾題從題庫挑最簡單的
       easyQueue = Object.keys(save().codex).length === 0
         ? easeOrder(Array.from({ length: 12 }, () => decks!.normal(0))).slice(0, EASY_START)
@@ -1671,7 +1672,29 @@ export const useBattleStore = create<BattleState>()((set, get) => {
       const mods = chooseReflect(s.mods, skill);
       // 換成選好的題型，馬上就能反擊
       const q = pickPreferred({ skill }, s.original);
-      set({ mods, modChoice: null, bossCast: cast(`🪞 題型反射：答對一題${skillName(skill)}題就反射回去！`), ...(q ? { original: q, question: prepare(q), questionSeq: s.questionSeq + 1, activeAnswerMs: 0, typed: '', assist: null, assistSource: null } : {}) });
+      const nextQ = q ? prepare(q) : null;
+      const timer = q && nextQ
+        ? (() => {
+            const base = freshTimer(s.focusMs - (s.foeSkill === 'timeThief' ? TIME_THIEF_MS : 0), s.aidTimeMs, q, nextQ);
+            return s.frostLeft > 0
+              ? { ...base, questionLimit: FROST_LIMIT + s.aidTimeMs, questionLeft: FROST_LIMIT + s.aidTimeMs }
+              : base;
+          })()
+        : null;
+      set({
+        mods,
+        modChoice: null,
+        bossCast: cast(`🪞 題型反射：答對一題${skillName(skill)}題就反射回去！`),
+        ...(q && nextQ && timer ? {
+          original: q,
+          question: nextQ,
+          questionSeq: s.questionSeq + 1,
+          typed: '',
+          assist: null,
+          assistSource: null,
+          ...timer,
+        } : {}),
+      });
     },
 
     requestSkill: (memberIdx) => {

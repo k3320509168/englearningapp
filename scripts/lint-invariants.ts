@@ -14,7 +14,7 @@ import { REGION_GOLD } from '../src/game/progression';
 import { GOLDEN_MAX_MILESTONE_TICKETS, GOLDEN_MILESTONES, GOLDEN_STAGE_COUNT, GENTLE_PACE_GAUGE_MULT, GENTLE_PACE_TIME_MULT, NORMAL_READING_MIN_MS, applyGentlePaceGauge, applyGentlePaceLimit, claimableGoldenMilestones, listeningBaseLimit, readingBaseLimit, readingGaugeScale } from '../src/game/golden';
 import { SHARD_EXCHANGE_COST, SHARD_EXCHANGE_WEEKLY_MAX, TIER_UP_SHARDS, exchangeableWishShards, reservedShards } from '../src/game/heroes';
 import { EXPEDITION_REWARD_GOLD_CAP, EXPEDITION_REWARD_ORE_CAP, EXPEDITION_SIZE, STABLE_GAP, TRIAL_PASS, TRIAL_RETAKE_WINDOW_MS, TRIAL_STRICT, applyRetakeScore, canIssueRetake, eligibleRetakeSkill, isStable, rescueRewardFor, retakeAvailable, sanitizeKnowledgeRecord, shouldRecommendSeal, trialPassed, type TrialRetakeRecord } from '../src/game/knowledge';
-import { WEAPON_MAX_LEVEL, WISH_TO_WEAPON_SHARD_RATE, wishForNextWeaponLevel } from '../src/game/weapons';
+import { ALL_WEAPONS, WEAPON_MAX_LEVEL, WISH_TO_WEAPON_SHARD_RATE, wishForNextWeaponLevel } from '../src/game/weapons';
 
 const CONFLICT_LINE_RE = /^(?:<{7}\s|={7}\r?$|>{7}\s)/;
 const SCAN_EXTS = new Set(['.ts', '.tsx', '.js', '.mjs', '.cjs', '.json', '.css', '.html', '.md']);
@@ -2120,6 +2120,16 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
       saveStoreTs: readFileSync(join(root, 'src/store/saveStore.ts'), 'utf8'),
     }),
   );
+  errors.push(
+    ...checkWeaponAndStateInvariants({
+      partyTs: readFileSync(join(root, 'src/game/party.ts'), 'utf8'),
+      growthModalTsx: readFileSync(join(root, 'src/components/GrowthModal.tsx'), 'utf8'),
+      battleStoreTs: readFileSync(join(root, 'src/store/battleStore.ts'), 'utf8'),
+      knowledgeTs: readFileSync(join(root, 'src/game/knowledge.ts'), 'utf8'),
+      saveStoreTs: readFileSync(join(root, 'src/store/saveStore.ts'), 'utf8'),
+      storyCss: readFileSync(join(root, 'src/styles/03-modes-story.css'), 'utf8'),
+    }),
+  );
   errors.push(...checkSealRecommendation());
   errors.push(...checkWeaponShardExchange());
   const speechTs = readFileSync(join(root, 'src/game/speech.ts'), 'utf8');
@@ -2843,6 +2853,60 @@ export function checkGentlePaceAndExpedition(wiring?: { battleStoreTs: string; s
     }
     if (!/gentlePace:\s*migrated\.settings\.gentlePace\s*===\s*true/.test(wiring.saveStoreTs)) {
       errors.push('gentlePace(saveStore.ts): migrateSave 必須將 gentlePace 嚴格清洗為 boolean（防損壞字串 "false" 誤開）');
+    }
+  }
+  return errors;
+}
+
+// 2026-12-23 Codex 敵意深入抓 Bug 複查（01a29ed3）後永久防護：
+// 1) 所有文案含「全隊生命」的專武必須標記 teamHp: true（避免僅持有者吃到）
+// 2) party.ts 英雄暴擊率必須加計 mods.crit；GrowthModal.tsx 必須傳入 weapons: sv.weapons
+// 3) battleStore.ts M05 chooseModSkill 換題必須重算 freshTimer
+// 4) knowledge.ts 文法 items 必須去重後再截斷（防重複答對把另一題擠掉）
+// 5) saveStore.ts migrateSave 必須清洗 strictTrials/trueName 並對 levelProgress/bestStage 取整
+export function checkWeaponAndStateInvariants(files: {
+  partyTs: string;
+  growthModalTsx: string;
+  battleStoreTs: string;
+  knowledgeTs: string;
+  saveStoreTs: string;
+  storyCss?: string;
+}): string[] {
+  const errors: string[] = [];
+  for (const w of ALL_WEAPONS) {
+    if (w.passiveDesc.includes('全隊生命') && !w.teamHp) {
+      errors.push(`weapons.ts(${w.id}): 文案宣稱「全隊生命」但缺少 teamHp: true`);
+    }
+  }
+  if (!/crit:\s*\(*hs\.crit\)*\s*\+\s*\(*mods\.crit\)*|crit:\s*\(*mods\.crit\)*\s*\+\s*\(*hs\.crit\)*/.test(files.partyTs)) {
+    errors.push('party.ts: 英雄 buildMember 必須加計專武 mods.crit');
+  }
+  if (!/weapons:\s*sv\.weapons/.test(files.growthModalTsx)) {
+    errors.push('GrowthModal.tsx: buildMember 必須傳入 weapons: sv.weapons，避免面板與實戰數值不一致');
+  }
+  const chooseStart = files.battleStoreTs.indexOf('chooseModSkill: (skill) =>');
+  const chooseEnd = files.battleStoreTs.indexOf('requestSkill: (memberIdx) =>', chooseStart);
+  const chooseBlock = chooseStart >= 0 && chooseEnd > chooseStart ? files.battleStoreTs.slice(chooseStart, chooseEnd) : '';
+  if (!chooseBlock.includes('freshTimer(')) {
+    errors.push('battleStore.ts: chooseModSkill 換題必須呼叫 freshTimer() 重設新題計時');
+  }
+  if (!/filter\(k => k !== nextItem\)/.test(files.knowledgeTs)) {
+    errors.push('knowledge.ts: updateKnowledge 的文法 items 必須先去重再截斷');
+  }
+  if (!/migrated\.levelProgress\s*=\s*intCounts\(/.test(files.saveStoreTs) || !/migrated\.bestStage\s*=\s*intCounts\(/.test(files.saveStoreTs)) {
+    errors.push('saveStore.ts: migrateSave 必須以 intCounts 清洗 levelProgress 與 bestStage');
+  }
+  if (!/migrated\.strictTrials\s*=\s*Object\.fromEntries\(/.test(files.saveStoreTs) || !/migrated\.trueName\s*=\s*Object\.fromEntries\(/.test(files.saveStoreTs)) {
+    errors.push('saveStore.ts: migrateSave 必須清洗 strictTrials 與 trueName 動態陣列內容');
+  }
+  if (files.storyCss) {
+    const scrollBlock = files.storyCss.match(/\.story-tabs-scroll\s*\{([^}]*)\}/)?.[1] ?? '';
+    const btnBlock = files.storyCss.match(/\.story-tab-btn\s*\{([^}]*)\}/)?.[1] ?? '';
+    if (!/(?:^|;|\s)flex:\s*0\s+0\s+auto\s*(?:;|$)|(?:^|;|\s)flex-shrink:\s*0(?:\.0+)?\s*(?:;|$)/.test(scrollBlock)) {
+      errors.push('03-modes-story.css: .story-tabs-scroll 必須設定 flex: 0 0 auto 或 flex-shrink: 0（防被壓扁至 12px）');
+    }
+    if (!/min-height:\s*44px/.test(btnBlock)) {
+      errors.push('03-modes-story.css: .story-tab-btn 必須設定 min-height: 44px');
     }
   }
   return errors;

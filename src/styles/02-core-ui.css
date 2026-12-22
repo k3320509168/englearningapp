@@ -246,7 +246,10 @@
 .summary-label { margin: 0 0 8px; font-family: var(--font-ui); font-weight: 700; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip {
-  padding: 6px 12px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
   border: 2px solid var(--good-dark);
   border-radius: 4px;
   background: rgba(110, 231, 168, 0.12);
@@ -513,7 +516,7 @@
 }
 .tab {
   flex-shrink: 0;
-  min-height: 38px;
+  min-height: 44px;
   padding: 8px 14px;
   border: 2px solid var(--ink);
   border-radius: 6px;

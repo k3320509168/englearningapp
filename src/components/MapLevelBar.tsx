@@ -83,7 +83,7 @@ export default function MapLevelBar() {
               <PixelIcon name="pin" /> 複習 <b>{notices.dueMistakes}</b>
             </button>
             <button className="today-chip" onMouseDown={keepFocus} onClick={() => openModal('loginReward')} title={`連續登入 ${daily.streak} 天・每日簽到與全勤獎勵`}>
-              <PixelIcon name="flame" /> <b>{daily.streak}</b> 天
+              <PixelIcon name="flame" /> 簽到 <b>{daily.streak}</b>天
             </button>
           </>
         )}

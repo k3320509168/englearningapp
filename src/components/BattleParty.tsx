@@ -104,7 +104,7 @@ export function PartyBar() {
               <span className={`member-order order-${i + 1}`} aria-hidden>{i + 1}</span>
               {ready && <span className="skill-orb member-orb" aria-hidden>{skill.icon}</span>}
               <span className="member-portrait">
-                <img src={portraits[m.id]} alt="" />
+                {portraits[m.id] && <img src={portraits[m.id]} alt="" />}
                 {mult > 1 && <span className="member-adv" title="剋制這隻怪物">▲</span>}
                 {mult < 1 && <span className="member-dis" title="被這隻怪物剋制">▼</span>}
                 {inChain && <span className="member-chain" title="這一輪已經出手">🔗</span>}

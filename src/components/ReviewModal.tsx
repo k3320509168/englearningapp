@@ -155,7 +155,7 @@ export default function ReviewModal() {
       <Modal title="🧠 每日記憶遠征" onClose={closeModal}>
         {!expResult ? (
           <>
-            <p className="muted">6 題依序練習「閱讀 → 聽力 → 書寫 → 口說 → 聽力 → 閱讀」，每天可領 1 次寶箱（自由練習不限次；不改試煉與封印標準）。</p>
+            <p className="muted">閱讀 → 聽力 → 書寫 → 口說（每天可領 1 次寶箱，自由重練不限次）。</p>
             <QuizRunner key={`exp-${expRound}`} questions={expedition} label={i => `第 ${i + 1} / ${expedition.length} 題`} onAnswer={onExpeditionAnswer} lastLabel="開啟遠征寶箱" />
             <div className="tutorial-actions">
               <button className="btn btn-ghost" onMouseDown={keepFocus} onClick={closeExpedition}>返回今日複習</button>

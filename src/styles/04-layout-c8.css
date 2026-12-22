@@ -36,7 +36,7 @@
   text-align: left;
 }
 .hud-stage small { white-space: nowrap; }
-.hud-stage .hud-region-total { color: var(--muted); opacity: 0.8; margin-left: 4px; font-size: 10px; }
+.hud-stage .hud-region-total { color: var(--muted); opacity: 0.85; margin-left: 4px; font-size: 12px; }
 .hud-tools { justify-content: flex-end; }
 .hud-top .btn-small { min-width: 44px; min-height: 44px; }
 @media (max-width: 560px) {
@@ -232,10 +232,16 @@ html[data-text-scale="large"] .game-shell.is-battle > .game-canvas { max-width: 
   .game-shell.is-battle .slots { gap: 4px; }
   .game-shell.is-battle .slot { width: 28px; height: 34px; font-size: 16px; }
   .game-shell.is-battle .vkbd {
+    position: static;
+    background: var(--panel);
+  }
+}
+@media (max-width: 560px) and (pointer: coarse) {
+  /* 真實觸控手機已隱藏上方重複的「送出 ⏎」列，虛擬鍵盤可安全黏在底部。 */
+  .game-shell.is-battle .vkbd {
     position: sticky;
     bottom: 0;
     z-index: 2;
-    background: var(--panel);
   }
 }
 

@@ -10,7 +10,10 @@ export default defineConfig({
   use: {
     baseURL,
     headless: true,
-    launchOptions: { executablePath: process.env.E2E_CHROME_EXECUTABLE || undefined },
+    launchOptions: {
+      executablePath: process.env.E2E_CHROME_EXECUTABLE || undefined,
+      args: process.env.E2E_ALLOW_AUDIO === '1' ? undefined : ['--mute-audio'],
+    },
     trace: 'retain-on-failure',
   },
   webServer: {

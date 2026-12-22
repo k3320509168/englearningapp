@@ -163,7 +163,7 @@ export default function HeroModal() {
                       ✕
                     </span>
                   )}
-                  <img src={portrait} alt="" draggable={false} />
+                  {portrait && <img src={portrait} alt="" draggable={false} />}
                   <span>{name}</span>
                   {id !== 'player' && <StarBadge id={id} compact />}
                 </button>
@@ -263,7 +263,7 @@ export default function HeroModal() {
                       else setSelectedSlot(null);
                     })}
                   >
-                    <img src={getPortrait('player')} alt="" draggable={false} />
+                    {getPortrait('player') && <img src={getPortrait('player')} alt="" draggable={false} />}
                     <b>{character.name}</b>
                     <small>主角</small>
                   </button>
@@ -306,7 +306,7 @@ export default function HeroModal() {
                       aria-label={`${rarity} ${heroWord(h)} ${heroTitle(h)}${owned ? '' : '（未擁有）'}`}
                     >
                       <span className="rarity-tag">{rarity}</span>
-                      <img src={portrait} alt="" draggable={false} />
+                      {portrait && <img src={portrait} alt="" draggable={false} />}
                       <b>{owned ? heroWord(h) : '？？？'}{isTrueName(trueName[h.id]) && <span className="true-mark" title="真名英雄"> ✦</span>}</b>
                       <small>{owned ? heroTitle(h) : h.meaning}</small>
                       {(heroShards[h.id] ?? 0) > 0 && <span className="shard-tag">◆{heroShards[h.id]}</span>}
@@ -322,7 +322,7 @@ export default function HeroModal() {
         {/* 常駐底部操作列：無論手機滑動到哪裡，選中英雄時隨時可一鍵上陣、秒換或離隊，徹底免去滑回頂部的痛苦 */}
         <div className="hero-docked-bar">
           <div className="hero-docked-info">
-            <img src={getPortrait(currentSelected)} alt="" className="hero-docked-avatar" />
+            {getPortrait(currentSelected) && <img src={getPortrait(currentSelected)} alt="" className="hero-docked-avatar" />}
             <div className="hero-docked-meta">
               <span className="hero-docked-name">
                 {currentSelected === 'player' ? (character?.name ?? '主角') : heroWord(heroDef(currentSelected))}
@@ -441,7 +441,7 @@ export default function HeroModal() {
       return (
         <section className="hero-detail hd">
           <div className="hd-main">
-            <img src={getPortrait('player')} alt="" draggable={false} />
+            {getPortrait('player') && <img src={getPortrait('player')} alt="" draggable={false} />}
             <div className="hd-info">
               <h3>{character.name} <span className="el-badge" style={{ '--el': el.color } as CSSProperties}>{el.name}</span></h3>
               <p className="muted">主角・{cls.name}・Lv {player.level}</p>
@@ -495,7 +495,7 @@ export default function HeroModal() {
     return (
       <section className="hero-detail hd" style={{ '--rarity': RARITY_INFO[rarity].color } as CSSProperties}>
         <div className="hd-main">
-          <img src={getPortrait(id)} alt="" className={owned ? '' : 'is-locked'} draggable={false} />
+          {getPortrait(id) && <img src={getPortrait(id)} alt="" className={owned ? '' : 'is-locked'} draggable={false} />}
           <div className="hd-info">
             <h3>
               <span className="rarity-tag inline">{rarity}</span>{' '}

@@ -148,6 +148,18 @@ export default function SummaryPanel() {
         </div>
       )}
       {phase === 'gameOver' && !golden && <p>別灰心！賺到的金幣都保留了，可以到商店升級。下面是這次要加強的字。</p>}
+      {phase === 'gameOver' && !golden && !skillDef && !prologue && !gentlePace && !gentleHidden && !rescueQs && (
+        <div className="gentle-pace-tip" role="note" aria-label="寬容節奏模式建議">
+          <div className="gentle-pace-tip-head">
+            <span aria-hidden>🐢</span>
+            <p>想多一點思考時間嗎？開啟寬容節奏，答題時間更充裕、敵人行動更慢，獎勵不變（可隨時在設定切回）。</p>
+          </div>
+          <div className="gentle-pace-tip-actions">
+            <button className="btn btn-primary btn-small" onMouseDown={keepFocus} onClick={() => updateSettings({ gentlePace: true })}>開啟寬容節奏</button>
+            <button className="btn btn-ghost btn-small" onMouseDown={keepFocus} onClick={() => { gentlePromptDismissed = true; setGentleHidden(true); }}>暫不開啟</button>
+          </div>
+        </div>
+      )}
       {stages[stageIdx]?.revenge && phase === 'summary' && <p>復仇成功！這些錯題的複習間隔已經拉長，下次會在幾天後再考你。</p>}
 
       <div className="stats">
@@ -227,16 +239,6 @@ export default function SummaryPanel() {
       )}
       {rescueDone && (
         <p className="rune-gain">🧭 弱點遠征完成：{rescueDone.ok}/{rescueDone.total}！{rescueDone.rewardText}</p>
-      )}
-      {phase === 'gameOver' && !golden && !skillDef && !prologue && !gentlePace && !gentleHidden && !rescueQs && (
-        <div className="first-summon" role="note" aria-label="寬容節奏模式建議">
-          <span aria-hidden>🐢</span>
-          <p>想多一點思考時間嗎？開啟寬容節奏，答題時間更充裕、敵人行動更慢，獎勵不變（可隨時在設定切回）。</p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-            <button className="btn btn-primary btn-small" onMouseDown={keepFocus} onClick={() => updateSettings({ gentlePace: true })}>開啟寬容節奏</button>
-            <button className="btn btn-ghost btn-small" onMouseDown={keepFocus} onClick={() => { gentlePromptDismissed = true; setGentleHidden(true); }}>暫不開啟</button>
-          </div>
-        </div>
       )}
 
       <div className="feedback-actions">

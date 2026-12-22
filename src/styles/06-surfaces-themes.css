@@ -350,12 +350,21 @@
 
 .chip-sub {
   display: inline-block;
-  padding: 2px 6px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 2px 7px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.25;
   color: #231800;
   background: #ffd15c;
   letter-spacing: 0.02em;
+}
+@media (max-width: 560px) {
+  .today-chip.is-adventure {
+    flex-direction: column;
+    gap: 3px;
+    white-space: nowrap;
+  }
 }

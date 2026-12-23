@@ -465,7 +465,15 @@
   gap: 16px;
   min-height: 0; /* 讓 flex 子元素在容器內正確觸發滾動，而不是把父容器撐大 */
 }
+/* 防止 flex-column 彈窗內容超出螢幕高度時壓扁按鈕與文字區塊（根治雙行按鈕文字爆框） */
+.modal-body > :not(.hero-modal-layout):not([data-flex-scroll]) {
+  flex-shrink: 0;
+}
 /* 針對內建獨立滾動區的視窗（如英雄圖鑑），modal-body 自身不滾動 */
+.modal.modal-wide:has(.hero-modal-layout) {
+  width: min(1120px, 100%);
+  height: min(780px, calc(100dvh - 24px));
+}
 .modal-body:has(.hero-modal-layout) {
   overflow-y: hidden;
   padding: 12px 16px;
@@ -866,16 +874,101 @@ html[data-reduce-motion] .member-hp.is-low::after { animation: none; }
   gap: 8px;
   margin-top: 6px;
   padding: 6px 10px;
-  background: rgba(255, 205, 75, 0.15);
-  border: 1px solid rgba(255, 205, 75, 0.4);
+  background: rgba(255, 205, 75, 0.14);
+  border: 1px solid rgba(255, 205, 75, 0.45);
   border-radius: 6px;
   font-size: 12px;
   color: var(--accent);
-  animation: fadeIn 0.2s ease;
+  animation: fadeIn 0.18s ease;
 }
 .party-guide-text {
-  flex: 1;
-  line-height: 1.4;
+  flex: 1 1 auto;
+  min-width: 0;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.party-guide-cancel {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+.hero-workspace {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+@media (min-width: 900px) {
+  .hero-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(360px, 1fr);
+    gap: 14px;
+    align-items: stretch;
+  }
+}
+.hero-detail-aside {
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  padding-right: 4px;
+  scrollbar-gutter: stable;
+}
+.hero-detail-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+/* 雙欄右欄與手機詳情 Modal 內改為 2 欄頭像＋資訊、專武獨立佔滿整行，徹底杜絕直排爆框 */
+.hero-detail-aside .hero-detail,
+.hero-detail-modal-body .hero-detail {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.hero-detail-aside .hd-main,
+.hero-detail-modal-body .hd-main {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.hero-detail-aside .hd-info,
+.hero-detail-modal-body .hd-info {
+  min-width: 0;
+}
+.hero-detail-aside .hero-actions,
+.hero-detail-modal-body .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.hero-detail-aside .hd-weapon-anticipation,
+.hero-detail-modal-body .hd-weapon-anticipation {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+.hero-detail-aside .hd-note,
+.hero-detail-modal-body .hd-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.hero-detail-aside .hd-note .btn,
+.hero-detail-modal-body .hd-note .btn {
+  white-space: nowrap;
+  flex: 0 0 auto;
 }
 .hero-detail-container {
   display: flex;
@@ -906,39 +999,102 @@ html[data-reduce-motion] .member-hp.is-low::after { animation: none; }
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
+  justify-content: space-between;
   gap: 2px;
-  min-height: 92px;
-  padding: 6px 4px;
+  min-height: 102px;
+  padding: 5px 5px 6px;
   border: var(--px) solid var(--ink);
-  border-radius: 6px;
-  background: var(--panel-2);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--slot-color) 16%, var(--panel-2));
+  border-color: color-mix(in srgb, var(--slot-color) 55%, var(--ink));
   font-family: var(--font-word);
   font-weight: 700;
-  font-size: 13px;
+  font-size: 12px;
   cursor: pointer;
+  overflow: visible;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
-.party-slot img { width: 64px; height: 54px; image-rendering: pixelated; }
-.party-slot { background: color-mix(in srgb, var(--slot-color) 16%, var(--panel-2)); border-color: color-mix(in srgb, var(--slot-color) 55%, var(--ink)); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-.party-slot > img, .party-slot > span:not(.slot-num):not(.party-pos) { position: relative; z-index: 1; }
-.party-slot > .party-pos { z-index: 2; }
-/* 出手順序：大數字在格子底下，英雄站上去會擋住一部分 */
+.party-slot-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  min-height: 20px;
+  width: 100%;
+}
+.party-slot-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+}
+.party-slot-art img {
+  width: 56px;
+  height: 46px;
+  image-rendering: pixelated;
+  object-fit: contain;
+}
+.party-slot-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  width: 100%;
+  min-width: 0;
+}
+.party-slot-name {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  line-height: 1.25;
+}
+.party-slot-plus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--muted);
+}
+/* 槽位編號徽章：獨立左上角，不再壓住角色與文字 */
 .slot-num {
-  position: absolute; inset: 0; display: grid; place-items: center start; padding-left: 12%;
-  color: color-mix(in srgb, var(--slot-color) 70%, transparent);
-  font-family: var(--font-num); font-size: 40px; line-height: 1; pointer-events: none;
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--slot-color) 28%, rgba(10, 12, 24, 0.8));
+  color: var(--slot-color);
+  font-family: var(--font-num);
+  font-size: 10px;
+  line-height: 1.2;
+  pointer-events: none;
+  white-space: nowrap;
 }
 .slot-1 { --slot-color: #ffcd4b; }
 .slot-2 { --slot-color: #4cc9f0; }
 .slot-3 { --slot-color: #6ee7a8; }
 .slot-4 { --slot-color: #c4a8ff; }
-.party-slot.is-empty { justify-content: flex-end; color: var(--muted); border-style: dashed; cursor: pointer; font-family: var(--font-ui); }
-.party-slot.is-empty small { position: relative; z-index: 1; font-size: 12px; }
-.party-slot.is-selected { border-color: var(--accent); }
+.party-slot.is-empty { color: var(--muted); border-style: dashed; cursor: pointer; font-family: var(--font-ui); }
+.party-slot.is-empty .party-slot-name { font-size: 12px; font-weight: 600; color: var(--muted); }
+.party-slot.is-selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .party-slot.is-target {
   border-color: var(--accent) !important;
   box-shadow: 0 0 0 2px var(--accent), 0 0 12px rgba(255, 205, 75, 0.45);
 }
+.party-slot.is-target .party-slot-plus,
+.party-slot.is-target .party-slot-name { color: var(--accent); }
 .party-slot.is-drop { outline: 3px solid var(--slot-color); outline-offset: 2px; box-shadow: 0 0 16px var(--slot-color); }
 .party-slot.is-dragging { opacity: 0.45; }
 .hero-collection.is-drop { outline: 3px dashed var(--bad); outline-offset: 4px; border-radius: 6px; }
@@ -984,21 +1140,19 @@ html[data-reduce-motion] .member-hp.is-low::after { animation: none; }
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 .party-slot-remove {
-  position: absolute;
-  top: 3px;
-  right: 4px;
-  width: 18px;
-  height: 18px;
+  position: static;
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
-  background: rgba(239, 68, 68, 0.85);
+  background: rgba(239, 68, 68, 0.88);
   color: #fff;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   font-size: 11px;
   font-weight: 700;
   line-height: 1;
-  z-index: 10;
   cursor: pointer;
   transition: transform 0.15s ease, background 0.15s ease;
 }
@@ -1366,23 +1520,36 @@ html[data-reduce-motion] .member-hp.is-low::after { animation: none; }
 @media (max-width: 520px) {
   .party-row {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 4px;
+    gap: 5px;
   }
   .party-slot {
-    min-height: 74px;
-    padding: 4px 2px;
+    min-height: 88px;
+    padding: 4px 3px 5px;
   }
-  .party-slot img {
-    width: 48px;
-    height: 40px;
+  .party-slot-art {
+    min-height: 40px;
   }
-  .party-slot span {
+  .party-slot-art img {
+    width: 44px;
+    height: 38px;
+  }
+  .party-slot-name {
     font-size: 11px;
   }
   .slot-num {
-    font-size: 28px;
+    font-size: 10px;
+    padding: 1px 4px;
+  }
+  .party-slot-remove {
+    width: 18px;
+    height: 18px;
+    font-size: 10px;
   }
   .hero-detail { flex-direction: column; align-items: center; text-align: center; }
+  .hero-detail-modal-body .hd-main { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+  .hero-detail-modal-body .hd-info { width: 100%; }
+  .hero-detail-modal-body .hd-info h3,
+  .hero-detail-modal-body .hd-stats { justify-content: center; }
   .hero-detail .hero-actions, .tier-line { justify-content: center; }
   .hero-detail-toggle-bar {
     display: flex;

@@ -183,14 +183,28 @@ it('錯題修煉使用原voice題更新SRS，重開同題數也可重新作答',
   await typeAndSubmit('APPLE');
   expect(useSaveStore.getState().mistakes[key].box).toBe(1); // 尚未到期，不可同日刷box
 });
-it('英雄點數值會把詳情捲回可見範圍', async () => {
+it('手機點詳情開啟獨立上層視窗並把內容捲回頂部，不會夾擠圖鑑', async () => {
+  const prevWidth = window.innerWidth;
+  Object.defineProperty(window, 'innerWidth', { value: 375, configurable: true });
   const scroll = vi.fn();
   Object.defineProperty(HTMLElement.prototype, 'scrollTo', { value: scroll, configurable: true });
-  useSaveStore.setState({ heroes: ['phoenix', 'knight'], party: ['knight', 'phoenix'] });
-  await act(async () => root.render(<HeroModal />));
-  const button = [...document.querySelectorAll('button')].find(b => b.textContent?.includes('📊 數值'))!;
-  await act(async () => button.click());
-  expect(scroll).toHaveBeenCalledWith({ top: 0, behavior: 'auto' });
+  try {
+    useSaveStore.setState({ heroes: ['phoenix', 'knight'], party: ['knight', 'phoenix'] });
+    await act(async () => root.render(<HeroModal />));
+    const button = [...document.querySelectorAll('button')].find(b => b.textContent?.includes('📊 詳情'))!;
+    await act(async () => button.click());
+    const dialogs = [...document.querySelectorAll<HTMLElement>('[role="dialog"]')];
+    expect(dialogs).toHaveLength(2);
+    const backdrops = [...document.querySelectorAll<HTMLElement>('.modal-backdrop')];
+    expect(backdrops[0].inert).toBe(true);
+    expect(backdrops[1].inert).toBe(false);
+    // 上層詳情視窗不可為父 inert/aria-hidden backdrop 的後代，否則所有按鈕被封鎖
+    expect(backdrops[0].contains(backdrops[1])).toBe(false);
+    expect(dialogs[1].closest('[inert], [aria-hidden="true"]')).toBeNull();
+    expect(scroll).toHaveBeenCalledWith({ top: 0, behavior: 'auto' });
+  } finally {
+    Object.defineProperty(window, 'innerWidth', { value: prevWidth, configurable: true });
+  }
 });
 it('敵方HTML資訊與戰鬥store的HP同步，不依賴畫布縮放', async () => {
   const B = useBattleStore.getState;

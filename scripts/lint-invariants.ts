@@ -2140,6 +2140,13 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
       surfaceCss: readFileSync(join(root, 'src/styles/06-surfaces-themes.css'), 'utf8'),
     }),
   );
+  errors.push(
+    ...checkHeroAndModalStackInvariants({
+      coreUiCss: readFileSync(join(root, 'src/styles/02-core-ui.css'), 'utf8'),
+      storyCss: readFileSync(join(root, 'src/styles/03-modes-story.css'), 'utf8'),
+      heroModalTsx: readFileSync(join(root, 'src/components/HeroModal.tsx'), 'utf8'),
+    }),
+  );
   errors.push(...checkSealRecommendation());
   errors.push(...checkWeaponShardExchange());
   const speechTs = readFileSync(join(root, 'src/game/speech.ts'), 'utf8');
@@ -2918,6 +2925,202 @@ export function checkWeaponAndStateInvariants(files: {
     if (!/min-height:\s*44px/.test(btnBlock)) {
       errors.push('03-modes-story.css: .story-tab-btn 必須設定 min-height: 44px');
     }
+  }
+  return errors;
+}
+
+// 2026-12-23 隊伍與英雄重設計＋冒險任務按鈕溢字永久防護（CSS 完整級聯＋AST 結構判定）：
+// 1) .modal-body 直接子元素最終有效 flex-shrink 必為 0（根治雙行按鈕文字爆框）
+// 2) .shard-quiz-btn 最終有效 flex-shrink 必為 0（拒收 0.5 等非零小數）且 white-space 必為 normal
+// 3) .slot-num 最終有效 position 不可為 absolute（防編號壓字）；.party-slot 最終有效 overflow 不可為 hidden（防裁掉 StarBadge tooltip）
+// 4) .hero-detail-aside .hd-weapon-anticipation 最終有效 grid-column 必為 1 / -1（防專武爆框）
+// 5) HeroModal 必保留 .hero-workspace/.hero-detail-aside 雙欄結構，且手機詳情 <Modal> 必為父 <Modal> 平級兄弟（禁嵌套繼承 inert）
+function lastCssDeclFor(css: string, matchSelector: (sel: string) => boolean, prop: string): string | null {
+  const clean = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  const re = /([^{}]+)\{([^{}]*)\}/g;
+  const propRe = new RegExp(`(?:^|;)\\s*${prop}\\s*:\\s*([^;!}]+)(\\s*!\\s*important)?`, 'gi');
+  let winner: { value: string; rank: [number, number, number, number, number] } | null = null;
+  let order = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(clean)) !== null) {
+    const matching = m[1].split(',').map(s => s.trim()).filter(s => s && matchSelector(s));
+    if (matching.length === 0) continue;
+    let bestSpec: [number, number, number] = [0, 0, 0];
+    for (const sel of matching) {
+      const sp = cssSelectorSpecificity(sel);
+      if (
+        sp[0] > bestSpec[0] ||
+        (sp[0] === bestSpec[0] && sp[1] > bestSpec[1]) ||
+        (sp[0] === bestSpec[0] && sp[1] === bestSpec[1] && sp[2] > bestSpec[2])
+      ) {
+        bestSpec = sp;
+      }
+    }
+    propRe.lastIndex = 0;
+    let dm: RegExpExecArray | null;
+    while ((dm = propRe.exec(m[2])) !== null) {
+      order++;
+      const imp = dm[2] ? 1 : 0;
+      const rank: [number, number, number, number, number] = [imp, bestSpec[0], bestSpec[1], bestSpec[2], order];
+      const firstDiff = winner ? rank.findIndex((rv, ri) => rv !== winner!.rank[ri]) : -1;
+      if (!winner || (firstDiff >= 0 && rank[firstDiff] > winner.rank[firstDiff])) {
+        winner = { value: dm[1].trim().toLowerCase(), rank };
+      }
+    }
+  }
+  return winner?.value ?? null;
+}
+
+function effectiveFlexShrink(css: string, matchSelector: (sel: string) => boolean): string | null {
+  const clean = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  const re = /([^{}]+)\{([^{}]*)\}/g;
+  const propRe = /(?:^|;)\s*(flex-shrink|flex)\s*:\s*([^;!}]+)(\s*!\s*important)?/gi;
+  let winner: { value: string; rank: [number, number, number, number, number] } | null = null;
+  let order = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(clean)) !== null) {
+    const matching = m[1].split(',').map(s => s.trim()).filter(s => s && matchSelector(s));
+    if (matching.length === 0) continue;
+    let bestSpec: [number, number, number] = [0, 0, 0];
+    for (const sel of matching) {
+      const sp = cssSelectorSpecificity(sel);
+      if (
+        sp[0] > bestSpec[0] ||
+        (sp[0] === bestSpec[0] && sp[1] > bestSpec[1]) ||
+        (sp[0] === bestSpec[0] && sp[1] === bestSpec[1] && sp[2] > bestSpec[2])
+      ) {
+        bestSpec = sp;
+      }
+    }
+    propRe.lastIndex = 0;
+    let dm: RegExpExecArray | null;
+    while ((dm = propRe.exec(m[2])) !== null) {
+      order++;
+      const prop = dm[1].toLowerCase();
+      const raw = dm[2].trim().toLowerCase();
+      let val: string;
+      if (prop === 'flex-shrink') {
+        val = raw;
+      } else {
+        const parts = raw.split(/\s+/);
+        if (parts.length >= 2) val = parts[1];
+        else if (raw === 'none') val = '0';
+        else val = '1'; // 單值如 flex: 1 或 flex: auto 皆預設 shrink=1
+      }
+      const imp = dm[3] ? 1 : 0;
+      const rank: [number, number, number, number, number] = [imp, bestSpec[0], bestSpec[1], bestSpec[2], order];
+      const firstDiff = winner ? rank.findIndex((rv, ri) => rv !== winner!.rank[ri]) : -1;
+      if (!winner || (firstDiff >= 0 && rank[firstDiff] > winner.rank[firstDiff])) {
+        winner = { value: val, rank };
+      }
+    }
+  }
+  return winner?.value ?? null;
+}
+
+function selectorMatchesLeaf(sel: string, className: string): boolean {
+  const leaf = sel.trim().split(/[\s>+~]+/).pop() ?? '';
+  const clsRe = new RegExp(`\\.${className}(?=$|[.:\\[])`);
+  return clsRe.test(leaf);
+}
+
+function isBaseLeafSelector(sel: string, className: string): boolean {
+  const leaf = sel.trim().split(/[\s>+~]+/).pop() ?? '';
+  return leaf === `.${className}`;
+}
+
+function anyStateSelectorViolates(
+  css: string,
+  className: string,
+  prop: string,
+  isBad: (val: string) => boolean,
+): string | null {
+  // 1) 檢查純基礎選擇器（無額外狀態/屬性）之最終級聯贏家
+  const baseVal = lastCssDeclFor(css, sel => isBaseLeafSelector(sel, className), prop);
+  if (baseVal && isBad(baseVal)) return `${className}: ${baseVal}`;
+  // 2) 針對每個含額外狀態/屬性的複合選擇器各自取贏家，避免局部覆寫掩蓋基礎或別的狀態
+  const clean = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  const re = /([^{}]+)\{([^{}]*)\}/g;
+  const distinctLeaves = new Set<string>();
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(clean)) !== null) {
+    for (const rawSel of m[1].split(',')) {
+      const sel = rawSel.trim();
+      if (!selectorMatchesLeaf(sel, className) || isBaseLeafSelector(sel, className)) continue;
+      distinctLeaves.add(sel);
+    }
+  }
+  for (const targetSel of distinctLeaves) {
+    const val = lastCssDeclFor(css, sel => sel === targetSel, prop);
+    if (val && isBad(val)) return `${targetSel}: ${val}`;
+  }
+  return null;
+}
+
+export function checkHeroAndModalStackInvariants(files: {
+  coreUiCss: string;
+  storyCss: string;
+  heroModalTsx: string;
+}): string[] {
+  const errors: string[] = [];
+
+  const modalShrink = effectiveFlexShrink(
+    files.coreUiCss,
+    sel => /^\.modal-body\s*>\s*:not\(\.hero-modal-layout\)/.test(sel),
+  );
+  if (modalShrink !== '0') {
+    errors.push(`02-core-ui.css: .modal-body 直接子元素最終有效 flex-shrink 必須為 0（目前 ${modalShrink ?? '未宣告'}）`);
+  }
+
+  const shardShrink = effectiveFlexShrink(files.storyCss, sel => selectorMatchesLeaf(sel, 'shard-quiz-btn'));
+  const shardWrap = lastCssDeclFor(files.storyCss, sel => selectorMatchesLeaf(sel, 'shard-quiz-btn'), 'white-space');
+  if (shardShrink !== '0' || shardWrap !== 'normal') {
+    errors.push(`03-modes-story.css: .shard-quiz-btn 必須設定 flex-shrink: 0 與 white-space: normal（目前 shrink=${shardShrink ?? '未宣告'}, white-space=${shardWrap ?? '未宣告'}）`);
+  }
+
+  const badSlotPos = anyStateSelectorViolates(files.coreUiCss, 'slot-num', 'position', v => v === 'absolute' || v === 'fixed');
+  if (badSlotPos) {
+    errors.push(`02-core-ui.css: .slot-num 不可使用 position: ${badSlotPos}（避免槽位編號壓住角色與名字）`);
+  }
+
+  const badPartyOverflow = anyStateSelectorViolates(files.coreUiCss, 'party-slot', 'overflow', v => v === 'hidden' || v === 'clip');
+  if (badPartyOverflow) {
+    errors.push(`02-core-ui.css: .party-slot 不可使用 overflow: ${badPartyOverflow}（會裁掉 StarBadge 的碎片提示 tooltip）`);
+  }
+
+  const weaponGridCol = lastCssDeclFor(
+    files.coreUiCss,
+    sel => /\.hero-detail-aside\s+\.hd-weapon-anticipation$/.test(sel),
+    'grid-column',
+  );
+  if (!weaponGridCol || !/^1\s*\/\s*-1$/.test(weaponGridCol)) {
+    errors.push(`02-core-ui.css: .hero-detail-aside .hd-weapon-anticipation 最終有效 grid-column 必須為 1 / -1（目前 ${weaponGridCol ?? '未宣告'}）`);
+  }
+
+  if (!files.heroModalTsx.includes('hero-workspace') || !files.heroModalTsx.includes('hero-detail-aside')) {
+    errors.push('HeroModal.tsx: 必須保留 .hero-workspace 與 .hero-detail-aside 雙欄結構（防退回四層夾擠）');
+  }
+
+  // AST 檢查：手機詳情 <Modal> 必須存在，且不可是父 <Modal> 的 JSX 後代（防祖先 inert/aria-hidden 鎖死）
+  const sf = parseTsSource('HeroModal.tsx', files.heroModalTsx);
+  const topModals: ts.JsxElement[] = [];
+  let nestedModal = false;
+  const walkModals = (node: ts.Node, depth: number) => {
+    const isModalEl = ts.isJsxElement(node) && ts.isIdentifier(node.openingElement.tagName) && node.openingElement.tagName.text === 'Modal';
+    if (isModalEl) {
+      if (depth > 0) nestedModal = true;
+      else topModals.push(node as ts.JsxElement);
+      ts.forEachChild(node, child => walkModals(child, depth + 1));
+      return;
+    }
+    ts.forEachChild(node, child => walkModals(child, depth));
+  };
+  walkModals(sf, 0);
+  if (nestedModal) {
+    errors.push('HeroModal.tsx: 不可將手機詳情 <Modal> 嵌套在父 <Modal> 內部（會繼承父層 backdrop 的 inert 與 aria-hidden）');
+  }
+  if (topModals.length < 2) {
+    errors.push(`HeroModal.tsx: 必須存在兩個平級 <Modal>（主隊伍視窗＋手機詳情視窗，目前偵測到 ${topModals.length} 個）`);
   }
   return errors;
 }

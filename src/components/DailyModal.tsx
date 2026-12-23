@@ -47,14 +47,15 @@ export default function DailyModal() {
     <Modal title="📅 冒險任務（每日・每週）" onClose={closeModal}>
       <button className="btn btn-primary shard-quiz-btn" onMouseDown={keepFocus}
         onClick={() => useUiStore.getState().openModal('shardQuiz')}>
-        💎 每日碎片英文題{shardQuizDone ? '（今天已完成）' : `（答對最多拿 ${SHARD_QUIZ_MAX} 片）`}
+        <span className="shard-quiz-title">💎 每日碎片英文題</span>
+        <small className="shard-quiz-sub">{shardQuizDone ? '今天已完成' : `答對最多拿 ${SHARD_QUIZ_MAX} 片`}</small>
       </button>
 
-      <p className="summary-label">📅 今日任務 <span className="muted">（每天午夜換新）</span></p>
+      <p className="summary-label">📅 今日任務 <span className="muted summary-label-note">（每天午夜換新）</span></p>
       {renderTasks(daily.tasks, claimDaily)}
       {weekly && (
         <>
-          <p className="summary-label">📆 本週任務 <span className="muted">（每週一換新・{weekly.week} 起）</span></p>
+          <p className="summary-label">📆 本週任務 <span className="muted summary-label-note">（每週一換新・<span className="nowrap">{weekly.week} 起</span>）</span></p>
           {renderTasks(weekly.tasks, claimWeekly)}
         </>
       )}

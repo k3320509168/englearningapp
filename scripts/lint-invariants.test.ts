@@ -16,6 +16,7 @@ import {
   checkEquipmentRefunds,
   checkGentlePaceAndExpedition,
   checkGoldenMilestones,
+  checkHeroAndModalStackInvariants,
   checkIconOnlyButtonA11y,
   checkLayoutAndTouchCss,
   checkListeningInvariants,
@@ -966,5 +967,80 @@ describe('lint-invariants', () => {
       ...base,
       surfaceCss: `${base.surfaceCss}\n.beam-overlay { pointer-events: none ! important; }\n.beam-overlay { pointer-events: auto; }\n`,
     })).toEqual([]);
+  });
+
+  it('checkHeroAndModalStackInvariants 以級聯 CSS 與 AST 防護按鈕壓扁、編號壓字、tooltip 裁切、專武爆框與嵌套 Modal inert', () => {
+    const base = {
+      coreUiCss: readFileSync('src/styles/02-core-ui.css', 'utf8'),
+      storyCss: readFileSync('src/styles/03-modes-story.css', 'utf8'),
+      heroModalTsx: readFileSync('src/components/HeroModal.tsx', 'utf8'),
+    };
+    expect(checkHeroAndModalStackInvariants(base)).toEqual([]);
+    // 後置 CSS 覆寫為 flex-shrink: 1
+    expect(checkHeroAndModalStackInvariants({
+      ...base,
+      coreUiCss: `${base.coreUiCss}\n.modal-body > :not(.hero-modal-layout):not([data-flex-scroll]) { flex-shrink: 1; }\n`,
+    }).some(e => e.includes('flex-shrink'))).toBe(true);
+    // .shard-quiz-btn 改為 0.5 或 nowrap
+    expect(checkHeroAndModalStackInvariants({
+      ...base,
+      storyCss: `${base.storyCss}\n.shard-quiz-btn { flex-shrink: 0.5; }\n`,
+    }).some(e => e.includes('shard-quiz-btn'))).toBe(true);
+    expect(checkHeroAndModalStackInvariants({
+      ...base,
+      storyCss: `${base.storyCss}\n.shard-quiz-btn { white-space: nowrap; }\n`,
+    }).some(e => e.includes('shard-quiz-btn'))).toBe(true);
+    // 後置 .slot-num { position: absolute; }
+    expect(checkHeroAndModalStackInvariants({
+      ...base,
+      coreUiCss: `${base.coreUiCss}\n.slot-num { position: absolute; inset: 0; }\n`,
+    }).some(e => e.includes('slot-num'))).toBe(true);
+    // 後置 .party-slot { overflow: hidden; } 或複合選取器會裁掉 StarBadge tooltip
+    expect(checkHeroAndModalStackInvariants({
+      ...base,
+      coreUiCss: `${base.coreUiCss}\n.party-slot { overflow: hidden; }\n`,
+    }).some(e => e.includes('party-slot'))).toBe(true);
+    expect(checkHeroAndModalStackInvariants({
+      ...base,
+      coreUiCss: `${base.coreUiCss}\n.party-slot.is-selected { overflow: hidden; }\n`,
+    }).some(e => e.includes('party-slot'))).toBe(true);
+    // 基礎狀態違規不得被局部狀態 safe 規則掩蓋
+    expect(checkHeroAndModalStackInvariants({
+      ...base,
+      coreUiCss: `${base.coreUiCss}\n.party-slot { overflow: hidden; }\n.party-slot.is-selected { overflow: visible; }\n`,
+    }).some(e => e.includes('party-slot'))).toBe(true);
+    // 複合 .slot-num[aria-hidden] 退回 absolute，及基礎 absolute 被局部屬性覆寫掩蓋
+    expect(checkHeroAndModalStackInvariants({
+      ...base,
+      coreUiCss: `${base.coreUiCss}\n.party-slot .slot-num[aria-hidden] { position: absolute; }\n`,
+    }).some(e => e.includes('slot-num'))).toBe(true);
+    expect(checkHeroAndModalStackInvariants({
+      ...base,
+      coreUiCss: `${base.coreUiCss}\n.slot-num { position: absolute; }\n.party-slot .slot-num[data-safe] { position: static; }\n`,
+    }).some(e => e.includes('slot-num'))).toBe(true);
+    // flex 簡寫後置覆寫（含 !important）必須被同輪級聯攔截
+    expect(checkHeroAndModalStackInvariants({
+      ...base,
+      storyCss: `${base.storyCss}\n.shard-quiz-btn { flex: 1 1 auto !important; }\n`,
+    }).some(e => e.includes('shard-quiz-btn'))).toBe(true);
+    expect(checkHeroAndModalStackInvariants({
+      ...base,
+      coreUiCss: `${base.coreUiCss}\n.modal-body > :not(.hero-modal-layout):not([data-flex-scroll]) { flex: 1 1 auto; }\n`,
+    }).some(e => e.includes('flex-shrink'))).toBe(true);
+    // 專武爆框退回 auto
+    expect(checkHeroAndModalStackInvariants({
+      ...base,
+      coreUiCss: `${base.coreUiCss}\n.hero-detail-aside .hd-weapon-anticipation { grid-column: auto; }\n`,
+    }).some(e => e.includes('hd-weapon-anticipation'))).toBe(true);
+    // 雙欄結構缺失
+    expect(checkHeroAndModalStackInvariants({
+      ...base,
+      heroModalTsx: base.heroModalTsx.replace('hero-detail-aside', 'legacy-detail'),
+    }).some(e => e.includes('HeroModal.tsx'))).toBe(true);
+    // 手機詳情 Modal 誤嵌套在父 Modal 內（會繼承 inert）
+    expect(checkHeroAndModalStackInvariants({
+      ...base,
+      heroModalTsx: base.heroModalTsx.replace('    </Modal>\n    {/* 手機端：詳情 Modal', '    {/* 手機端：詳情 Modal').replace('    </>\n  );', '    </Modal>\n    </>\n  );'),
+    }).some(e => e.includes('嵌套'))).toBe(true);
   });
 });

@@ -37,12 +37,36 @@ export default function HeroModal() {
   const [filter, setFilter] = useState<Filter>('owned');
   const [search, setSearch] = useState('');
   const [selected, setSelected] = useState<MemberId>(party[0] ?? 'player');
-  const [selectedSlot, setSelectedSlot] = useState<number | null>(null);
-  const [detailExpanded, setDetailExpanded] = useState(false);
+  // 只有在玩家主動點擊空位或「⇄ 換人」時才進入替換模式；與 selected 分離清楚，絕不同時互相打架
+  const [replaceSlot, setReplaceSlot] = useState<number | null>(null);
+  const [detailOpen, setDetailOpen] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(() => (typeof window !== 'undefined' ? window.innerWidth >= 900 : false));
   const scrollRef = useRef<HTMLDivElement>(null);
+  const detailScrollRef = useRef<HTMLDivElement>(null);
   const [selling, setSelling] = useState<string | null>(null); // 正在確認送別的英雄
   const [tab, setTab] = useState<'skills' | 'growth'>('skills');
   const [help, setHelp] = useState(false);
+
+  useEffect(() => {
+    const syncWidth = () => {
+      const wide = window.innerWidth >= 900;
+      setIsDesktop(wide);
+      if (wide) setDetailOpen(false);
+    };
+    if (typeof window.matchMedia === 'function') {
+      const mq = window.matchMedia('(min-width: 900px)');
+      const sync = () => {
+        setIsDesktop(mq.matches);
+        if (mq.matches) setDetailOpen(false);
+      };
+      sync();
+      mq.addEventListener('change', sync);
+      return () => mq.removeEventListener('change', sync);
+    }
+    syncWidth();
+    window.addEventListener('resize', syncWidth);
+    return () => window.removeEventListener('resize', syncWidth);
+  }, []);
 
   // 記憶體快取讀取頭像（按需讀取，不預建 50 份 Canvas，杜絕 OOM 閃退）
   const getPortrait = (id: MemberId): string => {
@@ -56,10 +80,15 @@ export default function HeroModal() {
   const currentSelected: MemberId = (selected === 'player'
     ? (character ? 'player' : (party[0] ?? 'player'))
     : (heroes.includes(selected) ? selected : (party[0] ?? 'player')));
-  useEffect(() => {
-    if (detailExpanded || window.innerWidth > 600) scrollRef.current?.scrollTo?.({ top: 0, behavior: 'auto' });
-  }, [detailExpanded, currentSelected]);
+  const currentOwned = currentSelected === 'player' ? !!character : heroes.includes(currentSelected);
+  const currentSlotIdx = party.indexOf(currentSelected);
+  const replacingSlot = replaceSlot !== null && replaceSlot >= 0 && replaceSlot < PARTY_MAX ? replaceSlot : null;
+  const replacingMember = replacingSlot !== null ? party[replacingSlot] : undefined;
+  const memberLabel = (id: MemberId) => (id === 'player' ? (character?.name ?? '主角') : heroWord(heroDef(id)));
 
+  useEffect(() => {
+    detailScrollRef.current?.scrollTo?.({ top: 0, behavior: 'auto' });
+  }, [currentSelected, detailOpen]);
 
   // 拖拉換隊：拖到隊伍格子＝上場／換位／替換；隊伍裡的英雄拖回圖鑑＝離隊
   const { drag, start, guardClick } = usePartyDrag((id, target) => {
@@ -70,8 +99,9 @@ export default function HeroModal() {
       }
     } else {
       placeMember(id, target);
-      setSelectedSlot(target);
+      setSelected(id);
     }
+    setReplaceSlot(null);
     sfx.coin();
   });
 
@@ -94,6 +124,7 @@ export default function HeroModal() {
   }, [filter, heroes, heroTier, search]);
 
   return (
+    <>
     <Modal title="⚔️ 隊伍與英雄" onClose={closeModal} wide>
       <div className="hero-modal-layout">
         <section className="party-slots party-slots-fixed">
@@ -102,7 +133,7 @@ export default function HeroModal() {
             <span className="hero-head-actions">
               <span className="shop-gold">🪙 {gold}</span>
               {party.length > 1 && (
-                <button className="btn btn-ghost btn-small" onMouseDown={keepFocus} onClick={() => { clearParty(); setSelected('player'); setSelectedSlot(0); }}>全部撤下</button>
+                <button className="btn btn-ghost btn-small" onMouseDown={keepFocus} onClick={() => { clearParty(); setSelected('player'); setReplaceSlot(null); }}>全部撤下</button>
               )}
               <button className={`btn btn-small help-btn ${help ? 'btn-primary' : 'btn-ghost'}`} onMouseDown={keepFocus} onClick={() => setHelp(h => !h)} aria-expanded={help} aria-label="說明">?</button>
             </span>
@@ -112,317 +143,335 @@ export default function HeroModal() {
             {Array.from({ length: PARTY_MAX }, (_, i) => {
               const id = party[i];
               const over = drag?.over === i ? 'is-drop' : '';
-              const isSelectedSlot = selectedSlot === i;
-              const order = <span className="slot-num" aria-hidden>{i + 1}</span>;
+              const isReplaceTarget = replacingSlot === i;
 
               if (!id) {
                 return (
                   <button
                     key={i}
                     data-slot={i}
-                    className={`party-slot slot-${i + 1} is-empty ${over} ${isSelectedSlot ? 'is-target' : ''}`}
-                    onClick={() => setSelectedSlot(i)}
-                    aria-label={`空位 ${i + 1}`}
+                    className={`party-slot slot-${i + 1} is-empty ${over} ${isReplaceTarget ? 'is-target' : ''}`}
+                    onMouseDown={keepFocus}
+                    onClick={() => {
+                      sfx.click();
+                      setReplaceSlot(isReplaceTarget ? null : i);
+                    }}
+                    aria-label={`空位 ${i + 1}${isReplaceTarget ? '（替換模式中）' : ''}`}
                   >
-                    {order}
-                    <small>{isSelectedSlot ? '已選中空位' : '點選或拖曳'}</small>
+                    <span className="party-slot-head">
+                      <span className="slot-num" aria-hidden>{i + 1}</span>
+                    </span>
+                    <span className="party-slot-plus" aria-hidden>{isReplaceTarget ? '⬇' : '＋'}</span>
+                    <span className="party-slot-name">{isReplaceTarget ? '選下方' : '空位'}</span>
                   </button>
                 );
               }
 
-              const name = id === 'player' ? character?.name ?? '' : heroWord(heroDef(id));
+              const name = memberLabel(id);
               const portrait = getPortrait(id);
+              const isSel = replacingSlot === null && currentSelected === id;
               return (
                 <button
                   key={id}
                   data-slot={i}
-                  className={`party-slot slot-${i + 1} ${currentSelected === id ? 'is-selected' : ''} ${isSelectedSlot ? 'is-target' : ''} ${over} ${drag?.id === id ? 'is-dragging' : ''}`}
+                  className={`party-slot slot-${i + 1} ${isSel ? 'is-selected' : ''} ${isReplaceTarget ? 'is-target' : ''} ${over} ${drag?.id === id ? 'is-dragging' : ''}`}
                   onMouseDown={keepFocus}
                   onPointerDown={start(id, portrait)}
                   onClick={guardClick(() => {
                     sfx.click();
                     setSelected(id);
-                    setSelectedSlot(i);
+                    setReplaceSlot(null);
                   })}
                   aria-label={`第 ${i + 1} 位${i === 0 ? '（隊長）' : ''}：${name}`}
                 >
-                  {order}
-                  {i === 0 && <span className="party-pos">👑</span>}
-                  {party.length > 1 && i > 0 && (
-                    <span
-                      className="party-slot-remove"
-                      title="撤下此位置英雄"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        sfx.coin();
-                        toggleMember(id);
-                        if (selected === id) setSelected('player');
-                        setSelectedSlot(null);
-                      }}
-                    >
-                      ✕
-                    </span>
-                  )}
-                  {portrait && <img src={portrait} alt="" draggable={false} />}
-                  <span>{name}</span>
-                  {id !== 'player' && <StarBadge id={id} compact />}
+                  <span className="party-slot-head">
+                    <span className="slot-num" aria-hidden>{i === 0 ? '👑1' : i + 1}</span>
+                    {party.length > 1 && i > 0 && (
+                      <span
+                        className="party-slot-remove"
+                        title="撤下此位置英雄"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          sfx.coin();
+                          toggleMember(id);
+                          if (selected === id) setSelected('player');
+                          if (replacingSlot === i) setReplaceSlot(null);
+                        }}
+                      >
+                        ✕
+                      </span>
+                    )}
+                  </span>
+                  <span className="party-slot-art">
+                    {portrait && <img src={portrait} alt="" draggable={false} />}
+                  </span>
+                  <span className="party-slot-meta">
+                    <span className="party-slot-name">{name}</span>
+                    {id !== 'player' && <StarBadge id={id} compact />}
+                  </span>
                 </button>
               );
             })}
           </div>
-          {selectedSlot !== null && selectedSlot >= 0 && selectedSlot < PARTY_MAX && (
-            <div className="party-slot-guide">
-              <span className="party-guide-text">
-                👉 <b>替換模式</b>：已選中【第 {selectedSlot + 1} 位{party[selectedSlot] ? `：${party[selectedSlot] === 'player' ? '主角' : heroWord(heroDef(party[selectedSlot]))}` : '（空位）'}】
-              </span>
-              <small className="muted">點擊下方任一英雄即可直接上陣替換</small>
-              <button className="btn btn-tiny btn-ghost" onMouseDown={keepFocus} onClick={() => setSelectedSlot(null)}>✕ 取消</button>
-            </div>
-          )}
         </section>
 
-        <div className="hero-modal-scroll" ref={scrollRef}>
-          {/* 手機端可自由收合／展開英雄詳細資料面板，讓出戰隊伍與下方圖鑑清單順暢銜接 */}
-          <div className="hero-detail-container">
-            <div className={`hero-detail-wrapper ${detailExpanded ? 'is-expanded' : 'is-collapsed'}`}>
-              {currentSelected && renderDetail(currentSelected)}
-            </div>
-          </div>
-
-          <section className={`hero-collection ${drag?.over === 'bench' && party.includes(drag.id) ? 'is-drop' : ''}`} data-bench>
-            <div className="collection-head">
-              <p className="shop-gold">📖 英雄圖鑑 <b>{heroes.length}/{HEROES.length}</b></p>
-              <button className="btn btn-primary summon-entry" onMouseDown={keepFocus} onClick={() => openModal('summon')}>
-                🔮 召喚 <small>🎫 {tickets}・SSR 保底 {summonCounter.sinceSsr}/{PITY_SSR}</small>
-              </button>
-            </div>
-            <div className="hero-filter-row">
-              <div className="hero-filter" role="group" aria-label="篩選英雄">
-                {(['owned', 'all', 'UR', 'SSR', 'SR', 'R', 'N'] as Filter[]).map(f => (
-                  <button key={f} className={`pill ${filter === f ? 'is-on' : ''}`} onMouseDown={keepFocus} onClick={() => setFilter(f)} aria-pressed={filter === f}>
-                    {f === 'owned' ? '已擁有' : f === 'all' ? '全部' : f}
-                  </button>
-                ))}
-              </div>
-              <div className="hero-search-box">
-                <input
-                  type="text"
-                  className="hero-search-input"
-                  placeholder="🔍 搜尋英雄、稱號、屬性..."
-                  value={search}
-                  onChange={e => setSearch(e.target.value)}
-                />
-                {search && (
-                  <button className="hero-search-clear" onClick={() => setSearch('')} aria-label="清除搜尋">
-                    ✕
-                  </button>
-                )}
-              </div>
-            </div>
-            {list.length === 0 && search && (
-              <div className="codex-empty-tip">
-                🔍 找不到符合「{search}」的英雄，試試其他關鍵字或切換「全部」篩選。
-              </div>
-            )}
-            {list.length === 0 && !search && filter === 'UR' && (
-              <div className="codex-empty-tip">
-                🌟 UR 英雄無法直接抽中，需將任一 <b>SSR</b> 夥伴升至 <b>4★</b>、完成 <b>{TIER_UP_TRIALS}</b> 項真名考驗，並消耗 <b>{TIER_UP_SHARDS.SSR}</b> 枚碎片（可用願望碎片補足）晉升。
-                <div style={{ marginTop: 8 }}>
-                  <button className="btn btn-small btn-primary" onMouseDown={keepFocus} onClick={() => setFilter('SSR')}>
-                    前往查看 SSR 夥伴
-                  </button>
-                </div>
-              </div>
-            )}
-            <ul className="hero-tiles">
-              {character && filter === 'owned' && !search && (
-                <li>
-                  <button
-                    className={`hero-tile ${party.includes('player') ? 'in-party' : ''} ${currentSelected === 'player' ? 'is-selected' : ''}`}
-                    onMouseDown={keepFocus}
-                    onPointerDown={start('player', getPortrait('player'))}
-                    onClick={guardClick(() => {
-                      sfx.click();
-                      if (selectedSlot !== null && selectedSlot >= 0 && selectedSlot < PARTY_MAX) {
-                        placeMember('player', selectedSlot);
-                        setSelected('player');
-                        sfx.upgrade();
-                        return;
-                      }
-                      // 若未預選格子且主角未上陣：未滿員直接自動加入出戰
-                      if (!party.includes('player') && party.length < PARTY_MAX) {
-                        placeMember('player', party.length);
-                        setSelected('player');
-                        setSelectedSlot(party.length);
-                        sfx.upgrade();
-                        return;
-                      }
-                      setSelected('player');
-                      const idx = party.indexOf('player');
-                      if (idx >= 0) setSelectedSlot(idx);
-                      else setSelectedSlot(null);
-                    })}
-                  >
-                    {getPortrait('player') && <img src={getPortrait('player')} alt="" draggable={false} />}
-                    <b>{character.name}</b>
-                    <small>主角</small>
-                  </button>
-                </li>
-              )}
-              {list.map(h => {
-                const owned = heroes.includes(h.id);
-                const rarity = currentRarity(h, heroTier[h.id] ?? 0);
-                const inParty = party.includes(h.id);
-                const portrait = getPortrait(h.id);
-                return (
-                  <li key={h.id}>
-                    <button
-                      className={`hero-tile ${owned ? '' : 'is-locked'} ${inParty ? 'in-party' : ''} ${currentSelected === h.id ? 'is-selected' : ''}`}
-                      style={{ '--rarity': RARITY_INFO[rarity].color } as CSSProperties}
-                      onMouseDown={keepFocus}
-                      onPointerDown={owned ? start(h.id, portrait) : undefined}
-                      onClick={guardClick(() => {
-                        sfx.click();
-                        // 若當前有選中的出戰格子，且點擊的是已擁有英雄，一鍵直接替換上陣！
-                        if (selectedSlot !== null && selectedSlot >= 0 && selectedSlot < PARTY_MAX && owned) {
-                          placeMember(h.id, selectedSlot);
-                          setSelected(h.id);
-                          sfx.upgrade();
-                          return;
-                        }
-                        // 若未預選格子且未上陣：未滿員直接自動加入隊伍！
-                        if (owned && !inParty && party.length < PARTY_MAX) {
-                          placeMember(h.id, party.length);
-                          setSelected(h.id);
-                          setSelectedSlot(party.length);
-                          sfx.upgrade();
-                          return;
-                        }
-                        setSelected(h.id);
-                        const idx = party.indexOf(h.id);
-                        if (idx >= 0) setSelectedSlot(idx);
-                        else if (owned) setSelectedSlot(null);
-                      })}
-                      aria-label={`${rarity} ${heroWord(h)} ${heroTitle(h)}${owned ? '' : '（未擁有）'}`}
-                    >
-                      <span className="rarity-tag">{rarity}</span>
-                      {portrait && <img src={portrait} alt="" draggable={false} />}
-                      <b>{owned ? heroWord(h) : '？？？'}{isTrueName(trueName[h.id]) && <span className="true-mark" title="真名英雄"> ✦</span>}</b>
-                      <small>{owned ? heroTitle(h) : h.meaning}</small>
-                      {(heroShards[h.id] ?? 0) > 0 && <span className="shard-tag">◆{heroShards[h.id]}</span>}
-                      {owned && <StarBadge id={h.id} compact />}
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        </div>
-
-        {/* 常駐底部操作列：無論手機滑動到哪裡，選中英雄時隨時可一鍵上陣、秒換或離隊，徹底免去滑回頂部的痛苦 */}
-        <div className="hero-docked-bar">
-          <div className="hero-docked-info">
-            {getPortrait(currentSelected) && <img src={getPortrait(currentSelected)} alt="" className="hero-docked-avatar" />}
-            <div className="hero-docked-meta">
-              <span className="hero-docked-name">
-                {currentSelected === 'player' ? (character?.name ?? '主角') : heroWord(heroDef(currentSelected))}
-              </span>
-              <span className="hero-docked-status">
-                {party.includes(currentSelected)
-                  ? `出戰中 · 第 ${party.indexOf(currentSelected) + 1} 位`
-                  : '待命英雄'}
-              </span>
-            </div>
-          </div>
-
-          <div className="hero-docked-actions">
-            {!party.includes(currentSelected) ? (
-              party.length < PARTY_MAX ? (
-                <button
-                  className="btn btn-primary btn-small hero-docked-btn"
-                  onMouseDown={keepFocus}
-                  onClick={() => {
-                    placeMember(currentSelected, party.length);
-                    setSelectedSlot(party.length);
-                    sfx.upgrade();
-                  }}
-                >
-                  ⚡ 加入隊伍（第 {party.length + 1} 位）
+        <div className="hero-workspace">
+          <div className="hero-modal-scroll" ref={scrollRef}>
+            <section className={`hero-collection ${drag?.over === 'bench' && party.includes(drag.id) ? 'is-drop' : ''}`} data-bench>
+              <div className="collection-head">
+                <p className="shop-gold">📖 英雄圖鑑 <b>{heroes.length}/{HEROES.length}</b></p>
+                <button className="btn btn-primary summon-entry" onMouseDown={keepFocus} onClick={() => openModal('summon')}>
+                  🔮 召喚 <small>🎫 {tickets}・SSR 保底 {summonCounter.sinceSsr}/{PITY_SSR}</small>
                 </button>
-              ) : selectedSlot !== null && selectedSlot >= 0 && selectedSlot < PARTY_MAX ? (
-                <button
-                  className="btn btn-primary btn-small hero-docked-btn"
-                  onMouseDown={keepFocus}
-                  onClick={() => {
-                    placeMember(currentSelected, selectedSlot);
-                    sfx.upgrade();
-                  }}
-                >
-                  ⚡ 替換第 {selectedSlot + 1} 位 ({party[selectedSlot] === 'player' ? '主角' : heroWord(heroDef(party[selectedSlot]))})
-                </button>
-              ) : (
-                <div className="hero-docked-slots">
-                  <span className="hero-docked-label">換至：</span>
-                  {party.map((mId, slotIdx) => (
-                    <button
-                      key={slotIdx}
-                      className="btn btn-secondary btn-tiny hero-docked-slot-pill"
-                      onMouseDown={keepFocus}
-                      onClick={() => {
-                        placeMember(currentSelected, slotIdx);
-                        setSelectedSlot(slotIdx);
-                        sfx.upgrade();
-                      }}
-                    >
-                      {slotIdx + 1}位 {mId === 'player' ? '主角' : heroWord(heroDef(mId))}
+              </div>
+              <div className="hero-filter-row">
+                <div className="hero-filter" role="group" aria-label="篩選英雄">
+                  {(['owned', 'all', 'UR', 'SSR', 'SR', 'R', 'N'] as Filter[]).map(f => (
+                    <button key={f} className={`pill ${filter === f ? 'is-on' : ''}`} onMouseDown={keepFocus} onClick={() => setFilter(f)} aria-pressed={filter === f}>
+                      {f === 'owned' ? '已擁有' : f === 'all' ? '全部' : f}
                     </button>
                   ))}
                 </div>
-              )
-            ) : (
-              <div className="hero-docked-party-ops">
-                {party.indexOf(currentSelected) > 0 && (
-                  <button
-                    className="btn btn-secondary btn-tiny"
-                    onMouseDown={keepFocus}
-                    onClick={() => {
-                      setLeader(currentSelected);
-                      sfx.upgrade();
-                    }}
-                  >
-                    👑 設為隊長
-                  </button>
+                <div className="hero-search-box">
+                  <input
+                    type="text"
+                    className="hero-search-input"
+                    placeholder="🔍 搜尋英雄、稱號、屬性..."
+                    value={search}
+                    onChange={e => setSearch(e.target.value)}
+                  />
+                  {search && (
+                    <button className="hero-search-clear" onClick={() => setSearch('')} aria-label="清除搜尋">
+                      ✕
+                    </button>
+                  )}
+                </div>
+              </div>
+              {list.length === 0 && search && (
+                <div className="codex-empty-tip">
+                  🔍 找不到符合「{search}」的英雄，試試其他關鍵字或切換「全部」篩選。
+                </div>
+              )}
+              {list.length === 0 && !search && filter === 'UR' && (
+                <div className="codex-empty-tip">
+                  🌟 UR 英雄無法直接抽中，需將任一 <b>SSR</b> 夥伴升至 <b>4★</b>、完成 <b>{TIER_UP_TRIALS}</b> 項真名考驗，並消耗 <b>{TIER_UP_SHARDS.SSR}</b> 枚碎片（可用願望碎片補足）晉升。
+                  <div style={{ marginTop: 8 }}>
+                    <button className="btn btn-small btn-primary" onMouseDown={keepFocus} onClick={() => setFilter('SSR')}>
+                      前往查看 SSR 夥伴
+                    </button>
+                  </div>
+                </div>
+              )}
+              <ul className="hero-tiles">
+                {character && filter === 'owned' && !search && (
+                  <li>
+                    <button
+                      className={`hero-tile ${party.includes('player') ? 'in-party' : ''} ${currentSelected === 'player' ? 'is-selected' : ''}`}
+                      onMouseDown={keepFocus}
+                      onPointerDown={start('player', getPortrait('player'))}
+                      onClick={guardClick(() => {
+                        sfx.click();
+                        if (replacingSlot !== null) {
+                          placeMember('player', replacingSlot);
+                          setSelected('player');
+                          setReplaceSlot(null);
+                          sfx.upgrade();
+                          return;
+                        }
+                        setSelected('player');
+                      })}
+                    >
+                      {getPortrait('player') && <img src={getPortrait('player')} alt="" draggable={false} />}
+                      <b>{character.name}</b>
+                      <small>主角</small>
+                    </button>
+                  </li>
                 )}
-                {party.length > 1 && (
+                {list.map(h => {
+                  const owned = heroes.includes(h.id);
+                  const rarity = currentRarity(h, heroTier[h.id] ?? 0);
+                  const inParty = party.includes(h.id);
+                  const portrait = getPortrait(h.id);
+                  return (
+                    <li key={h.id}>
+                      <button
+                        className={`hero-tile ${owned ? '' : 'is-locked'} ${inParty ? 'in-party' : ''} ${currentSelected === h.id ? 'is-selected' : ''}`}
+                        style={{ '--rarity': RARITY_INFO[rarity].color } as CSSProperties}
+                        onMouseDown={keepFocus}
+                        onPointerDown={owned ? start(h.id, portrait) : undefined}
+                        onClick={guardClick(() => {
+                          sfx.click();
+                          if (replacingSlot !== null && owned) {
+                            placeMember(h.id, replacingSlot);
+                            setSelected(h.id);
+                            setReplaceSlot(null);
+                            sfx.upgrade();
+                            return;
+                          }
+                          setSelected(h.id);
+                        })}
+                        aria-label={`${rarity} ${heroWord(h)} ${heroTitle(h)}${owned ? '' : '（未擁有）'}`}
+                      >
+                        <span className="rarity-tag">{rarity}</span>
+                        {portrait && <img src={portrait} alt="" draggable={false} />}
+                        <b>{owned ? heroWord(h) : '？？？'}{isTrueName(trueName[h.id]) && <span className="true-mark" title="真名英雄"> ✦</span>}</b>
+                        <small>{owned ? heroTitle(h) : h.meaning}</small>
+                        {(heroShards[h.id] ?? 0) > 0 && <span className="shard-tag">◆{heroShards[h.id]}</span>}
+                        {owned && <StarBadge id={h.id} compact />}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          </div>
+
+          {/* 寬螢幕右側常駐詳情與養成面板：不夾擠圖鑑、一眼看清 */}
+          {isDesktop && (
+            <aside className="hero-detail-aside" ref={detailScrollRef} aria-label="目前選中英雄詳情">
+              {currentSelected && renderDetail(currentSelected)}
+            </aside>
+          )}
+        </div>
+
+        {/* 底部精簡動作列：只在單一模式運作，絕不同時與「替換模式」顯示矛盾指令 */}
+        <div className="hero-docked-bar">
+          {replacingSlot !== null ? (
+            <>
+              <div className="hero-docked-info">
+                <div className="hero-docked-meta">
+                  <span className="hero-docked-name">替換模式・第 {replacingSlot + 1} 位</span>
+                  <span className="hero-docked-status">
+                    目前：{replacingMember ? memberLabel(replacingMember) : '空位'}（點上方圖鑑英雄直接換上）
+                  </span>
+                </div>
+              </div>
+              <div className="hero-docked-actions">
+                <button
+                  className="btn btn-secondary btn-small hero-docked-btn"
+                  onMouseDown={keepFocus}
+                  onClick={() => setReplaceSlot(null)}
+                >
+                  取消替換
+                </button>
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="hero-docked-info">
+                {getPortrait(currentSelected) && <img src={getPortrait(currentSelected)} alt="" className="hero-docked-avatar" />}
+                <div className="hero-docked-meta">
+                  <span className="hero-docked-name">{memberLabel(currentSelected)}</span>
+                  <span className="hero-docked-status">
+                    {!currentOwned
+                      ? '尚未擁有'
+                      : currentSlotIdx >= 0
+                        ? `出戰中 · 第 ${currentSlotIdx + 1} 位`
+                        : '待命英雄'}
+                  </span>
+                </div>
+              </div>
+
+              <div className="hero-docked-actions">
+                {currentOwned && currentSlotIdx < 0 ? (
+                  party.length < PARTY_MAX ? (
+                    <button
+                      className="btn btn-primary btn-small hero-docked-btn"
+                      onMouseDown={keepFocus}
+                      onClick={() => {
+                        placeMember(currentSelected, party.length);
+                        sfx.upgrade();
+                      }}
+                    >
+                      ⚡ 加入隊伍（第 {party.length + 1} 位）
+                    </button>
+                  ) : (
+                    <div className="hero-docked-slots">
+                      <span className="hero-docked-label">換至：</span>
+                      {party.map((mId, slotIdx) => (
+                        <button
+                          key={slotIdx}
+                          className="btn btn-secondary btn-tiny hero-docked-slot-pill"
+                          onMouseDown={keepFocus}
+                          onClick={() => {
+                            placeMember(currentSelected, slotIdx);
+                            sfx.upgrade();
+                          }}
+                        >
+                          {slotIdx + 1}位 {memberLabel(mId)}
+                        </button>
+                      ))}
+                    </div>
+                  )
+                ) : currentSlotIdx >= 0 ? (
+                  <div className="hero-docked-party-ops">
+                    <button
+                      className="btn btn-secondary btn-tiny hero-docked-slot-pill"
+                      onMouseDown={keepFocus}
+                      onClick={() => {
+                        sfx.click();
+                        setReplaceSlot(currentSlotIdx);
+                      }}
+                    >
+                      ⇄ 換人
+                    </button>
+                    {currentSlotIdx > 0 && (
+                      <button
+                        className="btn btn-secondary btn-tiny hero-docked-slot-pill"
+                        onMouseDown={keepFocus}
+                        onClick={() => {
+                          setLeader(currentSelected);
+                          sfx.upgrade();
+                        }}
+                      >
+                        👑 隊長
+                      </button>
+                    )}
+                    {party.length > 1 && (
+                      <button
+                        className="btn btn-ghost btn-tiny text-bad hero-docked-slot-pill"
+                        onMouseDown={keepFocus}
+                        onClick={() => {
+                          toggleMember(currentSelected);
+                          if (selected === currentSelected) setSelected('player');
+                          sfx.coin();
+                        }}
+                      >
+                        ✕ 離隊
+                      </button>
+                    )}
+                  </div>
+                ) : null}
+
+                {!isDesktop && (
                   <button
-                    className="btn btn-ghost btn-tiny text-bad"
+                    className="btn btn-primary btn-tiny hero-docked-detail-btn"
                     onMouseDown={keepFocus}
                     onClick={() => {
-                      toggleMember(currentSelected);
-                      if (selected === currentSelected) setSelected('player');
-                      setSelectedSlot(null);
-                      sfx.coin();
+                      sfx.click();
+                      setDetailOpen(true);
                     }}
+                    title="查看此英雄詳細數值、技能與養成"
                   >
-                    ✕ 下陣離隊
+                    📊 詳情
                   </button>
                 )}
               </div>
-            )}
-
-            <button
-              className="btn btn-ghost btn-tiny hero-docked-detail-btn"
-              onMouseDown={keepFocus}
-              onClick={() => setDetailExpanded(v => !v)}
-              title="查看此英雄詳細數值與技能"
-            >
-              {detailExpanded ? '▲ 收合數值' : '📊 數值'}
-            </button>
-          </div>
+            </>
+          )}
         </div>
       </div>
       {drag && createPortal(<img className="drag-ghost" src={drag.img} alt="" style={{ left: drag.x, top: drag.y }} />, document.body)}
     </Modal>
+    {/* 手機端：詳情 Modal 與父 Modal 保持平級 DOM 兄弟，避免繼承外層 backdrop 的 inert / aria-hidden */}
+    {!isDesktop && detailOpen && currentSelected && (
+      <Modal title={`📋 ${memberLabel(currentSelected)}`} onClose={() => setDetailOpen(false)} wide>
+        <div className="hero-detail-modal-body" ref={detailScrollRef}>
+          {renderDetail(currentSelected)}
+        </div>
+      </Modal>
+    )}
+    </>
   );
 
   // 詳細資料（第十二輪重設計）：主卡（立繪、名字、星星、屬性、等級、三個數值、常用按鈕）＋「技能／養成」分頁。
@@ -594,7 +643,7 @@ export default function HeroModal() {
               sfx.coin();
               if (selected === id) {
                 setSelected('player');
-                setSelectedSlot(null);
+                setReplaceSlot(null);
                 setTab('skills');
               }
             }
@@ -625,7 +674,7 @@ export default function HeroModal() {
               onClick={() => {
                 toggleMember(id);
                 setSelected('player');
-                setSelectedSlot(null);
+                setReplaceSlot(null);
                 sfx.click();
               }}
               title="離開目前出戰隊伍"
@@ -646,7 +695,7 @@ export default function HeroModal() {
             onMouseDown={keepFocus}
             onClick={() => {
               toggleMember(id);
-              setSelectedSlot(party.length);
+              setReplaceSlot(null);
               sfx.upgrade();
             }}
           >
@@ -657,9 +706,7 @@ export default function HeroModal() {
     }
 
     // 隊伍已滿 4 人：直覺一鍵替換（點選位置或預設替換最後一位，免拖曳）
-    const targetSlot = (selectedSlot !== null && selectedSlot >= 0 && selectedSlot < PARTY_MAX)
-      ? selectedSlot
-      : (party.length - 1);
+    const targetSlot = replacingSlot !== null ? replacingSlot : (party.length - 1);
     const targetMember = party[targetSlot];
     const targetName = targetMember === 'player' ? '主角' : (targetMember ? heroWord(heroDef(targetMember)) : `第 ${targetSlot + 1} 位`);
 
@@ -670,7 +717,7 @@ export default function HeroModal() {
           onMouseDown={keepFocus}
           onClick={() => {
             placeMember(id, targetSlot);
-            setSelectedSlot(targetSlot);
+            setReplaceSlot(null);
             sfx.upgrade();
           }}
           title={`點擊直接替換【第 ${targetSlot + 1} 位：${targetName}】`}
@@ -686,7 +733,7 @@ export default function HeroModal() {
               onMouseDown={keepFocus}
               onClick={() => {
                 placeMember(id, idx);
-                setSelectedSlot(idx);
+                setReplaceSlot(null);
                 sfx.upgrade();
               }}
               title={`換到第 ${idx + 1} 位（${m === 'player' ? '主角' : heroWord(heroDef(m))}）`}
@@ -814,7 +861,7 @@ function HeroHelp() {
   return (
     <ul className="hero-help">
       <li><b>出手順序</b>：格子上的數字就是出手順序，1 號是隊長（先出手、負責困難題）。支援點擊直接換人或拖曳換位。</li>
-      <li><b>快速換人</b>：隊伍滿員時，點選想替換的格子或點選圖鑑中的英雄，直接點「🔄 替換」即可一鍵上陣，免去長按拖曳！</li>
+      <li><b>快速換人</b>：點選空位或底部「⇄ 換人」進入替換模式，再點圖鑑中的英雄即可一鍵上陣並自動退出；也能直接拖曳換位。</li>
       <li><b>星星</b>：SSR 英雄可以用碎片升星，每顆星生命與攻擊 +8%。滑鼠移到星星上（手機點一下）看還差多少碎片。</li>
       <li><b>碎片</b>：重複抽到的英雄會變成碎片；願望碎片（每日碎片題）可以補任何英雄。</li>
       <li><b>升品階</b>：碎片＋金幣＋真名考驗，每位英雄可以升一次（SSR 要先四星），能力大幅提升。</li>

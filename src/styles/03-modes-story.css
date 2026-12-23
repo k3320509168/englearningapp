@@ -876,7 +876,26 @@ html[data-reduce-motion] .confetti, html[data-reduce-motion] .celebrate-rays { d
 .power-hint.power-fair b { color: #ffcd4b; }
 .power-hint.power-hard b { color: #ff8a8a; }
 
-.shard-quiz-btn { width: 100%; margin-bottom: 12px; }
+.shard-quiz-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  flex: 0 0 auto;
+  height: auto;
+  min-height: 56px;
+  padding: 10px 16px;
+  white-space: normal;
+  line-height: 1.3;
+  text-align: center;
+  margin-bottom: 4px;
+}
+.shard-quiz-title { font-size: 16px; font-weight: 800; }
+.shard-quiz-sub { font-size: 12px; font-weight: 700; opacity: 0.85; }
+.summary-label-note { font-size: 12px; font-weight: 400; }
+.nowrap { white-space: nowrap; }
 
 /* 每日素材本：60 秒狂熱快答 */
 .rush { padding: 4px 0; transition: background 0.15s; border-radius: 8px; }

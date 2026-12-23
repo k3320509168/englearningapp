@@ -459,17 +459,20 @@ export default class MainScene extends Phaser.Scene {
   private clearSpotlight() {
     this.spotlightSeq++;
     if (this.activeSpotlightOverlay) {
-      this.tweens.killTweensOf(this.activeSpotlightOverlay);
+      this.tweens?.killTweensOf(this.activeSpotlightOverlay);
       this.activeSpotlightOverlay.destroy();
       this.activeSpotlightOverlay = null;
     }
     if (this.activeSpotlightRing) {
-      this.tweens.killTweensOf(this.activeSpotlightRing);
+      this.tweens?.killTweensOf(this.activeSpotlightRing);
       this.activeSpotlightRing.destroy();
       this.activeSpotlightRing = null;
     }
-    this.tweens.killTweensOf(this.cameras.main);
-    this.cameras.main.setZoom(1);
+    const cam = this.cameras?.main;
+    if (cam) {
+      this.tweens?.killTweensOf(cam);
+      cam.setZoom(1);
+    }
   }
 
   private microFreezeSprite(sprite: Phaser.GameObjects.Image | undefined, idle: Phaser.Tweens.Tween | undefined, ms: number) {
@@ -539,7 +542,8 @@ export default class MainScene extends Phaser.Scene {
       yoyo: true,
       hold: timing.hold,
       onComplete: () => {
-        if (seq === this.spotlightSeq) this.cameras.main.setZoom(1);
+        const cam = this.cameras?.main;
+        if (seq === this.spotlightSeq && cam) cam.setZoom(1);
       },
     });
   }

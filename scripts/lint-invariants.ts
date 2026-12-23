@@ -2133,6 +2133,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   errors.push(
     ...checkLongUpgradesAndBattleFx({
       saveStoreTs: readFileSync(join(root, 'src/store/saveStore.ts'), 'utf8'),
+      battleStoreTs: readFileSync(join(root, 'src/store/battleStore.ts'), 'utf8'),
       mainSceneTs: readFileSync(join(root, 'src/game/MainScene.ts'), 'utf8'),
       battleHudTsx: readFileSync(join(root, 'src/components/BattleHUD.tsx'), 'utf8'),
       beamOverlayTsx: readFileSync(join(root, 'src/components/BattleBeamOverlay.tsx'), 'utf8'),
@@ -3261,6 +3262,7 @@ function isStrictCapGuard(cond: ts.Expression, capVar: string | null): boolean {
 
 export function checkLongUpgradesAndBattleFx(files: {
   saveStoreTs: string;
+  battleStoreTs?: string;
   mainSceneTs: string;
   battleHudTsx: string;
   beamOverlayTsx: string;
@@ -3395,6 +3397,74 @@ export function checkLongUpgradesAndBattleFx(files: {
 
   if (!hasShutdownClear) {
     errors.push('MainScene.ts: SHUTDOWN 必須呼叫 this.clearSpotlight() 清理聚光覆蓋層');
+  }
+  // AST 精準檢查 visibilitychange handler 內確實呼叫 clearSpotlight()（避免誤掃相鄰 SHUTDOWN）
+  let visHandlerCallsClear = false;
+  const visHandlers = new Set<string>();
+  const findVis = (node: ts.Node) => {
+    if (
+      ts.isCallExpression(node) &&
+      ts.isPropertyAccessExpression(node.expression) &&
+      node.expression.name.text === 'addEventListener' &&
+      node.arguments.length >= 2 &&
+      ts.isStringLiteral(node.arguments[0]) &&
+      node.arguments[0].text === 'visibilitychange'
+    ) {
+      const h = node.arguments[1];
+      if (ts.isIdentifier(h)) visHandlers.add(h.text);
+      else if (ts.isArrowFunction(h) || ts.isFunctionExpression(h)) {
+        const chk = (n: ts.Node) => {
+          if (ts.isCallExpression(n) && ts.isPropertyAccessExpression(n.expression) && n.expression.name.text === 'clearSpotlight') {
+            visHandlerCallsClear = true;
+          }
+          ts.forEachChild(n, chk);
+        };
+        chk(h.body);
+      }
+    }
+    ts.forEachChild(node, findVis);
+  };
+  findVis(mainSf);
+  if (!visHandlerCallsClear && visHandlers.size > 0) {
+    const findNamed = (node: ts.Node) => {
+      if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && visHandlers.has(node.name.text) && node.initializer) {
+        if (ts.isArrowFunction(node.initializer) || ts.isFunctionExpression(node.initializer)) {
+          const chk = (n: ts.Node) => {
+            if (ts.isCallExpression(n) && ts.isPropertyAccessExpression(n.expression) && n.expression.name.text === 'clearSpotlight') {
+              visHandlerCallsClear = true;
+            }
+            ts.forEachChild(n, chk);
+          };
+          chk(node.initializer.body);
+        }
+      }
+      ts.forEachChild(node, findNamed);
+    };
+    findNamed(mainSf);
+  }
+  if (!visHandlerCallsClear) {
+    errors.push('MainScene.ts: visibilitychange handler 必須呼叫 this.clearSpotlight() 防止切背景殘留暗幕');
+  }
+  // 防止 SHUTDOWN 時 Phaser 已拆解 camera 拋出 TypeError: Cannot read properties of undefined (reading 'setZoom')
+  if (/this\.cameras\.main\.setZoom\s*\(/.test(files.mainSceneTs)) {
+    errors.push('MainScene.ts: 不可裸寫 this.cameras.main.setZoom(...)，請改用 const cam = this.cameras?.main; if (cam) cam.setZoom(...)');
+  }
+  if (bossIntroBody) {
+    const bossText = (bossIntroBody as ts.Block).getText(mainSf);
+    if (/scene\.pause\s*\(|timeScale\s*=\s*0\b/.test(bossText)) {
+      errors.push('MainScene.ts: bossIntro 不可呼叫全域 scene.pause 或 timeScale = 0（防戰鬥卡死）');
+    }
+  }
+  const maxConcMatch = files.beamOverlayTsx.match(/const\s+MAX_CONCURRENT\s*=\s*(\d+)/);
+  if (!maxConcMatch || Number(maxConcMatch[1]) > 2) {
+    errors.push(`BattleBeamOverlay.tsx: MAX_CONCURRENT 必須 <= 2（目前 ${maxConcMatch?.[1] ?? '未知'}）`);
+  }
+  if (files.battleStoreTs) {
+    const goldenStart = files.battleStoreTs.indexOf('startGoldenRoad: (transform) =>');
+    const goldenBlock = goldenStart >= 0 ? files.battleStoreTs.slice(goldenStart, goldenStart + 600) : '';
+    if (!/playerStats\(\{\s*upgrades:\s*\{\s*hp:\s*0,\s*atk:\s*0,\s*combo:\s*0,\s*gold:\s*0\s*\}\s*\}\)/.test(goldenBlock)) {
+      errors.push('battleStore.ts: startGoldenRoad 必須以全零 upgrades 建立 playerStats（防永久升級污染黃金之路）');
+    }
   }
 
   // 3) BattleBeamOverlay.tsx 真正 JSX 屬性 aria-hidden="true" & CSS 最後有效 pointer-events: none

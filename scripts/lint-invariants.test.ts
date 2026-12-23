@@ -873,6 +873,7 @@ describe('lint-invariants', () => {
   it('checkLongUpgradesAndBattleFx 以 AST 與 CSS 級聯擋下真實違規且不誤報合法空白', () => {
     const base = {
       saveStoreTs: readFileSync('src/store/saveStore.ts', 'utf8'),
+      battleStoreTs: readFileSync('src/store/battleStore.ts', 'utf8'),
       mainSceneTs: readFileSync('src/game/MainScene.ts', 'utf8'),
       battleHudTsx: readFileSync('src/components/BattleHUD.tsx', 'utf8'),
       beamOverlayTsx: readFileSync('src/components/BattleBeamOverlay.tsx', 'utf8'),
@@ -967,6 +968,32 @@ describe('lint-invariants', () => {
       ...base,
       surfaceCss: `${base.surfaceCss}\n.beam-overlay { pointer-events: none ! important; }\n.beam-overlay { pointer-events: auto; }\n`,
     })).toEqual([]);
+
+    // 反例 11：MAX_CONCURRENT > 2、缺 visibilitychange 清理、bossIntro 全域暫停、黃金之路吃到永久升級
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      beamOverlayTsx: base.beamOverlayTsx.replace('const MAX_CONCURRENT = 2;', 'const MAX_CONCURRENT = 5;'),
+    }).some(e => e.includes('MAX_CONCURRENT'))).toBe(true);
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      mainSceneTs: base.mainSceneTs.replace('if (document.hidden) this.clearSpotlight();', ''),
+    }).some(e => e.includes('visibilitychange'))).toBe(true);
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      mainSceneTs: base.mainSceneTs.replace('this.microFreezeSprite(this.monsterSprite, this.monsterIdle, 50);', 'this.scene.pause();'),
+    }).some(e => e.includes('scene.pause'))).toBe(true);
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      battleStoreTs: base.battleStoreTs.replace(
+        'const stats = playerStats({ upgrades: { hp: 0, atk: 0, combo: 0, gold: 0 } });',
+        'const stats = playerStats({ upgrades: save().upgrades });',
+      ),
+    }).some(e => e.includes('startGoldenRoad'))).toBe(true);
+    // 反例 12：裸寫 this.cameras.main.setZoom(1) 會於 SHUTDOWN 時崩潰
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      mainSceneTs: base.mainSceneTs.replace('cam.setZoom(1);', 'this.cameras.main.setZoom(1);'),
+    }).some(e => e.includes('setZoom'))).toBe(true);
   });
 
   it('checkHeroAndModalStackInvariants 以級聯 CSS 與 AST 防護按鈕壓扁、編號壓字、tooltip 裁切、專武爆框與嵌套 Modal inert', () => {

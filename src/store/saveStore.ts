@@ -19,7 +19,7 @@ import type { KnowledgeRecord, TrialRetakeRecord } from '../game/knowledge';
 import { REGION_LEVELS } from '../game/progression';
 // v18 換算等級時用的推薦等級表（之後 A1 改從 Lv5 起，但舊存檔照當時的規則換算）
 const V18_REGION_LEVELS: [number, number][] = [[1, 20], [21, 40], [41, 60], [61, 80], [81, 100], [101, 120], [121, 145], [146, 170], [171, 200]];
-import { ITEMS, SRS_INTERVALS, SRS_MASTERED_BOX, UPGRADES, upgradeCost } from '../game/progression';
+import { ITEMS, SRS_INTERVALS, SRS_MASTERED_BOX, UPGRADES, regionUpgradeCap, upgradeCost } from '../game/progression';
 import type { ItemId, UpgradeId } from '../game/progression';
 import {
   DUPLICATE_SHARDS, MAX_STARS, SHARD_EXCHANGE_COST, SHARD_EXCHANGE_GOLD, SHARD_EXCHANGE_WEEKLY_MAX, SPARK_COST, STAR_COSTS, STAR_GOLD, STARTER_TICKETS, TICKET_GOLD_PRICE, TIER_UP_GOLD, TIER_UP_SHARDS,
@@ -641,6 +641,13 @@ export function migrateSave(persisted: unknown, version: number): SaveData {
   migrated.heroStars = intCounts(migrated.heroStars, 0, MAX_STARS);
   migrated.heroLevel = intCounts(migrated.heroLevel, 1, MAX_LEVEL);
   migrated.weaponShards = intCounts(migrated.weaponShards, 0);
+  migrated.upgrades = Object.fromEntries(
+    UPGRADES.map(def => {
+      const raw = (migrated.upgrades as Record<string, unknown>)[def.id];
+      const safe = typeof raw === 'number' && Number.isFinite(raw) ? Math.floor(raw) : 0;
+      return [def.id, Math.min(def.maxLevel, Math.max(0, safe))];
+    }),
+  ) as SaveData['upgrades'];
   migrated.wishShards = Math.max(0, Math.floor(migrated.wishShards));
   migrated.weapons = Object.fromEntries(
     Object.entries(migrated.weapons ?? {})
@@ -1096,7 +1103,8 @@ export const useSaveStore = create<SaveData & SaveActions>()(
         buyUpgrade: (id) => {
           const def = UPGRADES.find(u => u.id === id)!;
           const level = get().upgrades[id];
-          if (level >= def.maxLevel) return false;
+          const cap = regionUpgradeCap(def, get().unlockedIndex);
+          if (level >= cap) return false;
           return purchase(upgradeCost(def, level), s => ({ upgrades: { ...s.upgrades, [id]: level + 1 } }));
         },
 

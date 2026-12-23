@@ -2130,6 +2130,16 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
       storyCss: readFileSync(join(root, 'src/styles/03-modes-story.css'), 'utf8'),
     }),
   );
+  errors.push(
+    ...checkLongUpgradesAndBattleFx({
+      saveStoreTs: readFileSync(join(root, 'src/store/saveStore.ts'), 'utf8'),
+      mainSceneTs: readFileSync(join(root, 'src/game/MainScene.ts'), 'utf8'),
+      battleHudTsx: readFileSync(join(root, 'src/components/BattleHUD.tsx'), 'utf8'),
+      beamOverlayTsx: readFileSync(join(root, 'src/components/BattleBeamOverlay.tsx'), 'utf8'),
+      battleBeamTs: readFileSync(join(root, 'src/game/battleBeam.ts'), 'utf8'),
+      surfaceCss: readFileSync(join(root, 'src/styles/06-surfaces-themes.css'), 'utf8'),
+    }),
+  );
   errors.push(...checkSealRecommendation());
   errors.push(...checkWeaponShardExchange());
   const speechTs = readFileSync(join(root, 'src/game/speech.ts'), 'utf8');
@@ -2907,6 +2917,333 @@ export function checkWeaponAndStateInvariants(files: {
     }
     if (!/min-height:\s*44px/.test(btnBlock)) {
       errors.push('03-modes-story.css: .story-tab-btn 必須設定 min-height: 44px');
+    }
+  }
+  return errors;
+}
+
+// 2026-12-23 九區永久升級（方案 B）＋戰鬥視覺主體性三層升級永久防護（AST＋CSS 級聯判定）：
+// 1) saveStore.ts buyUpgrade 必須呼叫 regionUpgradeCap() 並以 if (... >= cap) return 提前擋下
+// 2) MainScene.ts bossIntro 停留+淡出總時長 <= 500ms、playSpotlight 暗幕不可使用 fillAlpha=0、SHUTDOWN 必呼叫 clearSpotlight()
+// 3) BattleBeamOverlay.tsx JSX .beam-overlay 必有真實 aria-hidden="true"；CSS 最後一條 .beam-overlay pointer-events 必為 none
+// 4) DOM/UI 檔不可靜態或動態 import phaser / fx(.ts|.js)
+function parseTsSource(fileName: string, src: string): ts.SourceFile {
+  return ts.createSourceFile(
+    fileName,
+    src,
+    ts.ScriptTarget.Latest,
+    true,
+    fileName.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
+  );
+}
+
+function evalConstMs(node: ts.Expression | undefined): number | null {
+  if (!node) return null;
+  if (ts.isNumericLiteral(node)) return Number(node.text);
+  if (ts.isParenthesizedExpression(node)) return evalConstMs(node.expression);
+  if (ts.isPrefixUnaryExpression(node)) {
+    const inner = evalConstMs(node.operand);
+    if (inner === null) return null;
+    if (node.operator === ts.SyntaxKind.PlusToken) return inner;
+    if (node.operator === ts.SyntaxKind.MinusToken) return -inner;
+    return null;
+  }
+  if (ts.isBinaryExpression(node)) {
+    const left = evalConstMs(node.left);
+    const right = evalConstMs(node.right);
+    if (left === null || right === null) return null;
+    switch (node.operatorToken.kind) {
+      case ts.SyntaxKind.PlusToken: return left + right;
+      case ts.SyntaxKind.MinusToken: return left - right;
+      case ts.SyntaxKind.AsteriskToken: return left * right;
+      case ts.SyntaxKind.SlashToken: return right === 0 ? null : left / right;
+      default: return null;
+    }
+  }
+  return null;
+}
+
+function isForbiddenDomModule(spec: string): boolean {
+  return spec === 'phaser' || /(?:^|\/)fx(?:\.[tj]sx?)?$/.test(spec);
+}
+
+function hasReturnStatement(stmt: ts.Statement): boolean {
+  if (ts.isReturnStatement(stmt)) return true;
+  if (ts.isBlock(stmt)) return stmt.statements.some(hasReturnStatement);
+  return false;
+}
+
+function cssSelectorSpecificity(selector: string): [number, number, number] {
+  const cleaned = selector.replace(/:not\(([^)]*)\)/g, ' $1 ').replace(/"[^"]*"|'[^']*'/g, '');
+  const ids = (cleaned.match(/#[a-zA-Z0-9_-]+/g) ?? []).length;
+  const classes = (cleaned.match(/\.[a-zA-Z0-9_-]+/g) ?? []).length;
+  const attrs = (cleaned.match(/\[[^\]]+\]/g) ?? []).length;
+  const pseudoClasses = (cleaned.match(/(?<!:):[a-zA-Z-]+(?:\([^)]*\))?/g) ?? []).length;
+  const pseudoEls = (cleaned.match(/::[a-zA-Z-]+/g) ?? []).length;
+  const stripped = cleaned
+    .replace(/#[a-zA-Z0-9_-]+|\.[a-zA-Z0-9_-]+|\[[^\]]+\]|::?[a-zA-Z-]+(?:\([^)]*\))?/g, ' ')
+    .replace(/[>+~*]/g, ' ');
+  const tags = stripped.split(/\s+/).filter(t => /^[a-zA-Z][a-zA-Z0-9-]*$/.test(t)).length;
+  return [ids, classes + attrs + pseudoClasses, tags + pseudoEls];
+}
+
+function lastBeamOverlayPointerEvents(css: string): string | null {
+  const clean = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  const re = /([^{}]+)\{([^{}]*)\}/g;
+  let winner: { value: string; rank: [number, number, number, number, number] } | null = null;
+  let order = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(clean)) !== null) {
+    const selectors = m[1].split(',').map(s => s.trim()).filter(Boolean);
+    const matching = selectors.filter(sel => /(?:^|[\s>+~])\.beam-overlay(?:$|[\s.:>+~[])/.test(sel));
+    if (matching.length === 0) continue;
+    let bestSpec: [number, number, number] = [0, 0, 0];
+    for (const sel of matching) {
+      const sp = cssSelectorSpecificity(sel);
+      if (
+        sp[0] > bestSpec[0] ||
+        (sp[0] === bestSpec[0] && sp[1] > bestSpec[1]) ||
+        (sp[0] === bestSpec[0] && sp[1] === bestSpec[1] && sp[2] > bestSpec[2])
+      ) {
+        bestSpec = sp;
+      }
+    }
+    const declRe = /pointer-events\s*:\s*([^;!}]+)(\s*!\s*important)?/gi;
+    let dm: RegExpExecArray | null;
+    while ((dm = declRe.exec(m[2])) !== null) {
+      order++;
+      const imp = dm[2] ? 1 : 0;
+      const rank: [number, number, number, number, number] = [imp, bestSpec[0], bestSpec[1], bestSpec[2], order];
+      const beats = !winner || rank.some((v, idx) => {
+        if (v === winner!.rank[idx]) return false;
+        return v > winner!.rank[idx];
+      }) && rank.every((v, idx) => {
+        const firstDiff = rank.findIndex((rv, ri) => rv !== winner!.rank[ri]);
+        return idx !== firstDiff || v > winner!.rank[idx];
+      });
+      if (beats) winner = { value: dm[1].trim().toLowerCase(), rank };
+    }
+  }
+  return winner?.value ?? null;
+}
+
+function exprIsLevel(node: ts.Expression): boolean {
+  return ts.isIdentifier(node) && node.text === 'level';
+}
+
+function exprIsCap(node: ts.Expression, capVar: string | null): boolean {
+  if (capVar && ts.isIdentifier(node) && node.text === capVar) return true;
+  if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === 'regionUpgradeCap') {
+    return true;
+  }
+  return false;
+}
+
+function isStrictCapGuard(cond: ts.Expression, capVar: string | null): boolean {
+  if (ts.isParenthesizedExpression(cond)) return isStrictCapGuard(cond.expression, capVar);
+  if (ts.isBinaryExpression(cond)) {
+    const op = cond.operatorToken.kind;
+    if (op === ts.SyntaxKind.BarBarToken) {
+      return isStrictCapGuard(cond.left, capVar) || isStrictCapGuard(cond.right, capVar);
+    }
+    if (op === ts.SyntaxKind.GreaterThanEqualsToken) {
+      if (exprIsLevel(cond.left) && exprIsCap(cond.right, capVar)) return true;
+    }
+    if (op === ts.SyntaxKind.LessThanEqualsToken) {
+      if (exprIsCap(cond.left, capVar) && exprIsLevel(cond.right)) return true;
+    }
+  }
+  return false;
+}
+
+export function checkLongUpgradesAndBattleFx(files: {
+  saveStoreTs: string;
+  mainSceneTs: string;
+  battleHudTsx: string;
+  beamOverlayTsx: string;
+  battleBeamTs: string;
+  surfaceCss: string;
+}): string[] {
+  const errors: string[] = [];
+
+  // 1) saveStore.ts buyUpgrade 必須真的用 regionUpgradeCap 檢查上限並提前 return
+  const saveSf = parseTsSource('saveStore.ts', files.saveStoreTs);
+  let buyUpgradeBody: ts.Block | null = null;
+  const findBuyUpgrade = (node: ts.Node) => {
+    if (ts.isPropertyAssignment(node) && ts.isIdentifier(node.name) && node.name.text === 'buyUpgrade') {
+      if ((ts.isArrowFunction(node.initializer) || ts.isFunctionExpression(node.initializer)) && ts.isBlock(node.initializer.body)) {
+        buyUpgradeBody = node.initializer.body;
+      }
+    }
+    ts.forEachChild(node, findBuyUpgrade);
+  };
+  findBuyUpgrade(saveSf);
+  if (!buyUpgradeBody) {
+    errors.push('saveStore.ts: 找不到 buyUpgrade 函式主體');
+  } else {
+    let capVar: string | null = null;
+    let callsCap = false;
+    let guardsCap = false;
+    // 只接受 buyUpgrade 頂層 block 的宣告與條件早退（避免被包進 if (false) 或誤放 level > cap）
+    for (const stmt of (buyUpgradeBody as ts.Block).statements) {
+      if (ts.isVariableStatement(stmt)) {
+        for (const decl of stmt.declarationList.declarations) {
+          if (ts.isIdentifier(decl.name) && decl.initializer && ts.isCallExpression(decl.initializer)) {
+            if (ts.isIdentifier(decl.initializer.expression) && decl.initializer.expression.text === 'regionUpgradeCap') {
+              callsCap = true;
+              capVar = decl.name.text;
+            }
+          }
+        }
+      } else if (ts.isIfStatement(stmt) && hasReturnStatement(stmt.thenStatement)) {
+        if (isStrictCapGuard(stmt.expression, capVar)) {
+          if (stmt.expression.getText(saveSf).includes('regionUpgradeCap(')) callsCap = true;
+          guardsCap = true;
+        }
+      }
+    }
+    if (!callsCap || !guardsCap) {
+      errors.push('saveStore.ts: buyUpgrade 必須在頂層呼叫 regionUpgradeCap() 並以 level >= cap 早退 return');
+    }
+  }
+
+  // 2) MainScene.ts bossIntro 停留+淡出 <= 500ms、playSpotlight 不可 fillAlpha=0、SHUTDOWN 必清 spotlight
+  const mainSf = parseTsSource('MainScene.ts', files.mainSceneTs);
+  let bossIntroBody: ts.Block | null = null;
+  let spotlightBody: ts.Block | null = null;
+  let hasShutdownClear = false;
+  const scanMain = (node: ts.Node) => {
+    if (ts.isMethodDeclaration(node) && ts.isIdentifier(node.name) && node.body) {
+      if (node.name.text === 'bossIntro') bossIntroBody = node.body;
+      if (node.name.text === 'playSpotlight') spotlightBody = node.body;
+    }
+    if (ts.isCallExpression(node) && node.arguments.length >= 2) {
+      const arg0 = node.arguments[0].getText(mainSf);
+      const cb = node.arguments[1];
+      if (arg0.includes('SHUTDOWN') && (ts.isArrowFunction(cb) || ts.isFunctionExpression(cb))) {
+        const checkCall = (n: ts.Node) => {
+          if (ts.isCallExpression(n) && ts.isPropertyAccessExpression(n.expression) && n.expression.name.text === 'clearSpotlight') {
+            hasShutdownClear = true;
+          }
+          ts.forEachChild(n, checkCall);
+        };
+        checkCall(cb.body);
+      }
+    }
+    ts.forEachChild(node, scanMain);
+  };
+  scanMain(mainSf);
+
+  if (!bossIntroBody) {
+    errors.push('MainScene.ts: 找不到 bossIntro 方法');
+  } else {
+    let delayMs: number | null = null;
+    let maxFadeMs = 0;
+    let unknownDuration = false;
+    const scanBoss = (node: ts.Node) => {
+      if (ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression) && node.expression.name.text === 'delayedCall') {
+        const ms = evalConstMs(node.arguments[0]);
+        if (ms === null) {
+          unknownDuration = true;
+        } else {
+          delayMs = delayMs === null ? ms : delayMs + ms;
+        }
+        const cb = node.arguments[1];
+        if (cb) {
+          const scanFade = (fn: ts.Node) => {
+            if (ts.isPropertyAssignment(fn) && ts.isIdentifier(fn.name) && fn.name.text === 'duration') {
+              const d = evalConstMs(fn.initializer);
+              if (d === null) unknownDuration = true;
+              else if (d > maxFadeMs) maxFadeMs = d;
+            }
+            ts.forEachChild(fn, scanFade);
+          };
+          scanFade(cb);
+        }
+      }
+      ts.forEachChild(node, scanBoss);
+    };
+    scanBoss(bossIntroBody);
+    const totalMs = (delayMs ?? Infinity) + maxFadeMs;
+    if (unknownDuration || delayMs === null || totalMs > 500) {
+      errors.push(`MainScene.ts: bossIntro 停留+淡出總時長必須可靜態驗證且 <= 500ms（目前 ${unknownDuration || delayMs === null ? '未知運算式' : `${totalMs}ms`}），避免拖沓戰鬥節奏`);
+    }
+  }
+
+  if (!spotlightBody) {
+    errors.push('MainScene.ts: 找不到 playSpotlight 方法');
+  } else {
+    let zeroFillAlphaOverlay = false;
+    const scanSpot = (node: ts.Node) => {
+      if (ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression) && node.expression.name.text === 'rectangle') {
+        // rectangle(x, y, width, height, fillColor, fillAlpha)
+        if (node.arguments.length >= 6) {
+          const fillAlpha = evalConstMs(node.arguments[5]);
+          if (fillAlpha === 0) zeroFillAlphaOverlay = true;
+        }
+      }
+      ts.forEachChild(node, scanSpot);
+    };
+    scanSpot(spotlightBody);
+    if (zeroFillAlphaOverlay) {
+      errors.push('MainScene.ts: playSpotlight 暗幕不可將 fillAlpha 設為 0（應設為 1 並以 .setAlpha(0) 執行 tween）');
+    }
+  }
+
+  if (!hasShutdownClear) {
+    errors.push('MainScene.ts: SHUTDOWN 必須呼叫 this.clearSpotlight() 清理聚光覆蓋層');
+  }
+
+  // 3) BattleBeamOverlay.tsx 真正 JSX 屬性 aria-hidden="true" & CSS 最後有效 pointer-events: none
+  const overlaySf = parseTsSource('BattleBeamOverlay.tsx', files.beamOverlayTsx);
+  let foundBeamOverlayJsx = false;
+  let hasRealAriaHidden = false;
+  const scanOverlayJsx = (node: ts.Node) => {
+    if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
+      const clsAttr = getJsxAttr(node.attributes, 'className');
+      const cls = staticJsxAttrString(clsAttr?.initializer);
+      if (cls.known && cls.value.split(/\s+/).includes('beam-overlay')) {
+        foundBeamOverlayJsx = true;
+        if (hasAriaHiddenTrue(node.attributes)) hasRealAriaHidden = true;
+      }
+    }
+    ts.forEachChild(node, scanOverlayJsx);
+  };
+  scanOverlayJsx(overlaySf);
+  if (!foundBeamOverlayJsx || !hasRealAriaHidden) {
+    errors.push('BattleBeamOverlay.tsx: .beam-overlay JSX 元素必須標記真實的 aria-hidden="true" 屬性');
+  }
+
+  const pointerEvents = lastBeamOverlayPointerEvents(files.surfaceCss);
+  if (pointerEvents !== 'none') {
+    errors.push(`06-surfaces-themes.css: .beam-overlay 最後有效 pointer-events 必須為 none（目前 ${pointerEvents ?? '未宣告'}）`);
+  }
+
+  // 4) AST 檢查靜態與動態 import，禁止 phaser 與 fx(.ts|.js) 洩漏至純 DOM/UI 層
+  const noPhaserFiles: Array<[string, string]> = [
+    ['BattleHUD.tsx', files.battleHudTsx],
+    ['BattleBeamOverlay.tsx', files.beamOverlayTsx],
+    ['battleBeam.ts', files.battleBeamTs],
+  ];
+  for (const [name, src] of noPhaserFiles) {
+    const sf = parseTsSource(name, src);
+    let leaked: string | null = null;
+    const scanImports = (node: ts.Node) => {
+      if (leaked) return;
+      if ((ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) && node.moduleSpecifier && ts.isStringLiteral(node.moduleSpecifier)) {
+        if (isForbiddenDomModule(node.moduleSpecifier.text)) leaked = node.moduleSpecifier.text;
+      }
+      if (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword && node.arguments.length >= 1) {
+        const arg = node.arguments[0];
+        if ((ts.isStringLiteral(arg) || ts.isNoSubstitutionTemplateLiteral(arg)) && isForbiddenDomModule(arg.text)) {
+          leaked = arg.text;
+        }
+      }
+      ts.forEachChild(node, scanImports);
+    };
+    scanImports(sf);
+    if (leaked) {
+      errors.push(`${name}: 不可靜態或動態 import "${leaked}"（維持純 DOM 視覺層解耦）`);
     }
   }
   return errors;

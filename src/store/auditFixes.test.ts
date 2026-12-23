@@ -216,3 +216,18 @@ it('migrateSave 會清洗畸形 strictTrials、trueName 與小數關卡進度', 
   expect(saved.levelProgress['A1 入門 (120-224分)']).toBe(0);
   expect(saved.bestStage['A1 入門 (120-224分)']).toBe(2);
 });
+
+it('buyUpgrade 依 unlockedIndex 鎖定上限，且 migrateSave 保留已購等級不回砍', () => {
+  useSaveStore.setState({ ...initialSave, gold: 50000, unlockedIndex: 0, upgrades: { hp: 5, atk: 0, combo: 0, gold: 0 } });
+  expect(useSaveStore.getState().buyUpgrade('hp')).toBe(false);
+  useSaveStore.setState({ unlockedIndex: 1 });
+  expect(useSaveStore.getState().buyUpgrade('hp')).toBe(true);
+  expect(useSaveStore.getState().upgrades.hp).toBe(6);
+
+  const migrated = migrateSave({
+    ...initialSave,
+    unlockedIndex: 0,
+    upgrades: { hp: 10, atk: 99, combo: -3, gold: 2.7 },
+  }, SAVE_VERSION);
+  expect(migrated.upgrades).toEqual({ hp: 10, atk: 21, combo: 0, gold: 2 });
+});

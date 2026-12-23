@@ -19,6 +19,7 @@ import {
   checkIconOnlyButtonA11y,
   checkLayoutAndTouchCss,
   checkListeningInvariants,
+  checkLongUpgradesAndBattleFx,
   checkMarkdownCharts,
   checkModalFocusContract,
   checkRadioA11y,
@@ -866,5 +867,104 @@ describe('lint-invariants', () => {
     expect(checkMarkdownCharts('report.md', brokenTitle)).toHaveLength(1);
     expect(checkMarkdownCharts('report.md', validAscii)).toEqual([]);
     expect(checkMarkdownCharts('report.md', '```mermaid\nflowchart LR\n  A["開始"] --> B["結束"]\n```')).toEqual([]);
+  });
+
+  it('checkLongUpgradesAndBattleFx 以 AST 與 CSS 級聯擋下真實違規且不誤報合法空白', () => {
+    const base = {
+      saveStoreTs: readFileSync('src/store/saveStore.ts', 'utf8'),
+      mainSceneTs: readFileSync('src/game/MainScene.ts', 'utf8'),
+      battleHudTsx: readFileSync('src/components/BattleHUD.tsx', 'utf8'),
+      beamOverlayTsx: readFileSync('src/components/BattleBeamOverlay.tsx', 'utf8'),
+      battleBeamTs: readFileSync('src/game/battleBeam.ts', 'utf8'),
+      surfaceCss: readFileSync('src/styles/06-surfaces-themes.css', 'utf8'),
+    };
+    expect(checkLongUpgradesAndBattleFx(base)).toEqual([]);
+
+    // 合法空白不應誤報
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      mainSceneTs: base.mainSceneTs.replace('this.time.delayedCall(330,', 'this.time.delayedCall( 330,'),
+    })).toEqual([]);
+
+    // 反例 1：buyUpgrade 刪除上限早退
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      saveStoreTs: base.saveStoreTs.replace('if (level >= cap) return false;', ''),
+    }).some(e => e.includes('buyUpgrade'))).toBe(true);
+
+    // 反例 2：只留 aria-hidden 註解、移除 JSX 屬性
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      beamOverlayTsx: base.beamOverlayTsx.replace('aria-hidden="true"', ''),
+    }).some(e => e.includes('aria-hidden'))).toBe(true);
+
+    // 反例 3：CSS 後續覆寫 .beam-overlay pointer-events: auto
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      surfaceCss: `${base.surfaceCss}\n.beam-overlay { pointer-events: auto; }\n`,
+    }).some(e => e.includes('pointer-events'))).toBe(true);
+
+    // 反例 4：動態 import('phaser') 與匯入 ../game/fx.ts
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      battleBeamTs: `const p = () => import('phaser');\nvoid p;\n${base.battleBeamTs}`,
+    }).some(e => e.includes('phaser'))).toBe(true);
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      battleHudTsx: `import { reducedMotion } from '../game/fx.ts';\nvoid reducedMotion;\n${base.battleHudTsx}`,
+    }).some(e => e.includes('fx.ts'))).toBe(true);
+
+    // 反例 5：bossIntro 淡出延長超過 500ms 總時長
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      mainSceneTs: base.mainSceneTs.replace('alpha: 0, duration: 120,', 'alpha: 0, duration: 1500,'),
+    }).some(e => e.includes('bossIntro'))).toBe(true);
+
+    // 反例 6：playSpotlight 暗幕 fillAlpha 設為 0
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      mainSceneTs: base.mainSceneTs.replace('0x09071a, 1)', '0x09071a, 0)'),
+    }).some(e => e.includes('fillAlpha'))).toBe(true);
+
+    // 反例 7：level > cap、level === cap、cap === level 或把上限守衛包進 if (false)
+    for (const badGuard of [
+      'if (level > cap) return false;',
+      'if (level === cap) return false;',
+      'if (cap === level) return false;',
+      'if (false) { if (level >= cap) return false; }',
+    ]) {
+      expect(checkLongUpgradesAndBattleFx({
+        ...base,
+        saveStoreTs: base.saveStoreTs.replace('if (level >= cap) return false;', badGuard),
+      }).some(e => e.includes('buyUpgrade'))).toBe(true);
+    }
+
+    // 反例 8：bossIntro duration 常數運算式超標
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      mainSceneTs: base.mainSceneTs.replace('alpha: 0, duration: 120,', 'alpha: 0, duration: 120 + 1500,'),
+    }).some(e => e.includes('bossIntro'))).toBe(true);
+
+    // 反例 9 與正例 10：CSS !important（含空白 ! important）與 specificity 級聯判定
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      surfaceCss: `${base.surfaceCss}\n.beam-overlay { pointer-events: auto !important; }\n.beam-overlay { pointer-events: none; }\n`,
+    }).some(e => e.includes('pointer-events'))).toBe(true);
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      surfaceCss: `${base.surfaceCss}\n.beam-overlay { pointer-events: auto ! important; }\n.beam-overlay { pointer-events: none; }\n`,
+    }).some(e => e.includes('pointer-events'))).toBe(true);
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      surfaceCss: `${base.surfaceCss}\n.hud .beam-overlay { pointer-events: auto; }\n.beam-overlay { pointer-events: none; }\n`,
+    }).some(e => e.includes('pointer-events'))).toBe(true);
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      surfaceCss: `${base.surfaceCss}\n.beam-overlay { pointer-events: none !important; }\n.beam-overlay { pointer-events: auto; }\n`,
+    })).toEqual([]);
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      surfaceCss: `${base.surfaceCss}\n.beam-overlay { pointer-events: none ! important; }\n.beam-overlay { pointer-events: auto; }\n`,
+    })).toEqual([]);
   });
 });

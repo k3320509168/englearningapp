@@ -143,6 +143,36 @@ describe('economy', () => {
     const s = playerStats({ upgrades: { ...noUpgrades, gold: 2 } });
     expect(goldWithBonus(10, s)).toBe(12);
   });
+
+  it('expands upgrades across all 9 regions with diminishing returns and controlled caps', async () => {
+    const { REGION_GOLD, regionUpgradeCap, upgradeUnlockRegion, comboMultiplierCap } = await import('./progression');
+    const hp = UPGRADES.find(u => u.id === 'hp')!;
+    const atk = UPGRADES.find(u => u.id === 'atk')!;
+    const combo = UPGRADES.find(u => u.id === 'combo')!;
+    const gold = UPGRADES.find(u => u.id === 'gold')!;
+    // A1 上限與舊價不動
+    expect([hp, atk, combo, gold].map(u => regionUpgradeCap(u, 0))).toEqual([5, 5, 3, 3]);
+    expect(upgradeCost(hp, 4)).toBe(250);
+    // A2 開始依區段解鎖並按 REGION_GOLD 定價
+    expect([hp, atk, combo, gold].map(u => regionUpgradeCap(u, 1))).toEqual([7, 7, 4, 4]);
+    expect(upgradeUnlockRegion(hp, 6)).toBe(1);
+    expect(upgradeCost(hp, 5)).toBe(130);
+    expect(upgradeCost(atk, 5)).toBe(160);
+    expect(upgradeCost(combo, 3)).toBe(230);
+    expect(upgradeCost(gold, 3)).toBe(210);
+    // 全九區總花費 24,790g
+    let total = 0;
+    for (const u of UPGRADES) for (let lv = 0; lv < u.maxLevel; lv++) total += upgradeCost(u, lv);
+    expect(total).toBe(24790);
+    expect([hp, atk, combo, gold].map(u => regionUpgradeCap(u, REGION_GOLD.length - 1))).toEqual([21, 21, 11, 11]);
+    const maxed = playerStats({ upgrades: { hp: 21, atk: 21, combo: 11, gold: 11 } });
+    expect(maxed.maxHp).toBe(PLAYER_MAX_HP + 90);
+    expect(maxed.atkMult).toBeCloseTo(1.74, 4);
+    expect(maxed.comboStep).toBeCloseTo(0.172, 4);
+    expect(maxed.goldMult).toBeCloseTo(1.5, 4);
+    expect(comboMultiplier(1_000_000, maxed.comboStep)).toBeCloseTo(85.28, 2);
+    expect(comboMultiplierCap(maxed.comboStep)).toBeCloseTo(102.48, 2);
+  });
 });
 
 describe('skills', () => {

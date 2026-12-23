@@ -2,7 +2,8 @@ import { useState, type CSSProperties } from 'react';
 import Modal from './Modal';
 import { TICKET_BUY_WEEKLY, useSaveStore } from '../store/saveStore';
 import { useUiStore } from '../store/uiStore';
-import { ITEMS, UPGRADES, upgradeCost } from '../game/progression';
+import { ITEMS, UPGRADES, regionUpgradeCap, upgradeCost, upgradeUnlockRegion } from '../game/progression';
+import { REGIONS } from '../game/regions';
 import { HEROES, SHARD_EXCHANGE_COST, SHARD_EXCHANGE_GOLD, SHARD_EXCHANGE_WEEKLY_MAX, TICKET_GOLD_PRICE, exchangeableWishShards, heroDef, reservedShards } from '../game/heroes';
 import { MATERIAL_PACK } from '../game/equipment';
 import { classDef } from '../game/character';
@@ -115,15 +116,21 @@ export default function ShopModal() {
             <ul className="shop-list">
               {UPGRADES.map(u => {
                 const level = upgrades[u.id];
+                const cap = regionUpgradeCap(u, unlockedIndex);
                 const maxed = level >= u.maxLevel;
+                const lockedByRegion = !maxed && level >= cap;
+                const nextRegionIdx = lockedByRegion ? upgradeUnlockRegion(u, level + 1) : 0;
+                const nextRegionName = REGIONS[nextRegionIdx]?.name ?? '下一區';
                 const cost = upgradeCost(u, level);
                 return (
                   <li key={u.id} className="shop-item">
                     <span className="shop-icon" aria-hidden="true">{u.icon}</span>
                     <div className="shop-info">
-                      <b>{u.name} <small className="muted">Lv.{level}/{u.maxLevel}</small></b>
+                      <b>{u.name} <small className="muted">Lv.{level}/{cap}{cap < u.maxLevel ? `（全區上限 ${u.maxLevel}）` : ''}</small></b>
                       <span className="muted">目前：{level ? u.desc(level) : '尚未升級'}</span>
-                      {!maxed && <span>下一級：{u.desc(level + 1)}</span>}
+                      {!maxed && (
+                        <span>{lockedByRegion ? `下一級解鎖：抵達「${nextRegionName}」` : `下一級：${u.desc(level + 1)}`}</span>
+                      )}
                     </div>
                     <button
                       className="btn btn-primary btn-small"
@@ -132,9 +139,9 @@ export default function ShopModal() {
                         if (buyUpgrade(u.id)) sfx.upgrade();
                         else sfx.cantAfford();
                       }}
-                      disabled={maxed || gold < cost}
+                      disabled={maxed || lockedByRegion || gold < cost}
                     >
-                      {maxed ? '已滿級' : `🪙 ${cost}`}
+                      {maxed ? '已滿級' : lockedByRegion ? `待解鎖` : `🪙 ${cost}`}
                     </button>
                   </li>
                 );

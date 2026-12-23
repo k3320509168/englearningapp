@@ -19,6 +19,7 @@ import { useSaveStore } from '../store/saveStore';
 import { materialIcon } from './equipment';
 import type { MonsterKind } from './art/sprites';
 import { BG_LAYERS, GROUND_Y, bgKey, registerBackground, themeName } from './art/backgrounds';
+import { FORMATION, MONSTER_X, PLAYER_X } from './battleFormation';
 import { modStatus } from './bossMods';
 import { PixelBar, afterimage, burst, gather, hitStop, labelStyle, lightning, numStyle, pillar, popText, reducedMotion, screenFlash, shake, shockwave, slashArc, slowMo, textStyle } from './fx';
 import { chargeColor, comboFx, hitPitch } from './comboFx';
@@ -31,17 +32,7 @@ import { sfx } from './sfx';
 
 type State = ReturnType<typeof useBattleStore.getState>;
 
-const PLAYER_X = 230;
-const MONSTER_X = 580;
 const AVATAR_SCALE = 4;
-
-// 隊形：隊長站最前面，其餘隊員往後排、前後錯開，看起來有縱深
-const FORMATION = [
-  { x: PLAYER_X + 20, dy: 0 },
-  { x: PLAYER_X - 55, dy: -16 },
-  { x: PLAYER_X - 115, dy: 10 },
-  { x: PLAYER_X - 175, dy: -8 },
-];
 
 // 畫面上的一位隊員（容器負責位置與衝刺，圖片負責呼吸／擠壓動畫）
 interface Fighter {
@@ -229,9 +220,15 @@ export default class MainScene extends Phaser.Scene {
     this.comboNum = this.add.text(36, 150, '', numStyle(40)).setOrigin(0, 0.5).setDepth(85);
     this.comboLabel = this.add.text(40, 190, '', textStyle(18, '#ffcd4b')).setOrigin(0, 0.5).setDepth(85);
 
+    const onVisibility = () => {
+      if (document.hidden) this.clearSpotlight();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
     const unsubscribe = useBattleStore.subscribe((state, prev) => this.sync(state, prev));
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      document.removeEventListener('visibilitychange', onVisibility);
       unsubscribe();
+      this.clearSpotlight();
       this.tweens.timeScale = 1;
     });
     this.sync(useBattleStore.getState(), null);
@@ -393,6 +390,7 @@ export default class MainScene extends Phaser.Scene {
     this.monsterBar.set(1, true);
 
     const appear = () => {
+      this.clearSpotlight();
       // 停掉上一隻怪物還沒播完的擊倒動畫，避免它把新怪物藏起來
       this.tweens.killTweensOf([this.monsterSprite, this.monster]);
       this.monsterIdle?.stop();
@@ -451,17 +449,114 @@ export default class MainScene extends Phaser.Scene {
     }
   }
 
+  // ---------- 關鍵時刻戰場聚光燈與微頓幀（只動視覺，絕不使用全域 timeScale 或阻擋輸入） ----------
+  private lastSpotlightAt = -9999;
+  private spotlightSeq = 0;
+  private activeSpotlightOverlay: Phaser.GameObjects.Rectangle | null = null;
+  private activeSpotlightRing: Phaser.GameObjects.Rectangle | null = null;
+  private freezeSeq = 0;
+
+  private clearSpotlight() {
+    this.spotlightSeq++;
+    if (this.activeSpotlightOverlay) {
+      this.tweens.killTweensOf(this.activeSpotlightOverlay);
+      this.activeSpotlightOverlay.destroy();
+      this.activeSpotlightOverlay = null;
+    }
+    if (this.activeSpotlightRing) {
+      this.tweens.killTweensOf(this.activeSpotlightRing);
+      this.activeSpotlightRing.destroy();
+      this.activeSpotlightRing = null;
+    }
+    this.tweens.killTweensOf(this.cameras.main);
+    this.cameras.main.setZoom(1);
+  }
+
+  private microFreezeSprite(sprite: Phaser.GameObjects.Image | undefined, idle: Phaser.Tweens.Tween | undefined, ms: number) {
+    if (!sprite || reducedMotion()) return;
+    const seq = ++this.freezeSeq;
+    idle?.pause();
+    const prevTint = sprite.tintTopLeft;
+    sprite.setTint(0xffffff);
+    this.time.delayedCall(ms, () => {
+      if (seq !== this.freezeSeq || !this.sys.isActive()) return;
+      if (prevTint === 0xffffff) sprite.clearTint();
+      else sprite.setTint(prevTint);
+      idle?.resume();
+    });
+  }
+
+  private playSpotlight(kind: 'bossKill' | 'ultTier' | 'chain' | 'skill', colorHex: number) {
+    const now = performance.now();
+    // bossKill 必播；其他聚光 1 秒冷卻不排隊補播，避免連續答題拖沓
+    if (kind !== 'bossKill' && now - this.lastSpotlightAt < 1000) return;
+    this.lastSpotlightAt = now;
+    this.clearSpotlight();
+    const seq = this.spotlightSeq;
+    const { width, height } = this.scale;
+    const isMobile = typeof window !== 'undefined' && window.innerWidth <= 560;
+    const calm = reducedMotion();
+
+    if (calm) {
+      // 減少動態效果：只顯示 100ms 靜態戰場邊框提示，無縮放無震動無暗幕脈衝
+      const ring = this.add.rectangle(width / 2, height / 2, width - 8, height - 8)
+        .setStrokeStyle(6, colorHex, 0.9)
+        .setDepth(86);
+      this.activeSpotlightRing = ring;
+      this.time.delayedCall(100, () => {
+        if (seq !== this.spotlightSeq || !this.sys.isActive()) return;
+        this.clearSpotlight();
+      });
+      return;
+    }
+
+    const timing = kind === 'bossKill'
+      ? { fadeIn: 40, hold: 140, fadeOut: 140, zoom: 1.05 }
+      : kind === 'ultTier'
+        ? { fadeIn: 40, hold: 80, fadeOut: 100, zoom: 1.035 }
+        : { fadeIn: 40, hold: 100, fadeOut: 120, zoom: 1.03 };
+    const maxAlpha = isMobile ? 0.2 : 0.28;
+    // fillAlpha 必須為 1，改由物件 alpha 執行 tween（Phaser 實際填色透明度 = fillAlpha × alpha）
+    const overlay = this.add.rectangle(width / 2, height / 2, width, height, 0x09071a, 1)
+      .setAlpha(0)
+      .setDepth(16);
+    this.activeSpotlightOverlay = overlay;
+    this.tweens.add({
+      targets: overlay,
+      alpha: maxAlpha,
+      duration: timing.fadeIn,
+      hold: timing.hold,
+      yoyo: true,
+      onComplete: () => {
+        if (seq === this.spotlightSeq) this.clearSpotlight();
+      },
+    });
+    this.tweens.add({
+      targets: this.cameras.main,
+      zoom: timing.zoom,
+      duration: timing.fadeIn + 20,
+      ease: 'Quad.easeOut',
+      yoyo: true,
+      hold: timing.hold,
+      onComplete: () => {
+        if (seq === this.spotlightSeq) this.cameras.main.setZoom(1);
+      },
+    });
+  }
+
   private bossIntro(isRevenge: boolean) {
     sfx.boss();
-    shake(this, 600, 0.008);
-    screenFlash(this, isRevenge ? 0x5e3aa8 : 0x8f2a3a, 0.45, 900);
+    this.microFreezeSprite(this.monsterSprite, this.monsterIdle, 50);
+    if (!reducedMotion()) shake(this, 220, 0.008);
+    screenFlash(this, isRevenge ? 0x5e3aa8 : 0x8f2a3a, 0.35, 260);
     const { width } = this.scale;
-    const band = this.add.rectangle(width / 2, 200, width, 70, 0x1a1226, 0.85).setDepth(88).setScale(1, 0);
-    const label = this.add.text(width / 2, 200, isRevenge ? '⚠ 復仇魔王來襲 ⚠' : '⚠ WARNING  BOSS ⚠', textStyle(34, isRevenge ? '#c9a8ff' : '#ff5a6e', 7)).setOrigin(0.5).setDepth(89).setAlpha(0);
-    this.tweens.add({ targets: band, scaleY: 1, duration: 160 });
-    this.tweens.add({ targets: label, alpha: 1, duration: 120, yoyo: true, repeat: 3, hold: 120 });
-    this.time.delayedCall(1300, () => {
-      this.tweens.add({ targets: [band, label], alpha: 0, duration: 250, onComplete: () => { band.destroy(); label.destroy(); } });
+    const band = this.add.rectangle(width / 2, 200, width, 64, 0x1a1226, 0.85).setDepth(88).setScale(1, 0);
+    const label = this.add.text(width / 2, 200, isRevenge ? '⚠ 復仇魔王來襲 ⚠' : '⚠ WARNING  BOSS ⚠', textStyle(32, isRevenge ? '#c9a8ff' : '#ff5a6e', 7)).setOrigin(0.5).setDepth(89).setAlpha(0);
+    this.tweens.add({ targets: band, scaleY: 1, duration: 90 });
+    this.tweens.add({ targets: label, alpha: 1, duration: 90 });
+    // 縮短為 ≤450ms 利落登場，不拖沓戰鬥節奏
+    this.time.delayedCall(330, () => {
+      this.tweens.add({ targets: [band, label], alpha: 0, duration: 120, onComplete: () => { band.destroy(); label.destroy(); } });
     });
   }
 
@@ -507,8 +602,19 @@ export default class MainScene extends Phaser.Scene {
     this.setCharge(null, 0, 0);
     f.sprite.setScale(f.scale * 1.14, f.scale * 0.84);
     const ult = ultimateTier(s.combo);
+    const ultCrossed = !!member && ult > 0 && ult > this.lastUltTier;
     gather(this, f.homeX + 10, f.homeY - 50, glow, 8 + fx.tier * 3 + ult * 6, 90 + ult * 25);
     if (member && ult > 0) this.castUltimate(f, member.classId, member.element, ult, s.combo);
+    // 關鍵時刻聚光燈：同次事件只播最高優先級（BOSS 擊殺 ＞ Combo 跨階 ＞ 連攜）
+    const isBossKill = killed && !!s.stages[s.stageIdx]?.bossMode;
+    if (isBossKill) {
+      this.microFreezeSprite(this.monsterSprite, this.monsterIdle, 70);
+      this.playSpotlight('bossKill', 0xffd15c);
+    } else if (ultCrossed) {
+      this.playSpotlight('ultTier', member ? hex(elementDef(member.element).light) : glow);
+    } else if (event.chain) {
+      this.playSpotlight('chain', 0x7fe8ff);
+    }
     sfx.release(fx.tier);
     const flash = this.add.image(f.homeX + 10, f.homeY - 50, 'spark').setScale(6 + fx.tier * 2).setTint(glow).setDepth(30).setAlpha(0.9);
     this.tweens.add({ targets: flash, scale: 0, angle: 180, duration: 160, onComplete: () => flash.destroy() });
@@ -837,6 +943,7 @@ export default class MainScene extends Phaser.Scene {
       this.shieldBubble.setScale(0.2);
       this.tweens.add({ targets: this.shieldBubble, scale: 1, duration: 250, ease: 'Back.easeOut' });
     }
+    this.playSpotlight('skill', 0x7fffd4);
   }
 
   // 畫面中央的橫幅提示（敵人回合、技能名稱）

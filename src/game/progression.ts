@@ -16,18 +16,85 @@ export interface UpgradeDef {
   desc: (level: number) => string;
   maxLevel: number;
   baseCost: number;
+  /** A1 區間上限（維持舊價格與低價入門體驗） */
+  a1Max: number;
+  /** A2～C2 每解鎖一區額外開放的級數 */
+  perRegion: number;
+  /** A2～C2 新增級數的區域金幣倍率基準價 */
+  tierBaseCost: number;
+}
+
+const roundTo10 = (n: number) => Math.round(n / 10) * 10;
+
+export function upgradeHpBonus(level: number): number {
+  const lv = Math.max(0, Math.floor(level));
+  const t1 = Math.min(lv, 5);
+  const t2 = Math.min(Math.max(0, lv - 5), 8);
+  const t3 = Math.max(0, Math.min(lv - 13, 8));
+  return t1 * 10 + t2 * 3 + t3 * 2;
+}
+
+export function upgradeAtkBonus(level: number): number {
+  const lv = Math.max(0, Math.floor(level));
+  const t1 = Math.min(lv, 5);
+  const t2 = Math.min(Math.max(0, lv - 5), 8);
+  const t3 = Math.max(0, Math.min(lv - 13, 8));
+  return +(t1 * 0.1 + t2 * 0.02 + t3 * 0.01).toFixed(4);
+}
+
+export function upgradeComboStep(level: number): number {
+  const lv = Math.max(0, Math.floor(level));
+  const t1 = Math.min(lv, 3);
+  const t2 = Math.min(Math.max(0, lv - 3), 4);
+  const t3 = Math.max(0, Math.min(lv - 7, 4));
+  return +(0.1 + t1 * 0.02 + t2 * 0.002 + t3 * 0.001).toFixed(4);
+}
+
+export function upgradeGoldBonus(level: number): number {
+  const lv = Math.max(0, Math.floor(level));
+  const t1 = Math.min(lv, 3);
+  const t2 = Math.max(0, Math.min(lv - 3, 8));
+  return +(t1 * 0.1 + t2 * 0.025).toFixed(4);
 }
 
 export const UPGRADES: UpgradeDef[] = [
-  { id: 'hp', icon: '❤️', name: '生命上限', desc: l => `最大 HP +${l * 10}`, maxLevel: 5, baseCost: 50 },
-  { id: 'atk', icon: '⚔️', name: '攻擊力', desc: l => `傷害 +${l * 10}%`, maxLevel: 5, baseCost: 60 },
-  { id: 'combo', icon: '🔥', name: 'Combo 加成', desc: l => `每層 Combo 傷害 +${10 + l * 2}%`, maxLevel: 3, baseCost: 80 },
-  { id: 'gold', icon: '🪙', name: '金幣加成', desc: l => `金幣 +${l * 10}%`, maxLevel: 3, baseCost: 70 },
+  { id: 'hp', icon: '❤️', name: '生命上限', desc: l => `基礎 HP +${upgradeHpBonus(l)}`, maxLevel: 21, baseCost: 50, a1Max: 5, perRegion: 2, tierBaseCost: 100 },
+  { id: 'atk', icon: '⚔️', name: '攻擊力', desc: l => `傷害 +${Math.round(upgradeAtkBonus(l) * 100)}%`, maxLevel: 21, baseCost: 60, a1Max: 5, perRegion: 2, tierBaseCost: 120 },
+  {
+    id: 'combo',
+    icon: '🔥',
+    name: 'Combo 加成',
+    desc: l => {
+      const step = upgradeComboStep(l);
+      const pct = Math.round((step / 0.1 - 1) * 100);
+      return `Combo 威力 +${pct}%（百連 ×${comboMultiplier(100, step).toFixed(1)}）`;
+    },
+    maxLevel: 11,
+    baseCost: 80,
+    a1Max: 3,
+    perRegion: 1,
+    tierBaseCost: 180,
+  },
+  { id: 'gold', icon: '🪙', name: '金幣加成', desc: l => `金幣 +${+(upgradeGoldBonus(l) * 100).toFixed(1)}%`, maxLevel: 11, baseCost: 70, a1Max: 3, perRegion: 1, tierBaseCost: 160 },
 ];
 
-// 第 n 級的價格：基本價 × n（第 1 級 = 基本價）
+/** 依目前解鎖區域數回傳該項目目前可購買的最高等級（A1=0 → A2=1 → … → C2=8） */
+export function regionUpgradeCap(def: UpgradeDef, unlockedIndex: number): number {
+  const idx = Number.isFinite(unlockedIndex) ? Math.max(0, Math.floor(unlockedIndex)) : 0;
+  return Math.min(def.maxLevel, def.a1Max + idx * def.perRegion);
+}
+
+/** 購買指定等級（1-indexed）所需的 unlockedIndex */
+export function upgradeUnlockRegion(def: UpgradeDef, targetLevel: number): number {
+  if (targetLevel <= def.a1Max) return 0;
+  return Math.min(REGION_GOLD.length - 1, Math.ceil((targetLevel - def.a1Max) / def.perRegion));
+}
+
+// A1 舊級數維持原價（baseCost × 級數）；A2～C2 依解鎖區段 REGION_GOLD 定價，避免線性失控
 export function upgradeCost(def: UpgradeDef, currentLevel: number): number {
-  return def.baseCost * (currentLevel + 1);
+  if (currentLevel < def.a1Max) return def.baseCost * (currentLevel + 1);
+  const region = upgradeUnlockRegion(def, currentLevel + 1);
+  return roundTo10(goldScale(region) * def.tierBaseCost);
 }
 
 // ---------- 消耗道具 ----------
@@ -208,10 +275,10 @@ export interface PlayerStats {
 
 export function playerStats({ upgrades }: { upgrades: Record<UpgradeId, number> }): PlayerStats {
   return {
-    maxHp: PLAYER_MAX_HP + upgrades.hp * 10,
-    atkMult: 1 + upgrades.atk * 0.1,
-    comboStep: 0.1 + upgrades.combo * 0.02,
-    goldMult: 1 + upgrades.gold * 0.1,
+    maxHp: PLAYER_MAX_HP + upgradeHpBonus(upgrades.hp),
+    atkMult: 1 + upgradeAtkBonus(upgrades.atk),
+    comboStep: upgradeComboStep(upgrades.combo),
+    goldMult: 1 + upgradeGoldBonus(upgrades.gold),
   };
 }
 

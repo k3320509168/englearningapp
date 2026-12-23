@@ -31,6 +31,9 @@ import { finishBattle } from '../game/startLevel';
 import { TEN_PULL } from '../game/heroes';
 import EnemyStatus from './EnemyStatus';
 import { PixelIcon } from './ui/PixelIcon';
+import BattleBeamOverlay from './BattleBeamOverlay';
+import { fireAnswerBeam, recordBeamOrigin } from '../game/battleBeam';
+import { elementDef } from '../game/character';
 
 // 作答介面：電腦用實體鍵盤，手機用螢幕鍵盤與按鈕（RWD）。
 
@@ -130,11 +133,18 @@ export default function BattleHUD() {
       // 1～4：施放對應隊員的技能（答案只會是英文字母，數字鍵不會衝突）
       if (/^[1-4]$/.test(e.key)) { handled(); return s.requestSkill(Number(e.key) - 1); }
       if (e.key === 'Backspace') { handled(); return s.backspace(); }
-      if (e.key === 'Enter' && (q.type === 'spell' || q.type === 'fill')) { handled(); return s.submitTyped(); }
+      if (e.key === 'Enter' && (q.type === 'spell' || q.type === 'fill')) {
+        handled();
+        recordBeamOrigin(document.querySelector('.is-battle .submit-row .btn, .is-battle .vkbd-enter'));
+        return s.submitTyped();
+      }
       if (/^[a-zA-Z]$/.test(e.key)) {
         handled();
         useUiStore.getState().setImeWarning(false);
-        if (q.type === 'choice') return s.chooseOption(e.key);
+        if (q.type === 'choice') {
+          recordBeamOrigin(document.querySelector(`.is-battle .option-btn[data-opt="${e.key.toUpperCase()}"]`));
+          return s.chooseOption(e.key);
+        }
         return s.inputLetter(e.key);
       }
     };
@@ -143,10 +153,34 @@ export default function BattleHUD() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // 答對並確定觸發 attack / shieldHit 後，才從作答來源發射屬性光束飛向對應隊員（純視覺，不影響結算）
+  useEffect(() => {
+    let lastEventId = useBattleStore.getState().event?.id ?? 0;
+    return useBattleStore.subscribe(s => {
+      const ev = s.event;
+      if (!ev || ev.id === lastEventId) return;
+      lastEventId = ev.id;
+      if (ev.kind !== 'attack' && ev.kind !== 'shieldHit') return;
+      const partyIdx = Math.max(0, s.party.findIndex(m => m.id === ev.member));
+      const member = s.party[partyIdx];
+      const el = elementDef(member?.element ?? 'light');
+      const calm = useSaveStore.getState().settings.reduceMotion
+        || (typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+      fireAnswerBeam({
+        color: el.color,
+        light: el.light,
+        partyIndex: partyIdx,
+        partyCount: s.party.length,
+        calm,
+      });
+    });
+  }, []);
+
   if (!question) return null;
 
   return (
     <section className="hud" aria-live="polite">
+      <BattleBeamOverlay />
       <header className="hud-top">
         <button className="btn btn-ghost btn-small" onMouseDown={keepFocus} onClick={() => setRetreatAsk(true)} aria-label="撤退回地圖"><PixelIcon name="back" /><span className="btn-label"> 撤退</span></button>
         <span className="hud-stage">
@@ -402,7 +436,7 @@ function TypingAnswer({ question }: { question: Question }) {
       </div>
       <div className="submit-row">
         <p className="kbd-hint">用鍵盤輸入字母，Backspace 修改，<b>Enter 送出</b>；空白鍵聽發音</p>
-        <button className={`btn btn-small ${full ? 'btn-primary' : ''}`} onMouseDown={keepFocus} onClick={submitTyped} disabled={!typed}>送出 ⏎</button>
+        <button className={`btn btn-small ${full ? 'btn-primary' : ''}`} onMouseDown={keepFocus} onClick={e => { recordBeamOrigin(e.currentTarget); submitTyped(); }} disabled={!typed}>送出 ⏎</button>
       </div>
       <div className="vkbd">
         {KEYBOARD_ROWS.map((row, r) => (
@@ -413,7 +447,7 @@ function TypingAnswer({ question }: { question: Question }) {
             {r === KEYBOARD_ROWS.length - 1 && (
               <>
                 <button className="vkbd-key vkbd-wide" onMouseDown={keepFocus} onClick={backspace} aria-label="刪除">⌫</button>
-                <button className={`vkbd-key vkbd-wide vkbd-enter ${full ? 'is-ready' : ''}`} onMouseDown={keepFocus} onClick={submitTyped} disabled={!typed} aria-label="送出">⏎</button>
+                <button className={`vkbd-key vkbd-wide vkbd-enter ${full ? 'is-ready' : ''}`} onMouseDown={keepFocus} onClick={e => { recordBeamOrigin(e.currentTarget); submitTyped(); }} disabled={!typed} aria-label="送出">⏎</button>
               </>
             )}
           </div>
@@ -433,7 +467,7 @@ function ChoiceAnswer({ question }: { question: Question }) {
         {question.options?.map(opt => {
           const isHidden = hidden?.includes(opt[0]);
           return (
-            <button key={opt} className={`option-btn ${isHidden ? 'is-hidden' : ''}`} disabled={isHidden} onMouseDown={keepFocus} onClick={() => chooseOption(opt[0])}>
+            <button key={opt} data-opt={opt[0]} className={`option-btn ${isHidden ? 'is-hidden' : ''}`} disabled={isHidden} onMouseDown={keepFocus} onClick={e => { recordBeamOrigin(e.currentTarget); chooseOption(opt[0]); }}>
               <b>{opt[0]}</b>{opt.slice(2)}
             </button>
           );
@@ -503,7 +537,7 @@ function VoiceAnswer({ question }: { question: Question }) {
   return (
     <div ref={voiceRef} className="voice">
       {showWord && <p className="voice-word">{(question.speak ?? question.ans).toLowerCase()}</p>}
-      <button className={`mic-btn ${listening ? 'is-listening' : ''}`} onMouseDown={keepFocus} onClick={() => recognizer.current?.start()} disabled={listening}>
+      <button className={`mic-btn ${listening ? 'is-listening' : ''}`} onMouseDown={keepFocus} onClick={e => { recordBeamOrigin(e.currentTarget); recognizer.current?.start(); }} disabled={listening}>
         <PixelIcon name="mic" /> {listening ? '聆聽中…' : '點我開始說'}
       </button>
       {error && <p className="voice-error">{error}</p>}

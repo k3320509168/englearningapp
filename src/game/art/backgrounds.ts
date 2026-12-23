@@ -1,13 +1,13 @@
 import Phaser from 'phaser';
+import { BATTLE_LOW_H, BATTLE_LOW_W, BATTLE_PIXEL, GROUND_ROW, GROUND_Y } from '../battleFormation';
 
 // 像素風背景：以 200x120 的低解析度繪製（每格放大 4 倍成 800x480），分成多層做視差捲動。
 // 地形用整數頻率的正弦波疊加，所以左右可以無縫循環。
 
-export const LOW_W = 200;
-export const LOW_H = 120;
-export const PIXEL = 4;
-export const GROUND_ROW = 94; // 地面在低解析度的第 94 列（畫面 y = 376）
-export const GROUND_Y = GROUND_ROW * PIXEL;
+export const LOW_W = BATTLE_LOW_W;
+export const LOW_H = BATTLE_LOW_H;
+export const PIXEL = BATTLE_PIXEL;
+export { GROUND_ROW, GROUND_Y };
 
 type Terrain = 'hills' | 'pines' | 'dunes' | 'peaks' | 'volcano';
 

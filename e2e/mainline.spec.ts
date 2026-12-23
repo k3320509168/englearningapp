@@ -293,7 +293,7 @@ for (const [region, levelKey] of bossLevelKeys.entries()) {
     expect(chapterSave.wheelPending).toBe(2);
     expect(chapterSave.mapStars[`${levelKey}#0`]).toHaveLength(3);
     if (STORIES[mapStoryId(region, 0, 'clear')]) expect(chapterSave.storySeen).toContain(mapStoryId(region, 0, 'clear'));
-    if (!interruptStory) await deferWheel(page);
+    await expect(wheelDialog(page)).toHaveCount(0);
     await page.screenshot({ path: testInfo.outputPath('chapter-clear.png'), animations: 'disabled', timeout: 5000 });
     if (region % 2 === 0) {
       await page.reload();
@@ -343,12 +343,13 @@ for (const [viewport, region] of [0, 5, 8].entries()) {
       const saved = await readSave(page);
       expect(saved.levelProgress[levelKey]).toBe(stage + 1);
       expect(saved.wheelClaimed).toEqual((stage === 9 ? [4, 9] : [4]).map(i => wheelKey(levelKey, i)));
-      if (stage === 4 || stage === 9) await deferWheel(page);
+      if (stage === 4 || stage === 9) await expect(wheelDialog(page)).toHaveCount(0);
       if (stage === 6) {
         await expect(page.getByText('💰 打開寶箱！', { exact: true })).toBeVisible();
         await page.screenshot({ path: testInfo.outputPath('treasure-open.png'), animations: 'disabled', timeout: 5000 });
       }
       await page.getByRole('button', { name: /前往下一關/ }).click();
+      if (stage === 4 || stage === 9) await deferWheel(page);
     }
     await expect.poll(() => activeStage(page)).toBe(10);
   });

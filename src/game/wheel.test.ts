@@ -4,6 +4,7 @@ import { initialSave, useSaveStore } from '../store/saveStore';
 import { setBattleRandom, useBattleStore } from '../store/battleStore';
 import { DEFAULT_CHARACTER } from './character';
 import { LEVELS } from './QuestionData';
+import { useUiStore } from '../store/uiStore';
 
 describe('獎勵轉盤', () => {
   it('機率總和 100%，每轉期望約 1.1 張召喚券', () => {
@@ -50,6 +51,13 @@ describe('獎勵轉盤', () => {
     play();
     expect(useSaveStore.getState().wheelClaimed).toContain(wheelKey(LEVELS[0], 4));
     expect(useSaveStore.getState().wheelPending).toBe(1);
+    // 過關瞬間不直接蓋住通關畫面，點「繼續」前進下一關同時開啟轉盤；不重複停留同一結算畫面
+    expect(st().pendingWheel).toBe(true);
+    expect(useUiStore.getState().wheelHidden).toBe(true);
+    st().nextStage();
+    expect(st().stageIdx).toBe(5);
+    expect(st().pendingWheel).toBe(false);
+    expect(useUiStore.getState().wheelHidden).toBe(false);
     play();
     expect(useSaveStore.getState().wheelPending).toBe(1);
   });

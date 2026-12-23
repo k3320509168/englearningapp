@@ -29,10 +29,12 @@ let gentlePromptDismissed = false;
 
 export default function SummaryPanel() {
   const skillVoiceFallback = useBattleStore(s => s.skillVoiceFallback);
-  const { phase, answers, stageIdx, stages, maxCombo, runGold, runRunes, mapResult, levelKey, levelIdx, runXp, runDrops, mode, mapStats } = useBattleStore(useShallow(s => ({
+  const { phase, answers, stageIdx, stages, maxCombo, runGold, runRunes, mapResult, levelKey, levelIdx, runXp, runDrops, mode, mapStats, pendingWheel } = useBattleStore(useShallow(s => ({
     phase: s.phase, answers: s.answers, stageIdx: s.stageIdx, stages: s.stages, maxCombo: s.maxCombo, runGold: s.runGold, runRunes: s.runRunes,
     mapStats: s.mapStats, mapResult: s.mapResult, levelKey: s.levelKey, levelIdx: s.levelIdx, runXp: s.runXp, runDrops: s.runDrops, mode: s.mode,
+    pendingWheel: s.pendingWheel,
   })));
+  const wheelPendingCount = useSaveStore(s => s.wheelPending);
   const classHint = useSaveStore(s => classAdvanceMessage(s.character?.classId, s.player, s.classPaths, s.homeClass, s.classBadges));
   const goldenBest = useSaveStore(s => s.goldenBest);
   const titles = useSaveStore(s => s.titles);
@@ -120,6 +122,7 @@ export default function SummaryPanel() {
       {phase === 'levelClear' && prologue && <p>追獵隊長倒下了！穿過邊境，前方就是翠綠草原。從這裡開始是正式的冒險：combo、敵人行動條、技能與召喚全部開放。</p>}
       {phase === 'levelClear' && !golden && !skillDef && !prologue && <p>{levelIdx === LEVELS.length - 1 ? `沉默魔王倒下了！你獲得了稱號「${MAIN_TITLE}」。` : unlockedNext ? '下一個區域已解鎖' : `魔王倒下了！回到區域地圖找「🗿 守門人」：重建封印、通過區域試煉，就能前往「${REGIONS[levelIdx + 1]?.name ?? ''}」。`}</p>}
       {runRunes > 0 && !golden && <p className="rune-gain">🔮 跨日複習答對 {runRunes} 個知識點：封印能量 +{runRunes}</p>}
+      {pendingWheel && wheelPendingCount > 0 && phase !== 'gameOver' && <p className="rune-gain">🎡 本關獲得幸運轉盤！按下方繼續即可轉獎</p>}
       {golden && phase === 'gameOver' && <p>一次失誤就結束——這就是黃金之路。最佳紀錄：通過 {goldenBest} / {stages.length} 關。看看是哪一題，再挑戰一次吧！</p>}
       {golden && phase === 'levelClear' && <p>沒有夥伴、沒有裝備，只憑英文能力擊敗了沉默魔王。召喚券 🎫 ×{GOLDEN_CLEAR_TICKETS} 僅於首次通關發放。</p>}
       {mapResult && phase !== 'gameOver' && (

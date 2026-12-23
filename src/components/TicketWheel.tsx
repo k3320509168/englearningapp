@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { useSaveStore } from '../store/saveStore';
 import { useUiStore } from '../store/uiStore';
-import { useBattleStore } from '../store/battleStore';
 import { WHEEL_PRIZES } from '../game/wheel';
 import { TEN_PULL } from '../game/heroes';
 import { sfx } from '../game/sfx';
@@ -38,8 +37,8 @@ export default function TicketWheel() {
   const pending = useSaveStore(s => s.wheelPending);
   const tickets = useSaveStore(s => s.tickets);
   const hidden = useUiStore(s => s.wheelHidden);
-  const busy = useBattleStore(s => s.active && (s.phase === 'answering' || s.phase === 'casting' || s.phase === 'lesson'));
   const celebrating = useUiStore(s => s.celebrations.length > 0 || s.modal !== null);
+  const setWheelActive = useUiStore(s => s.setWheelActive);
   const [state, setState] = useState<'ready' | 'spinning' | 'done'>('ready');
   const [angle, setAngle] = useState(0);
   const [prize, setPrize] = useState(-1);
@@ -47,7 +46,12 @@ export default function TicketWheel() {
   const [timer, setTimer] = useState<number | undefined>(undefined);
 
   // 鍵盤操作：Enter／空白鍵
-  const visible = !((pending <= 0 && state === 'ready') || hidden || busy || celebrating);
+  // 轉盤僅在玩家點「繼續」、回地圖後，或手動點地圖轉盤鈕（wheelHidden=false）時出現，絕不蓋住通關畫面
+  const visible = !((pending <= 0 && state === 'ready') || hidden || celebrating);
+  useEffect(() => {
+    setWheelActive(visible);
+    return () => setWheelActive(false);
+  }, [visible, setWheelActive]);
   useEffect(() => {
     if (!visible) return;
     const onKey = (e: KeyboardEvent) => {
@@ -59,7 +63,7 @@ export default function TicketWheel() {
     return () => window.removeEventListener('keydown', onKey, true);
   }, [visible]);
 
-  if ((pending <= 0 && state === 'ready') || hidden || busy || celebrating) return null;
+  if (!visible) return null;
 
   const land = (idx: number) => {
     setState('done');

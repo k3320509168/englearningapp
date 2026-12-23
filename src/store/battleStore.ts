@@ -172,6 +172,7 @@ interface BattleState {
   stats: PlayerStats;
   runGold: number;
   runRunes: number;      // 這次跨日複習答對幾個（封印能量）
+  pendingWheel: boolean; // 本關剛獲得轉盤，等玩家看完通關畫面點「繼續」後再開啟
   mapStats: MapRunStats; // 這張地圖的戰績（三星評價用）
   mapResult: MapResult | null;
   runXp: number;
@@ -501,6 +502,7 @@ export const useBattleStore = create<BattleState>()((set, get) => {
   const loadStage = (stageIdx: number, isFirst = false) => {
     const s = get();
     rebirthUsed.clear();
+    if (isFirst) useUiStore.getState().setWheelHidden(true);
     const golden = s.mode === 'golden';
     if (golden) decks = goldenDecks![goldenTier(stageIdx)];
     else if (s.mode === 'normal') advanceStageProgress(s.levelKey, stageIdx);
@@ -598,6 +600,7 @@ export const useBattleStore = create<BattleState>()((set, get) => {
       ...(aid.energy ? { party: s.party.map(m => ({ ...m, energy: Math.max(m.energy, Math.ceil(m.energyMax * .5)) })) } : {}),
       // 最低答題數：寶箱怪、復仇魔王、黃金之路與擴充魔王不限
       isReplayStage: !!save().firstClearXpClaimed[`${s.levelKey}:${stageIdx}`],
+      pendingWheel: false,
       stageAnswers: 0, stageSubmissions: 0, executing: false, bonusLeft: 0, bonusRound: false, bonusReturn: null,
       minAnswers: s.mode === 'normal' && !stage.revenge && stage.kind !== 'treasure' ? minAnswers(s.levelIdx, stageIdx, s.levelKey) : 0,
       monsterKind: monsterKindFor(stageIdx, stage.bossMode, !!stage.revenge, stage.kind === 'treasure', stage.kind === 'final'),
@@ -886,8 +889,11 @@ export const useBattleStore = create<BattleState>()((set, get) => {
       }
     }
     if (s.mode === 'normal' && !isLastStage) save().recordMapStage(mapKey(s.levelKey, mapIndexOf(s.stageIdx)), s.stageIdx % MAP_SIZE);
-    // 獎勵轉盤：每張地圖第一次破第 5、10、15、20 關各轉一次
-    if (s.mode === 'normal' && WHEEL_CHECKPOINTS.includes(stageInMap(s.stageIdx)) && save().grantWheel(wheelKey(s.levelKey, s.stageIdx))) useUiStore.getState().setWheelHidden(false);
+    // 獎勵轉盤：每張地圖第一次破第 5、10、15、20 關各轉一次；先不自動彈出蓋住通關畫面，等玩家點「繼續」時再開啟
+    if (s.mode === 'normal' && WHEEL_CHECKPOINTS.includes(stageInMap(s.stageIdx)) && save().grantWheel(wheelKey(s.levelKey, s.stageIdx))) {
+      patch = { ...patch, pendingWheel: true };
+      useUiStore.getState().setWheelHidden(true);
+    }
     // 打完一張地圖（第 20 關）：播這張地圖的通關劇情
     if (s.mode === 'normal' && stageInMap(s.stageIdx) === MAP_SIZE) {
       const storyId = mapStoryId(s.levelIdx, mapIndexOf(s.stageIdx), 'clear');
@@ -1438,6 +1444,7 @@ export const useBattleStore = create<BattleState>()((set, get) => {
     executing: false,
     bonusLeft: 0,
     isReplayStage: false,
+    pendingWheel: false,
     bonusRound: false,
     bonusGold: 0,
     bonusReturn: null,
@@ -1746,7 +1753,9 @@ export const useBattleStore = create<BattleState>()((set, get) => {
     nextStage: () => {
       const s = get();
       if (s.phase !== 'monsterDown' && s.phase !== 'summary') return;
+      const openWheel = s.pendingWheel && save().wheelPending > 0;
       loadStage(s.stageIdx + 1);
+      if (openWheel) useUiStore.getState().setWheelHidden(false);
     },
 
     // 全隊倒下後重新挑戰：從倒下的那一關重來，不必從第 1 關打起
@@ -1766,6 +1775,6 @@ export const useBattleStore = create<BattleState>()((set, get) => {
       set({ amplifyLeft: 1, shield: true, comboGuard: true });
     },
 
-    exitToMap: () => set({ active: false, question: null }),
+    exitToMap: () => set({ active: false, question: null, pendingWheel: false }),
   };
 });

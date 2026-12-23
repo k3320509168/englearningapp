@@ -556,17 +556,21 @@ function FeedbackPanel() {
 }
 
 function StageClearPanel() {
-  const { nextStage, stageIdx, levelKey, mode, treasure, escaped } = useBattleStore(useShallow(s => ({
+  const { nextStage, stageIdx, levelKey, mode, treasure, escaped, pendingWheel } = useBattleStore(useShallow(s => ({
     nextStage: s.nextStage, stageIdx: s.stageIdx, levelKey: s.levelKey, mode: s.mode,
     treasure: s.stages[s.stageIdx]?.kind === 'treasure', escaped: s.event?.kind === 'escape',
+    pendingWheel: s.pendingWheel,
   })));
   const title = treasure ? (escaped ? '💰 寶箱逃走了' : '💰 打開寶箱！') : '💥 擊敗怪獸！';
   // 前置區域 P-5：打倒第一隻菁英、還沒召喚過 → 用開局的召喚券找第一批夥伴（回來從 P-6 繼續）
   const firstSummon = useSaveStore(s => s.summonCounter.spark === 0 && s.heroes.length <= 1 && s.tickets >= TEN_PULL)
     && mode === 'normal' && isPrologue(levelKey) && stageIdx === ONBOARD_SUMMON_STAGE;
+  const wheelPending = useSaveStore(s => s.wheelPending > 0);
+  const hasWheel = pendingWheel && wheelPending;
   return (
     <div className="result">
       <p className="result-title">{title}</p>
+      {hasWheel && <p className="rune-gain">🎡 本關獲得幸運轉盤！按下方繼續即可轉獎</p>}
       {firstSummon && (
         <div className="first-summon">
           <span aria-hidden>🔮</span>

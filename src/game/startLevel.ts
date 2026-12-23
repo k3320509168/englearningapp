@@ -108,7 +108,9 @@ export function finishBattle() {
     if (!useSaveStore.getState().storySeen.includes(PROLOGUE_CLEAR_STORY)) return useUiStore.getState().openStory(PROLOGUE_CLEAR_STORY);
     return useUiStore.getState().openRegion(0);
   }
+  const shouldOpenWheel = s.pendingWheel && useSaveStore.getState().wheelPending > 0;
   finishRegion(s.levelIdx);
+  if (shouldOpenWheel) useUiStore.getState().setWheelHidden(false);
 }
 
 // 舊版本按 Enter 離開通關畫面會漏掉主線稱號：已經通關最後一個區域、卻沒有稱號的存檔補發

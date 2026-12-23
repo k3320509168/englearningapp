@@ -31,6 +31,7 @@ interface UiState {
   celebrations: Celebration[];
   hintOpen: boolean; // 戰鬥中的情境提示還沒按「知道了」：計時暫停
   wheelHidden: boolean; // 獎勵轉盤按了「稍後再轉」（地圖上的按鈕可以再打開）
+  wheelActive: boolean; // 獎勵轉盤目前是否正在畫面上開啟（戰鬥計時暫停）
   studyWord: string | null; // 單字學習視窗：正在看的單字（VOCAB 的 key），可以疊在其他視窗上
   openStudy: (key: string) => void;
   closeStudy: () => void;
@@ -40,6 +41,7 @@ interface UiState {
   setImeWarning: (on: boolean) => void;
   setHintOpen: (open: boolean) => void;
   setWheelHidden: (hidden: boolean) => void;
+  setWheelActive: (active: boolean) => void;
   celebrate: (c: Celebration) => void;
   dismissCelebration: () => void;
   openModal: (name: ModalName) => void;
@@ -67,12 +69,14 @@ export const useUiStore = create<UiState>()((set) => ({
   celebrations: [],
   hintOpen: false,
   wheelHidden: false,
+  wheelActive: false,
   retreatAsk: false,
   setRetreatAsk: (on) => set({ retreatAsk: on }),
   imeWarning: false,
   setImeWarning: (on) => set(s => (s.imeWarning === on ? s : { imeWarning: on })),
   setHintOpen: (open) => set({ hintOpen: open }),
   setWheelHidden: (hidden) => set({ wheelHidden: hidden }),
+  setWheelActive: (active) => set({ wheelActive: active }),
   celebrate: (c) => set(s => ({ celebrations: [...s.celebrations, c] })),
   dismissCelebration: () => set(s => ({ celebrations: s.celebrations.slice(1) })),
   openModal: (name) => set(name === 'growth' ? { modal: name, growthTab: 'hero' } : { modal: name }),

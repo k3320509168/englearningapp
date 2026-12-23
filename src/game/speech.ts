@@ -278,7 +278,10 @@ export function recognitionErrorText(err: string): string {
     case 'no-speech': return '沒有聽到聲音，再試一次';
     case 'audio-capture': return '麥克風被其他程式或分頁占用（例如視訊會議），關掉後再試一次';
     case 'network': return '連不上語音辨識服務，請檢查網路後再試一次';
-    case 'not-allowed': return '請允許瀏覽器使用麥克風';
+    case 'not-allowed':
+      return typeof window !== 'undefined' && !window.isSecureContext
+        ? '目前是 http:// 非加密連線，就算 Chrome 權限已開，瀏覽器仍會擋下麥克風（請改用 https://、電腦 localhost，或點下方改用拼寫）'
+        : '麥克風權限被擋下：請同時確認「瀏覽器網址列」與「系統設定 → 隱私權 → 麥克風 → Chrome」都已開啟';
     case 'service-not-allowed': return '瀏覽器不允許語音辨識服務（Safari 請到系統設定開啟 Siri／聽寫），也可以改用拼寫作答';
     default: return `辨識失敗（${err}），再試一次`;
   }

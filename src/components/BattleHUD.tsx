@@ -479,9 +479,7 @@ function VoiceAnswer({ question }: { question: Question }) {
         useBattleStore.getState().submitVoice(t);
       },
       onError: (err) => {
-        // 玩家拒絕使用麥克風：本場口說題改用拼寫，不改全域設定。
-        // 其他錯誤（麥克風暫時被占用、網路、辨識服務）只是這一次失敗，說明原因讓玩家再試，不自動改設定
-        if (err === 'not-allowed') return switchVoiceToSpelling();
+        // 不再無聲直接把口說題換成拼寫：明確告知原因（非 HTTPS、瀏覽器或系統權限），由玩家自行決定重試或點下方「本場改用拼寫作答」
         setError(recognitionErrorText(err));
       },
       onEnd: () => setListening(false),

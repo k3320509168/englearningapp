@@ -14,6 +14,7 @@ export default function MicPermissionModal() {
   const closeModal = useUiStore(s => s.closeModal);
   // 依製作人指令：不預設切換拼寫，初始狀態一律為 idle，讓玩家可主動嘗試開啟麥克風；只有確定不能開啟時才切換
   const [status, setStatus] = useState<Status>('idle');
+  const [errorReason, setErrorReason] = useState('');
 
   const request = useRef(0);
   useEffect(() => () => { request.current++; }, []);
@@ -28,25 +29,36 @@ export default function MicPermissionModal() {
     useBattleStore.getState().switchToSpelling();
   };
 
+  const isHttps = typeof window !== 'undefined' && window.isSecureContext;
+
   const ask = async () => {
     const current = ++request.current;
+    setErrorReason('');
+    if (!isHttps || !navigator?.mediaDevices?.getUserMedia) {
+      setStatus('unsupported');
+      return;
+    }
     setStatus('asking');
     try {
-      if (!navigator?.mediaDevices?.getUserMedia) {
-        throw new Error('mediaDevices unavailable');
-      }
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       // 只是為了取得權限，立刻關掉麥克風
       stream.getTracks().forEach(t => t.stop());
       if (current === request.current) setStatus('granted');
-    } catch {
+    } catch (err) {
       if (current !== request.current) return;
-      setStatus('denied');
-      fallbackToSpelling();
+      const name = err && typeof err === 'object' && 'name' in err ? String((err as { name?: unknown }).name ?? '') : '';
+      if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
+        setErrorReason('找不到可用的麥克風裝置，請確認耳機或麥克風已接上。');
+        setStatus('unsupported');
+      } else if (name === 'NotReadableError' || name === 'TrackStartError') {
+        setErrorReason('麥克風正被其他程式占用（例如視訊會議或錄音軟體），關掉後再試一次。');
+        setStatus('unsupported');
+      } else {
+        setErrorReason('請同時確認「瀏覽器網址列」與「系統設定 → 隱私權 → 麥克風 → Chrome」都已開啟權限。');
+        setStatus('denied');
+      }
     }
   };
-
-  const isHttps = typeof window !== 'undefined' && window.isSecureContext;
 
   return (
     <Modal title="🎤 開啟麥克風" onClose={close}>
@@ -66,15 +78,15 @@ export default function MicPermissionModal() {
         ) : status === 'denied' ? (
           <>
             <h3>麥克風暫未開啟</h3>
-            <p>本場戰鬥的口說題已改用拼寫。下一場會依照原本的口說設定出題。你可以在網址列調整麥克風權限。</p>
+            <p>{errorReason || '請確認瀏覽器與系統設定的麥克風權限都已開啟，也可以先在本場改用拼寫。'}</p>
           </>
         ) : (
           <>
             <h3>麥克風無法啟用</h3>
             <p style={{ lineHeight: 1.6, fontSize: 13.5 }}>
-              {!isHttps
-                ? '目前為本機局域網開發環境，瀏覽器安全規範限制了非 HTTPS 連線存取麥克風。若瀏覽器限制收音，可使用 HTTPS 或在本場改用拼寫。'
-                : '設備或瀏覽器未能讀取到麥克風輸入。可以在本場改用拼寫。'}
+              {errorReason || (!isHttps
+                ? '目前是 http:// 非加密區域網路連線；就算 Chrome 權限已開，瀏覽器仍會擋下麥克風。請改用 https://、電腦 localhost，或先在本場改用拼寫。'
+                : '設備或瀏覽器未能讀取到麥克風輸入。可以先在本場改用拼寫。')}
             </p>
           </>
         )}
@@ -87,10 +99,15 @@ export default function MicPermissionModal() {
               {status === 'asking' ? '請在瀏覽器視窗中選擇…' : '🎤 允許麥克風'}
             </button>
           </>
-        ) : (
+        ) : status === 'granted' ? (
           <>
             <span />
             <button className="btn btn-primary" onMouseDown={keepFocus} onClick={close}>繼續冒險</button>
+          </>
+        ) : (
+          <>
+            <button className="btn btn-ghost" onMouseDown={keepFocus} onClick={ask}>🔄 再試一次</button>
+            <button className="btn btn-primary" onMouseDown={keepFocus} onClick={() => { fallbackToSpelling(); close(); }}>⌨️ 本場改用拼寫</button>
           </>
         )}
       </div>

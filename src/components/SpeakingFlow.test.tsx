@@ -380,4 +380,42 @@ describe('口說按鍵與辨識整合測試（BattleHUD / QuizRunner / TrueNameM
     await pressKey('Enter');
     expect(MockSpeechRecognition.instances.map(m => m.startCalls)).toEqual(callsBefore);
   });
+
+  it('非 HTTPS 區域網路或 not-allowed 時，不無聲強制切拼寫，改清楚提示真實原因', async () => {
+    const MicPermissionModal = (await import('./MicPermissionModal')).default;
+    const { recognitionErrorText } = await import('../game/speech');
+    const prevSecure = Object.getOwnPropertyDescriptor(window, 'isSecureContext');
+    const switchSpy = vi.spyOn(useBattleStore.getState(), 'switchToSpelling');
+    try {
+      Object.defineProperty(window, 'isSecureContext', { configurable: true, value: false });
+      expect(recognitionErrorText('not-allowed')).toContain('http://');
+
+      useUiStore.setState({ modal: 'mic' });
+      await act(async () => root.render(<MicPermissionModal />));
+      const allowBtn = Array.from(document.querySelectorAll('button')).find(b => b.textContent?.includes('允許麥克風')) as HTMLButtonElement;
+      await act(async () => allowBtn.click());
+      expect(document.body.textContent).toContain('麥克風無法啟用');
+      expect(document.body.textContent).toContain('http://');
+      expect(switchSpy).not.toHaveBeenCalled();
+
+      Object.defineProperty(window, 'isSecureContext', { configurable: true, value: true });
+      expect(recognitionErrorText('not-allowed')).toContain('系統設定');
+
+      // BattleHUD VoiceAnswer 收到 not-allowed 時亦不可無聲切拼寫
+      const BattleHUD = (await import('./BattleHUD')).default;
+      const voiceQ = { type: 'voice' as const, skill: 'speaking' as const, desc: '請唸出：hello', ans: 'HELLO', speak: 'hello' };
+      useUiStore.setState({ modal: null });
+      useBattleStore.setState({ phase: 'answering', question: voiceQ, original: voiceQ, active: true, mode: 'normal' });
+      await act(async () => root.render(<BattleHUD />));
+      const micBtn = Array.from(document.querySelectorAll('button')).find(b => b.textContent?.includes('點我開始說')) as HTMLButtonElement;
+      await act(async () => micBtn.click());
+      const mock = MockSpeechRecognition.instances.at(-1)!;
+      await act(async () => mock.onerror?.({ error: 'not-allowed' }));
+      expect(switchSpy).not.toHaveBeenCalled();
+      expect(document.body.textContent).toContain('系統設定');
+    } finally {
+      switchSpy.mockRestore();
+      if (prevSecure) Object.defineProperty(window, 'isSecureContext', prevSecure);
+    }
+  });
 });

@@ -22,6 +22,7 @@ import {
   checkListeningInvariants,
   checkLongUpgradesAndBattleFx,
   checkMarkdownCharts,
+  checkMobileViewportInvariants,
   checkModalFocusContract,
   checkRadioA11y,
   checkReadingTimerInvariants,
@@ -1069,5 +1070,30 @@ describe('lint-invariants', () => {
       ...base,
       heroModalTsx: base.heroModalTsx.replace('    </Modal>\n    {/* 手機端：詳情 Modal', '    {/* 手機端：詳情 Modal').replace('    </>\n  );', '    </Modal>\n    </>\n  );'),
     }).some(e => e.includes('嵌套'))).toBe(true);
+  });
+
+  it('checkMobileViewportInvariants 防護矮手機地圖遮欄、轉職樹直排、StarBadge 小熱區與商店切頁未歸頂', () => {
+    const base = {
+      layoutCss: readFileSync('src/styles/04-layout-c8.css', 'utf8'),
+      storyCss: readFileSync('src/styles/03-modes-story.css', 'utf8'),
+      shopModalTsx: readFileSync('src/components/ShopModal.tsx', 'utf8'),
+    };
+    expect(checkMobileViewportInvariants(base)).toEqual([]);
+    expect(checkMobileViewportInvariants({
+      ...base,
+      layoutCss: base.layoutCss.replace('padding-bottom: calc(88px + env(safe-area-inset-bottom));', ''),
+    }).some(e => e.includes('矮手機'))).toBe(true);
+    expect(checkMobileViewportInvariants({
+      ...base,
+      storyCss: base.storyCss.replace('.tree-node { white-space: nowrap; }', ''),
+    }).some(e => e.includes('轉職樹'))).toBe(true);
+    expect(checkMobileViewportInvariants({
+      ...base,
+      storyCss: base.storyCss.replace('min-height: 44px; padding: 0 6px;', 'min-height: 24px; padding: 0 6px;'),
+    }).some(e => e.includes('star-badge'))).toBe(true);
+    expect(checkMobileViewportInvariants({
+      ...base,
+      shopModalTsx: base.shopModalTsx.replaceAll('resetModalScroll(e);', ''),
+    }).some(e => e.includes('resetModalScroll'))).toBe(true);
   });
 });

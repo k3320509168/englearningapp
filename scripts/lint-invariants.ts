@@ -2148,6 +2148,13 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
       heroModalTsx: readFileSync(join(root, 'src/components/HeroModal.tsx'), 'utf8'),
     }),
   );
+  errors.push(
+    ...checkMobileViewportInvariants({
+      layoutCss: readFileSync(join(root, 'src/styles/04-layout-c8.css'), 'utf8'),
+      storyCss: readFileSync(join(root, 'src/styles/03-modes-story.css'), 'utf8'),
+      shopModalTsx: readFileSync(join(root, 'src/components/ShopModal.tsx'), 'utf8'),
+    }),
+  );
   errors.push(...checkSealRecommendation());
   errors.push(...checkWeaponShardExchange());
   const speechTs = readFileSync(join(root, 'src/game/speech.ts'), 'utf8');
@@ -3122,6 +3129,50 @@ export function checkHeroAndModalStackInvariants(files: {
   }
   if (topModals.length < 2) {
     errors.push(`HeroModal.tsx: 必須存在兩個平級 <Modal>（主隊伍視窗＋手機詳情視窗，目前偵測到 ${topModals.length} 個）`);
+  }
+  return errors;
+}
+
+// 2026-12-23 全站 71 屏手機巡檢（375x812 + 360x640）永久防護：
+// 1) 矮手機 (max-height: 700px) 地圖必須允許捲動並留白避開固定底欄
+// 2) 手機轉職樹必須直向卡片流＋禁止節點換行成 13px 直排柱子
+// 3) 英雄詳情內可點擊 StarBadge（非 compact）觸控高度必須 >= 44px
+// 4) ShopModal 切換分頁必須呼叫 resetModalScroll 歸頂，避免頂部金幣/按鈕停在半截
+export function checkMobileViewportInvariants(files: {
+  layoutCss: string;
+  storyCss: string;
+  shopModalTsx: string;
+}): string[] {
+  const errors: string[] = [];
+  const layoutClean = files.layoutCss.replace(/\/\*[\s\S]*?\*\//g, '');
+  const storyClean = files.storyCss.replace(/\/\*[\s\S]*?\*\//g, '');
+
+  const shortPhoneBlock = layoutClean.match(/@media\s*\(max-width:\s*560px\)\s*and\s*\(max-height:\s*700px\)\s*\{([\s\S]*?)\n\}/)?.[1] ?? '';
+  if (!shortPhoneBlock || !/height\s*:\s*auto/.test(shortPhoneBlock) || !/padding-bottom\s*:/.test(shortPhoneBlock)) {
+    errors.push('04-layout-c8.css: 矮手機 (max-width: 560px and max-height: 700px) 地圖必須設 height: auto 並留 padding-bottom 避開底欄');
+  }
+
+  const treeBlocks = [...storyClean.matchAll(/@media\s*\(max-width:\s*640px\)\s*\{([\s\S]*?)\n\}/g)].map(m => m[1]);
+  const hasMobileTree = treeBlocks.some(b =>
+    /\.tree-branch\s*\{[^}]*flex-direction\s*:\s*column/.test(b) &&
+    /\.tree-node\s*\{[^}]*white-space\s*:\s*nowrap/.test(b),
+  );
+  if (!hasMobileTree) {
+    errors.push('03-modes-story.css: 手機 @media (max-width: 640px) 轉職樹必須改為直向卡片流且 .tree-node 設 white-space: nowrap');
+  }
+
+  const detailStar = lastCssDeclFor(
+    files.storyCss,
+    sel => sel.includes('.hero-detail') && sel.includes('.star-badge:not(.is-compact)'),
+    'min-height',
+  );
+  if (!detailStar || parseFloat(detailStar) < 44) {
+    errors.push(`03-modes-story.css: .hero-detail .star-badge:not(.is-compact) 必須設 min-height >= 44px（目前 ${detailStar ?? '未宣告'}）`);
+  }
+
+  const resetCalls = (files.shopModalTsx.match(/resetModalScroll\(/g) ?? []).length;
+  if (resetCalls < 5) {
+    errors.push(`ShopModal.tsx: 所有主/子分頁切換應呼叫 resetModalScroll() 歸頂（目前僅偵測到 ${resetCalls} 處）`);
   }
   return errors;
 }

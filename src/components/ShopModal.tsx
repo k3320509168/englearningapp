@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react';
+import { useState, type CSSProperties, type MouseEvent } from 'react';
 import Modal from './Modal';
 import { TICKET_BUY_WEEKLY, useSaveStore } from '../store/saveStore';
 import { useUiStore } from '../store/uiStore';
@@ -43,6 +43,9 @@ export default function ShopModal() {
     .filter(x => x.rate > 0 && x.canMake > 0)
     .sort((a, b) => b.canMake - a.canMake);
 
+  const resetModalScroll = (e: MouseEvent<HTMLButtonElement>) => {
+    e.currentTarget.closest('.modal-body')?.scrollTo?.({ top: 0, behavior: 'auto' });
+  };
   return (
     <Modal title="⚒️ 冒險工坊" onClose={closeModal} wide>
       <div className="shop-header-bar" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
@@ -64,7 +67,7 @@ export default function ShopModal() {
           aria-selected={tab === 'upgrades'}
           className={`tab ${tab === 'upgrades' ? 'is-active' : ''}`}
           onMouseDown={keepFocus}
-          onClick={() => { sfx.click(); setTab('upgrades'); openShop('upgrades'); }}
+          onClick={(e) => { sfx.click(); setTab('upgrades'); openShop('upgrades'); resetModalScroll(e); }}
         >
           🏪 雜貨商會
         </button>
@@ -73,7 +76,7 @@ export default function ShopModal() {
           aria-selected={tab === 'weapons'}
           className={`tab ${tab === 'weapons' ? 'is-active' : ''}`}
           onMouseDown={keepFocus}
-          onClick={() => { sfx.click(); setTab('weapons'); openShop('weapons'); }}
+          onClick={(e) => { sfx.click(); setTab('weapons'); openShop('weapons'); resetModalScroll(e); }}
         >
           ⚔️ 專武強化
         </button>
@@ -85,28 +88,28 @@ export default function ShopModal() {
             <button
               className={`pill ${shopSubTab === 'upgrades' ? 'is-on' : ''}`}
               onMouseDown={keepFocus}
-              onClick={() => { sfx.click(); setShopSubTab('upgrades'); }}
+              onClick={(e) => { sfx.click(); setShopSubTab('upgrades'); resetModalScroll(e); }}
             >
               ⚔️ 永久升級
             </button>
             <button
               className={`pill ${shopSubTab === 'items' ? 'is-on' : ''}`}
               onMouseDown={keepFocus}
-              onClick={() => { sfx.click(); setShopSubTab('items'); }}
+              onClick={(e) => { sfx.click(); setShopSubTab('items'); resetModalScroll(e); }}
             >
               🧪 戰鬥道具
             </button>
             <button
               className={`pill ${shopSubTab === 'tickets' ? 'is-on' : ''}`}
               onMouseDown={keepFocus}
-              onClick={() => { sfx.click(); setShopSubTab('tickets'); }}
+              onClick={(e) => { sfx.click(); setShopSubTab('tickets'); resetModalScroll(e); }}
             >
               🎟️ 券類／補給
             </button>
             <button
               className={`pill ${shopSubTab === 'shards' ? 'is-on' : ''}`}
               onMouseDown={keepFocus}
-              onClick={() => { sfx.click(); setShopSubTab('shards'); }}
+              onClick={(e) => { sfx.click(); setShopSubTab('shards'); resetModalScroll(e); }}
             >
               ✨ 碎片兌換
             </button>

@@ -1123,9 +1123,11 @@ describe('lint-invariants', () => {
       coreUiCss: readFileSync('src/styles/02-core-ui.css', 'utf8'),
       storyCss: readFileSync('src/styles/03-modes-story.css', 'utf8'),
       noticesTs: readFileSync('src/game/notices.ts', 'utf8'),
+      celebrationTsx: readFileSync('src/components/CelebrationOverlay.tsx', 'utf8'),
     };
     expect(checkBatch2UxInvariants(b2)).toEqual([]);
     expect(checkBatch2UxInvariants({ ...b2, storyCss: b2.storyCss.replace('z-index: 140;', 'z-index: 50;') }).some(e => e.includes('.celebrate'))).toBe(true);
+    expect(checkBatch2UxInvariants({ ...b2, celebrationTsx: b2.celebrationTsx.replace('!storyOpen && ', '') }).some(e => e.includes('story'))).toBe(true);
     expect(checkBatch2UxInvariants({ ...b2, noticesTs: b2.noticesTs.replace('tier <= 4', 'tier <= 3') }).some(e => e.includes('tier <= 3'))).toBe(true);
     expect(checkBatch2UxInvariants({ ...b2, layoutCss: b2.layoutCss.replace('justify-content: flex-start;', 'justify-content: safe center;') }).some(e => e.includes('safe center'))).toBe(true);
     expect(checkBatch2UxInvariants({ ...b2, layoutCss: b2.layoutCss.replace('margin-block: 6px 0;', 'margin-block: auto;') }).some(e => e.includes('margin-block'))).toBe(true);

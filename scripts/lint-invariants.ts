@@ -2161,6 +2161,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
       coreUiCss: readFileSync(join(root, 'src/styles/02-core-ui.css'), 'utf8'),
       storyCss: readFileSync(join(root, 'src/styles/03-modes-story.css'), 'utf8'),
       noticesTs: readFileSync(join(root, 'src/game/notices.ts'), 'utf8'),
+      celebrationTsx: readFileSync(join(root, 'src/components/CelebrationOverlay.tsx'), 'utf8'),
     }),
   );
   errors.push(
@@ -3623,13 +3624,17 @@ export function checkBatch2UxInvariants(files: {
   coreUiCss: string;
   storyCss: string;
   noticesTs: string;
+  celebrationTsx?: string;
 }): string[] {
   const errors: string[] = [];
-  // 1) .celebrate 層級必須高於 .modal-backdrop，避免慶祝被視窗壓在下方攔截點擊
+  // 1) .celebrate 層級必須高於 .modal-backdrop，避免慶祝被視窗壓在下方攔截點擊；且劇情視窗開啟時須延後顯示
   const celZ = files.storyCss.match(/\.celebrate\s*\{[^}]*z-index\s*:\s*(\d+)/);
   const modZ = files.coreUiCss.match(/\.modal-backdrop\s*\{[^}]*z-index\s*:\s*(\d+)/);
   if (!celZ || !modZ || Number(celZ[1]) <= Number(modZ[1])) {
     errors.push(`03-modes-story.css: .celebrate z-index (${celZ?.[1] ?? '缺'}) 必須大於 .modal-backdrop (${modZ?.[1] ?? '缺'})`);
+  }
+  if (files.celebrationTsx && (!files.celebrationTsx.includes("modal === 'story'") || !files.celebrationTsx.includes('!storyOpen'))) {
+    errors.push("CelebrationOverlay.tsx: 劇情視窗（modal === 'story'）開啟時必須延後顯示慶祝，避免 .celebrate 蓋住略過劇情按鈕");
   }
   // 2) notices.ts 轉職提醒必須涵蓋 Lv160 第四階覺醒
   if (/tier\s*<=\s*3\b/.test(files.noticesTs)) {

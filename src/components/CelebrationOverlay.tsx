@@ -9,9 +9,11 @@ import { sfx } from '../game/sfx';
 // 例外：blocking 的規則說明（女神的祝福、首領登場）馬上出現、不會自動消失，計時暫停到玩家點一下
 export default function CelebrationOverlay() {
   const current = useUiStore(s => s.celebrations[0]);
+  const storyOpen = useUiStore(s => s.modal === 'story');
   const dismiss = useUiStore(s => s.dismissCelebration);
   const busy = useBattleStore(s => s.active && (s.phase === 'answering' || s.phase === 'casting'));
-  const show = current && (!busy || current.blocking);
+  // 劇情視窗開啟時延後顯示慶祝（待劇情結束後再出現於 Modal 之上），避免擋住略過劇情按鈕
+  const show = current && !storyOpen && (!busy || current.blocking);
 
   useEffect(() => {
     if (!show) return;

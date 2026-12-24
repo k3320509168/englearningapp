@@ -125,7 +125,7 @@ for (const vp of [{ width: 375, height: 812 }, { width: 1366, height: 768 }]) {
       await page.getByRole('button', { name: /永久升級/ }).click();
       const atkCard = page.locator('.shop-item').filter({ hasText: '攻擊力' });
       await expect(atkCard).toContainText('Lv.0/5');
-      await expect(atkCard).toContainText('全區上限 21');
+      await expect(atkCard).toContainText('全遊戲上限 21');
 
       let expectedGold = 2000;
       for (let lv = 0; lv < 5; lv++) {

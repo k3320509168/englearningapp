@@ -3895,7 +3895,12 @@ export function checkLongUpgradesAndBattleFx(files: {
       }
       if (hasDimOwnerAssign(stmt, 'bonus', bonusBlock)) assignIndices.push(idx);
       const findDim = (n: ts.Node) => {
-        if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && n.expression.text === 'triggerBattleDim') {
+        if (
+          ts.isCallExpression(n) &&
+          ts.isIdentifier(n.expression) &&
+          n.expression.text === 'triggerBattleDim' &&
+          !isUnreachableBranch(n, bonusBlock)
+        ) {
           dimIndices.push(idx);
         }
         ts.forEachChild(n, findDim);

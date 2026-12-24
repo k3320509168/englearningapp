@@ -1151,6 +1151,20 @@ describe('lint-invariants', () => {
         '    if (prev && s.stageIdx !== prev.stageIdx) {\n      this.clearCenterFx();\n      if (false) { this.clearSpotlight(true); }\n    }',
       ),
     }).some(e => e.includes('sync()') && e.includes('可達'))).toBe(true);
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      mainSceneTs: base.mainSceneTs.replace(
+        "    triggerBattleDim({ color: '#000000', alpha: 0.58, fadeInMs: 140, holdMs: 780, fadeOutMs: 220 });",
+        "    if (false) { triggerBattleDim({ color: '#000000', alpha: 0.58, fadeInMs: 140, holdMs: 780, fadeOutMs: 220 }); }",
+      ),
+    }).some(e => e.includes('bossBonusHit') && e.includes('triggerBattleDim'))).toBe(true);
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      mainSceneTs: base.mainSceneTs.replace(
+        "    triggerBattleDim({ color: '#000000', alpha: 0.58, fadeInMs: 140, holdMs: 780, fadeOutMs: 220 });",
+        "    if (true) {} else { triggerBattleDim({ color: '#000000', alpha: 0.58, fadeInMs: 140, holdMs: 780, fadeOutMs: 220 }); }",
+      ),
+    }).some(e => e.includes('bossBonusHit') && e.includes('triggerBattleDim'))).toBe(true);
   });
 
   it('checkHeroAndModalStackInvariants 以級聯 CSS 與 AST 防護按鈕壓扁、編號壓字、tooltip 裁切、專武爆框與嵌套 Modal inert', () => {

@@ -4056,6 +4056,9 @@ export function checkBatch3RetentionInvariants(files: {
   if (files.shopModalTsx.includes('% step') || !files.shopModalTsx.includes('百分點') || !files.shopModalTsx.includes('相對 +') || !files.shopModalTsx.includes('本區進度')) {
     errors.push('ShopModal.tsx: 永久升級增益必須區分「百分點」與「相對 +」並於滿區時顯示「本區進度」（不可殘留 % step）');
   }
+  if (files.shopModalTsx.includes('buildMember(') || !files.shopModalTsx.includes('buildParty(')) {
+    errors.push('ShopModal.tsx: 主角 HP/ATK 差額預覽必須使用 buildParty(...) 以計入隊友專武全隊 HP 光環（不可用 buildMember(...)）');
+  }
   if (!files.ticketWheelTsx.includes('spinBatch') || !files.ticketWheelTsx.includes('useSaveStore.getState().spinWheel()')) {
     errors.push('TicketWheel.tsx: 必須提供呼叫正式 spinWheel() 的批次轉盤 spinBatch');
   }

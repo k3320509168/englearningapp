@@ -3,7 +3,7 @@ import Modal from './Modal';
 import { TICKET_BUY_WEEKLY, useSaveStore } from '../store/saveStore';
 import { useUiStore } from '../store/uiStore';
 import { ITEMS, UPGRADES, comboMultiplier, playerStats, regionUpgradeCap, upgradeAtkBonus, upgradeComboStep, upgradeCost, upgradeGoldBonus, upgradeHpBonus, upgradeUnlockRegion } from '../game/progression';
-import { buildMember } from '../game/party';
+import { buildParty } from '../game/party';
 import { REGIONS, regionStageCount } from '../game/regions';
 import { HEROES, SHARD_EXCHANGE_COST, SHARD_EXCHANGE_GOLD, SHARD_EXCHANGE_WEEKLY_MAX, TICKET_GOLD_PRICE, exchangeableWishShards, heroDef, reservedShards } from '../game/heroes';
 import { MATERIAL_PACK } from '../game/equipment';
@@ -132,16 +132,23 @@ export default function ShopModal() {
                 const curCleared = Math.min(curTotal, sv.bestStage[curRegion.id] ?? 0);
                 let deltaText = '';
                 if (!maxed && !lockedByRegion) {
-                  const heroGrowth = sv.character ? {
-                    level: sv.player.level,
-                    classPath: sv.player.classPath,
-                    equipped: Object.values(sv.equipped).map(uid => sv.equipment.find(e => e.uid === uid)).filter(e => e !== undefined),
+                  const partyOpts = sv.character ? {
+                    tiers: sv.heroTier,
+                    stars: sv.heroStars,
+                    heroLevels: sv.heroLevel,
+                    trueName: sv.trueName,
+                    growth: {
+                      level: sv.player.level,
+                      classPath: sv.player.classPath,
+                      equipped: Object.values(sv.equipped).map(uid => sv.equipment.find(e => e.uid === uid)).filter(e => e !== undefined),
+                    },
+                    weapons: sv.weapons,
                   } : undefined;
-                  const curPlayer = sv.character && heroGrowth
-                    ? buildMember('player', sv.character, playerStats({ upgrades }), { growth: heroGrowth, weapons: sv.weapons })
+                  const curPlayer = sv.character && partyOpts
+                    ? buildParty(sv.party, sv.heroes, sv.character, playerStats({ upgrades }), partyOpts).find(m => m.id === 'player') ?? null
                     : null;
-                  const nextPlayer = sv.character && heroGrowth
-                    ? buildMember('player', sv.character, playerStats({ upgrades: { ...upgrades, [u.id]: level + 1 } }), { growth: heroGrowth, weapons: sv.weapons })
+                  const nextPlayer = sv.character && partyOpts
+                    ? buildParty(sv.party, sv.heroes, sv.character, playerStats({ upgrades: { ...upgrades, [u.id]: level + 1 } }), partyOpts).find(m => m.id === 'player') ?? null
                     : null;
                   if (u.id === 'hp') {
                     const hpDelta = upgradeHpBonus(level + 1) - upgradeHpBonus(level);

@@ -63,6 +63,7 @@ import { clearStoryId } from '../src/game/story';
 import { EQUIPMENT, MATERIAL_PACK, enhanceChance } from '../src/game/equipment';
 import { voiceFallback } from '../src/game/battle';
 import { DEFAULT_CHARACTER } from '../src/game/character';
+import { LEVELS, getPool } from '../src/game/QuestionData';
 
 function resetSave(patch: Partial<ReturnType<typeof useSaveStore.getState>> = {}) {
   useSaveStore.setState({
@@ -329,18 +330,41 @@ describe('Codex 獨立驗收報告 §3 全項目自動化補覆蓋', () => {
     expect(w3.gold).toBe(3000);
   });
 
-  it('8. B1+ → B2 封印達標後普通 24 題試煉通過＋單項補考完整閉環（替換弱項、保留三項、擋不及格）', () => {
+  it('8. B1+ → B2 封印達標（sealMet=true）→ 普通試煉不合格存資格 → 練習 → 消耗補考（不可重複）→ 通過並開區 unlockedIndex=5', () => {
     const regionIdx = 4; // B1+
     const now = Date.UTC(2026, 11, 20, 0, 0, 0);
+    // 用真實 B1+ 題庫所有知識點建立跨 3 天（間隔 24h）且文法含 ≥2 不同題的紀錄，驗證 sealMet === true
+    const byKey = new Map<string, string[]>();
+    const regionPool = getPool(LEVELS[regionIdx]);
+    for (const q of [...regionPool.normal, ...regionPool.boss]) {
+      const k = knowledgeKey(q);
+      const item = `${q.type}|${q.desc}|${q.speak ?? ''}`;
+      const list = byKey.get(k) ?? [];
+      if (!list.includes(item)) list.push(item);
+      byKey.set(k, list);
+    }
     const seedKnowledge = structuredClone(useSaveStore.getState().knowledge);
-    const pool = sealPracticeQuestions(regionIdx, seedKnowledge, now, 400, () => 0.1);
-    for (const q of pool) {
-      seedKnowledge[knowledgeKey(q)] = { wins: [now - 72 * 3600_000, now - 48 * 3600_000, now - 24 * 3600_000], dueAt: now };
+    for (const [k, items] of byKey.entries()) {
+      seedKnowledge[k] = k.startsWith('g:')
+        ? {
+          wins: [now - 72 * 3600_000, now - 48 * 3600_000, now - 24 * 3600_000],
+          dueAt: now + 86_400_000,
+          items: items.slice(0, 2),
+        }
+        : {
+          wins: [now - 72 * 3600_000, now - 48 * 3600_000, now - 24 * 3600_000],
+          dueAt: now + 86_400_000,
+        };
     }
     const mastery = regionMastery(regionIdx, seedKnowledge, now);
     expect(mastery.pool).toBeGreaterThan(0);
+    expect(mastery.sealMet).toBe(true);
+    // 確保封印缺口練習函式正常回題
+    expect(sealPracticeQuestions(regionIdx, {}, now, 10, () => 0.1).length).toBeGreaterThan(0);
 
-    // 普通 24 題試煉：6/6/6/3（總 21，listening 只有 3）→ 符合單項補考資格
+    resetSave({ unlockedIndex: regionIdx, bossDown: [regionIdx], knowledge: seedKnowledge });
+
+    // 普通 24 題試煉：6/6/6/3（總 21，listening 只有 3）→ 儲存單項補考資格
     const baseScore = emptyTrialScore();
     for (const s of TRIAL_SKILLS) {
       baseScore[s] = { correct: s === 'listening' ? 3 : 6, total: TRIAL_PASS.perSkill };
@@ -353,24 +377,41 @@ describe('Codex 獨立驗收報告 §3 全項目自動化補覆蓋', () => {
     const retakeRec = {
       score: baseScore,
       weakSkill: 'listening' as const,
-      excludedKeys: excluded.map(knowledgeKey),
+      excludedKeys: [...new Set(excluded.map(knowledgeKey))],
       speakingVerified: true,
       createdAt: now,
       expiresAt: now + 86_400_000,
       status: 'eligible' as const,
     };
-    expect(retakeAvailable(retakeRec, now)).toBe(true);
+    useSaveStore.getState().saveTrialRetake(regionIdx, retakeRec);
+    expect(retakeAvailable(useSaveStore.getState().trialRetakes[regionIdx], now)).toBe(true);
+
+    // 步驟 1：完成弱項練習並標記 practiced
     const practice = retakeQuestions(regionIdx, 'listening', retakeRec.excludedKeys, TRIAL_RETAKE_PRACTICE, () => 0.1);
     expect(practice.length).toBe(TRIAL_RETAKE_PRACTICE);
-    const exam = retakeQuestions(regionIdx, 'listening', [...retakeRec.excludedKeys, ...practice.map(knowledgeKey)], TRIAL_PASS.perSkill, () => 0.3);
-    expect(completeRetakeSet(exam, 'listening', TRIAL_PASS.perSkill, [...retakeRec.excludedKeys, ...practice.map(knowledgeKey)])).toBe(true);
+    expect(useSaveStore.getState().markRetakePracticed(regionIdx, practice.map(knowledgeKey))).toBe(true);
+    expect(useSaveStore.getState().trialRetakes[regionIdx]?.status).toBe('practiced');
 
-    // 補考 3/6 仍失敗；補考 4/6 → 總分 22/24 且四項皆 >=4 → 通過
-    expect(applyRetakeScore(retakeRec, 3, 6).passed).toBe(false);
-    const passRes = applyRetakeScore(retakeRec, 4, 6);
+    // 步驟 2：消耗補考資格（同一張資格不可二次消耗）
+    const consumed = useSaveStore.getState().consumeTrialRetake(regionIdx, now + 1000);
+    expect(consumed).not.toBeNull();
+    expect(useSaveStore.getState().consumeTrialRetake(regionIdx, now + 2000)).toBeNull();
+
+    const exam = retakeQuestions(regionIdx, 'listening', consumed!.excludedKeys, TRIAL_PASS.perSkill, () => 0.3);
+    expect(completeRetakeSet(exam, 'listening', TRIAL_PASS.perSkill, consumed!.excludedKeys)).toBe(true);
+
+    // 補考 3/6 仍失敗；補考 4/6 → 總分 22/24 且四項皆 >=4 → 清除紀錄並解鎖 B2（unlockedIndex = 5）
+    expect(applyRetakeScore(consumed!, 3, 6).passed).toBe(false);
+    const passRes = applyRetakeScore(consumed!, 4, 6);
     expect(passRes.passed).toBe(true);
     expect(passRes.score.listening.correct).toBe(4);
     expect(passRes.score.reading.correct).toBe(6);
+
+    useSaveStore.getState().clearTrialRetake(regionIdx);
+    useSaveStore.getState().skipRegions(regionIdx + 1);
+    useSaveStore.getState().verifyPlacement(regionIdx, true);
+    expect(useSaveStore.getState().trialRetakes[regionIdx]).toBeUndefined();
+    expect(useSaveStore.getState().unlockedIndex).toBe(regionIdx + 1);
   });
 
   it('9. 黃金之路全 45 關無永久升級污染通關，獎勵稱號與召喚券入帳', () => {

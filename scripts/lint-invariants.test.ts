@@ -920,8 +920,26 @@ describe('lint-invariants', () => {
     // 反例 5：bossIntro 淡出延長超過 500ms 總時長
     expect(checkLongUpgradesAndBattleFx({
       ...base,
-      mainSceneTs: base.mainSceneTs.replace('alpha: 0, duration: 120,', 'alpha: 0, duration: 1500,'),
+      mainSceneTs: base.mainSceneTs.replace('alpha: 0, duration: 150,', 'alpha: 0, duration: 1500,'),
     }).some(e => e.includes('bossIntro'))).toBe(true);
+
+    // 反例 5b：playSpotlight 未接線 timing.fadeOut 或 clearSpotlight 誤殺相機其他 tween
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      mainSceneTs: base.mainSceneTs.replaceAll('duration: timing.fadeOut,', 'duration: timing.fadeIn,'),
+    }).some(e => e.includes('fadeOut'))).toBe(true);
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      mainSceneTs: base.mainSceneTs.replace('this.spotlightCamTween.stop();', 'this.tweens?.killTweensOf(cam);'),
+    }).some(e => e.includes('killTweensOf(cam)'))).toBe(true);
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      mainSceneTs: base.mainSceneTs.replace('triggerBattleDim({ color: \'#000000\'', 'noop({ color: \'#000000\''),
+    }).some(e => e.includes('bossBonusHit'))).toBe(true);
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      battleStoreTs: (base.battleStoreTs ?? '').replace('placementGaugeMult(s.levelIdx) * ', ''),
+    }).some(e => e.includes('placementGaugeMult'))).toBe(true);
 
     // 反例 6：playSpotlight 暗幕 fillAlpha 設為 0
     expect(checkLongUpgradesAndBattleFx({
@@ -945,7 +963,7 @@ describe('lint-invariants', () => {
     // 反例 8：bossIntro duration 常數運算式超標
     expect(checkLongUpgradesAndBattleFx({
       ...base,
-      mainSceneTs: base.mainSceneTs.replace('alpha: 0, duration: 120,', 'alpha: 0, duration: 120 + 1500,'),
+      mainSceneTs: base.mainSceneTs.replace('alpha: 0, duration: 150,', 'alpha: 0, duration: 150 + 1500,'),
     }).some(e => e.includes('bossIntro'))).toBe(true);
 
     // 反例 9 與正例 10：CSS !important（含空白 ! important）與 specificity 級聯判定
@@ -977,7 +995,7 @@ describe('lint-invariants', () => {
     }).some(e => e.includes('MAX_CONCURRENT'))).toBe(true);
     expect(checkLongUpgradesAndBattleFx({
       ...base,
-      mainSceneTs: base.mainSceneTs.replace('if (document.hidden) this.clearSpotlight();', ''),
+      mainSceneTs: base.mainSceneTs.replace(/if \(document\.hidden\) \{[\s\S]*?\}/, ''),
     }).some(e => e.includes('visibilitychange'))).toBe(true);
     expect(checkLongUpgradesAndBattleFx({
       ...base,

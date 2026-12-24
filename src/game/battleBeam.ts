@@ -70,7 +70,7 @@ export function fireAnswerBeam(opts: {
     toY: target.y,
     color: opts.color,
     light: opts.light,
-    durationMs: isMobile ? 140 : 180,
+    durationMs: isMobile ? 150 : 170,
     isMobile,
     calm: opts.calm,
   };

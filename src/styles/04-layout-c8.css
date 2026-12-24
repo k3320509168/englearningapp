@@ -258,10 +258,20 @@ html[data-text-scale="large"] .game-shell.is-battle > .game-canvas { max-width: 
 
 /* C8b：FIT保留所有角色/旗幟，容器其餘部分用同一區的原像素環境延伸。 */
 .game-shell .game-canvas {
+  position: relative;
+  overflow: hidden;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   image-rendering: pixelated;
+}
+.game-canvas-dim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #09071a;
+  opacity: 0;
+  pointer-events: none;
 }
 /* 短文依內容自然長高；只有超長篇才在文字區捲動，標籤及提示不被切走。 */
 .is-battle .answer-panel .question-card {
@@ -283,7 +293,7 @@ html[data-text-scale="large"] .game-shell.is-battle > .game-canvas { max-width: 
   .question-copy { font-size: 16px; line-height: 1.4; max-height: 6lh; }
 }
 .is-map .game-canvas { background-color: #bfbfbf; background-blend-mode: multiply; }
-.game-shell .game-canvas > canvas { image-rendering: auto; }
+.game-shell .game-canvas > canvas { position: relative; z-index: 2; image-rendering: auto; }
 .long-question-note {
     display: block;
     position: sticky;

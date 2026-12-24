@@ -3397,7 +3397,11 @@ export function checkLongUpgradesAndBattleFx(files: {
     let maxFadeMs = 0;
     let unknownDuration = false;
     const scanBoss = (node: ts.Node) => {
-      if (ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression) && node.expression.name.text === 'delayedCall') {
+      if (
+        ts.isCallExpression(node) &&
+        ts.isPropertyAccessExpression(node.expression) &&
+        (node.expression.name.text === 'delayedCall' || node.expression.name.text === 'trackTimer')
+      ) {
         const ms = evalConstMs(node.arguments[0]);
         if (ms === null) {
           unknownDuration = true;
@@ -3448,6 +3452,32 @@ export function checkLongUpgradesAndBattleFx(files: {
 
   if (!hasShutdownClear) {
     errors.push('MainScene.ts: SHUTDOWN 必須呼叫 this.clearSpotlight() 清理聚光覆蓋層');
+  }
+  // Batch 1 新增：防止聚光 fadeOut 未接線、clearSpotlight 誤殺相機其他 tween、bossKill 微凍結錯位與全框暗化漏同步
+  if (files.mainSceneTs.includes('this.tweens?.killTweensOf(cam)') || files.mainSceneTs.includes('this.tweens.killTweensOf(cam)')) {
+    errors.push('MainScene.ts: clearSpotlight 不可呼叫 killTweensOf(cam) 截斷其他相機縮放 tween，請改用 spotlightCamTween 獨立管理');
+  }
+  if (spotlightBody && !(spotlightBody as ts.Block).getText(mainSf).includes('duration: timing.fadeOut')) {
+    errors.push('MainScene.ts: playSpotlight 必須將 timing.fadeOut 接入淡出 tween（不可只用 fadeIn + yoyo）');
+  }
+  if (spotlightBody && !(spotlightBody as ts.Block).getText(mainSf).includes('triggerBattleDim(')) {
+    errors.push('MainScene.ts: playSpotlight 必須呼叫 triggerBattleDim() 同步壓暗 FIT 外圍延伸區');
+  }
+  if (/private bossBonusHit\([\s\S]*?\n {2}\}/.test(files.mainSceneTs)) {
+    const bonusBlock = files.mainSceneTs.match(/private bossBonusHit\([\s\S]*?\n {2}\}/)![0];
+    if (!bonusBlock.includes('triggerBattleDim(')) {
+      errors.push('MainScene.ts: bossBonusHit 必須呼叫 triggerBattleDim() 同步壓暗 FIT 外圍延伸區，避免左右露出亮邊');
+    }
+    if (bonusBlock.includes('fillAlpha: 0.6')) {
+      errors.push('MainScene.ts: bossBonusHit 不可用 fillAlpha tween（應設 fillAlpha=1 並以 alpha tween 與全框暗化同步）');
+    }
+  }
+  const playAttackMatch = files.mainSceneTs.match(/private playAttack\([\s\S]*?\n {2}private dash\(/);
+  if (playAttackMatch && playAttackMatch[0].includes('microFreezeSprite(')) {
+    errors.push('MainScene.ts: bossKill microFreezeSprite 必須放在 impact() 命中瞬間，不可放在 playAttack() 起手前');
+  }
+  if (files.battleStoreTs && !files.battleStoreTs.includes('placementGaugeMult(s.levelIdx)')) {
+    errors.push('battleStore.ts: tick() 必須乘上 placementGaugeMult(s.levelIdx)，保護程度測驗跳級未驗證的雙人無裝起步');
   }
   // AST 精準檢查 visibilitychange handler 內確實呼叫 clearSpotlight()（避免誤掃相鄰 SHUTDOWN）
   let visHandlerCallsClear = false;

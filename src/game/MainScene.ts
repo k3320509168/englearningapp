@@ -27,6 +27,7 @@ import { MILLION_COMBO, ultimateEchoes, ultimateName, ultimateRank, ultimateTier
 import { FOE_SKILLS, SEAL_BREAK_COMBO, SEAL_BREAK_TOTAL } from './bossSkills';
 import { playMillion, playUltimate } from './ultimateFx';
 import { sfx } from './sfx';
+import { clearBattleDim, triggerBattleDim } from './battleDim';
 
 // 戰鬥畫面：只負責顯示、動畫與音效。作答邏輯在 battleStore，作答介面在 React (BattleHUD)。
 
@@ -221,14 +222,19 @@ export default class MainScene extends Phaser.Scene {
     this.comboLabel = this.add.text(40, 190, '', textStyle(18, '#ffcd4b')).setOrigin(0, 0.5).setDepth(85);
 
     const onVisibility = () => {
-      if (document.hidden) this.clearSpotlight();
+      if (document.hidden) {
+        this.clearSpotlight();
+        clearBattleDim();
+      }
     };
     document.addEventListener('visibilitychange', onVisibility);
     const unsubscribe = useBattleStore.subscribe((state, prev) => this.sync(state, prev));
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       document.removeEventListener('visibilitychange', onVisibility);
       unsubscribe();
+      this.clearCenterFx();
       this.clearSpotlight();
+      clearBattleDim();
       this.tweens.timeScale = 1;
     });
     this.sync(useBattleStore.getState(), null);
@@ -244,6 +250,10 @@ export default class MainScene extends Phaser.Scene {
     if (!s.active) {
       this.scene.start('MapScene');
       return;
+    }
+    if (prev && s.stageIdx !== prev.stageIdx) {
+      this.clearCenterFx();
+      this.clearSpotlight();
     }
     const stage = s.stages[s.stageIdx];
     if (stage) this.stageText.setText(s.mode === 'skill' ? `魔王挑戰  ${stage.name}`
@@ -454,10 +464,59 @@ export default class MainScene extends Phaser.Scene {
   private spotlightSeq = 0;
   private activeSpotlightOverlay: Phaser.GameObjects.Rectangle | null = null;
   private activeSpotlightRing: Phaser.GameObjects.Rectangle | null = null;
+  private spotlightCamTween: Phaser.Tweens.Tween | null = null;
+  private spotlightHoldTimer: Phaser.Time.TimerEvent | null = null;
+  private activeCenterObjs: Phaser.GameObjects.GameObject[] = [];
+  private activeCenterPriority = 0;
+  private pendingFxTimers = new Set<Phaser.Time.TimerEvent>();
   private freezeSeq = 0;
+
+  private trackTimer(ms: number, fn: () => void): Phaser.Time.TimerEvent {
+    const t = this.time.delayedCall(ms, () => {
+      this.pendingFxTimers.delete(t);
+      fn();
+    });
+    this.pendingFxTimers.add(t);
+    return t;
+  }
+
+  private clearCenterFx() {
+    for (const t of this.pendingFxTimers) t.remove(false);
+    this.pendingFxTimers.clear();
+    for (const obj of this.activeCenterObjs) {
+      this.tweens?.killTweensOf(obj);
+      obj.destroy();
+    }
+    this.activeCenterObjs = [];
+    this.activeCenterPriority = 0;
+  }
+
+  private showCenterBanner(priority: number, objs: Phaser.GameObjects.GameObject[]) {
+    if (priority < this.activeCenterPriority && this.activeCenterObjs.length > 0) {
+      for (const obj of objs) obj.destroy();
+      return false;
+    }
+    for (const obj of this.activeCenterObjs) {
+      this.tweens?.killTweensOf(obj);
+      obj.destroy();
+    }
+    this.activeCenterObjs = objs;
+    this.activeCenterPriority = priority;
+    return true;
+  }
+
+  private releaseCenterObjs(objs: Phaser.GameObjects.GameObject[]) {
+    for (const obj of objs) obj.destroy();
+    this.activeCenterObjs = this.activeCenterObjs.filter(o => !objs.includes(o));
+    if (this.activeCenterObjs.length === 0) this.activeCenterPriority = 0;
+  }
 
   private clearSpotlight() {
     this.spotlightSeq++;
+    if (this.spotlightHoldTimer) {
+      this.spotlightHoldTimer.remove(false);
+      this.spotlightHoldTimer = null;
+    }
     if (this.activeSpotlightOverlay) {
       this.tweens?.killTweensOf(this.activeSpotlightOverlay);
       this.activeSpotlightOverlay.destroy();
@@ -468,11 +527,13 @@ export default class MainScene extends Phaser.Scene {
       this.activeSpotlightRing.destroy();
       this.activeSpotlightRing = null;
     }
-    const cam = this.cameras?.main;
-    if (cam) {
-      this.tweens?.killTweensOf(cam);
-      cam.setZoom(1);
+    if (this.spotlightCamTween) {
+      this.spotlightCamTween.stop();
+      this.spotlightCamTween = null;
+      const cam = this.cameras?.main;
+      if (cam) cam.setZoom(1);
     }
+    clearBattleDim();
   }
 
   private microFreezeSprite(sprite: Phaser.GameObjects.Image | undefined, idle: Phaser.Tweens.Tween | undefined, ms: number) {
@@ -491,8 +552,8 @@ export default class MainScene extends Phaser.Scene {
 
   private playSpotlight(kind: 'bossKill' | 'ultTier' | 'chain' | 'skill', colorHex: number) {
     const now = performance.now();
-    // bossKill 必播；其他聚光 1 秒冷卻不排隊補播，避免連續答題拖沓
-    if (kind !== 'bossKill' && now - this.lastSpotlightAt < 1000) return;
+    // bossKill 必播；其他聚光 700ms 冷卻不排隊補播，避免連續答題拖沓
+    if (kind !== 'bossKill' && now - this.lastSpotlightAt < 700) return;
     this.lastSpotlightAt = now;
     this.clearSpotlight();
     const seq = this.spotlightSeq;
@@ -501,12 +562,12 @@ export default class MainScene extends Phaser.Scene {
     const calm = reducedMotion();
 
     if (calm) {
-      // 減少動態效果：只顯示 100ms 靜態戰場邊框提示，無縮放無震動無暗幕脈衝
+      // 減少動態效果：只顯示 180ms 靜態戰場邊框提示，無縮放無震動無暗幕脈衝
       const ring = this.add.rectangle(width / 2, height / 2, width - 8, height - 8)
         .setStrokeStyle(6, colorHex, 0.9)
         .setDepth(86);
       this.activeSpotlightRing = ring;
-      this.time.delayedCall(100, () => {
+      this.spotlightHoldTimer = this.time.delayedCall(180, () => {
         if (seq !== this.spotlightSeq || !this.sys.isActive()) return;
         this.clearSpotlight();
       });
@@ -514,38 +575,63 @@ export default class MainScene extends Phaser.Scene {
     }
 
     const timing = kind === 'bossKill'
-      ? { fadeIn: 40, hold: 140, fadeOut: 140, zoom: 1.05 }
+      ? { fadeIn: 35, hold: 95, fadeOut: 110, zoom: 1.065, alpha: isMobile ? 0.28 : 0.4 }
       : kind === 'ultTier'
-        ? { fadeIn: 40, hold: 80, fadeOut: 100, zoom: 1.035 }
-        : { fadeIn: 40, hold: 100, fadeOut: 120, zoom: 1.03 };
-    const maxAlpha = isMobile ? 0.2 : 0.28;
-    // fillAlpha 必須為 1，改由物件 alpha 執行 tween（Phaser 實際填色透明度 = fillAlpha × alpha）
+        ? { fadeIn: 30, hold: 70, fadeOut: 90, zoom: 1.045, alpha: isMobile ? 0.22 : 0.32 }
+        : { fadeIn: 25, hold: 55, fadeOut: 80, zoom: 1.025, alpha: isMobile ? 0.16 : 0.24 };
+    // fillAlpha 必須為 1，改由物件 alpha 分段執行 fadeIn → hold → fadeOut（淡出確實接線）
     const overlay = this.add.rectangle(width / 2, height / 2, width, height, 0x09071a, 1)
       .setAlpha(0)
       .setDepth(16);
     this.activeSpotlightOverlay = overlay;
+    triggerBattleDim({ color: '#09071a', alpha: timing.alpha, fadeInMs: timing.fadeIn, holdMs: timing.hold, fadeOutMs: timing.fadeOut });
     this.tweens.add({
       targets: overlay,
-      alpha: maxAlpha,
+      alpha: timing.alpha,
       duration: timing.fadeIn,
-      hold: timing.hold,
-      yoyo: true,
-      onComplete: () => {
-        if (seq === this.spotlightSeq) this.clearSpotlight();
-      },
-    });
-    this.tweens.add({
-      targets: this.cameras.main,
-      zoom: timing.zoom,
-      duration: timing.fadeIn + 20,
       ease: 'Quad.easeOut',
-      yoyo: true,
-      hold: timing.hold,
       onComplete: () => {
-        const cam = this.cameras?.main;
-        if (seq === this.spotlightSeq && cam) cam.setZoom(1);
+        if (seq !== this.spotlightSeq || !this.sys.isActive()) return;
+        this.spotlightHoldTimer = this.time.delayedCall(timing.hold, () => {
+          if (seq !== this.spotlightSeq || !this.sys.isActive() || !overlay.active) return;
+          this.tweens.add({
+            targets: overlay,
+            alpha: 0,
+            duration: timing.fadeOut,
+            ease: 'Quad.easeIn',
+            onComplete: () => {
+              if (seq !== this.spotlightSeq) return;
+              this.activeSpotlightOverlay = null;
+              overlay.destroy();
+            },
+          });
+        });
       },
     });
+    const cam = this.cameras?.main;
+    if (cam) {
+      this.spotlightCamTween = this.tweens.add({
+        targets: cam,
+        zoom: timing.zoom,
+        duration: timing.fadeIn,
+        ease: 'Quad.easeOut',
+        onComplete: () => {
+          if (seq !== this.spotlightSeq || !this.sys.isActive()) return;
+          this.spotlightCamTween = this.tweens.add({
+            targets: cam,
+            zoom: 1,
+            duration: timing.fadeOut,
+            delay: timing.hold,
+            ease: 'Quad.easeInOut',
+            onComplete: () => {
+              this.spotlightCamTween = null;
+              const c = this.cameras?.main;
+              if (seq === this.spotlightSeq && c) c.setZoom(1);
+            },
+          });
+        },
+      });
+    }
   }
 
   private bossIntro(isRevenge: boolean) {
@@ -554,13 +640,15 @@ export default class MainScene extends Phaser.Scene {
     if (!reducedMotion()) shake(this, 220, 0.008);
     screenFlash(this, isRevenge ? 0x5e3aa8 : 0x8f2a3a, 0.35, 260);
     const { width } = this.scale;
+    const foeName = this.monsterNameText?.text ? this.monsterNameText.text.split('  ')[0].trim() : '';
+    const threatText = isRevenge ? '⚠ 復仇魔王來襲 ⚠' : foeName ? `⚠ ${foeName}・BOSS ⚠` : '⚠ WARNING  BOSS ⚠';
     const band = this.add.rectangle(width / 2, 200, width, 64, 0x1a1226, 0.85).setDepth(88).setScale(1, 0);
-    const label = this.add.text(width / 2, 200, isRevenge ? '⚠ 復仇魔王來襲 ⚠' : '⚠ WARNING  BOSS ⚠', textStyle(32, isRevenge ? '#c9a8ff' : '#ff5a6e', 7)).setOrigin(0.5).setDepth(89).setAlpha(0);
-    this.tweens.add({ targets: band, scaleY: 1, duration: 90 });
-    this.tweens.add({ targets: label, alpha: 1, duration: 90 });
+    const label = this.add.text(width / 2, 200, threatText, labelStyle(26, isRevenge ? '#c9a8ff' : '#ff5a6e')).setOrigin(0.5).setDepth(89).setAlpha(0);
+    this.tweens.add({ targets: band, scaleY: 1, duration: 70 });
+    this.tweens.add({ targets: label, alpha: 1, duration: 70 });
     // 縮短為 ≤450ms 利落登場，不拖沓戰鬥節奏
-    this.time.delayedCall(330, () => {
-      this.tweens.add({ targets: [band, label], alpha: 0, duration: 120, onComplete: () => { band.destroy(); label.destroy(); } });
+    this.trackTimer(270, () => {
+      this.tweens.add({ targets: [band, label], alpha: 0, duration: 150, onComplete: () => { band.destroy(); label.destroy(); } });
     });
   }
 
@@ -570,27 +658,32 @@ export default class MainScene extends Phaser.Scene {
     // 終結連擊中首領還倒在原地（0 血），答滿題數的最後一擊才播擊倒
     const killed = (s.monsterHp <= 0 && !event.execution) || !!event.waveKill;
     if (event.execution) this.time.delayedCall(200, () => this.executionHit());
-    // 處決：combo 與答題表現夠了，這一擊直接打倒首領
-    if (event.slain) this.time.delayedCall(160, () => {
+    // 處決＋困難題 Bonus 同擊合併成單一主橫幅，避免雙標題重疊糊掉
+    const mergedSlain = !!event.slain && !!event.bonus;
+    if (event.slain && !mergedSlain) this.trackTimer(160, () => {
       sfx.crit(1.6);
-      screenFlash(this, 0xffffff, 0.6, 360);
-      if (!reducedMotion()) shake(this, 260, 0.014);
-      popText(this, MONSTER_X, GROUND_Y - this.monsterSprite.displayHeight - 40, '處決！', 40, '#ffd15c', { rise: 34, dur: 1200, depth: 92 });
+      screenFlash(this, 0xffffff, 0.55, 320);
+      if (!reducedMotion()) shake(this, 240, 0.013);
+      const execLabel = this.add.text(this.scale.width / 2, this.scale.height / 2 - 40, '處決！', labelStyle(38, '#ffd15c')).setOrigin(0.5).setDepth(201).setScale(0.5);
+      if (this.showCenterBanner(3, [execLabel])) {
+        this.tweens.add({ targets: execLabel, scale: 1, duration: 180, ease: 'Back.easeOut' });
+        this.tweens.add({ targets: execLabel, alpha: 0, delay: 750, duration: 220, onComplete: () => this.releaseCenterObjs([execLabel]) });
+      }
     });
     const crit = event.crit ?? false;
     const member = s.party.find(m => m.id === event.member);
     const f = this.fighterFor(event.member);
     if (member && s.party.length > 1) popText(this, f.homeX, f.homeY - 140, member.name, 20, elementDef(member.element).light, { rise: 24, dur: 600 });
-    if (event.bonus) this.bossBonusHit(event.bonus);
-    if (event.levelUp) this.time.delayedCall(250, () => {
+    if (event.bonus) this.bossBonusHit(event.bonus, mergedSlain);
+    if (event.levelUp) this.trackTimer(250, () => {
       sfx.victory();
       burst(this, f.homeX, f.homeY - 60, [0xffcd4b, 0xffffff, 0x4cc9f0], 24, { up: true, gravity: -80, speed: 180 });
       popText(this, f.homeX, f.homeY - 200, `LEVEL UP!  Lv ${event.levelUp}`, 30, '#ffcd4b', { rise: 40, dur: 1400 });
     });
-    if (event.guardGained) this.time.delayedCall(350, () => popText(this, PLAYER_X, GROUND_Y - 220, '🛡️ 守護觸發', 22, '#7fffd4', { rise: 20, dur: 900 }));
+    if (event.guardGained) this.trackTimer(350, () => popText(this, PLAYER_X, GROUND_Y - 220, '🛡️ 守護觸發', 22, '#7fffd4', { rise: 20, dur: 900 }));
     if (event.drops && Object.keys(event.drops).length) {
       const text = Object.entries(event.drops).map(([k, v]) => `${materialIcon(k)}+${v}`).join(' ');
-      this.time.delayedCall(500, () => popText(this, MONSTER_X, GROUND_Y - 200, text, 22, '#e8e6ff', { rise: 30, dur: 1200 }));
+      this.trackTimer(500, () => popText(this, MONSTER_X, GROUND_Y - 200, text, 22, '#e8e6ff', { rise: 30, dur: 1200 }));
     }
     if (event.fast) popText(this, f.homeX + 40, f.homeY - 175, event.fast >= 1.5 ? 'FAST! ×1.5' : 'QUICK ×1.2', 22, '#7fffd4', { rise: 30, dur: 700 });
     // 職業合作：吃到上一位隊員的接力加成、全員連攜
@@ -609,15 +702,14 @@ export default class MainScene extends Phaser.Scene {
     const ultCrossed = !!member && ult > 0 && ult > this.lastUltTier;
     gather(this, f.homeX + 10, f.homeY - 50, glow, 8 + fx.tier * 3 + ult * 6, 90 + ult * 25);
     if (member && ult > 0) this.castUltimate(f, member.classId, member.element, ult, s.combo);
-    // 關鍵時刻聚光燈：同次事件只播最高優先級（BOSS 擊殺 ＞ Combo 跨階 ＞ 連攜）
+    // 非擊殺聚光於出招時觸發；bossKill 聚光與微凍結改移至實際命中 impact()
     const isBossKill = killed && !!s.stages[s.stageIdx]?.bossMode;
-    if (isBossKill) {
-      this.microFreezeSprite(this.monsterSprite, this.monsterIdle, 70);
-      this.playSpotlight('bossKill', 0xffd15c);
-    } else if (ultCrossed) {
-      this.playSpotlight('ultTier', member ? hex(elementDef(member.element).light) : glow);
-    } else if (event.chain) {
-      this.playSpotlight('chain', 0x7fe8ff);
+    if (!isBossKill) {
+      if (ultCrossed) {
+        this.playSpotlight('ultTier', member ? hex(elementDef(member.element).light) : glow);
+      } else if (event.chain) {
+        this.playSpotlight('chain', 0x7fe8ff);
+      }
     }
     sfx.release(fx.tier);
     const flash = this.add.image(f.homeX + 10, f.homeY - 50, 'spark').setScale(6 + fx.tier * 2).setTint(glow).setDepth(30).setAlpha(0.9);
@@ -781,9 +873,21 @@ export default class MainScene extends Phaser.Scene {
     hitStop(this, (crit ? 120 : 70) + fx.tier * 12);
     if (!calm) shake(this, (crit ? 220 : 120) + fx.tier * 30, (crit ? 0.016 : 0.008) + fx.tier * 0.002);
     if (fx.shockwave) shockwave(this, hitX, hitY, fx.slashColor, 90 + fx.tier * 25, 4 + fx.tier * 2);
+    else if (!calm) {
+      // 低連擊（0～4）補一個局部輕量命中色環，不閃全屏、不拖節奏
+      const ring = this.add.circle(hitX, hitY, 36).setStrokeStyle(4, fx.slashColor, 0.5).setDepth(54);
+      this.tweens.add({ targets: ring, radius: 64, alpha: 0, duration: 90, ease: 'Quad.easeOut', onComplete: () => ring.destroy() });
+    }
     if (fx.lightning) { lightning(this, hitX + 20, hitY, hex(fx.color)); sfx.thunder(); }
     if (fx.pillar) pillar(this, MONSTER_X, GROUND_Y, hex(fx.color));
     if (fx.tier >= 3 && !calm) screenFlash(this, hex(fx.color), 0.12 + (fx.tier - 3) * 0.04, 220);
+
+    // 擊殺首領的微凍結與聚光燈對齊真正命中點
+    const isBossKill = killed && !!s.stages[s.stageIdx]?.bossMode;
+    if (isBossKill && sameStage()) {
+      this.microFreezeSprite(this.monsterSprite, this.monsterIdle, 85);
+      this.playSpotlight('bossKill', 0xffd15c);
+    }
 
     // 怪物閃白＋被擊退
     this.monsterSprite.setTexture(`${monsterKey(this.monsterKind, this.monsterEl)}_flash`);
@@ -795,9 +899,9 @@ export default class MainScene extends Phaser.Scene {
     const colors = this.monsterColors();
     burst(this, hitX, hitY, [...colors, 0xffffff, fx.slashColor], Math.round((crit ? 22 : 12) * fx.particles), { speed: (crit ? 260 : 180) + fx.tier * 25 });
 
-    // 傷害數字：combo 等級越高字越大，顏色跟著等級
+    // 傷害數字：普通命中略放大為 46，combo 等級越高字越大，顏色跟著等級
     const dmgColor = crit ? '#ffcd4b' : fx.tier ? fx.color : '#ffffff';
-    popText(this, MONSTER_X + Phaser.Math.Between(-20, 20), hitY - 60, formatDamage(damage), (crit ? 56 : 40) + fx.tier * 5, dmgColor, { numeric: true });
+    popText(this, MONSTER_X + Phaser.Math.Between(-20, 20), hitY - 60, formatDamage(damage), (crit ? 56 : 46) + fx.tier * 5, dmgColor, { numeric: true });
     if (crit) {
       popText(this, MONSTER_X, hitY - 120, 'CRITICAL!', 30, '#ff7a3d', { rise: 40 });
       this.cameras.main.zoomTo(1.06, 80, 'Quad.easeOut', true);
@@ -813,7 +917,11 @@ export default class MainScene extends Phaser.Scene {
 
   // 連攜攻擊：其他站著的隊員一起衝上去補一刀
   private playChain(attackerId: MemberId | undefined, finisher?: string) {
-    popText(this, 400, 200, finisher ? `連攜技・${finisher}！` : `連攜攻擊！×${this.fighters.filter(x => !x.down).length}`, 40, '#7fe8ff', { rise: 30, dur: 1400 });
+    const chainLabel = this.add.text(400, 200, finisher ? `連攜技・${finisher}！` : `連攜攻擊！×${this.fighters.filter(x => !x.down).length}`, labelStyle(30, '#7fe8ff')).setOrigin(0.5).setDepth(190).setScale(0.5);
+    if (this.showCenterBanner(2, [chainLabel])) {
+      this.tweens.add({ targets: chainLabel, scale: 1, duration: 160, ease: 'Back.easeOut' });
+      this.tweens.add({ targets: chainLabel, y: 170, alpha: 0, delay: 720, duration: 300, onComplete: () => this.releaseCenterObjs([chainLabel]) });
+    }
     sfx.combo(15);
     this.fighters.filter(x => !x.down && x.id !== attackerId).forEach((x, i) => {
       this.time.delayedCall(80 + i * 110, () => {
@@ -908,22 +1016,35 @@ export default class MainScene extends Phaser.Scene {
     this.busy = false;
   }
 
-  // 困難題 Bonus：畫面暗下來，正中央跳出抽到的倍數；每種倍數一個顏色，×10 金色加震動
-  private bossBonusHit(bonus: NonNullable<BattleEvent['bonus']>) {
+  // 困難題 Bonus：全框暗化（含 FIT 外圍延伸區），正中央單一主橫幅跳出倍數與可讀明細
+  private bossBonusHit(bonus: NonNullable<BattleEvent['bonus']>, mergedSlain = false) {
     const color = BONUS_COLORS[bonus.mult] ?? '#ffffff';
     const big = bonus.mult >= 5;
     sfx.combo(big ? 50 : 20);
+    if (mergedSlain) sfx.crit(1.6);
     const { width, height } = this.scale;
-    const dim = this.add.rectangle(0, 0, width, height, 0x000000, 0).setOrigin(0).setDepth(200);
-    this.tweens.add({ targets: dim, fillAlpha: 0.6, duration: 150, hold: 800, yoyo: true, onComplete: () => dim.destroy() });
-    if (bonus.mult >= 10) shake(this, 400, 0.012);
-    if (big) screenFlash(this, hex(color), 0.35, 300);
-    const title = this.add.text(width / 2, height / 2 - 70, '困難題 Bonus', textStyle(26, '#ffffff')).setOrigin(0.5).setDepth(201);
+    const dim = this.add.rectangle(0, 0, width, height, 0x000000, 1).setOrigin(0).setAlpha(0).setDepth(200);
+    triggerBattleDim({ color: '#000000', alpha: 0.58, fadeInMs: 140, holdMs: 780, fadeOutMs: 220 });
+    const titleText = mergedSlain ? '困難題 Bonus・處決！' : '困難題 Bonus';
+    const title = this.add.text(width / 2, height / 2 - 70, titleText, labelStyle(26, mergedSlain ? '#ffd15c' : '#ffffff')).setOrigin(0.5).setDepth(201);
     const mult = this.add.text(width / 2, height / 2, `×${bonus.mult}`, numStyle(40 + Math.min(bonus.mult, 10) * 4, color)).setOrigin(0.5).setDepth(201).setScale(0.3);
     mult.setShadow(0, 0, color, 16, true, true);
-    const line = this.add.text(width / 2, height / 2 + 66, `Combo +${bonus.gain.toLocaleString()}（${bonus.from.toLocaleString()} → ${bonus.to.toLocaleString()}）`, textStyle(22, color)).setOrigin(0.5).setDepth(201);
-    this.tweens.add({ targets: mult, scale: 1, duration: 260, ease: 'Back.easeOut' });
-    this.tweens.add({ targets: [title, mult, line], alpha: 0, delay: 950, duration: 250, onComplete: () => { title.destroy(); mult.destroy(); line.destroy(); } });
+    const line = this.add.text(width / 2, height / 2 + 66, `Combo +${bonus.gain.toLocaleString()}（${bonus.from.toLocaleString()} → ${bonus.to.toLocaleString()}）`, labelStyle(22, color)).setOrigin(0.5).setDepth(201);
+    const group = [dim, title, mult, line];
+    if (!this.showCenterBanner(4, group)) return;
+    this.tweens.add({
+      targets: dim,
+      alpha: 0.58,
+      duration: 140,
+      onComplete: () => {
+        if (!dim.active) return;
+        this.tweens.add({ targets: dim, alpha: 0, delay: 780, duration: 220, onComplete: () => this.releaseCenterObjs([dim]) });
+      },
+    });
+    if (bonus.mult >= 10 && !reducedMotion()) shake(this, 360, 0.012);
+    if (big && !reducedMotion()) screenFlash(this, hex(color), 0.3, 280);
+    this.tweens.add({ targets: mult, scale: 1, duration: 240, ease: 'Back.easeOut' });
+    this.tweens.add({ targets: [title, mult, line], alpha: 0, delay: 900, duration: 240, onComplete: () => this.releaseCenterObjs([title, mult, line]) });
   }
 
   // 敵人的血量與攻擊力（一般模式才顯示攻擊力，方便和自己的隊伍比較）
@@ -954,10 +1075,12 @@ export default class MainScene extends Phaser.Scene {
   private banner(text: string, color: string) {
     const { width } = this.scale;
     const band = this.add.rectangle(width / 2, 250, width, 54, 0x1a1226, 0.8).setDepth(88).setScale(1, 0);
-    const label = this.add.text(width / 2, 250, text, textStyle(28, color, 6)).setOrigin(0.5).setDepth(89);
+    const label = this.add.text(width / 2, 250, text, labelStyle(26, color)).setOrigin(0.5).setDepth(89);
+    const objs = [band, label];
+    if (!this.showCenterBanner(1, objs)) return;
     this.tweens.add({ targets: band, scaleY: 1, duration: 120 });
-    this.time.delayedCall(650, () => {
-      this.tweens.add({ targets: [band, label], alpha: 0, duration: 200, onComplete: () => { band.destroy(); label.destroy(); } });
+    this.trackTimer(650, () => {
+      this.tweens.add({ targets: objs, alpha: 0, duration: 200, onComplete: () => this.releaseCenterObjs(objs) });
     });
   }
 
@@ -1176,9 +1299,13 @@ export default class MainScene extends Phaser.Scene {
   }
 
   private playDefeat() {
-    this.time.delayedCall(450, () => {
+    this.clearCenterFx();
+    this.clearSpotlight();
+    this.trackTimer(220, () => {
+      this.clearCenterFx();
       this.fighters.forEach(f => this.setDown(f, true));
-      screenFlash(this, 0x000000, 0.5, 1200);
+      triggerBattleDim({ color: '#000000', alpha: 0.45, fadeInMs: 180, holdMs: 800, fadeOutMs: 260 });
+      screenFlash(this, 0x000000, 0.45, 900);
     });
   }
 

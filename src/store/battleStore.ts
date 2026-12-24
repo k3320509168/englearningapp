@@ -409,6 +409,11 @@ export function placementFloor(regionIdx: number | undefined): number {
   return REGION_LEVELS[Math.min(REGION_LEVELS.length - 1, p.region)][0];
 }
 
+// 跳級未驗證期間的臨時保護：不改存檔、不送資源，僅放慢行動條並補回小量續航，避免「100% 全對仍被 2 人無裝磨死」
+export const PLACEMENT_GAUGE_MULT = 0.6;
+export const PLACEMENT_STAGE_HEAL_RATIO = 0.25;
+export const placementGaugeMult = (regionIdx: number | undefined) => (placementFloor(regionIdx) > 0 ? PLACEMENT_GAUGE_MULT : 1);
+
 function partyOptions(regionIdx?: number): PartyOptions {
   const sv = save();
   const floor = placementFloor(regionIdx);
@@ -889,6 +894,11 @@ export const useBattleStore = create<BattleState>()((set, get) => {
       }
     }
     if (s.mode === 'normal' && !isLastStage) save().recordMapStage(mapKey(s.levelKey, mapIndexOf(s.stageIdx)), s.stageIdx % MAP_SIZE);
+    if (s.mode === 'normal' && placementFloor(s.levelIdx) > 0) {
+      const baseParty = patch.party ?? s.party;
+      const healed = baseParty.map(m => (m.hp > 0 ? { ...m, hp: Math.min(m.maxHp, m.hp + Math.round(m.maxHp * PLACEMENT_STAGE_HEAL_RATIO)) } : m));
+      patch = { ...patch, ...withTotals(healed) };
+    }
     // 獎勵轉盤：每張地圖第一次破第 5、10、15、20 關各轉一次；先不自動彈出蓋住通關畫面，等玩家點「繼續」時再開啟
     if (s.mode === 'normal' && WHEEL_CHECKPOINTS.includes(stageInMap(s.stageIdx)) && save().grantWheel(wheelKey(s.levelKey, s.stageIdx))) {
       patch = { ...patch, pendingWheel: true };
@@ -1554,7 +1564,7 @@ export const useBattleStore = create<BattleState>()((set, get) => {
           const kind = foeKindOf(s.stages[s.stageIdx], s.stageIdx, s.stages.length) ?? 'normal';
           const writing = s.question?.type === 'spell' || s.question?.type === 'fill' || (s.question?.type === 'voice' && (s.question.speak?.split(/\s+/).length ?? 0) > 6);
           const readSlow = applyGentlePaceGauge(readingGaugeScale(s.question, s.mode), save().settings.gentlePace, s.mode);
-          const gauge = s.enemyGauge + (timerMs * (writing ? 0.7 : 1) * readSlow * gaugeScale(s.levelIdx, s.stageIdx, s.levelKey) * modGaugeMult(s.mods)) / (gaugeSeconds(patternFor(s)!, s.levelIdx, kind) * 1000);
+          const gauge = s.enemyGauge + (timerMs * (writing ? 0.7 : 1) * readSlow * placementGaugeMult(s.levelIdx) * gaugeScale(s.levelIdx, s.stageIdx, s.levelKey) * modGaugeMult(s.mods)) / (gaugeSeconds(patternFor(s)!, s.levelIdx, kind) * 1000);
           if (gauge >= 1) {
             const move = nextMove(s);
             if (move) performMove(move);

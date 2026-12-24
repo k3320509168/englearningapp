@@ -20,7 +20,7 @@ export default function BattleBeamOverlay() {
         return;
       }
       setBeams(prev => [...prev.slice(-(MAX_CONCURRENT - 1)), msg]);
-      const lifeMs = msg.calm ? 120 : msg.durationMs + 100;
+      const lifeMs = msg.calm ? 150 : msg.durationMs + 140;
       const t = window.setTimeout(() => {
         timers.delete(t);
         setBeams(prev => prev.filter(b => b.id !== msg.id));

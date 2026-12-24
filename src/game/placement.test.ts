@@ -96,3 +96,59 @@ it('正式重測保留既有試煉、回顧和前線，並可由 v27 存檔復�
   });
   expect(migrateSave({ placement }, 26).lastPlacementTest).toBeNull();
 });
+
+it('程度測驗跳級 C1 熔岩魔域（雙人無裝）全對可過 1-1～1-8，但半對半錯仍會戰敗', async () => {
+  const { useBattleStore, placementFloor, placementGaugeMult } = await import('../store/battleStore');
+  const { LEVELS } = await import('./QuestionData');
+  const { DEFAULT_CHARACTER } = await import('./character');
+  const { voiceFallback } = await import('./battle');
+  const placement = { level: 7, region: 7, at: 1, verified: false, speakingVerified: false, confidence: 'ok' as const, weak: [], placementQuestionKeys: [] };
+  // 1) 全對 8s/題（逐步 tick 50ms，貼近真實計時）：從 1-1 一路打通 1-8 不可陣亡
+  useSaveStore.setState({ ...structuredClone(initialSave), character: DEFAULT_CHARACTER, unlockedIndex: 7, placement, heroes: ['knight'], party: ['player', 'knight'], settings: { ...initialSave.settings, showLessons: false } });
+  expect(placementFloor(7)).toBeGreaterThan(0);
+  expect(placementGaugeMult(7)).toBeLessThan(1);
+  const bt = useBattleStore;
+  bt.getState().startLevel(LEVELS[7], voiceFallback, 0);
+  for (let stage = 0; stage < 8; stage++) {
+    let guard = 0;
+    while (guard++ < 80) {
+      const s = bt.getState();
+      if (s.phase === 'monsterDown' || s.phase === 'summary' || s.phase === 'levelClear') break;
+      expect(s.phase, `stage ${stage + 1} 應存活`).not.toBe('gameOver');
+      if (s.phase === 'answering' && s.question) {
+        for (let t = 0; t < 160; t++) {
+          if (bt.getState().phase !== 'answering') break;
+          bt.getState().tick(50);
+        }
+        if (bt.getState().phase === 'answering') {
+          const q = bt.getState().question!;
+          if (q.type === 'choice') bt.getState().chooseOption(q.ans);
+          else { for (const ch of q.ans) bt.getState().inputLetter(ch); bt.getState().submitTyped(); }
+        }
+      } else if (s.phase === 'feedback') {
+        bt.getState().continueAfterFeedback();
+      } else break;
+    }
+    expect(['monsterDown', 'summary', 'levelClear']).toContain(bt.getState().phase);
+    if (stage < 7) bt.getState().nextStage();
+  }
+  // 2) 答錯一半：仍應明確掉血／可陣亡（保護不是無敵）
+  useSaveStore.setState({ ...structuredClone(initialSave), character: DEFAULT_CHARACTER, unlockedIndex: 7, placement, heroes: ['knight'], party: ['player', 'knight'], settings: { ...initialSave.settings, showLessons: false } });
+  bt.getState().startLevel(LEVELS[7], voiceFallback, 0);
+  let i = 0;
+  let maxLost = 0;
+  while (i++ < 25) {
+    const s = bt.getState();
+    if (s.phase === 'gameOver') break;
+    if (s.phase === 'monsterDown' || s.phase === 'summary') { bt.getState().nextStage(); continue; }
+    if (s.phase === 'feedback') { bt.getState().continueAfterFeedback(); continue; }
+    if (s.phase === 'answering' && s.question) {
+      const q = s.question;
+      const right = i % 2 === 0;
+      if (q.type === 'choice') bt.getState().chooseOption(right ? q.ans : (['A', 'B', 'C', 'D'].find(x => x !== q.ans) ?? 'A'));
+      else { for (const ch of (right ? q.ans : 'ZZZZZZ')) bt.getState().inputLetter(ch); bt.getState().submitTyped(); }
+      maxLost = Math.max(maxLost, bt.getState().playerMaxHp - bt.getState().playerHp);
+    }
+  }
+  expect(maxLost).toBeGreaterThan(0);
+});

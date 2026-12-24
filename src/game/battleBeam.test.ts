@@ -47,13 +47,13 @@ describe('battleBeam', () => {
     expect(beam.fromY).toBe(424);
     expect(beam.toX).toBe(100 + FORMATION[0].x);
     expect(beam.toY).toBe(50 + GROUND_Y + FORMATION[0].dy + FIGHTER_CHEST_OFFSET_Y);
-    expect(beam.durationMs).toBe(180);
+    expect(beam.durationMs).toBe(170);
     expect(beam.isMobile).toBe(false);
     expect(beam.calm).toBe(false);
     unsub();
   });
 
-  it('手機寬度改用 140ms 且第 4 位隊員對齊實際 FORMATION[3]（非線性平均）', () => {
+  it('手機寬度改用 150ms 且第 4 位隊員對齊實際 FORMATION[3]（非線性平均）', () => {
     vi.stubGlobal('innerWidth', 375);
     document.body.innerHTML = `<div class="is-battle"><div class="game-canvas"><canvas></canvas></div></div>`;
     const canvas = document.querySelector('canvas')!;
@@ -67,7 +67,7 @@ describe('battleBeam', () => {
 
     expect(received).toHaveLength(2);
     const beam = received[0] as BeamRequest;
-    expect(beam.durationMs).toBe(140);
+    expect(beam.durationMs).toBe(150);
     expect(beam.isMobile).toBe(true);
     expect(beam.calm).toBe(true);
     expect(beam.toX).toBeCloseTo((FORMATION[3].x / BATTLE_LOGICAL_WIDTH) * 375, 4);

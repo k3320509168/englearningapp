@@ -29,16 +29,59 @@ export const numStyle = (size: number, color = '#ffffff'): Phaser.Types.GameObje
   fontStyle: 'normal',
 });
 
-// 頓幀（hit stop）：命中瞬間讓所有補間動畫幾乎停住，製造「打中了」的重量感
+// 場景級 timeScale 持有權管理：多個 hitStop / slowMo 重疊時取最小倍率，全部結束才回到 1，避免提早復原。
+interface TimeScaleState {
+  nextId: number;
+  holds: Map<number, { scale: number; timer: number }>;
+  bound: boolean;
+}
+const timeScaleStates = new WeakMap<Phaser.Scene, TimeScaleState>();
+
+function applyTimeScale(scene: Phaser.Scene, state: TimeScaleState) {
+  if (!scene.sys?.isActive() || !scene.tweens) return;
+  let next = 1;
+  for (const h of state.holds.values()) next = Math.min(next, h.scale);
+  scene.tweens.timeScale = next;
+}
+
+export function clearSceneTimeScale(scene: Phaser.Scene) {
+  const state = timeScaleStates.get(scene);
+  if (!state) return;
+  for (const h of state.holds.values()) window.clearTimeout(h.timer);
+  state.holds.clear();
+  if (scene.tweens) scene.tweens.timeScale = 1;
+}
+
+function holdTimeScale(scene: Phaser.Scene, ms: number, scale: number) {
+  if (!scene.tweens) return;
+  let state = timeScaleStates.get(scene);
+  if (!state) {
+    state = { nextId: 1, holds: new Map(), bound: false };
+    timeScaleStates.set(scene, state);
+  }
+  if (!state.bound) {
+    state.bound = true;
+    scene.events?.once('shutdown', () => clearSceneTimeScale(scene));
+  }
+  const id = state.nextId++;
+  const timer = window.setTimeout(() => {
+    const s = timeScaleStates.get(scene);
+    if (!s) return;
+    s.holds.delete(id);
+    applyTimeScale(scene, s);
+  }, Math.max(0, ms));
+  state.holds.set(id, { scale, timer });
+  applyTimeScale(scene, state);
+}
+
+// 頓幀（hit stop）：命中瞬間讓補間動畫幾乎停住，製造「打中了」的重量感
 export function hitStop(scene: Phaser.Scene, ms: number) {
-  scene.tweens.timeScale = 0.05;
-  window.setTimeout(() => { if (scene.sys.isActive()) scene.tweens.timeScale = 1; }, ms);
+  holdTimeScale(scene, ms, 0.05);
 }
 
 // 慢動作：擊倒時短暫放慢
 export function slowMo(scene: Phaser.Scene, ms: number, scale = 0.3) {
-  scene.tweens.timeScale = scale;
-  window.setTimeout(() => { if (scene.sys.isActive()) scene.tweens.timeScale = 1; }, ms);
+  holdTimeScale(scene, ms, scale);
 }
 
 // 像素方塊粒子：往四周噴出並受重力落下

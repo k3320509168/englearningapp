@@ -10,6 +10,7 @@ import { loadBank } from './questions/bank/loader';
 import { syncSavedQuestionRevisions } from './syncQuestionRevisions';
 import CelebrationOverlay from '../components/CelebrationOverlay';
 import TicketWheel from '../components/TicketWheel';
+import BattleDimOverlay from '../components/BattleDimOverlay';
 import { CloudConflict } from '../components/CloudSave';
 import SaveRecoveryNotice from '../components/SaveRecoveryNotice';
 import { initCloud } from '../cloud/cloudSave';
@@ -292,7 +293,9 @@ export default function Game() {
       style={themeCssVars(uiTheme) as CSSProperties}
     >
       {!inBattle && <MapToolbar />}
-      <div ref={gameRef} className="game-canvas" />
+      <div ref={gameRef} className="game-canvas">
+        <BattleDimOverlay />
+      </div>
       {engineState === 'error' && (
         <div className="panel muted" role="alert">
           場景畫面載入失敗（下方功能與題目仍可操作）。{' '}

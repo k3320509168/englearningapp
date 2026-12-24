@@ -115,6 +115,16 @@ export default function SummaryPanel() {
   return (
     <div ref={ref} className={`result summary ${phase === 'gameOver' ? 'is-fail' : ''}`}>
       <p className="result-title">{title}</p>
+      <div className="stats">
+        <div><b>{summary.accuracy}%</b><span>正確率</span></div>
+        <div><b>{summary.correct}/{summary.total}</b><span>答對題數</span></div>
+        <div><b>{maxCombo.toLocaleString()}</b><span>戰鬥 Combo</span></div>
+        <div><b>🪙 {runGold}</b><span>本趟金幣</span></div>
+        <div><b>+{runXp}</b><span>經驗值</span></div>
+      </div>
+      {Object.keys(runDrops).length > 0 && (
+        <p className="drop-line">獲得素材：{Object.entries(runDrops).map(([k, v]) => `${materialIcon(k)}${materialName(k)}×${v}`).join('、')}</p>
+      )}
       {classHint && <button className="btn btn-primary" onClick={openClassAdvance}>⚡ {classHint}</button>}
       {skillDef && phase === 'levelClear' && <p>{skillDef.id === 'speaking' && skillVoiceFallback
         ? '本次以拼寫備援通關，口說未驗證。召喚券僅於首勝發放。全程口說重打可補稱號「雄辯之聲」。'
@@ -130,17 +140,20 @@ export default function SummaryPanel() {
           <div className="star-row">
             {mapResult.stars.map((on, i) => <span key={i} className={`big-star ${on ? 'on' : ''}`} style={{ animationDelay: `${i * 0.25}s` }}>★</span>)}
           </div>
-          <ul>
-            {starConditions(levelIdx, mapStats.answered, mapStats.earlyFinish).map((c, i) => (
-              <li key={c.label} className={mapResult.stars[i] ? 'met' : ''}>{mapResult.stars[i] ? '✔' : '✘'} {c.label}</li>
-            ))}
-          </ul>
-          {mapStats.earlyFinish && !mapResult.stars.every(Boolean) && (
-            <p className="star-tip" style={{ fontSize: '0.82rem', color: '#ffcd4b', margin: '4px 0 0 0' }}>
-              💡 處決提早結算未滿三星，可透過下方「繼續追擊」完成標準題量爭取滿星！
-            </p>
-          )}
           {mapResult.gained > 0 && <p className="star-gain">新星星 +{mapResult.gained}，獲得召喚券 🎫 ×{mapResult.gained}！</p>}
+          <details className="summary-star-details">
+            <summary>查看三星條件（最高連對 {mapStats.maxStreak} 題）</summary>
+            <ul>
+              {starConditions(levelIdx, mapStats.answered, mapStats.earlyFinish).map((c, i) => (
+                <li key={c.label} className={mapResult.stars[i] ? 'met' : ''}>{mapResult.stars[i] ? '✔' : '✘'} {c.label}</li>
+              ))}
+            </ul>
+            {mapStats.earlyFinish && !mapResult.stars.every(Boolean) && (
+              <p className="star-tip" style={{ fontSize: '0.82rem', color: '#ffcd4b', margin: '4px 0 0 0' }}>
+                💡 處決提早結算未滿三星，可透過下方「繼續追擊」完成標準題量爭取滿星！
+              </p>
+            )}
+          </details>
         </section>
       )}
       {firstSummon && mapResult && phase === 'summary' && (
@@ -164,17 +177,6 @@ export default function SummaryPanel() {
         </div>
       )}
       {stages[stageIdx]?.revenge && phase === 'summary' && <p>復仇成功！這些錯題的複習間隔已經拉長，下次會在幾天後再考你。</p>}
-
-      <div className="stats">
-        <div><b>{summary.accuracy}%</b><span>正確率</span></div>
-        <div><b>{summary.correct}/{summary.total}</b><span>答對題數</span></div>
-        <div><b>{maxCombo}</b><span>最高 Combo</span></div>
-        <div><b>🪙 {runGold}</b><span>本趟金幣</span></div>
-        <div><b>+{runXp}</b><span>經驗值</span></div>
-      </div>
-      {Object.keys(runDrops).length > 0 && (
-        <p className="drop-line">獲得素材：{Object.entries(runDrops).map(([k, v]) => `${materialIcon(k)}${materialName(k)}×${v}`).join('、')}</p>
-      )}
 
       {!golden && !skillDef && phase !== 'gameOver' && (
         <section className="learned-card" aria-label="學習成果">

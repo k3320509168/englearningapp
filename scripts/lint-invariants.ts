@@ -2155,6 +2155,14 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
       shopModalTsx: readFileSync(join(root, 'src/components/ShopModal.tsx'), 'utf8'),
     }),
   );
+  errors.push(
+    ...checkBatch2UxInvariants({
+      layoutCss: readFileSync(join(root, 'src/styles/04-layout-c8.css'), 'utf8'),
+      coreUiCss: readFileSync(join(root, 'src/styles/02-core-ui.css'), 'utf8'),
+      storyCss: readFileSync(join(root, 'src/styles/03-modes-story.css'), 'utf8'),
+      noticesTs: readFileSync(join(root, 'src/game/notices.ts'), 'utf8'),
+    }),
+  );
   errors.push(...checkSealRecommendation());
   errors.push(...checkWeaponShardExchange());
   const speechTs = readFileSync(join(root, 'src/game/speech.ts'), 'utf8');
@@ -3599,6 +3607,33 @@ export function checkLongUpgradesAndBattleFx(files: {
     if (leaked) {
       errors.push(`${name}: 不可靜態或動態 import "${leaked}"（維持純 DOM 視覺層解耦）`);
     }
+  }
+  return errors;
+}
+
+export function checkBatch2UxInvariants(files: {
+  layoutCss: string;
+  coreUiCss: string;
+  storyCss: string;
+  noticesTs: string;
+}): string[] {
+  const errors: string[] = [];
+  // 1) .celebrate 層級必須高於 .modal-backdrop，避免慶祝被視窗壓在下方攔截點擊
+  const celZ = files.storyCss.match(/\.celebrate\s*\{[^}]*z-index\s*:\s*(\d+)/);
+  const modZ = files.coreUiCss.match(/\.modal-backdrop\s*\{[^}]*z-index\s*:\s*(\d+)/);
+  if (!celZ || !modZ || Number(celZ[1]) <= Number(modZ[1])) {
+    errors.push(`03-modes-story.css: .celebrate z-index (${celZ?.[1] ?? '缺'}) 必須大於 .modal-backdrop (${modZ?.[1] ?? '缺'})`);
+  }
+  // 2) notices.ts 轉職提醒必須涵蓋 Lv160 第四階覺醒
+  if (/tier\s*<=\s*3\b/.test(files.noticesTs)) {
+    errors.push('notices.ts: classAdvance 不可只檢查 tier <= 3，必須涵蓋 Lv160 第四階覺醒（tier <= 4）');
+  }
+  // 3) 桌面答題區不可使用 justify-content: safe center 製造 300px 空帶；手機非 summary 結算不可用 margin-block: auto
+  if (/\.is-battle\s+\.answer-panel\s*\{[^}]*justify-content\s*:\s*safe center/.test(files.layoutCss)) {
+    errors.push('04-layout-c8.css: 桌面 .is-battle .answer-panel 不可用 justify-content: safe center 拉開隊伍與題卡距離');
+  }
+  if (/\.result:not\(\.summary\)\s*\{[^}]*margin-block\s*:\s*auto/.test(files.layoutCss)) {
+    errors.push('04-layout-c8.css: 手機非 summary 結算卡不可用 margin-block: auto，避免雙人隊上方留大片空白');
   }
   return errors;
 }

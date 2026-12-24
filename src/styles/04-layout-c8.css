@@ -130,14 +130,14 @@
   .is-battle .lesson-word { font-size: clamp(26px, 6vw, 34px); }
   .is-battle .lesson-meaning { font-size: 18px; }
   .is-battle .lesson .check { font-size: 13px; line-height: 1.35; padding-bottom: 4px; }
-  /* 手機打倒怪物後，結算卡在下方視區置中放大，不留大片空白 */
+  /* 手機打倒怪物後，結算卡緊接隊伍下方，不因兩人隊而掉出大片空白 */
   .is-battle .hud > .result:not(.summary) {
-    margin-block: auto;
-    padding: 24px 18px;
+    margin-block: 6px 0;
+    padding: 18px 16px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
   }
   .is-battle .hud > .result:not(.summary) .result-title {
     margin-bottom: 4px;
@@ -201,8 +201,9 @@
     white-space: nowrap;
   }
   .is-battle .answer-panel {
-    justify-content: safe center;
-    gap: 14px;
+    justify-content: flex-start;
+    padding-top: clamp(6px, 1.2dvh, 18px);
+    gap: 12px;
   }
   .is-battle .question-copy {
     font-size: clamp(20px, 1.35vw, 25px);
@@ -219,9 +220,27 @@
   }
 }
 @media (max-width: 560px) and (min-height: 601px) {
-  /* 長篇閱讀多留幾行題文；不壓縮答案字級或點擊範圍。 */
+  /* 長篇閱讀（如 B2/C2）收斂頂部與選項間距，盡量讓選項留在首屏；不縮減 44px 熱區。 */
   .game-shell.is-battle:has(.answer-panel.is-long) {
-    grid-template-rows: minmax(120px, min(22dvh, 45vw)) minmax(0, 1fr);
+    grid-template-rows: minmax(88px, min(17dvh, 34vw)) minmax(0, 1fr);
+  }
+  .is-battle:has(.answer-panel.is-long) .answer-panel .question-card {
+    max-height: 22dvh;
+    padding: 6px 9px;
+  }
+  .is-battle:has(.answer-panel.is-long) .question-copy {
+    font-size: 15px;
+    line-height: 1.35;
+  }
+  .is-battle:has(.answer-panel.is-long) .options {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .is-battle:has(.answer-panel.is-long) .option-btn {
+    min-height: 44px;
+    padding: 6px 9px;
+    font-size: 14px;
+    line-height: 1.25;
   }
   .is-battle .member-portrait, .is-battle .member-portrait img { height: 22px; max-height: 22px; }
   .is-battle .member { padding: 3px; gap: 2px; }

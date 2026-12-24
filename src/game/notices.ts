@@ -46,8 +46,8 @@ export interface Notices {
 }
 
 export function computeNotices(s: NoticeInput, now = Date.now()): Notices {
-  const tier = (s.player.classPath.length + 1) as 1 | 2 | 3;
-  const classAdvance = !!s.character && tier <= 3
+  const tier = (s.player.classPath.length + 1) as 1 | 2 | 3 | 4;
+  const classAdvance = !!s.character && tier <= 4
     && nextOptions(s.character.classId, s.player.classPath).length > 0
     && canAdvance(tier, s.player.level);
 

@@ -31,9 +31,14 @@ describe('地圖提醒', () => {
     expect(nextStep(n).action).toBe('continue');
   });
 
-  it('達到等級時提醒轉職（第二十一輪：只看等級 Lv30）', () => {
+  it('達到等級時提醒轉職（含 Lv160 第四階覺醒）', () => {
     expect(computeNotices({ ...base(), player: { level: 30, classPath: [] }, unlockedIndex: 0 }).classAdvance).toBe(true);
     expect(computeNotices({ ...base(), player: { level: 29, classPath: [] }, unlockedIndex: 5 }).classAdvance).toBe(false);
+    // Lv159 不亮、Lv160 三轉後可覺醒必亮、完成四轉後熄滅
+    const path3 = ['elementalist', 'archmage', 'arcane_master'];
+    expect(computeNotices({ ...base(), player: { level: 159, classPath: path3 }, unlockedIndex: 7 }).classAdvance).toBe(false);
+    expect(computeNotices({ ...base(), player: { level: 160, classPath: path3 }, unlockedIndex: 7 }).classAdvance).toBe(true);
+    expect(computeNotices({ ...base(), player: { level: 180, classPath: [...path3, 'arcane_master_awake'] }, unlockedIndex: 8 }).classAdvance).toBe(false);
   });
 
   it('材料與金幣夠、而且還沒擁有時才提醒鍛造', () => {

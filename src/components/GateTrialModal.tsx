@@ -248,8 +248,8 @@ export default function GateTrialModal() {
             「{next?.name}」。
           </p>
           <ul className="muted gate-rules">
-            <li>{TRIAL_SKILLS.length * rule.perSkill} 題這一區的題目（聽、讀、說、寫各 {rule.perSkill} 題），盡量出你還沒看過的。</li>
-            <li>答對 <b>{rule.total}</b> 題以上，而且每種能力至少 <b>{rule.each}</b> 題，就通過。</li>
+            <li><b>兩條開區路徑：</b>① <b>高標準試煉</b>（{TRIAL_SKILLS.length * TRIAL_STRICT.perSkill} 題、答對 {TRIAL_STRICT.total}、每項 ≥ {TRIAL_STRICT.each}、每 24h 限 {STRICT_TRIALS_PER_DAY} 次）；② <b>完成封印後普通試煉</b>（{TRIAL_SKILLS.length * TRIAL_PASS.perSkill} 題、答對 {TRIAL_PASS.total}、每項 ≥ {TRIAL_PASS.each}、不限次數且支援單項補考）。</li>
+            <li>目前適用：<b>{strict ? '高標準試煉' : '普通試煉'}</b>（聽、讀、說、寫各 {rule.perSkill} 題，答對 {rule.total} 題以上且每項至少 {rule.each} 題即通過）。</li>
             <li>沒有計時、不會受傷；沒通過也沒有損失，可以再挑戰{strict ? `（高標準每 24 小時最多 ${STRICT_TRIALS_PER_DAY} 次）` : ''}。</li>
             {!beaten && <li>跳過的區域之後隨時可以回來打，拿星星和召喚券。</li>}
           </ul>
@@ -270,6 +270,9 @@ export default function GateTrialModal() {
           {retakeError && <p role="alert">{retakeError}</p>}
           <div className="tutorial-actions">
             <button className="btn btn-ghost" onMouseDown={keepFocus} onClick={closeModal}>先不要</button>
+            {mastery && mastery.pool > 0 && !mastery.sealMet && (
+              <button className="btn" onMouseDown={keepFocus} onClick={startSealPractice}>🔮 練習封印缺口</button>
+            )}
             <button className="btn btn-primary" onMouseDown={keepFocus} onClick={start} disabled={!allowed}>開始試煉</button>
           </div>
         </>
@@ -382,7 +385,7 @@ export function SealPanel({ mastery }: { mastery: ReturnType<typeof regionMaster
         </>
       )}
       <p className="muted">
-        同一個字（或文法）在三個不同的日子答對，才算「穩定」；文法還要答對至少兩道不同的題。{mastery.due > 0 ? `現在有 ${mastery.due} 個到期，打主線就會出現，答對就是封印能量 🔮。` : '今天的複習都做完了，明天再回來，到期的會出現在主線裡。'}
+        同一個字（或文法）須相隔至少 <b>20 小時</b>、在三個不同日子無提示答對才算「穩定」（文法另需兩道不同題）。{mastery.due > 0 ? `今日已有 ${mastery.due} 個到期可複習：可按下方「練習封印缺口」或直接刷主線／複習累積封印能量 🔮。` : '今日到期項目已完成，可先練未學缺口或明天再回來穩定。'}
       </p>
     </section>
   );

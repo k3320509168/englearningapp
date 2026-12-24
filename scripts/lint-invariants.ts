@@ -2163,6 +2163,13 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
       noticesTs: readFileSync(join(root, 'src/game/notices.ts'), 'utf8'),
     }),
   );
+  errors.push(
+    ...checkBatch3RetentionInvariants({
+      gateTrialTsx: readFileSync(join(root, 'src/components/GateTrialModal.tsx'), 'utf8'),
+      shopModalTsx: readFileSync(join(root, 'src/components/ShopModal.tsx'), 'utf8'),
+      ticketWheelTsx: readFileSync(join(root, 'src/components/TicketWheel.tsx'), 'utf8'),
+    }),
+  );
   errors.push(...checkSealRecommendation());
   errors.push(...checkWeaponShardExchange());
   const speechTs = readFileSync(join(root, 'src/game/speech.ts'), 'utf8');
@@ -3634,6 +3641,27 @@ export function checkBatch2UxInvariants(files: {
   }
   if (/\.result:not\(\.summary\)\s*\{[^}]*margin-block\s*:\s*auto/.test(files.layoutCss)) {
     errors.push('04-layout-c8.css: 手機非 summary 結算卡不可用 margin-block: auto，避免雙人隊上方留大片空白');
+  }
+  return errors;
+}
+
+export function checkBatch3RetentionInvariants(files: {
+  gateTrialTsx: string;
+  shopModalTsx: string;
+  ticketWheelTsx: string;
+}): string[] {
+  const errors: string[] = [];
+  if (!files.gateTrialTsx.includes('練習封印缺口') || !files.gateTrialTsx.includes('兩條開區路徑')) {
+    errors.push('GateTrialModal.tsx: 入口必須並列兩條開區路徑並提供常駐「練習封印缺口」按鈕');
+  }
+  if (files.shopModalTsx.includes('全區上限')) {
+    errors.push('ShopModal.tsx: 永久升級不可再顯示混淆的「全區上限」，應標示「全遊戲上限」');
+  }
+  if (!files.shopModalTsx.includes('全遊戲上限') || !files.shopModalTsx.includes('deltaText')) {
+    errors.push('ShopModal.tsx: 永久升級必須顯示「全遊戲上限」與本次實際增益');
+  }
+  if (!files.ticketWheelTsx.includes('spinBatch') || !files.ticketWheelTsx.includes('useSaveStore.getState().spinWheel()')) {
+    errors.push('TicketWheel.tsx: 必須提供呼叫正式 spinWheel() 的批次轉盤 spinBatch');
   }
   return errors;
 }

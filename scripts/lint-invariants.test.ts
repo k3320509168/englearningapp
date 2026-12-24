@@ -6,6 +6,8 @@ import { EQUIPMENT, type EquipDef } from '../src/game/equipment';
 import { LEVELS } from '../src/game/QuestionData';
 import { addBankVocab } from '../src/game/vocab';
 import {
+  checkBatch2UxInvariants,
+  checkBatch3RetentionInvariants,
   checkConflictMarkers,
   checkCssArchitecture,
   checkCssContrastAndTypography,
@@ -1113,5 +1115,29 @@ describe('lint-invariants', () => {
       ...base,
       shopModalTsx: base.shopModalTsx.replaceAll('resetModalScroll(e);', ''),
     }).some(e => e.includes('resetModalScroll'))).toBe(true);
+  });
+
+  it('checkBatch2UxInvariants 與 checkBatch3RetentionInvariants 擋下層級、紅點、空帶、導流與批次轉盤退化', () => {
+    const b2 = {
+      layoutCss: readFileSync('src/styles/04-layout-c8.css', 'utf8'),
+      coreUiCss: readFileSync('src/styles/02-core-ui.css', 'utf8'),
+      storyCss: readFileSync('src/styles/03-modes-story.css', 'utf8'),
+      noticesTs: readFileSync('src/game/notices.ts', 'utf8'),
+    };
+    expect(checkBatch2UxInvariants(b2)).toEqual([]);
+    expect(checkBatch2UxInvariants({ ...b2, storyCss: b2.storyCss.replace('z-index: 140;', 'z-index: 50;') }).some(e => e.includes('.celebrate'))).toBe(true);
+    expect(checkBatch2UxInvariants({ ...b2, noticesTs: b2.noticesTs.replace('tier <= 4', 'tier <= 3') }).some(e => e.includes('tier <= 3'))).toBe(true);
+    expect(checkBatch2UxInvariants({ ...b2, layoutCss: b2.layoutCss.replace('justify-content: flex-start;', 'justify-content: safe center;') }).some(e => e.includes('safe center'))).toBe(true);
+    expect(checkBatch2UxInvariants({ ...b2, layoutCss: b2.layoutCss.replace('margin-block: 6px 0;', 'margin-block: auto;') }).some(e => e.includes('margin-block'))).toBe(true);
+
+    const b3 = {
+      gateTrialTsx: readFileSync('src/components/GateTrialModal.tsx', 'utf8'),
+      shopModalTsx: readFileSync('src/components/ShopModal.tsx', 'utf8'),
+      ticketWheelTsx: readFileSync('src/components/TicketWheel.tsx', 'utf8'),
+    };
+    expect(checkBatch3RetentionInvariants(b3)).toEqual([]);
+    expect(checkBatch3RetentionInvariants({ ...b3, gateTrialTsx: b3.gateTrialTsx.replaceAll('練習封印缺口', '') }).some(e => e.includes('GateTrialModal'))).toBe(true);
+    expect(checkBatch3RetentionInvariants({ ...b3, shopModalTsx: b3.shopModalTsx.replace('全遊戲上限', '全區上限') }).some(e => e.includes('全區上限'))).toBe(true);
+    expect(checkBatch3RetentionInvariants({ ...b3, ticketWheelTsx: b3.ticketWheelTsx.replaceAll('spinBatch', 'noop') }).some(e => e.includes('spinBatch'))).toBe(true);
   });
 });

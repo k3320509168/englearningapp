@@ -42,6 +42,7 @@ export default function TicketWheel() {
   const [state, setState] = useState<'ready' | 'spinning' | 'done'>('ready');
   const [angle, setAngle] = useState(0);
   const [prize, setPrize] = useState(-1);
+  const [batchSummary, setBatchSummary] = useState<{ count: number; gold: number; tickets: number } | null>(null);
   const [instant, setInstant] = useState(false);
   const [timer, setTimer] = useState<number | undefined>(undefined);
 
@@ -84,6 +85,7 @@ export default function TicketWheel() {
     if (idx < 0) return;
     sfx.click();
     setPrize(idx);
+    setBatchSummary(null);
     setInstant(false);
     // 指針在 12 點鐘（0 度），目標為 (360 - mid(idx))
     const wobble = (Math.random() - 0.5) * Math.min(width(idx) * 0.5, 12);
@@ -93,10 +95,37 @@ export default function TicketWheel() {
     setTimer(window.setTimeout(() => land(idx), SPIN_MS));
   };
 
-  const again = () => { setState('ready'); setPrize(-1); };
+  // 批次轉盤：逐抽呼叫正式 spinWheel()，完整保留保底順序、持久化與防重領
+  const spinBatch = (count: number) => {
+    const n = Math.min(Math.max(1, count), useSaveStore.getState().wheelPending);
+    let totalGold = 0;
+    let totalTickets = 0;
+    let lastIdx = -1;
+    let spun = 0;
+    for (let i = 0; i < n; i++) {
+      const idx = useSaveStore.getState().spinWheel();
+      if (idx < 0) break;
+      const p = WHEEL_PRIZES[idx];
+      totalGold += p.gold ?? 0;
+      totalTickets += p.tickets ?? 0;
+      lastIdx = idx;
+      spun++;
+    }
+    if (spun === 0) return;
+    window.clearTimeout(timer);
+    setInstant(true);
+    setPrize(lastIdx);
+    setBatchSummary({ count: spun, gold: totalGold, tickets: totalTickets });
+    setState('done');
+    if (totalTickets >= 5) sfx.victory();
+    else sfx.coin();
+  };
+
+  const again = () => { setState('ready'); setPrize(-1); setBatchSummary(null); };
   const close = () => {
     setState('ready');
     setPrize(-1);
+    setBatchSummary(null);
     if (useSaveStore.getState().wheelPending > 0) useUiStore.getState().setWheelHidden(true);
   };
 
@@ -251,10 +280,12 @@ export default function TicketWheel() {
         {/* 底部操作或結算 */}
         <div className="wheel-bottom">
           {state === 'done' && won ? (
-            <div className={`wheel-result ${won.id === 'none' ? '' : 'is-win'}`}>
+            <div className={`wheel-result ${batchSummary ? (batchSummary.tickets > 0 ? 'is-win' : '') : won.id === 'none' ? '' : 'is-win'}`}>
               <div className="wheel-prize-banner">
                 <span className="wheel-prize-text">
-                  {won.id === 'none' ? `${won.icon} 銘謝惠顧・贈送安慰金 🪙 +${won.gold}` : `🎉 恭喜獲得 ${won.icon} ${won.label}！`}
+                  {batchSummary
+                    ? `🎉 批次轉完 ${batchSummary.count} 次：🪙 +${batchSummary.gold}${batchSummary.tickets > 0 ? `、🎫 +${batchSummary.tickets}` : ''}`
+                    : won.id === 'none' ? `${won.icon} 銘謝惠顧・贈送安慰金 🪙 +${won.gold}` : `🎉 恭喜獲得 ${won.icon} ${won.label}！`}
                 </span>
               </div>
               <p className="wheel-note">
@@ -287,6 +318,16 @@ export default function TicketWheel() {
               <button className="btn btn-primary wheel-go" onMouseDown={keepFocus} onClick={spin}>
                 {state === 'spinning' ? '點擊跳過 ⏭' : '🎯 開始轉盤！'}
               </button>
+              {state === 'ready' && pending >= 10 && (
+                <button className="btn btn-small" onMouseDown={keepFocus} onClick={() => spinBatch(10)}>
+                  ⚡ 轉 10 次
+                </button>
+              )}
+              {state === 'ready' && pending >= 2 && (
+                <button className="btn btn-small" onMouseDown={keepFocus} onClick={() => spinBatch(pending)}>
+                  ⏩ 全部轉完（{pending}）
+                </button>
+              )}
               {state === 'ready' && (
                 <button className="btn btn-ghost btn-small" onMouseDown={keepFocus} onClick={close}>
                   稍後再轉（保留次數）

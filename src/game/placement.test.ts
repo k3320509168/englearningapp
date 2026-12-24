@@ -152,3 +152,39 @@ it('程度測驗跳級 C1 熔岩魔域（雙人無裝）全對可過 1-1～1-8�
   }
   expect(maxLost).toBeGreaterThan(0);
 });
+
+it('程度測驗跳級 B2 極光雪嶺（雙人無裝）全對可過 1-1～1-8', async () => {
+  const { useBattleStore, placementFloor, placementGaugeMult } = await import('../store/battleStore');
+  const { LEVELS } = await import('./QuestionData');
+  const { DEFAULT_CHARACTER } = await import('./character');
+  const { voiceFallback } = await import('./battle');
+  const placement = { level: 5, region: 5, at: 1, verified: false, speakingVerified: false, confidence: 'ok' as const, weak: [], placementQuestionKeys: [] };
+  useSaveStore.setState({ ...structuredClone(initialSave), character: DEFAULT_CHARACTER, unlockedIndex: 5, placement, heroes: ['knight'], party: ['player', 'knight'], settings: { ...initialSave.settings, showLessons: false } });
+  expect(placementFloor(5)).toBeGreaterThan(0);
+  expect(placementGaugeMult(5)).toBeLessThan(1);
+  const bt = useBattleStore;
+  bt.getState().startLevel(LEVELS[5], voiceFallback, 0);
+  for (let stage = 0; stage < 8; stage++) {
+    let guard = 0;
+    while (guard++ < 80) {
+      const s = bt.getState();
+      if (s.phase === 'monsterDown' || s.phase === 'summary' || s.phase === 'levelClear') break;
+      expect(s.phase, `B2 stage ${stage + 1} 應存活`).not.toBe('gameOver');
+      if (s.phase === 'answering' && s.question) {
+        for (let t = 0; t < 120; t++) {
+          if (bt.getState().phase !== 'answering') break;
+          bt.getState().tick(50);
+        }
+        if (bt.getState().phase === 'answering') {
+          const q = bt.getState().question!;
+          if (q.type === 'choice') bt.getState().chooseOption(q.ans);
+          else { for (const ch of q.ans) bt.getState().inputLetter(ch); bt.getState().submitTyped(); }
+        }
+      } else if (s.phase === 'feedback') {
+        bt.getState().continueAfterFeedback();
+      } else break;
+    }
+    expect(['monsterDown', 'summary', 'levelClear']).toContain(bt.getState().phase);
+    if (stage < 7) bt.getState().nextStage();
+  }
+});

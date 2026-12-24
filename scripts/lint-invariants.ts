@@ -4053,6 +4053,9 @@ export function checkBatch3RetentionInvariants(files: {
   if (!files.shopModalTsx.includes('全遊戲上限') || !files.shopModalTsx.includes('deltaText')) {
     errors.push('ShopModal.tsx: 永久升級必須顯示「全遊戲上限」與本次實際增益');
   }
+  if (files.shopModalTsx.includes('% step') || !files.shopModalTsx.includes('百分點') || !files.shopModalTsx.includes('相對 +') || !files.shopModalTsx.includes('本區進度')) {
+    errors.push('ShopModal.tsx: 永久升級增益必須區分「百分點」與「相對 +」並於滿區時顯示「本區進度」（不可殘留 % step）');
+  }
   if (!files.ticketWheelTsx.includes('spinBatch') || !files.ticketWheelTsx.includes('useSaveStore.getState().spinWheel()')) {
     errors.push('TicketWheel.tsx: 必須提供呼叫正式 spinWheel() 的批次轉盤 spinBatch');
   }

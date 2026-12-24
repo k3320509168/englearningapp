@@ -1290,6 +1290,8 @@ describe('lint-invariants', () => {
     expect(checkBatch3RetentionInvariants(b3)).toEqual([]);
     expect(checkBatch3RetentionInvariants({ ...b3, gateTrialTsx: b3.gateTrialTsx.replaceAll('練習封印缺口', '') }).some(e => e.includes('GateTrialModal'))).toBe(true);
     expect(checkBatch3RetentionInvariants({ ...b3, shopModalTsx: b3.shopModalTsx.replace('全遊戲上限', '全區上限') }).some(e => e.includes('全區上限'))).toBe(true);
+    expect(checkBatch3RetentionInvariants({ ...b3, shopModalTsx: b3.shopModalTsx.replaceAll('百分點', '% step') }).some(e => e.includes('% step'))).toBe(true);
+    expect(checkBatch3RetentionInvariants({ ...b3, shopModalTsx: b3.shopModalTsx.replace('本區進度', '進度') }).some(e => e.includes('本區進度'))).toBe(true);
     expect(checkBatch3RetentionInvariants({ ...b3, ticketWheelTsx: b3.ticketWheelTsx.replaceAll('spinBatch', 'noop') }).some(e => e.includes('spinBatch'))).toBe(true);
   });
 });

@@ -2,8 +2,9 @@ import { useState, type CSSProperties, type MouseEvent } from 'react';
 import Modal from './Modal';
 import { TICKET_BUY_WEEKLY, useSaveStore } from '../store/saveStore';
 import { useUiStore } from '../store/uiStore';
-import { ITEMS, UPGRADES, regionUpgradeCap, upgradeAtkBonus, upgradeComboStep, upgradeCost, upgradeGoldBonus, upgradeHpBonus, upgradeUnlockRegion } from '../game/progression';
-import { REGIONS } from '../game/regions';
+import { ITEMS, UPGRADES, comboMultiplier, playerStats, regionUpgradeCap, upgradeAtkBonus, upgradeComboStep, upgradeCost, upgradeGoldBonus, upgradeHpBonus, upgradeUnlockRegion } from '../game/progression';
+import { buildMember } from '../game/party';
+import { REGIONS, regionStageCount } from '../game/regions';
 import { HEROES, SHARD_EXCHANGE_COST, SHARD_EXCHANGE_GOLD, SHARD_EXCHANGE_WEEKLY_MAX, TICKET_GOLD_PRICE, exchangeableWishShards, heroDef, reservedShards } from '../game/heroes';
 import { MATERIAL_PACK } from '../game/equipment';
 import { classDef } from '../game/character';
@@ -125,15 +126,50 @@ export default function ShopModal() {
                 const nextRegionIdx = lockedByRegion ? upgradeUnlockRegion(u, level + 1) : 0;
                 const nextRegionName = REGIONS[nextRegionIdx]?.name ?? '下一區';
                 const cost = upgradeCost(u, level);
-                const deltaText = !maxed && !lockedByRegion
-                  ? u.id === 'hp'
-                    ? `（本次 +${upgradeHpBonus(level + 1) - upgradeHpBonus(level)} HP）`
-                    : u.id === 'atk'
-                      ? `（本次 +${Math.round((upgradeAtkBonus(level + 1) - upgradeAtkBonus(level)) * 100)} 百分點）`
-                      : u.id === 'combo'
-                        ? `（本次 +${+((upgradeComboStep(level + 1) - upgradeComboStep(level)) * 100).toFixed(1)}% step）`
-                        : `（本次 +${+((upgradeGoldBonus(level + 1) - upgradeGoldBonus(level)) * 100).toFixed(1)} 百分點）`
-                  : '';
+                const curRegionIdx = Math.min(unlockedIndex, REGIONS.length - 1);
+                const curRegion = REGIONS[curRegionIdx] ?? REGIONS[0];
+                const curTotal = regionStageCount(curRegionIdx);
+                const curCleared = Math.min(curTotal, sv.bestStage[curRegion.id] ?? 0);
+                let deltaText = '';
+                if (!maxed && !lockedByRegion) {
+                  const heroGrowth = sv.character ? {
+                    level: sv.player.level,
+                    classPath: sv.player.classPath,
+                    equipped: Object.values(sv.equipped).map(uid => sv.equipment.find(e => e.uid === uid)).filter(e => e !== undefined),
+                  } : undefined;
+                  const curPlayer = sv.character && heroGrowth
+                    ? buildMember('player', sv.character, playerStats({ upgrades }), { growth: heroGrowth, weapons: sv.weapons })
+                    : null;
+                  const nextPlayer = sv.character && heroGrowth
+                    ? buildMember('player', sv.character, playerStats({ upgrades: { ...upgrades, [u.id]: level + 1 } }), { growth: heroGrowth, weapons: sv.weapons })
+                    : null;
+                  if (u.id === 'hp') {
+                    const hpDelta = upgradeHpBonus(level + 1) - upgradeHpBonus(level);
+                    deltaText = curPlayer && nextPlayer
+                      ? `（本次基礎 +${hpDelta} HP・主角 ${curPlayer.maxHp} → ${nextPlayer.maxHp} HP）`
+                      : `（本次基礎 +${hpDelta} HP）`;
+                  } else if (u.id === 'atk') {
+                    const pp = Math.round((upgradeAtkBonus(level + 1) - upgradeAtkBonus(level)) * 100);
+                    const curMult = 1 + upgradeAtkBonus(level);
+                    const rel = (((1 + upgradeAtkBonus(level + 1)) / curMult - 1) * 100).toFixed(1);
+                    deltaText = curPlayer && nextPlayer
+                      ? `（本次 +${pp} 百分點／相對 +${rel}%・主角 ATK ${Math.round(curPlayer.atk)} → ${Math.round(nextPlayer.atk)}）`
+                      : `（本次 +${pp} 百分點／相對 +${rel}%）`;
+                  } else if (u.id === 'combo') {
+                    const stepCur = upgradeComboStep(level);
+                    const stepNext = upgradeComboStep(level + 1);
+                    const pp = +((stepNext - stepCur) * 100).toFixed(1);
+                    const cCur = comboMultiplier(100, stepCur);
+                    const cNext = comboMultiplier(100, stepNext);
+                    const rel = ((cNext / cCur - 1) * 100).toFixed(1);
+                    deltaText = `（本次每連 +${pp} 百分點・百連倍率 ×${cCur.toFixed(2)} → ×${cNext.toFixed(2)}，相對 +${rel}%）`;
+                  } else {
+                    const pp = +((upgradeGoldBonus(level + 1) - upgradeGoldBonus(level)) * 100).toFixed(1);
+                    const curMult = 1 + upgradeGoldBonus(level);
+                    const rel = (((1 + upgradeGoldBonus(level + 1)) / curMult - 1) * 100).toFixed(1);
+                    deltaText = `（本次 +${pp} 百分點／相對 +${rel}%）`;
+                  }
+                }
                 return (
                   <li key={u.id} className="shop-item">
                     <span className="shop-icon" aria-hidden="true">{u.icon}</span>
@@ -143,7 +179,7 @@ export default function ShopModal() {
                       {!maxed && (
                         <span>
                           {lockedByRegion
-                            ? `下一級解鎖：抵達「${nextRegionName}」（本區可先去「成長→鍛造坊」或「隊伍→訓練」強化）`
+                            ? `下一級解鎖：抵達「${nextRegionName}」（本區進度 ${curCleared}/${curTotal} 關；可先去「成長→鍛造坊」或「隊伍→訓練」強化）`
                             : `下一級：${u.desc(level + 1)}${deltaText}`}
                         </span>
                       )}

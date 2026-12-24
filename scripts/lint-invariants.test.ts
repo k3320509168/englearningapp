@@ -1015,16 +1015,23 @@ describe('lint-invariants', () => {
       ...base,
       mainSceneTs: base.mainSceneTs.replace('cam.setZoom(1);', 'this.cameras.main.setZoom(1);'),
     }).some(e => e.includes('setZoom'))).toBe(true);
-    // 反例 13：外圍暗幕所有權缺失與 bossIntro 未納入 showCenterBanner/releaseCenterObjs 清理
+    // 反例 13：外圍暗幕所有權缺失、true || 繞過、bossIntro 空陣列／漏綁物件與強制清理缺參數
     expect(checkLongUpgradesAndBattleFx({
       ...base,
       mainSceneTs: base.mainSceneTs.replace("if (forceDimClear || this.activeDimOwner === 'spotlight')", 'if (true)'),
-    }).some(e => e.includes('activeDimOwner'))).toBe(true);
+    }).some(e => e.includes('clearSpotlight') && e.includes('activeDimOwner'))).toBe(true);
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      mainSceneTs: base.mainSceneTs.replace(
+        "if (forceDimClear || this.activeDimOwner === 'spotlight')",
+        "if (true || forceDimClear || this.activeDimOwner === 'spotlight')",
+      ),
+    }).some(e => e.includes('clearSpotlight') && e.includes('activeDimOwner'))).toBe(true);
     expect(checkLongUpgradesAndBattleFx({
       ...base,
       mainSceneTs: base.mainSceneTs.replace(
         "if (this.activeDimOwner === 'none' || this.activeDimOwner === 'spotlight')",
-        'if (true)',
+        "if (true || this.activeDimOwner === 'none' || this.activeDimOwner === 'spotlight')",
       ),
     }).some(e => e.includes('playSpotlight') && e.includes('activeDimOwner'))).toBe(true);
     expect(checkLongUpgradesAndBattleFx({
@@ -1033,8 +1040,52 @@ describe('lint-invariants', () => {
     }).some(e => e.includes('bossIntro') && e.includes('showCenterBanner'))).toBe(true);
     expect(checkLongUpgradesAndBattleFx({
       ...base,
+      mainSceneTs: base.mainSceneTs.replace('if (!this.showCenterBanner(2, objs)) return;', 'if (!this.showCenterBanner(2, [])) return;'),
+    }).some(e => e.includes('bossIntro') && e.includes('band'))).toBe(true);
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      mainSceneTs: base.mainSceneTs.replace('if (!this.showCenterBanner(2, objs)) return;', 'if (!this.showCenterBanner(2, [band])) return;'),
+    }).some(e => e.includes('bossIntro') && e.includes('label'))).toBe(true);
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      mainSceneTs: base.mainSceneTs.replace('() => this.releaseCenterObjs(objs)', '() => this.releaseCenterObjs([])'),
+    }).some(e => e.includes('bossIntro') && e.includes('releaseCenterObjs'))).toBe(true);
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
       mainSceneTs: base.mainSceneTs.replace('() => this.releaseCenterObjs(objs)', '() => { band.destroy(); label.destroy(); }'),
     }).some(e => e.includes('bossIntro') && e.includes('releaseCenterObjs'))).toBe(true);
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      mainSceneTs: base.mainSceneTs.replace("    this.activeDimOwner = 'bonus';\n", ''),
+    }).some(e => e.includes('bossBonusHit') && e.includes('bonus'))).toBe(true);
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      mainSceneTs: base.mainSceneTs.replace(
+        "    if (!this.showCenterBanner(4, group)) return;\n    this.activeDimOwner = 'bonus';",
+        "    this.activeDimOwner = 'bonus';\n    if (!this.showCenterBanner(4, group)) return;",
+      ),
+    }).some(e => e.includes('bossBonusHit') && e.includes('bonus'))).toBe(true);
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      mainSceneTs: base.mainSceneTs.replace(
+        '      this.clearCenterFx();\n      this.clearSpotlight(true);',
+        '      this.clearCenterFx();\n      this.clearSpotlight();',
+      ),
+    }).some(e => e.includes('SHUTDOWN') && e.includes('clearSpotlight(true)'))).toBe(true);
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      mainSceneTs: base.mainSceneTs.replace(
+        '      if (document.hidden) {\n        this.clearSpotlight(true);\n      }',
+        '      if (document.hidden) {\n        this.clearSpotlight();\n      }',
+      ),
+    }).some(e => e.includes('visibilitychange') && e.includes('clearSpotlight(true)'))).toBe(true);
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      mainSceneTs: base.mainSceneTs.replace(
+        '    if (prev && s.stageIdx !== prev.stageIdx) {\n      this.clearCenterFx();\n      this.clearSpotlight(true);\n    }',
+        '    if (prev && s.stageIdx !== prev.stageIdx) {\n      this.clearCenterFx();\n      this.clearSpotlight();\n    }',
+      ),
+    }).some(e => e.includes('sync()') && e.includes('clearSpotlight(true)'))).toBe(true);
   });
 
   it('checkHeroAndModalStackInvariants 以級聯 CSS 與 AST 防護按鈕壓扁、編號壓字、tooltip 裁切、專武爆框與嵌套 Modal inert', () => {

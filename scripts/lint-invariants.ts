@@ -3554,11 +3554,29 @@ export function checkLongUpgradesAndBattleFx(files: {
   if (/this\.cameras\.main\.setZoom\s*\(/.test(files.mainSceneTs)) {
     errors.push('MainScene.ts: 不可裸寫 this.cameras.main.setZoom(...)，請改用 const cam = this.cameras?.main; if (cam) cam.setZoom(...)');
   }
-  // 嚴格 AST 控制流程與參數關聯輔助：防止 true ||、空陣列 [] 或無關物件假過
   const unwrapParens = (expr: ts.Expression): ts.Expression => {
     let cur = expr;
     while (ts.isParenthesizedExpression(cur)) cur = cur.expression;
     return cur;
+  };
+  const isStaticBool = (expr: ts.Expression): boolean | null => {
+    const e = unwrapParens(expr);
+    if (e.kind === ts.SyntaxKind.TrueKeyword) return true;
+    if (e.kind === ts.SyntaxKind.FalseKeyword) return false;
+    return null;
+  };
+  const isUnreachableBranch = (node: ts.Node, stopAt?: ts.Node): boolean => {
+    let cur: ts.Node = node;
+    while (cur.parent && cur !== stopAt) {
+      const p = cur.parent;
+      if (ts.isIfStatement(p)) {
+        const b = isStaticBool(p.expression);
+        if (b === false && p.thenStatement === cur) return true;
+        if (b === true && p.elseStatement === cur) return true;
+      }
+      cur = p;
+    }
+    return false;
   };
   const isThisDimOwnerEq = (expr: ts.Expression, expected: string): boolean => {
     const e = unwrapParens(expr);
@@ -3582,7 +3600,7 @@ export function checkLongUpgradesAndBattleFx(files: {
     if (!ts.isBinaryExpression(c) || c.operatorToken.kind !== ts.SyntaxKind.BarBarToken) return false;
     return (matchA(c.left) && matchB(c.right)) || (matchB(c.left) && matchA(c.right));
   };
-  const hasDimOwnerAssign = (node: ts.Node, expected: string): boolean => {
+  const hasDimOwnerAssign = (node: ts.Node, expected: string, stopAt?: ts.Node): boolean => {
     let found = false;
     const scan = (n: ts.Node) => {
       if (
@@ -3592,7 +3610,8 @@ export function checkLongUpgradesAndBattleFx(files: {
         n.left.expression.kind === ts.SyntaxKind.ThisKeyword &&
         n.left.name.text === 'activeDimOwner' &&
         ts.isStringLiteral(n.right) &&
-        n.right.text === expected
+        n.right.text === expected &&
+        !isUnreachableBranch(n, stopAt)
       ) {
         found = true;
       }
@@ -3601,30 +3620,130 @@ export function checkLongUpgradesAndBattleFx(files: {
     scan(node);
     return found;
   };
-  const collectArrayBinding = (scope: ts.Block, arg: ts.Expression): Set<string> | null => {
+  const collectArrayBinding = (scope: ts.Block, arg: ts.Expression): { ids: Set<string>; immutable: boolean } | null => {
     const unwrapped = unwrapParens(arg);
-    const exprToRead = ts.isArrayLiteralExpression(unwrapped)
-      ? unwrapped
-      : (() => {
-        if (!ts.isIdentifier(unwrapped)) return null;
-        let init: ts.Expression | null = null;
-        const findVar = (n: ts.Node) => {
-          if (ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && n.name.text === unwrapped.text && n.initializer) {
-            init = unwrapParens(n.initializer);
+    let exprToRead: ts.Expression | null = null;
+    let immutable = true;
+    let varName: string | null = null;
+    if (ts.isArrayLiteralExpression(unwrapped)) {
+      exprToRead = unwrapped;
+    } else if (ts.isIdentifier(unwrapped)) {
+      varName = unwrapped.text;
+      const findVar = (n: ts.Node) => {
+        if (ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && n.name.text === varName && n.initializer) {
+          exprToRead = unwrapParens(n.initializer);
+          const list = n.parent;
+          if (ts.isVariableDeclarationList(list) && (list.flags & ts.NodeFlags.Const) === 0) {
+            immutable = false;
           }
-          if (!init) ts.forEachChild(n, findVar);
-        };
-        findVar(scope);
-        return init;
-      })();
+        }
+        if (!exprToRead) ts.forEachChild(n, findVar);
+      };
+      findVar(scope);
+    }
     if (!exprToRead || !ts.isArrayLiteralExpression(exprToRead)) return null;
+    if (varName) {
+      const checkMut = (n: ts.Node) => {
+        if (ts.isBinaryExpression(n) && n.operatorToken.kind === ts.SyntaxKind.EqualsToken) {
+          const left = unwrapParens(n.left);
+          if (ts.isIdentifier(left) && left.text === varName) immutable = false;
+          if (ts.isPropertyAccessExpression(left) && ts.isIdentifier(left.expression) && left.expression.text === varName) immutable = false;
+          if (ts.isElementAccessExpression(left) && ts.isIdentifier(left.expression) && left.expression.text === varName) immutable = false;
+        }
+        if (
+          ts.isCallExpression(n) &&
+          ts.isPropertyAccessExpression(n.expression) &&
+          ts.isIdentifier(n.expression.expression) &&
+          n.expression.expression.text === varName &&
+          ['push', 'pop', 'splice', 'shift', 'unshift', 'fill', 'reverse', 'sort'].includes(n.expression.name.text)
+        ) {
+          immutable = false;
+        }
+        if (immutable) ts.forEachChild(n, checkMut);
+      };
+      checkMut(scope);
+    }
     const ids = new Set<string>();
     for (const el of exprToRead.elements) {
       const u = unwrapParens(el);
-      if (ts.isIdentifier(u)) ids.add(u.text);
+      if (!ts.isIdentifier(u)) return null;
+      ids.add(u.text);
     }
-    return ids;
+    return { ids, immutable };
   };
+  const sameIdSet = (a: Set<string>, b: Set<string>): boolean =>
+    a.size === b.size && [...a].every(id => b.has(id));
+  const isPriorityLiteral = (expr: ts.Expression, expected: number): boolean => {
+    const e = unwrapParens(expr);
+    return ts.isNumericLiteral(e) && Number(e.text) === expected;
+  };
+  // 重新驗證 SHUTDOWN / visibilitychange / sync 之 clearSpotlight(true) 可達性（阻擋 if (false)）
+  let shutdownForceReachable = false;
+  const checkShutdownReachable = (node: ts.Node) => {
+    if (ts.isCallExpression(node) && node.arguments.length >= 2) {
+      const arg0 = node.arguments[0].getText(mainSf);
+      const cb = node.arguments[1];
+      if (arg0.includes('SHUTDOWN') && (ts.isArrowFunction(cb) || ts.isFunctionExpression(cb))) {
+        const chk = (n: ts.Node) => {
+          if (
+            ts.isCallExpression(n) &&
+            ts.isPropertyAccessExpression(n.expression) &&
+            n.expression.name.text === 'clearSpotlight' &&
+            n.arguments.length >= 1 &&
+            n.arguments[0].kind === ts.SyntaxKind.TrueKeyword &&
+            !isUnreachableBranch(n, cb.body)
+          ) {
+            shutdownForceReachable = true;
+          }
+          ts.forEachChild(n, chk);
+        };
+        chk(cb.body);
+      }
+    }
+    ts.forEachChild(node, checkShutdownReachable);
+  };
+  checkShutdownReachable(mainSf);
+  if (!shutdownForceReachable) {
+    errors.push('MainScene.ts: SHUTDOWN 的 this.clearSpotlight(true) 必須可達（不可包在 if (false) 等死分支）');
+  }
+  let visForceReachable = false;
+  const checkVisBody = (body: ts.Node) => {
+    const chk = (n: ts.Node) => {
+      if (
+        ts.isCallExpression(n) &&
+        ts.isPropertyAccessExpression(n.expression) &&
+        n.expression.name.text === 'clearSpotlight' &&
+        n.arguments.length >= 1 &&
+        n.arguments[0].kind === ts.SyntaxKind.TrueKeyword &&
+        !isUnreachableBranch(n, body)
+      ) {
+        visForceReachable = true;
+      }
+      ts.forEachChild(n, chk);
+    };
+    chk(body);
+  };
+  const findVisReachable = (node: ts.Node) => {
+    if (
+      ts.isCallExpression(node) &&
+      ts.isPropertyAccessExpression(node.expression) &&
+      node.expression.name.text === 'addEventListener' &&
+      node.arguments.length >= 2 &&
+      ts.isStringLiteral(node.arguments[0]) &&
+      node.arguments[0].text === 'visibilitychange'
+    ) {
+      const h = node.arguments[1];
+      if (ts.isArrowFunction(h) || ts.isFunctionExpression(h)) checkVisBody(h.body);
+    }
+    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && visHandlers.has(node.name.text) && node.initializer) {
+      if (ts.isArrowFunction(node.initializer) || ts.isFunctionExpression(node.initializer)) checkVisBody(node.initializer.body);
+    }
+    ts.forEachChild(node, findVisReachable);
+  };
+  findVisReachable(mainSf);
+  if (!visForceReachable) {
+    errors.push('MainScene.ts: visibilitychange 的 this.clearSpotlight(true) 必須可達（不可包在 if (false) 等死分支）');
+  }
 
   if (bossIntroBody) {
     const bossBlock = bossIntroBody as ts.Block;
@@ -3634,10 +3753,10 @@ export function checkLongUpgradesAndBattleFx(files: {
     }
     let bannerRegistered = false;
     let bannerArgName: string | null = null;
-    let bannerHasBandAndLabel = false;
+    let bannerIds: Set<string> | null = null;
     let releaseMatches = false;
     const scanBossLifecycle = (n: ts.Node) => {
-      if (ts.isIfStatement(n)) {
+      if (ts.isIfStatement(n) && !isUnreachableBranch(n, bossBlock)) {
         const cond = unwrapParens(n.expression);
         if (
           ts.isPrefixUnaryExpression(cond) &&
@@ -3646,15 +3765,16 @@ export function checkLongUpgradesAndBattleFx(files: {
           ts.isPropertyAccessExpression(cond.operand.expression) &&
           cond.operand.expression.expression.kind === ts.SyntaxKind.ThisKeyword &&
           cond.operand.expression.name.text === 'showCenterBanner' &&
-          cond.operand.arguments.length >= 2
+          cond.operand.arguments.length >= 2 &&
+          isPriorityLiteral(cond.operand.arguments[0], 2)
         ) {
           const thenStmt = ts.isBlock(n.thenStatement) ? n.thenStatement.statements[0] : n.thenStatement;
           if (thenStmt && ts.isReturnStatement(thenStmt)) {
             const arg = cond.operand.arguments[1];
-            const ids = collectArrayBinding(bossBlock, arg);
-            if (ids && ids.has('band') && ids.has('label')) {
+            const binding = collectArrayBinding(bossBlock, arg);
+            if (binding && binding.immutable && binding.ids.has('band') && binding.ids.has('label')) {
               bannerRegistered = true;
-              bannerHasBandAndLabel = true;
+              bannerIds = binding.ids;
               if (ts.isIdentifier(arg)) bannerArgName = arg.text;
             }
           }
@@ -3665,21 +3785,22 @@ export function checkLongUpgradesAndBattleFx(files: {
         ts.isPropertyAccessExpression(n.expression) &&
         n.expression.expression.kind === ts.SyntaxKind.ThisKeyword &&
         n.expression.name.text === 'releaseCenterObjs' &&
-        n.arguments.length >= 1
+        n.arguments.length >= 1 &&
+        !isUnreachableBranch(n, bossBlock)
       ) {
         const arg = n.arguments[0];
         if (bannerArgName && ts.isIdentifier(arg) && arg.text === bannerArgName) {
           releaseMatches = true;
-        } else {
-          const ids = collectArrayBinding(bossBlock, arg);
-          if (ids && ids.has('band') && ids.has('label')) releaseMatches = true;
+        } else if (bannerIds) {
+          const relBinding = collectArrayBinding(bossBlock, arg);
+          if (relBinding && relBinding.immutable && sameIdSet(relBinding.ids, bannerIds)) releaseMatches = true;
         }
       }
       ts.forEachChild(n, scanBossLifecycle);
     };
     scanBossLifecycle(bossBlock);
-    if (!bannerRegistered || !bannerHasBandAndLabel || !releaseMatches) {
-      errors.push('MainScene.ts: bossIntro 必須以 early-return 守衛將含 band 與 label 的陣列納入 showCenterBanner(...)，並於 releaseCenterObjs(...) 銷毀同一組物件');
+    if (!bannerRegistered || !releaseMatches) {
+      errors.push('MainScene.ts: bossIntro 必須以不可變 const 陣列（含 band 與 label）搭配優先級 2 進行 showCenterBanner(2, ...) early-return 守衛，並於 releaseCenterObjs(...) 銷毀完全同一組物件');
     }
   }
 
@@ -3691,23 +3812,23 @@ export function checkLongUpgradesAndBattleFx(files: {
     let clearCalls = 0;
     let clearGuardedCorrectly = true;
     const scanClear = (n: ts.Node, inStrictGuard: boolean) => {
-      if (ts.isIfStatement(n)) {
+      if (ts.isIfStatement(n) && !isUnreachableBranch(n, clearBlock)) {
         const matchesStrict =
           isStrictOrPair(n.expression, isForceDimIdent, e => isThisDimOwnerEq(e, 'spotlight')) &&
-          hasDimOwnerAssign(n.thenStatement, 'none');
+          hasDimOwnerAssign(n.thenStatement, 'none', n.thenStatement);
         scanClear(n.thenStatement, inStrictGuard || matchesStrict);
         if (n.elseStatement) scanClear(n.elseStatement, inStrictGuard);
         return;
       }
       if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && n.expression.text === 'clearBattleDim') {
         clearCalls++;
-        if (!inStrictGuard) clearGuardedCorrectly = false;
+        if (!inStrictGuard || isUnreachableBranch(n, clearBlock)) clearGuardedCorrectly = false;
       }
       ts.forEachChild(n, c => scanClear(c, inStrictGuard));
     };
     scanClear(clearBlock, false);
     if (clearCalls === 0 || !clearGuardedCorrectly) {
-      errors.push("MainScene.ts: clearSpotlight 必須嚴格以 if (forceDimClear || this.activeDimOwner === 'spotlight') 守衛 activeDimOwner 歸零與 clearBattleDim()");
+      errors.push("MainScene.ts: clearSpotlight 必須嚴格以 if (forceDimClear || this.activeDimOwner === 'spotlight') 守衛可達的 activeDimOwner 歸零與 clearBattleDim()");
     }
   }
 
@@ -3717,34 +3838,34 @@ export function checkLongUpgradesAndBattleFx(files: {
     let dimCalls = 0;
     let dimGuardedCorrectly = true;
     const scanSpotDim = (n: ts.Node, inStrictGuard: boolean) => {
-      if (ts.isIfStatement(n)) {
+      if (ts.isIfStatement(n) && !isUnreachableBranch(n, spotBlock)) {
         const matchesStrict =
           isStrictOrPair(n.expression, e => isThisDimOwnerEq(e, 'none'), e => isThisDimOwnerEq(e, 'spotlight')) &&
-          hasDimOwnerAssign(n.thenStatement, 'spotlight');
+          hasDimOwnerAssign(n.thenStatement, 'spotlight', n.thenStatement);
         scanSpotDim(n.thenStatement, inStrictGuard || matchesStrict);
         if (n.elseStatement) scanSpotDim(n.elseStatement, inStrictGuard);
         return;
       }
       if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && n.expression.text === 'triggerBattleDim') {
         dimCalls++;
-        if (!inStrictGuard) dimGuardedCorrectly = false;
+        if (!inStrictGuard || isUnreachableBranch(n, spotBlock)) dimGuardedCorrectly = false;
       }
       ts.forEachChild(n, c => scanSpotDim(c, inStrictGuard));
     };
     scanSpotDim(spotBlock, false);
     if (dimCalls === 0 || !dimGuardedCorrectly) {
-      errors.push("MainScene.ts: playSpotlight 必須嚴格以 if (this.activeDimOwner === 'none' || this.activeDimOwner === 'spotlight') 守衛 activeDimOwner='spotlight' 與 triggerBattleDim()");
+      errors.push("MainScene.ts: playSpotlight 必須嚴格以 if (this.activeDimOwner === 'none' || this.activeDimOwner === 'spotlight') 守衛可達的 activeDimOwner='spotlight' 與 triggerBattleDim()");
     }
   }
 
-  // bossBonusHit 必須於 showCenterBanner(4, group) early-return 守衛之後取得 activeDimOwner = 'bonus'
+  // bossBonusHit 必須於 showCenterBanner(4, group) early-return 守衛之後取得 activeDimOwner = 'bonus'，且守衛前不得有任何指派或 triggerBattleDim
   if (bossBonusBody) {
     const bonusBlock = bossBonusBody as ts.Block;
     let guardIdx = -1;
-    let assignIdx = -1;
-    let dimIdx = -1;
+    const assignIndices: number[] = [];
+    const dimIndices: number[] = [];
     bonusBlock.statements.forEach((stmt, idx) => {
-      if (ts.isIfStatement(stmt)) {
+      if (ts.isIfStatement(stmt) && !isUnreachableBranch(stmt, bonusBlock)) {
         const cond = unwrapParens(stmt.expression);
         if (
           ts.isPrefixUnaryExpression(cond) &&
@@ -3753,41 +3874,53 @@ export function checkLongUpgradesAndBattleFx(files: {
           ts.isPropertyAccessExpression(cond.operand.expression) &&
           cond.operand.expression.expression.kind === ts.SyntaxKind.ThisKeyword &&
           cond.operand.expression.name.text === 'showCenterBanner' &&
-          cond.operand.arguments.length >= 2
+          cond.operand.arguments.length >= 2 &&
+          isPriorityLiteral(cond.operand.arguments[0], 4)
         ) {
           const thenStmt = ts.isBlock(stmt.thenStatement) ? stmt.thenStatement.statements[0] : stmt.thenStatement;
-          const ids = collectArrayBinding(bonusBlock, cond.operand.arguments[1]);
-          if (thenStmt && ts.isReturnStatement(thenStmt) && ids && ids.has('dim') && ids.has('title') && ids.has('mult') && ids.has('line')) {
+          const binding = collectArrayBinding(bonusBlock, cond.operand.arguments[1]);
+          if (
+            thenStmt &&
+            ts.isReturnStatement(thenStmt) &&
+            binding &&
+            binding.immutable &&
+            binding.ids.has('dim') &&
+            binding.ids.has('title') &&
+            binding.ids.has('mult') &&
+            binding.ids.has('line')
+          ) {
             guardIdx = idx;
           }
         }
       }
-      if (hasDimOwnerAssign(stmt, 'bonus')) assignIdx = idx;
-      let callsDim = false;
+      if (hasDimOwnerAssign(stmt, 'bonus', bonusBlock)) assignIndices.push(idx);
       const findDim = (n: ts.Node) => {
-        if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && n.expression.text === 'triggerBattleDim') callsDim = true;
-        if (!callsDim) ts.forEachChild(n, findDim);
+        if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && n.expression.text === 'triggerBattleDim') {
+          dimIndices.push(idx);
+        }
+        ts.forEachChild(n, findDim);
       };
       findDim(stmt);
-      if (callsDim) dimIdx = idx;
     });
-    if (guardIdx < 0 || assignIdx <= guardIdx || dimIdx <= guardIdx) {
-      errors.push("MainScene.ts: bossBonusHit 必須在 showCenterBanner(4, group) early-return 守衛之後設定 this.activeDimOwner = 'bonus' 並呼叫 triggerBattleDim()");
+    const allAfterGuard = (indices: number[]) => indices.length > 0 && indices.every(i => i > guardIdx);
+    if (guardIdx < 0 || !allAfterGuard(assignIndices) || !allAfterGuard(dimIndices)) {
+      errors.push("MainScene.ts: bossBonusHit 必須以優先級 4 進行 showCenterBanner(4, group) early-return 守衛，且所有 this.activeDimOwner = 'bonus' 與 triggerBattleDim() 都必須在該守衛之後可達執行");
     }
   }
 
-  // sync() 換關時必須強制 clearSpotlight(true)
+  // sync() 換關時必須可達地強制 clearSpotlight(true)
   if (syncBody) {
     let stageChangeForceClear = false;
     const scanSync = (n: ts.Node) => {
-      if (ts.isIfStatement(n) && n.expression.getText(mainSf).includes('stageIdx')) {
+      if (ts.isIfStatement(n) && !isUnreachableBranch(n, syncBody!) && n.expression.getText(mainSf).includes('stageIdx')) {
         const chk = (inner: ts.Node) => {
           if (
             ts.isCallExpression(inner) &&
             ts.isPropertyAccessExpression(inner.expression) &&
             inner.expression.name.text === 'clearSpotlight' &&
             inner.arguments.length >= 1 &&
-            inner.arguments[0].kind === ts.SyntaxKind.TrueKeyword
+            inner.arguments[0].kind === ts.SyntaxKind.TrueKeyword &&
+            !isUnreachableBranch(inner, syncBody!)
           ) {
             stageChangeForceClear = true;
           }
@@ -3799,7 +3932,7 @@ export function checkLongUpgradesAndBattleFx(files: {
     };
     scanSync(syncBody);
     if (!stageChangeForceClear) {
-      errors.push('MainScene.ts: sync() 換關時必須呼叫 this.clearSpotlight(true) 強制清理舊關外圍暗幕');
+      errors.push('MainScene.ts: sync() 換關時必須可達地呼叫 this.clearSpotlight(true) 強制清理舊關外圍暗幕');
     }
   }
   const maxConcMatch = files.beamOverlayTsx.match(/const\s+MAX_CONCURRENT\s*=\s*(\d+)/);

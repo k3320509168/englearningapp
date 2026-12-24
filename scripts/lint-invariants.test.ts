@@ -1086,6 +1086,71 @@ describe('lint-invariants', () => {
         '    if (prev && s.stageIdx !== prev.stageIdx) {\n      this.clearCenterFx();\n      this.clearSpotlight();\n    }',
       ),
     }).some(e => e.includes('sync()') && e.includes('clearSpotlight(true)'))).toBe(true);
+    // 反例 14：優先級降為 0、守衛前額外設定 owner/dim、objs 事後清空或僅釋放子集、if (false) 死分支
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      mainSceneTs: base.mainSceneTs.replace('showCenterBanner(2, objs)', 'showCenterBanner(0, objs)'),
+    }).some(e => e.includes('bossIntro') && e.includes('2'))).toBe(true);
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      mainSceneTs: base.mainSceneTs.replace('showCenterBanner(4, group)', 'showCenterBanner(0, group)'),
+    }).some(e => e.includes('bossBonusHit') && e.includes('4'))).toBe(true);
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      mainSceneTs: base.mainSceneTs.replace(
+        '    const group = [dim, title, mult, line];',
+        "    this.activeDimOwner = 'bonus';\n    const group = [dim, title, mult, line];",
+      ),
+    }).some(e => e.includes('bossBonusHit') && e.includes('bonus'))).toBe(true);
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      mainSceneTs: base.mainSceneTs.replace(
+        '    const group = [dim, title, mult, line];',
+        "    triggerBattleDim({ color: '#000000', alpha: 0.5, fadeInMs: 10, holdMs: 10, fadeOutMs: 10 });\n    const group = [dim, title, mult, line];",
+      ),
+    }).some(e => e.includes('bossBonusHit') && e.includes('triggerBattleDim'))).toBe(true);
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      mainSceneTs: base.mainSceneTs.replace(
+        '    if (!this.showCenterBanner(2, objs)) return;',
+        '    objs.length = 0;\n    if (!this.showCenterBanner(2, objs)) return;',
+      ),
+    }).some(e => e.includes('bossIntro') && e.includes('const'))).toBe(true);
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      mainSceneTs: base.mainSceneTs.replace(
+        '    const objs = [band, label];\n    if (!this.showCenterBanner(2, objs)) return;',
+        '    const objs = [band, label, width];\n    if (!this.showCenterBanner(2, objs)) return;',
+      ).replace('() => this.releaseCenterObjs(objs)', '() => this.releaseCenterObjs([band, label])'),
+    }).some(e => e.includes('bossIntro') && e.includes('releaseCenterObjs'))).toBe(true);
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      mainSceneTs: base.mainSceneTs.replace(
+        "if (forceDimClear || this.activeDimOwner === 'spotlight') {\n      this.activeDimOwner = 'none';\n      clearBattleDim();\n    }",
+        "if (forceDimClear || this.activeDimOwner === 'spotlight') {\n      if (false) { this.activeDimOwner = 'none'; }\n      clearBattleDim();\n    }",
+      ),
+    }).some(e => e.includes('clearSpotlight') && e.includes('activeDimOwner'))).toBe(true);
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      mainSceneTs: base.mainSceneTs.replace(
+        '      this.clearCenterFx();\n      this.clearSpotlight(true);',
+        '      this.clearCenterFx();\n      if (false) { this.clearSpotlight(true); }',
+      ),
+    }).some(e => e.includes('SHUTDOWN') && e.includes('可達'))).toBe(true);
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      mainSceneTs: base.mainSceneTs.replace(
+        '      if (document.hidden) {\n        this.clearSpotlight(true);\n      }',
+        '      if (document.hidden) {\n        if (false) { this.clearSpotlight(true); }\n      }',
+      ),
+    }).some(e => e.includes('visibilitychange') && e.includes('可達'))).toBe(true);
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      mainSceneTs: base.mainSceneTs.replace(
+        '    if (prev && s.stageIdx !== prev.stageIdx) {\n      this.clearCenterFx();\n      this.clearSpotlight(true);\n    }',
+        '    if (prev && s.stageIdx !== prev.stageIdx) {\n      this.clearCenterFx();\n      if (false) { this.clearSpotlight(true); }\n    }',
+      ),
+    }).some(e => e.includes('sync()') && e.includes('可達'))).toBe(true);
   });
 
   it('checkHeroAndModalStackInvariants 以級聯 CSS 與 AST 防護按鈕壓扁、編號壓字、tooltip 裁切、專武爆框與嵌套 Modal inert', () => {

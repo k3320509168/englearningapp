@@ -3551,6 +3551,23 @@ export function checkLongUpgradesAndBattleFx(files: {
     if (/scene\.pause\s*\(|timeScale\s*=\s*0\b/.test(bossText)) {
       errors.push('MainScene.ts: bossIntro 不可呼叫全域 scene.pause 或 timeScale = 0（防戰鬥卡死）');
     }
+    if (!bossText.includes('this.showCenterBanner(') || !bossText.includes('this.releaseCenterObjs(')) {
+      errors.push('MainScene.ts: bossIntro 必須將橫幅物件納入 showCenterBanner(...) 並以 releaseCenterObjs(...) 銷毀，避免 timer 取消後橫幅常駐');
+    }
+  }
+  // 外圍暗幕所有權保護：clearSpotlight 不可無條件清掉 Bonus/敗北持有的 DOM 暗幕；playSpotlight 不可覆寫高優先級暗幕
+  const clearSpotMatch = files.mainSceneTs.match(/private clearSpotlight\([\s\S]*?\n {2}\}/);
+  if (clearSpotMatch) {
+    const clearBody = clearSpotMatch[0];
+    if (!clearBody.includes("this.activeDimOwner === 'spotlight'") || !clearBody.includes('clearBattleDim()')) {
+      errors.push("MainScene.ts: clearSpotlight 必須檢查 activeDimOwner === 'spotlight' 後才呼叫 clearBattleDim()，避免清掉 Bonus/敗北外圍暗幕");
+    }
+  }
+  if (spotlightBody) {
+    const spotText = (spotlightBody as ts.Block).getText(mainSf);
+    if (!spotText.includes("this.activeDimOwner === 'none'") || !spotText.includes("this.activeDimOwner === 'spotlight'")) {
+      errors.push("MainScene.ts: playSpotlight 必須檢查 activeDimOwner 為 'none' 或 'spotlight' 後才可覆寫 triggerBattleDim()");
+    }
   }
   const maxConcMatch = files.beamOverlayTsx.match(/const\s+MAX_CONCURRENT\s*=\s*(\d+)/);
   if (!maxConcMatch || Number(maxConcMatch[1]) > 2) {

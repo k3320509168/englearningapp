@@ -223,8 +223,7 @@ export default class MainScene extends Phaser.Scene {
 
     const onVisibility = () => {
       if (document.hidden) {
-        this.clearSpotlight();
-        clearBattleDim();
+        this.clearSpotlight(true);
       }
     };
     document.addEventListener('visibilitychange', onVisibility);
@@ -233,8 +232,7 @@ export default class MainScene extends Phaser.Scene {
       document.removeEventListener('visibilitychange', onVisibility);
       unsubscribe();
       this.clearCenterFx();
-      this.clearSpotlight();
-      clearBattleDim();
+      this.clearSpotlight(true);
       this.tweens.timeScale = 1;
     });
     this.sync(useBattleStore.getState(), null);
@@ -253,7 +251,7 @@ export default class MainScene extends Phaser.Scene {
     }
     if (prev && s.stageIdx !== prev.stageIdx) {
       this.clearCenterFx();
-      this.clearSpotlight();
+      this.clearSpotlight(true);
     }
     const stage = s.stages[s.stageIdx];
     if (stage) this.stageText.setText(s.mode === 'skill' ? `魔王挑戰  ${stage.name}`
@@ -466,6 +464,7 @@ export default class MainScene extends Phaser.Scene {
   private activeSpotlightRing: Phaser.GameObjects.Rectangle | null = null;
   private spotlightCamTween: Phaser.Tweens.Tween | null = null;
   private spotlightHoldTimer: Phaser.Time.TimerEvent | null = null;
+  private activeDimOwner: 'none' | 'spotlight' | 'bonus' | 'defeat' = 'none';
   private activeCenterObjs: Phaser.GameObjects.GameObject[] = [];
   private activeCenterPriority = 0;
   private pendingFxTimers = new Set<Phaser.Time.TimerEvent>();
@@ -489,6 +488,10 @@ export default class MainScene extends Phaser.Scene {
     }
     this.activeCenterObjs = [];
     this.activeCenterPriority = 0;
+    if (this.activeDimOwner === 'bonus') {
+      this.activeDimOwner = 'none';
+      clearBattleDim();
+    }
   }
 
   private showCenterBanner(priority: number, objs: Phaser.GameObjects.GameObject[]) {
@@ -508,10 +511,16 @@ export default class MainScene extends Phaser.Scene {
   private releaseCenterObjs(objs: Phaser.GameObjects.GameObject[]) {
     for (const obj of objs) obj.destroy();
     this.activeCenterObjs = this.activeCenterObjs.filter(o => !objs.includes(o));
-    if (this.activeCenterObjs.length === 0) this.activeCenterPriority = 0;
+    if (this.activeCenterObjs.length === 0) {
+      this.activeCenterPriority = 0;
+      if (this.activeDimOwner === 'bonus') {
+        this.activeDimOwner = 'none';
+        clearBattleDim();
+      }
+    }
   }
 
-  private clearSpotlight() {
+  private clearSpotlight(forceDimClear = false) {
     this.spotlightSeq++;
     if (this.spotlightHoldTimer) {
       this.spotlightHoldTimer.remove(false);
@@ -533,7 +542,11 @@ export default class MainScene extends Phaser.Scene {
       const cam = this.cameras?.main;
       if (cam) cam.setZoom(1);
     }
-    clearBattleDim();
+    // Bonus 或敗北持有外圍暗幕時，聚光清理不可將其提早清掉造成重新露亮邊
+    if (forceDimClear || this.activeDimOwner === 'spotlight') {
+      this.activeDimOwner = 'none';
+      clearBattleDim();
+    }
   }
 
   private microFreezeSprite(sprite: Phaser.GameObjects.Image | undefined, idle: Phaser.Tweens.Tween | undefined, ms: number) {
@@ -584,7 +597,11 @@ export default class MainScene extends Phaser.Scene {
       .setAlpha(0)
       .setDepth(16);
     this.activeSpotlightOverlay = overlay;
-    triggerBattleDim({ color: '#09071a', alpha: timing.alpha, fadeInMs: timing.fadeIn, holdMs: timing.hold, fadeOutMs: timing.fadeOut });
+    // Bonus／敗北持有更高優先級外圍暗幕時，不覆寫 DOM 暗幕以避免同步失真
+    if (this.activeDimOwner === 'none' || this.activeDimOwner === 'spotlight') {
+      this.activeDimOwner = 'spotlight';
+      triggerBattleDim({ color: '#09071a', alpha: timing.alpha, fadeInMs: timing.fadeIn, holdMs: timing.hold, fadeOutMs: timing.fadeOut });
+    }
     this.tweens.add({
       targets: overlay,
       alpha: timing.alpha,
@@ -603,6 +620,7 @@ export default class MainScene extends Phaser.Scene {
               if (seq !== this.spotlightSeq) return;
               this.activeSpotlightOverlay = null;
               overlay.destroy();
+              if (this.activeDimOwner === 'spotlight') this.activeDimOwner = 'none';
             },
           });
         });
@@ -644,11 +662,13 @@ export default class MainScene extends Phaser.Scene {
     const threatText = isRevenge ? '⚠ 復仇魔王來襲 ⚠' : foeName ? `⚠ ${foeName}・BOSS ⚠` : '⚠ WARNING  BOSS ⚠';
     const band = this.add.rectangle(width / 2, 200, width, 64, 0x1a1226, 0.85).setDepth(88).setScale(1, 0);
     const label = this.add.text(width / 2, 200, threatText, labelStyle(26, isRevenge ? '#c9a8ff' : '#ff5a6e')).setOrigin(0.5).setDepth(89).setAlpha(0);
+    const objs = [band, label];
+    if (!this.showCenterBanner(2, objs)) return;
     this.tweens.add({ targets: band, scaleY: 1, duration: 70 });
     this.tweens.add({ targets: label, alpha: 1, duration: 70 });
-    // 縮短為 ≤450ms 利落登場，不拖沓戰鬥節奏
+    // 縮短為 ≤450ms 利落登場，不拖沓戰鬥節奏；納入 activeCenterObjs 防止 timer 取消後橫幅殘留
     this.trackTimer(270, () => {
-      this.tweens.add({ targets: [band, label], alpha: 0, duration: 150, onComplete: () => { band.destroy(); label.destroy(); } });
+      this.tweens.add({ targets: objs, alpha: 0, duration: 150, onComplete: () => this.releaseCenterObjs(objs) });
     });
   }
 
@@ -1024,7 +1044,6 @@ export default class MainScene extends Phaser.Scene {
     if (mergedSlain) sfx.crit(1.6);
     const { width, height } = this.scale;
     const dim = this.add.rectangle(0, 0, width, height, 0x000000, 1).setOrigin(0).setAlpha(0).setDepth(200);
-    triggerBattleDim({ color: '#000000', alpha: 0.58, fadeInMs: 140, holdMs: 780, fadeOutMs: 220 });
     const titleText = mergedSlain ? '困難題 Bonus・處決！' : '困難題 Bonus';
     const title = this.add.text(width / 2, height / 2 - 70, titleText, labelStyle(26, mergedSlain ? '#ffd15c' : '#ffffff')).setOrigin(0.5).setDepth(201);
     const mult = this.add.text(width / 2, height / 2, `×${bonus.mult}`, numStyle(40 + Math.min(bonus.mult, 10) * 4, color)).setOrigin(0.5).setDepth(201).setScale(0.3);
@@ -1032,6 +1051,8 @@ export default class MainScene extends Phaser.Scene {
     const line = this.add.text(width / 2, height / 2 + 66, `Combo +${bonus.gain.toLocaleString()}（${bonus.from.toLocaleString()} → ${bonus.to.toLocaleString()}）`, labelStyle(22, color)).setOrigin(0.5).setDepth(201);
     const group = [dim, title, mult, line];
     if (!this.showCenterBanner(4, group)) return;
+    this.activeDimOwner = 'bonus';
+    triggerBattleDim({ color: '#000000', alpha: 0.58, fadeInMs: 140, holdMs: 780, fadeOutMs: 220 });
     this.tweens.add({
       targets: dim,
       alpha: 0.58,
@@ -1300,12 +1321,16 @@ export default class MainScene extends Phaser.Scene {
 
   private playDefeat() {
     this.clearCenterFx();
-    this.clearSpotlight();
+    this.clearSpotlight(true);
     this.trackTimer(220, () => {
       this.clearCenterFx();
       this.fighters.forEach(f => this.setDown(f, true));
+      this.activeDimOwner = 'defeat';
       triggerBattleDim({ color: '#000000', alpha: 0.45, fadeInMs: 180, holdMs: 800, fadeOutMs: 260 });
       screenFlash(this, 0x000000, 0.45, 900);
+      this.trackTimer(1240, () => {
+        if (this.activeDimOwner === 'defeat') this.activeDimOwner = 'none';
+      });
     });
   }
 

@@ -1015,6 +1015,26 @@ describe('lint-invariants', () => {
       ...base,
       mainSceneTs: base.mainSceneTs.replace('cam.setZoom(1);', 'this.cameras.main.setZoom(1);'),
     }).some(e => e.includes('setZoom'))).toBe(true);
+    // 反例 13：外圍暗幕所有權缺失與 bossIntro 未納入 showCenterBanner/releaseCenterObjs 清理
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      mainSceneTs: base.mainSceneTs.replace("if (forceDimClear || this.activeDimOwner === 'spotlight')", 'if (true)'),
+    }).some(e => e.includes('activeDimOwner'))).toBe(true);
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      mainSceneTs: base.mainSceneTs.replace(
+        "if (this.activeDimOwner === 'none' || this.activeDimOwner === 'spotlight')",
+        'if (true)',
+      ),
+    }).some(e => e.includes('playSpotlight') && e.includes('activeDimOwner'))).toBe(true);
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      mainSceneTs: base.mainSceneTs.replace('if (!this.showCenterBanner(2, objs)) return;', ''),
+    }).some(e => e.includes('bossIntro') && e.includes('showCenterBanner'))).toBe(true);
+    expect(checkLongUpgradesAndBattleFx({
+      ...base,
+      mainSceneTs: base.mainSceneTs.replace('() => this.releaseCenterObjs(objs)', '() => { band.destroy(); label.destroy(); }'),
+    }).some(e => e.includes('bossIntro') && e.includes('releaseCenterObjs'))).toBe(true);
   });
 
   it('checkHeroAndModalStackInvariants 以級聯 CSS 與 AST 防護按鈕壓扁、編號壓字、tooltip 裁切、專武爆框與嵌套 Modal inert', () => {
